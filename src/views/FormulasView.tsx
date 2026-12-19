@@ -1,15 +1,19 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { LatexBlock, MathText } from '../components/MathText';
-import type { Math151Dataset } from '../types';
+import { getText, pickBi, pickSecondary } from '../i18n';
+import type { Lang, Math151Dataset } from '../types';
 
 interface FormulasViewProps {
+  lang: Lang;
   dataset: Math151Dataset;
   onOpenChapter?: (chapterId: string) => void;
   onOpenChapterLesson?: (chapterId: string) => void;
 }
 
-export const FormulasView: React.FC<FormulasViewProps> = ({ dataset, onOpenChapter, onOpenChapterLesson }) => {
+export const FormulasView: React.FC<FormulasViewProps> = ({ lang, dataset, onOpenChapter, onOpenChapterLesson }) => {
+  const t = getText(lang);
+  const fv = t.formulas;
   const [query, setQuery] = useState('');
   const [chapterId, setChapterId] = useState('all');
   const [showQuickRef, setShowQuickRef] = useState(true);
@@ -52,7 +56,7 @@ export const FormulasView: React.FC<FormulasViewProps> = ({ dataset, onOpenChapt
             onClick={() => setShowQuickRef((v) => !v)}
             className="w-full px-4 py-2.5 flex items-center justify-between gap-2 text-xs font-extrabold text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer"
           >
-            <span>الملخص السريع — قوانين التكافؤ المنطقي وطرق البرهان</span>
+            <span>{fv.quickRefTitle}</span>
             <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${showQuickRef ? 'rotate-180' : ''}`} />
           </button>
           {showQuickRef && (
@@ -60,8 +64,8 @@ export const FormulasView: React.FC<FormulasViewProps> = ({ dataset, onOpenChapt
               {quickReference.map((item, idx) => (
                 <div key={idx} className="px-3 py-2 rounded border border-slate-200 dark:border-slate-800 bg-[#FAFAF9] dark:bg-[#0B0F14] space-y-1">
                   <div className="flex items-center justify-between gap-2 text-[11px]">
-                    <span className="font-bold text-slate-800 dark:text-slate-200">{item.labelAr}</span>
-                    <span dir="ltr" className="text-[10px] text-slate-500">{item.labelEn}</span>
+                    <span className="font-bold text-slate-800 dark:text-slate-200">{pickBi(lang, item.labelAr, item.labelEn)}</span>
+                    <span dir={lang === 'en' ? 'rtl' : 'ltr'} className="text-[10px] text-slate-500">{pickSecondary(lang, item.labelAr, item.labelEn)}</span>
                   </div>
                   <LatexBlock tex={item.tex} displayMode={false} className="text-xs font-bold text-blue-800 dark:text-blue-300" />
                 </div>
@@ -76,7 +80,7 @@ export const FormulasView: React.FC<FormulasViewProps> = ({ dataset, onOpenChapt
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="بحث عربي / English / قاعدة / رمز..."
+          placeholder={fv.searchPlaceholder}
           className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-xs font-medium text-slate-900 dark:text-slate-100 w-52 sm:w-64"
         />
 
@@ -88,7 +92,7 @@ export const FormulasView: React.FC<FormulasViewProps> = ({ dataset, onOpenChapt
               chapterId === 'all' ? 'bg-blue-700 text-white' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
-            الكل
+            {fv.all}
           </button>
           {dataset.chapters.map((ch) => (
             <button
@@ -112,8 +116,8 @@ export const FormulasView: React.FC<FormulasViewProps> = ({ dataset, onOpenChapt
             <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-[#FAFAF9] dark:bg-[#0B0F14]">
               <div className="flex flex-wrap items-center gap-2">
                 <span dir="ltr" className="text-xs font-bold text-blue-700 dark:text-blue-400">{ch.code}</span>
-                <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">{ch.titleAr}</h2>
-                <span dir="ltr" className="text-xs font-semibold text-slate-500 dark:text-slate-400">· {ch.titleEn}</span>
+                <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">{pickBi(lang, ch.titleAr, ch.titleEn)}</h2>
+                <span dir={lang === 'en' ? 'rtl' : 'ltr'} className="text-xs font-semibold text-slate-500 dark:text-slate-400">· {pickSecondary(lang, ch.titleAr, ch.titleEn)}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 {onOpenChapterLesson && (
@@ -122,7 +126,7 @@ export const FormulasView: React.FC<FormulasViewProps> = ({ dataset, onOpenChapt
                     onClick={() => onOpenChapterLesson(ch.id)}
                     className="px-2.5 py-1 rounded bg-blue-700 hover:bg-blue-800 text-white text-[11px] font-bold cursor-pointer"
                   >
-                    ادرس الدرس
+                    {fv.studyLesson}
                   </button>
                 )}
                 {onOpenChapter && (
@@ -131,7 +135,7 @@ export const FormulasView: React.FC<FormulasViewProps> = ({ dataset, onOpenChapt
                     onClick={() => onOpenChapter(ch.id)}
                     className="px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-700 text-[11px] font-bold cursor-pointer"
                   >
-                    مسائل
+                    {fv.problems}
                   </button>
                 )}
               </div>
@@ -140,14 +144,14 @@ export const FormulasView: React.FC<FormulasViewProps> = ({ dataset, onOpenChapt
             {ch.glossary && ch.glossary.length > 0 && (
               <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 space-y-2">
                 <div className="text-[11px] font-extrabold text-slate-500 dark:text-slate-400">
-                  المصطلحات والرموز (Terms & Symbols)
+                  {fv.termsTitle}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                   {ch.glossary.map((g, gidx) => (
                     <div key={gidx} className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-800 bg-[#FAFAF9] dark:bg-[#0B0F14] flex items-center justify-between gap-2 text-xs">
                       <div className="min-w-0">
-                        <div className="font-bold text-slate-900 dark:text-slate-100 truncate">{g.nameAr}</div>
-                        <div dir="ltr" className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{g.nameEn}</div>
+                        <div className="font-bold text-slate-900 dark:text-slate-100 truncate">{pickBi(lang, g.nameAr, g.nameEn)}</div>
+                        <div dir={lang === 'en' ? 'rtl' : 'ltr'} className="text-[11px] text-slate-500 dark:text-slate-400 truncate text-start">{pickSecondary(lang, g.nameAr, g.nameEn)}</div>
                       </div>
                       <div dir="ltr" className="font-bold text-blue-700 dark:text-blue-400 shrink-0">
                         <MathText text={`$${g.symbol}$`} />
@@ -162,21 +166,38 @@ export const FormulasView: React.FC<FormulasViewProps> = ({ dataset, onOpenChapt
               {ch.formulas.map((f, idx) => (
                 <div key={idx} className="px-4 py-3 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-extrabold text-slate-900 dark:text-slate-100">{f.labelAr}</span>
-                    <span dir="ltr" className="text-[11px] font-bold text-slate-500 dark:text-slate-400">{f.labelEn}</span>
+                    <span className="text-xs font-extrabold text-slate-900 dark:text-slate-100">{pickBi(lang, f.labelAr, f.labelEn)}</span>
+                    <span dir={lang === 'en' ? 'rtl' : 'ltr'} className="text-[11px] font-bold text-slate-500 dark:text-slate-400">{pickSecondary(lang, f.labelAr, f.labelEn)}</span>
                   </div>
                   <LatexBlock tex={f.tex} displayMode={true} className="text-sm text-slate-900 dark:text-slate-100" />
                   {(f.whenAr || f.whenEn) && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-[11px] leading-5">
-                      {f.whenAr && (
-                        <div className="text-slate-700 dark:text-slate-300">
-                          <MathText dir="rtl" text={f.whenAr} />
-                        </div>
-                      )}
-                      {f.whenEn && (
-                        <div dir="ltr" className="text-slate-500 dark:text-slate-400">
-                          {f.whenEn}
-                        </div>
+                      {lang === 'en' ? (
+                        <>
+                          {f.whenEn && (
+                            <div dir="ltr" className="text-slate-700 dark:text-slate-300">
+                              <MathText dir="ltr" text={f.whenEn} />
+                            </div>
+                          )}
+                          {f.whenAr && (
+                            <div dir="rtl" className="text-slate-500 dark:text-slate-400">
+                              <MathText dir="rtl" text={f.whenAr} />
+                            </div>
+                          )}
+                        </>
+                      ) : (
+                        <>
+                          {f.whenAr && (
+                            <div dir="rtl" className="text-slate-700 dark:text-slate-300">
+                              <MathText dir="rtl" text={f.whenAr} />
+                            </div>
+                          )}
+                          {f.whenEn && (
+                            <div dir="ltr" className="text-slate-500 dark:text-slate-400">
+                              <MathText dir="ltr" text={f.whenEn} />
+                            </div>
+                          )}
+                        </>
                       )}
                     </div>
                   )}

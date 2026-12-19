@@ -5,6 +5,7 @@ import type {
   CustomSkillList,
   DashboardTargetMode,
   ExamAttemptRecord,
+  Lang,
   LearnerGoalTarget,
   LearnerProfile,
   ProgressState,
@@ -19,6 +20,7 @@ export { todayLocalIso };
 
 const STORAGE_KEY = 'math151_progress_v1';
 const THEME_KEY = 'math151_theme_v1';
+const LANG_KEY = 'math151_lang_v1';
 
 const DEFAULT_PROFILE: LearnerProfile = {
   name: '',
@@ -31,6 +33,7 @@ const DEFAULT_PROFILE: LearnerProfile = {
 const DEFAULT_STATE: ProgressState = {
   version: 1,
   theme: 'light',
+  lang: 'ar',
   ratings: {},
   bookmarks: {},
   examHistory: [],
@@ -98,16 +101,20 @@ function readInitialState(): ProgressState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     const savedTheme = localStorage.getItem(THEME_KEY) as ThemeMode | null;
+    const savedLang = localStorage.getItem(LANG_KEY) as Lang | null;
+    const initLang: Lang = savedLang === 'en' ? 'en' : 'ar';
     if (!raw) {
       return {
         ...DEFAULT_STATE,
         theme: savedTheme === 'dark' ? 'dark' : 'light',
+        lang: initLang,
       };
     }
     const parsed = JSON.parse(raw) as Partial<ProgressState>;
     return {
       version: 1,
       theme: savedTheme === 'dark' || parsed.theme === 'dark' ? 'dark' : 'light',
+      lang: savedLang === 'en' || savedLang === 'ar' ? savedLang : parsed.lang === 'en' ? 'en' : 'ar',
       ratings: parsed.ratings && typeof parsed.ratings === 'object' ? parsed.ratings : {},
       bookmarks: parsed.bookmarks && typeof parsed.bookmarks === 'object' ? parsed.bookmarks : {},
       examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : [],
@@ -144,19 +151,35 @@ export function useProgress() {
   const [state, setState] = useState<ProgressState>(readInitialState);
 
   useEffect(() => {
+    const lang: Lang = state.lang === 'en' ? 'en' : 'ar';
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       localStorage.setItem(THEME_KEY, state.theme);
+      localStorage.setItem(LANG_KEY, lang);
     } catch {
       // Ignore quota errors
     }
     document.documentElement.classList.toggle('dark', state.theme === 'dark');
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+    document.title = lang === 'en' ? 'MATH 151 | Discrete Mathematics' : '151 ريض | الرياضيات المتقطعة';
   }, [state]);
 
   const toggleTheme = useCallback(() => {
     setState((prev) => ({
       ...prev,
       theme: prev.theme === 'dark' ? 'light' : 'dark',
+    }));
+  }, []);
+
+  const setLang = useCallback((lang: Lang) => {
+    setState((prev) => (prev.lang === lang ? prev : { ...prev, lang }));
+  }, []);
+
+  const toggleLang = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      lang: prev.lang === 'en' ? 'ar' : 'en',
     }));
   }, []);
 
@@ -387,6 +410,7 @@ export function useProgress() {
           return {
             version: 1,
             theme: parsed.theme === 'dark' ? 'dark' : 'light',
+            lang: parsed.lang === 'en' ? 'en' : 'ar',
             ratings: parsed.ratings && typeof parsed.ratings === 'object' ? parsed.ratings : {},
             bookmarks: parsed.bookmarks && typeof parsed.bookmarks === 'object' ? parsed.bookmarks : {},
             examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : [],
@@ -443,6 +467,7 @@ export function useProgress() {
     setState((prev) => ({
       ...DEFAULT_STATE,
       theme: prev.theme,
+      lang: prev.lang ?? 'ar',
       profile: prev.profile,
     }));
   }, []);
@@ -450,6 +475,8 @@ export function useProgress() {
   return {
     state,
     toggleTheme,
+    setLang,
+    toggleLang,
     saveProfile,
     dismissOnboarding,
     setQuestionRating,

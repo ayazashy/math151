@@ -7,6 +7,10 @@
     font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 
+  html[lang='en'] {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Tajawal', sans-serif;
+  }
+
   body {
     overflow-x: hidden;
   }

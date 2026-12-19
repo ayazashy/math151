@@ -15,6 +15,12 @@
       if (localStorage.getItem('math151_theme_v1') === 'dark') {
         document.documentElement.classList.add('dark');
       }
+      var savedLang = localStorage.getItem('math151_lang_v1');
+      if (savedLang === 'en') {
+        document.documentElement.lang = 'en';
+        document.documentElement.dir = 'ltr';
+        document.title = 'MATH 151 | Discrete Mathematics';
+      }
     } catch (e) {}
   </script>
 </head>

@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
+import { getText } from '../i18n';
 import { todayLocalIso } from '../utils/planGenerator';
-import type { ExamInfo, LearnerGoalTarget, LearnerProfile } from '../types';
+import type { ExamInfo, Lang, LearnerGoalTarget, LearnerProfile } from '../types';
 
 interface GoalSetupModalProps {
+  lang: Lang;
   open: boolean;
   initialProfile?: LearnerProfile;
   recentFinalsCount: number;
@@ -13,14 +15,10 @@ interface GoalSetupModalProps {
   onClose: () => void;
 }
 
-const TARGET_OPTS: Array<{ id: LearnerGoalTarget; label: string }> = [
-  { id: 'final', label: 'النهائي' },
-  { id: 'mid2', label: 'النصفي 2' },
-  { id: 'mid1', label: 'النصفي 1' },
-  { id: 'all', label: 'المقرر كامل' },
-];
+const TARGET_IDS: LearnerGoalTarget[] = ['final', 'mid2', 'mid1', 'all'];
 
 export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({
+  lang,
   open,
   initialProfile,
   recentFinalsCount,
@@ -29,6 +27,7 @@ export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({
   onSave,
   onClose,
 }) => {
+  const t = getText(lang);
   const [name, setName] = useState(initialProfile?.name ?? '');
   const [goalTarget, setGoalTarget] = useState<LearnerGoalTarget>(initialProfile?.goalTarget ?? 'final');
   const [examDate, setExamDate] = useState(initialProfile?.examDate ?? '');
@@ -62,12 +61,12 @@ export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({
       >
         <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">
-            {isFirstRun ? 'إعداد الهدف — 151 ريض' : 'تعديل الهدف'}
+            {isFirstRun ? t.goalModal.titleFirst : t.goalModal.titleEdit}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            aria-label="إغلاق"
+            aria-label={t.goalModal.closeAria}
             className="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer"
           >
             <X className="w-4 h-4" />
@@ -92,33 +91,33 @@ export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({
         >
           <div className="space-y-1.5">
             <label htmlFor="goal-name" className="block font-bold text-slate-700 dark:text-slate-300">
-              الاسم (اختياري)
+              {t.goalModal.nameLabel}
             </label>
             <input
               id="goal-name"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="مثال: أحمد"
+              placeholder={t.goalModal.namePlaceholder}
               className="w-full px-3 py-2 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-700"
             />
           </div>
 
           <div className="space-y-1.5">
-            <span className="block font-bold text-slate-700 dark:text-slate-300">نطاق الدراسة</span>
+            <span className="block font-bold text-slate-700 dark:text-slate-300">{t.goalModal.scopeLabel}</span>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-              {TARGET_OPTS.map((opt) => (
+              {TARGET_IDS.map((id) => (
                 <button
-                  key={opt.id}
+                  key={id}
                   type="button"
-                  onClick={() => setGoalTarget(opt.id)}
+                  onClick={() => setGoalTarget(id)}
                   className={`py-2 rounded border font-bold cursor-pointer ${
-                    goalTarget === opt.id
+                    goalTarget === id
                       ? 'bg-blue-700 text-white border-blue-700'
                       : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
                   }`}
                 >
-                  {opt.label}
+                  {t.goals[id]}
                 </button>
               ))}
             </div>
@@ -127,7 +126,7 @@ export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <label htmlFor="goal-daily" className="block font-bold text-slate-700 dark:text-slate-300">
-                الهدف اليومي (مسائل)
+                {t.goalModal.dailyGoalLabel}
               </label>
               <input
                 id="goal-daily"
@@ -142,7 +141,7 @@ export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({
 
             <div className="space-y-1.5">
               <label htmlFor="goal-date" className="block font-bold text-slate-700 dark:text-slate-300">
-                تاريخ الاختبار
+                {t.goalModal.examDateLabel}
               </label>
               <input
                 id="goal-date"
@@ -157,7 +156,7 @@ export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({
 
           <div className="space-y-1.5">
             <label htmlFor="goal-recent" className="block font-bold text-slate-700 dark:text-slate-300">
-              عدد النهائيات الحديثة ({maxFinals} متاح)
+              {t.goalModal.recentFinalsLabel(maxFinals)}
             </label>
             <input
               id="goal-recent"
@@ -176,14 +175,14 @@ export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({
               onClick={onClose}
               className="px-3.5 py-2 rounded border border-slate-200 dark:border-slate-700 font-bold text-slate-700 dark:text-slate-300 cursor-pointer"
             >
-              تخطي
+              {t.goalModal.skip}
             </button>
             <button
               type="submit"
               data-save-goal="true"
               className="px-4 py-2 rounded bg-blue-700 hover:bg-blue-800 text-white font-bold cursor-pointer"
             >
-              حفظ وتحديث الخطة
+              {t.goalModal.save}
             </button>
           </div>
         </form>

@@ -1,11 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronDown, Minus, Plus } from 'lucide-react';
+import { fmtCompletenessNote, fmtDaysLeft, fmtExcludedSections, getText, pickBi, pickSecondary } from '../i18n';
 import { todayLocalIso } from '../store/useProgress';
 import { getTodayPlanDay } from '../utils/planGenerator';
 import type {
   DashboardTargetMode,
   ExamKind,
-  LearnerGoalTarget,
+  Lang,
   Math151Dataset,
   ProgressState,
   RecencyFilter,
@@ -21,6 +22,7 @@ export interface OpenPracticeOptions {
 }
 
 interface RoadmapViewProps {
+  lang: Lang;
   dataset: Math151Dataset;
   progress: ProgressState;
   onOpenGoalModal: () => void;
@@ -38,27 +40,7 @@ interface RoadmapViewProps {
   onOpenBookmarkedQueue: () => void;
 }
 
-const TARGET_MODES: Array<{ id: DashboardTargetMode; label: string }> = [
-  { id: 'all', label: 'الكل' },
-  { id: 'mid1', label: 'النصفي 1' },
-  { id: 'mid2', label: 'النصفي 2' },
-  { id: 'final', label: 'النهائي' },
-  { id: 'exercise', label: 'التمارين' },
-  { id: 'last_x', label: 'آخر X' },
-];
-
-const SCOPE_LABEL: Record<ScopeId, string> = {
-  mid1: 'النصفي 1',
-  mid2: 'النصفي 2',
-  final: 'النهائي',
-};
-
-const GOAL_LABEL: Record<LearnerGoalTarget, string> = {
-  all: 'المقرر كامل',
-  mid1: 'النصفي 1',
-  mid2: 'النصفي 2',
-  final: 'النهائي',
-};
+const TARGET_MODE_IDS: DashboardTargetMode[] = ['all', 'mid1', 'mid2', 'final', 'exercise', 'last_x'];
 
 type TierFilter = 'all' | 1 | 2 | 3 | 4 | 0;
 
@@ -70,9 +52,9 @@ function tierBadgeClass(tier: number): string {
   return 'bg-slate-50 text-slate-500 border-slate-200 dark:bg-slate-900 dark:text-slate-400 dark:border-slate-800';
 }
 
-function tierLabel(tier: number): string {
+function tierLabel(tier: number, practiceLabel: string): string {
   if (tier >= 1 && tier <= 4) return `T${tier}`;
-  return 'تدريب';
+  return practiceLabel;
 }
 
 function computeDaysLeft(examDate?: string): number | null {
@@ -88,6 +70,7 @@ function isExerciseKind(t: ExamKind): boolean {
 }
 
 export const RoadmapView: React.FC<RoadmapViewProps> = ({
+  lang,
   dataset,
   progress,
   onOpenGoalModal,
@@ -104,6 +87,8 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
   onOpenHardQueue,
   onOpenBookmarkedQueue,
 }) => {
+  const t = getText(lang);
+  const rv = t.roadmap;
   const targetMode: DashboardTargetMode = progress.dashboardTargetMode ?? 'all';
   const lastExamType: ScopeId = progress.dashboardLastExamType ?? 'final';
 
@@ -302,27 +287,27 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
       <section className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="text-sm font-extrabold text-slate-900 dark:text-slate-100">
-            {profile?.name ? `أهلاً، ${profile.name}` : 'رحلتك في 151 ريض'}
+            {profile?.name ? rv.welcomeName(profile.name) : rv.welcomeFallback}
           </span>
           <span className="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-900 font-bold">
-            الهدف: {GOAL_LABEL[profile?.goalTarget ?? 'final']}
+            {rv.goalPrefix} {t.goals[profile?.goalTarget ?? 'final']}
           </span>
           {daysLeft !== null && (
             <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold tabular-nums">
-              {daysLeft > 0 ? `باقي ${daysLeft} يوم` : daysLeft === 0 ? 'اليوم الاختبار' : 'مضى الموعد'}
+              {fmtDaysLeft(lang, daysLeft)}
             </span>
           )}
           <span className="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 font-bold tabular-nums">
-            الدروس {includedReadCount}/{includedSkills.length}
+            {rv.lessonsCount(includedReadCount, includedSkills.length)}
           </span>
           <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold tabular-nums hidden sm:inline">
-            {dataset.meta.totalWorkedExamples} مثال مشروح
+            {rv.workedExamplesCount(dataset.meta.totalWorkedExamples)}
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2 text-xs">
-            <span className="font-bold text-slate-600 dark:text-slate-400">اليوم</span>
+            <span className="font-bold text-slate-600 dark:text-slate-400">{rv.today}</span>
             <div className="w-20 h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
               <div
                 className={`h-full ${dailyPct >= 100 ? 'bg-emerald-600' : 'bg-blue-700 dark:bg-blue-500'}`}
@@ -339,7 +324,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
             onClick={onOpenGoalModal}
             className="px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 hover:border-blue-700 cursor-pointer"
           >
-            {profile?.name ? 'تعديل الهدف' : 'حدد هدفك'}
+            {profile?.name ? rv.editGoal : rv.setGoal}
           </button>
         </div>
       </section>
@@ -348,10 +333,10 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
       <section className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md px-4 py-3 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2">
-            <span className="font-extrabold text-slate-900 dark:text-slate-100">مهام اليوم</span>
+            <span className="font-extrabold text-slate-900 dark:text-slate-100">{rv.todayTasks}</span>
             {todayPlanDay && (
-              <span dir="ltr" className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-bold text-slate-600 dark:text-slate-300 tabular-nums">
-                {todayPlanDay.completedSkillIds.length}/{todayPlanDay.skillIds.length} · اليوم {todayPlanDay.dayIndex}
+              <span dir={lang === 'en' ? 'ltr' : 'rtl'} className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-bold text-slate-600 dark:text-slate-300 tabular-nums">
+                {rv.todayProgress(todayPlanDay.completedSkillIds.length, todayPlanDay.skillIds.length, todayPlanDay.dayIndex)}
               </span>
             )}
           </div>
@@ -361,7 +346,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
               onClick={onOpenPlanTab}
               className="text-[11px] font-bold text-blue-700 dark:text-blue-400 hover:underline cursor-pointer"
             >
-              الخطة الكاملة ({autoPlan?.days.length ?? 0} يوم)
+              {rv.fullPlan(autoPlan?.days.length ?? 0)}
             </button>
           ) : (
             <button
@@ -369,7 +354,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
               onClick={onGenerateQuickPlan}
               className="px-2.5 py-1 rounded bg-blue-700 hover:bg-blue-800 text-white text-[11px] font-bold cursor-pointer"
             >
-              توليد خطة يومية
+              {rv.generatePlan}
             </button>
           )}
         </div>
@@ -400,7 +385,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                       {sk.id}
                     </span>
                     <span className={`font-bold max-w-[160px] truncate ${done ? 'line-through text-slate-400' : 'text-slate-900 dark:text-slate-100'}`}>
-                      {sk.titleAr}
+                      {pickBi(lang, sk.titleAr, sk.titleEn)}
                     </span>
                   </label>
                   <button
@@ -408,14 +393,14 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                     onClick={() => onOpenLesson(sk.id)}
                     className="px-2 py-0.5 rounded bg-blue-700 text-white text-[10px] font-bold cursor-pointer"
                   >
-                    ادرس
+                    {rv.studyShort}
                   </button>
                   <button
                     type="button"
                     onClick={() => onOpenSkill(sk.id)}
                     className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[10px] font-bold text-slate-700 dark:text-slate-300 hover:border-blue-700 cursor-pointer"
                   >
-                    مسائل
+                    {rv.problemsShort}
                   </button>
                 </div>
               );
@@ -429,25 +414,25 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-2">
             <div className="inline-flex flex-wrap rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] p-0.5">
-              {TARGET_MODES.map((m) => (
+              {TARGET_MODE_IDS.map((id) => (
                 <button
-                  key={m.id}
+                  key={id}
                   type="button"
-                  data-dashboard-target={m.id}
-                  onClick={() => onSetDashboardTarget(m.id)}
+                  data-dashboard-target={id}
+                  onClick={() => onSetDashboardTarget(id)}
                   className={`px-2.5 py-1.5 rounded text-xs font-bold transition-colors cursor-pointer ${
-                    targetMode === m.id
+                    targetMode === id
                       ? 'bg-blue-700 text-white'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                   }`}
                 >
-                  {m.label}
+                  {t.targetModes[id]}
                 </button>
               ))}
             </div>
 
             <span className="px-2 py-1 rounded text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 tabular-nums">
-              {stats.total} مسألة
+              {rv.problemsCount(stats.total)}
             </span>
 
             {targetMode === 'last_x' && stats.rangeLabel && (
@@ -463,7 +448,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
               onClick={onResumeLast}
               className="px-3 py-1.5 rounded bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer"
             >
-              {progress.lastQuestionId ? 'متابعة' : 'ابدأ الآن'}
+              {progress.lastQuestionId ? rv.resume : rv.startNow}
             </button>
             {stats.recommendedSkill && (
               <button
@@ -471,7 +456,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                 onClick={() => onOpenSkill(stats.recommendedSkill.id, openOpts)}
                 className="px-3 py-1.5 rounded border border-rose-300 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/35 text-rose-800 dark:text-rose-300 hover:border-rose-500 text-xs font-bold cursor-pointer"
               >
-                أولوية {stats.recommendedSkill.id}
+                {rv.priority(stats.recommendedSkill.id)}
               </button>
             )}
             <button
@@ -480,7 +465,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
               disabled={stats.globalReview === 0}
               className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131920] text-xs font-bold text-amber-800 dark:text-amber-300 disabled:opacity-45 hover:border-amber-500 cursor-pointer tabular-nums"
             >
-              مراجعة ({stats.globalReview})
+              {rv.reviewCount(stats.globalReview)}
             </button>
             <button
               type="button"
@@ -488,7 +473,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
               disabled={stats.globalHard === 0}
               className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131920] text-xs font-bold text-red-700 dark:text-red-400 disabled:opacity-45 hover:border-red-500 cursor-pointer tabular-nums"
             >
-              صعب ({stats.globalHard})
+              {rv.hardCount(stats.globalHard)}
             </button>
             <button
               type="button"
@@ -496,7 +481,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
               disabled={stats.globalBookmarked === 0}
               className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131920] text-xs font-bold text-slate-700 dark:text-slate-300 disabled:opacity-45 hover:border-blue-700 cursor-pointer tabular-nums"
             >
-              المحفوظ ({stats.globalBookmarked})
+              {rv.savedCount(stats.globalBookmarked)}
             </button>
           </div>
         </div>
@@ -515,14 +500,14 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                       : 'text-slate-600 dark:text-slate-400'
                   }`}
                 >
-                  {SCOPE_LABEL[et]}
+                  {t.scopes[et]}
                 </button>
               ))}
             </div>
             <div className="inline-flex items-center rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14]">
               <button
                 type="button"
-                aria-label="إنقاص العدد"
+                aria-label={rv.decAria}
                 onClick={() => onSetDashboardTarget('last_x', lastExamType, Math.max(1, lastX - 1))}
                 className="p-1 text-slate-600 dark:text-slate-300 cursor-pointer"
               >
@@ -541,7 +526,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
               />
               <button
                 type="button"
-                aria-label="زيادة العدد"
+                aria-label={rv.incAria}
                 onClick={() => onSetDashboardTarget('last_x', lastExamType, Math.min(maxLastExams, lastX + 1))}
                 className="p-1 text-slate-600 dark:text-slate-300 cursor-pointer"
               >
@@ -555,7 +540,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
       {/* 4-Card Telemetry Strip */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md px-4 py-3">
-          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">الإتقان</div>
+          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{rv.mastery}</div>
           <div className="flex items-baseline justify-between mt-1">
             <span className="text-lg font-extrabold text-slate-900 dark:text-slate-100 tabular-nums">{stats.masteryPct}%</span>
             <span dir="ltr" className="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums">
@@ -568,41 +553,41 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
         </div>
 
         <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md px-4 py-3">
-          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">مراجعة وصعب</div>
+          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{rv.reviewAndHard}</div>
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs font-bold tabular-nums">
             <span className="px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300">
-              مراجعة {stats.review}
+              {rv.reviewVal(stats.review)}
             </span>
             <span className="px-2 py-0.5 rounded bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400">
-              صعب {stats.hard}
+              {rv.hardVal(stats.hard)}
             </span>
           </div>
         </div>
 
         <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md px-4 py-3">
-          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">توزيع المسائل</div>
+          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{rv.distTitle}</div>
           <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[11px] font-bold tabular-nums">
-            <span className="px-1.5 py-0.5 rounded bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300">نهائي {stats.byType.final}</span>
-            <span className="px-1.5 py-0.5 rounded bg-sky-50 dark:bg-sky-950/40 text-sky-800 dark:text-sky-300">ن2 {stats.byType.mid2}</span>
-            <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">ن1 {stats.byType.mid1}</span>
-            <span className="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/40 text-indigo-800 dark:text-indigo-300">تمارين {stats.byType.exercise}</span>
+            <span className="px-1.5 py-0.5 rounded bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300">{rv.distFinal(stats.byType.final)}</span>
+            <span className="px-1.5 py-0.5 rounded bg-sky-50 dark:bg-sky-950/40 text-sky-800 dark:text-sky-300">{rv.distMid2(stats.byType.mid2)}</span>
+            <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">{rv.distMid1(stats.byType.mid1)}</span>
+            <span className="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/40 text-indigo-800 dark:text-indigo-300">{rv.distEx(stats.byType.exercise)}</span>
           </div>
         </div>
 
         <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md px-4 py-3">
           <div className="flex items-center justify-between gap-1">
-            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">التغطية</span>
+            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{rv.coverage}</span>
             <button
               type="button"
               onClick={() => setShowTransparency((v) => !v)}
               className="text-[10px] font-bold text-blue-700 dark:text-blue-400 hover:underline cursor-pointer"
             >
-              الشفافية
+              {rv.transparency}
             </button>
           </div>
           <div className="mt-1 flex items-baseline justify-between">
-            <span className="text-lg font-extrabold text-slate-900 dark:text-slate-100 tabular-nums">{stats.examsCount} مصدر</span>
-            <span className="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums">{stats.skillsCovered} مهارة</span>
+            <span className="text-lg font-extrabold text-slate-900 dark:text-slate-100 tabular-nums">{rv.sourcesCount(stats.examsCount)}</span>
+            <span className="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums">{rv.skillsCount(stats.skillsCovered)}</span>
           </div>
         </div>
       </section>
@@ -612,33 +597,33 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
         <section className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
           <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-[#FAFAF9] dark:bg-[#0B0F14] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-extrabold text-slate-900 dark:text-slate-100">
-              مصادر الأرشيف ({dataset.meta.completePapersCount} اختبار مكتمل · {dataset.meta.partialCollectionsCount} مجموعات/تمارين)
+              {rv.archiveTitle(dataset.meta.completePapersCount, dataset.meta.partialCollectionsCount)}
             </span>
             <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-              {dataset.meta.totalQuestions} مسألة · {dataset.meta.totalFigures} شكل · {dataset.meta.katexChecked} فحص KaTeX
+              {rv.archiveMeta(dataset.meta.totalQuestions, dataset.meta.totalFigures, dataset.meta.katexChecked)}
             </span>
           </div>
           <div className="max-h-60 overflow-auto">
             <table className="w-full text-xs border-collapse">
               <thead className="bg-[#FAFAF9] dark:bg-[#0B0F14] border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold text-slate-500 dark:text-slate-400">
                 <tr>
-                  <th className="px-3 py-1.5 text-start">المصدر</th>
-                  <th className="px-2 py-1.5 text-center">المسائل</th>
-                  <th className="px-2 py-1.5 text-center">الدرجات</th>
-                  <th className="px-3 py-1.5 text-start">الحالة</th>
+                  <th className="px-3 py-1.5 text-start">{rv.colSource}</th>
+                  <th className="px-2 py-1.5 text-center">{rv.colQuestions}</th>
+                  <th className="px-2 py-1.5 text-center">{rv.colPoints}</th>
+                  <th className="px-3 py-1.5 text-start">{rv.colStatus}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {dataset.exams.map((ex) => (
                   <tr key={ex.id}>
-                    <td className="px-3 py-1.5 font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">{ex.titleAr}</td>
+                    <td className="px-3 py-1.5 font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">{pickBi(lang, ex.titleAr, ex.titleEn)}</td>
                     <td className="px-2 py-1.5 text-center font-mono tabular-nums">{ex.questionCount}</td>
                     <td className="px-2 py-1.5 text-center font-mono tabular-nums">{ex.totalPoints}</td>
                     <td className="px-3 py-1.5 text-slate-600 dark:text-slate-400">
                       {ex.isCompletePaper ? (
-                        <span className="text-emerald-700 dark:text-emerald-400 font-bold">مكتمل</span>
+                        <span className="text-emerald-700 dark:text-emerald-400 font-bold">{rv.complete}</span>
                       ) : (
-                        ex.completenessNoteAr || 'مقتطفات/تمارين'
+                        fmtCompletenessNote(lang, ex)
                       )}
                     </td>
                   </tr>
@@ -652,7 +637,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
       {/* 6-Chapter Collapsible Roadmap Table */}
       <section className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
         <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800">
-          <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">خريطة الفصول ({visibleChapters.length})</h2>
+          <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">{rv.chaptersTitle(visibleChapters.length)}</h2>
         </div>
         <div className="divide-y divide-slate-200 dark:divide-slate-800">
           {visibleChapters.map((ch) => {
@@ -668,7 +653,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setExpandedChapterId(open ? null : ch.id)}
-                    className="flex items-center gap-2.5 min-w-0 flex-1 text-right cursor-pointer"
+                    className="flex items-center gap-2.5 min-w-0 flex-1 text-start cursor-pointer"
                   >
                     <ChevronDown className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
                     <span dir="ltr" className="font-mono text-xs font-extrabold text-blue-700 dark:text-blue-400 shrink-0">
@@ -676,14 +661,14 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                     </span>
                     <div className="min-w-0">
                       <div className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100 truncate">
-                        {ch.titleAr}
+                        {pickBi(lang, ch.titleAr, ch.titleEn)}
                       </div>
-                      <div dir="ltr" className="text-[11px] text-slate-500 dark:text-slate-400 truncate text-right">
-                        {ch.titleEn} · <span className="font-mono text-emerald-700 dark:text-emerald-400">{ch.includedSections || ch.sections}</span>
+                      <div dir={lang === 'en' ? 'rtl' : 'ltr'} className="text-[11px] text-slate-500 dark:text-slate-400 truncate text-start">
+                        {pickSecondary(lang, ch.titleAr, ch.titleEn)} · <span dir="ltr" className="font-mono text-emerald-700 dark:text-emerald-400">{ch.includedSections || ch.sections}</span>
                       </div>
                       {ch.excludedSectionsAr && (
                         <div className="text-[10px] text-amber-800 dark:text-amber-300 truncate mt-0.5">
-                          {ch.excludedSectionsAr}
+                          {fmtExcludedSections(lang, ch)}
                         </div>
                       )}
                     </div>
@@ -694,7 +679,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                       <div className="flex-1 h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
                         <div className="h-full bg-emerald-600" style={{ width: `${pct}%` }} />
                       </div>
-                      <span dir="ltr" className="font-mono text-[11px] font-bold text-slate-600 dark:text-slate-400 tabular-nums w-9 text-left">
+                      <span dir="ltr" className="font-mono text-[11px] font-bold text-slate-600 dark:text-slate-400 tabular-nums w-9 text-end">
                         {m}/{tot}
                       </span>
                     </div>
@@ -703,14 +688,14 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                       onClick={() => onOpenChapterLesson(ch.id)}
                       className="px-2.5 py-1 rounded bg-blue-700 hover:bg-blue-800 text-white text-[11px] font-bold cursor-pointer"
                     >
-                      ادرس الدرس
+                      {rv.studyLesson}
                     </button>
                     <button
                       type="button"
                       onClick={() => onOpenChapter(ch.id, openOpts)}
                       className="px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-300 hover:border-blue-700 cursor-pointer"
                     >
-                      مسائل ({tot})
+                      {rv.problemsBtn(tot)}
                     </button>
                   </div>
                 </div>
@@ -731,16 +716,16 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                               <span dir="ltr" className="font-mono font-bold text-blue-700 dark:text-blue-400">{sk.id}</span>
                               {sk.includedInFinal ? (
                                 <span className={`px-1 py-0.5 rounded border text-[10px] font-bold ${tierBadgeClass(sk.finalTier)}`}>
-                                  {tierLabel(sk.finalTier)}
+                                  {tierLabel(sk.finalTier, rv.tierPracticeLabel)}
                                 </span>
                               ) : (
                                 <span className="px-1 py-0.5 rounded border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-[10px] font-bold">
-                                  مستثنى 461
+                                  {rv.excluded461}
                                 </span>
                               )}
-                              <span className="text-[10px] text-slate-400">{exCnt} أمثلة</span>
+                              <span className="text-[10px] text-slate-400">{rv.examplesShort(exCnt)}</span>
                             </div>
-                            <div className="font-bold text-slate-800 dark:text-slate-200 truncate mt-0.5">{sk.titleAr}</div>
+                            <div className="font-bold text-slate-800 dark:text-slate-200 truncate mt-0.5">{pickBi(lang, sk.titleAr, sk.titleEn)}</div>
                           </div>
                           <div className="flex items-center gap-1.5 shrink-0">
                             <button
@@ -748,7 +733,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                               onClick={() => onOpenLesson(sk.id)}
                               className="px-2.5 py-0.5 rounded bg-blue-700 text-white text-[10px] font-bold cursor-pointer"
                             >
-                              ادرس
+                              {rv.studyShort}
                             </button>
                             <button
                               type="button"
@@ -774,7 +759,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
         <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">
-              تحليل المهارات ({filteredSkills.length})
+              {rv.skillsAnalysis(filteredSkills.length)}
             </h2>
             <div className="flex flex-wrap items-center gap-2">
               <button
@@ -786,18 +771,18 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                     : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
                 }`}
               >
-                {syllabusOnly ? `منهج 461 فقط (${includedSkills.length})` : `الكل (${dataset.skills.length})`}
+                {syllabusOnly ? rv.syllabusOnly(includedSkills.length) : rv.allCount(dataset.skills.length)}
               </button>
               <select
-                aria-label="تصفية الفصل"
+                aria-label={rv.filterChapterAria}
                 value={chapterFilter}
                 onChange={(e) => setChapterFilter(e.target.value)}
                 className="px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-xs font-semibold text-slate-800 dark:text-slate-200"
               >
-                <option value="all">كل الفصول</option>
+                <option value="all">{rv.allChapters}</option>
                 {dataset.chapters.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.code} · {c.titleAr}
+                    {c.code} · {pickBi(lang, c.titleAr, c.titleEn)}
                   </option>
                 ))}
               </select>
@@ -805,7 +790,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="بحث مهارة..."
+                placeholder={rv.searchSkillPlaceholder}
                 className="px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-xs text-slate-900 dark:text-slate-100 w-36 sm:w-44 focus:outline-none focus:border-blue-700"
               />
             </div>
@@ -814,12 +799,12 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
           <div className="flex flex-wrap items-center gap-1.5 text-xs">
             {(
               [
-                ['all', 'الكل'],
+                ['all', rv.allFilter],
                 [1, `T1 (${tierSummary[1]})`],
                 [2, `T2 (${tierSummary[2]})`],
                 [3, `T3 (${tierSummary[3]})`],
                 [4, `T4 (${tierSummary[4]})`],
-                [0, `تدريب (${tierSummary[0]})`],
+                [0, rv.tierPractice(tierSummary[0])],
               ] as const
             ).map(([val, lbl]) => (
               <button
@@ -849,7 +834,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                     : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
                 }`}
               >
-                {sc === 'all' ? 'كل النطاق' : sc === 'mid1' ? 'ن1' : sc === 'mid2' ? 'ن2' : 'نهائي'}
+                {sc === 'all' ? rv.allScopes : sc === 'mid1' ? rv.mid1Short : sc === 'mid2' ? rv.mid2Short : rv.finalShort}
               </button>
             ))}
           </div>
@@ -859,12 +844,12 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
           <table className="w-full text-xs border-collapse">
             <thead className="bg-[#FAFAF9] dark:bg-[#0B0F14] border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold text-slate-500 dark:text-slate-400">
               <tr>
-                <th className="px-3 py-2 text-start">المهارة</th>
-                <th className="px-2 py-2 text-center">الأولوية</th>
-                <th className="px-2 py-2 text-center">نهائي</th>
-                <th className="px-2 py-2 text-center">الكل</th>
-                <th className="px-2 py-2 text-center">الإتقان</th>
-                <th className="px-3 py-2 text-end">إجراء</th>
+                <th className="px-3 py-2 text-start">{rv.colSkill}</th>
+                <th className="px-2 py-2 text-center">{rv.colPriority}</th>
+                <th className="px-2 py-2 text-center">{rv.colFinal}</th>
+                <th className="px-2 py-2 text-center">{rv.colAll}</th>
+                <th className="px-2 py-2 text-center">{rv.colMastery}</th>
+                <th className="px-3 py-2 text-end">{rv.colAction}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
@@ -876,13 +861,13 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                     <td className="px-3 py-2">
                       <div className="flex items-center gap-1.5">
                         <span dir="ltr" className="font-mono font-bold text-blue-700 dark:text-blue-400">{sk.id}</span>
-                        <span className="font-bold text-slate-900 dark:text-slate-100">{sk.titleAr}</span>
+                        <span className="font-bold text-slate-900 dark:text-slate-100">{pickBi(lang, sk.titleAr, sk.titleEn)}</span>
                       </div>
-                      <div dir="ltr" className="text-[10px] text-slate-500 dark:text-slate-400 text-right">{sk.titleEn}</div>
+                      <div dir={lang === 'en' ? 'rtl' : 'ltr'} className="text-[10px] text-slate-500 dark:text-slate-400 text-start">{pickSecondary(lang, sk.titleAr, sk.titleEn)}</div>
                     </td>
                     <td className="px-2 py-2 text-center">
                       <span className={`px-1.5 py-0.5 rounded border text-[10px] font-bold ${tierBadgeClass(sk.finalTier)}`}>
-                        {tierLabel(sk.finalTier)}
+                        {tierLabel(sk.finalTier, rv.tierPracticeLabel)}
                       </span>
                     </td>
                     <td className="px-2 py-2 text-center font-mono font-bold text-rose-700 dark:text-rose-300 tabular-nums">
@@ -894,21 +879,23 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                     <td dir="ltr" className="px-2 py-2 text-center font-mono text-slate-600 dark:text-slate-300 tabular-nums">
                       {sm}/{tot}
                     </td>
-                    <td className="px-3 py-2 text-end whitespace-nowrap space-x-1 space-x-reverse">
-                      <button
-                        type="button"
-                        onClick={() => onOpenLesson(sk.id)}
-                        className="px-2.5 py-1 rounded bg-blue-700 hover:bg-blue-800 text-white text-[11px] font-bold cursor-pointer"
-                      >
-                        ادرس الدرس
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onOpenSkill(sk.id)}
-                        className="px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-300 hover:border-blue-700 cursor-pointer"
-                      >
-                        مسائل
-                      </button>
+                    <td className="px-3 py-2 text-end whitespace-nowrap">
+                      <div className="inline-flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => onOpenLesson(sk.id)}
+                          className="px-2.5 py-1 rounded bg-blue-700 hover:bg-blue-800 text-white text-[11px] font-bold cursor-pointer"
+                        >
+                          {rv.studyLesson}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onOpenSkill(sk.id)}
+                          className="px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-300 hover:border-blue-700 cursor-pointer"
+                        >
+                          {rv.problemsShort}
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );

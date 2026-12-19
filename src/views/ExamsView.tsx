@@ -2,8 +2,10 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Check } from 'lucide-react';
 import { FigureLightbox } from '../components/FigureLightbox';
 import { LatexBlock, MathText } from '../components/MathText';
+import { getText, pickBi } from '../i18n';
 import type {
   ExamAttemptRecord,
+  Lang,
   Math151Dataset,
   QuestionItem,
   RubricGrade,
@@ -12,6 +14,7 @@ import type {
 } from '../types';
 
 interface ExamsViewProps {
+  lang: Lang;
   dataset: Math151Dataset;
   examHistory: ExamAttemptRecord[];
   onRecordAttempt: (attempt: ExamAttemptRecord) => void;
@@ -36,11 +39,19 @@ function gradeFactor(g: RubricGrade | undefined): number {
 }
 
 export const ExamsView: React.FC<ExamsViewProps> = ({
+  lang,
   dataset,
   examHistory,
   onRecordAttempt,
   onReviewQuestions,
 }) => {
+  const t = getText(lang);
+  const ev = t.exams;
+  const arTag = lang === 'en' ? (
+    <span className="ms-1.5 px-1 py-0 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[9px] font-mono font-bold align-middle">
+      AR
+    </span>
+  ) : null;
   const [subTab, setSubTab] = useState<'past' | 'mock'>('past');
   const [pastTypeFilter, setPastTypeFilter] = useState<ScopeFilter>('all');
   const [session, setSession] = useState<ActiveSession | null>(null);
@@ -75,7 +86,7 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
     setCurIdx(0);
     setElapsedSec(0);
     setSession({
-      title: ex.titleAr,
+      title: pickBi(lang, ex.titleAr, ex.titleEn),
       mode: 'past',
       questions: qs,
       durationSec: ex.examType === 'final' ? 10800 : 5400,
@@ -112,7 +123,7 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
     setCurIdx(0);
     setElapsedSec(0);
     setSession({
-      title: `محاكي · ${scope.titleAr}`,
+      title: `${ev.mockPrefix} ${pickBi(lang, scope.titleAr, scope.titleEn)}`,
       mode: 'mock',
       questions: picked,
       durationSec: scope.durationMin * 60,
@@ -167,12 +178,12 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
         <div className="space-y-4">
           <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="text-xs font-bold text-slate-500 dark:text-slate-400">{session.title} — التصحيح الذاتي</div>
+              <div className="text-xs font-bold text-slate-500 dark:text-slate-400">{ev.selfGradeTitle(session.title)}</div>
               <div className="text-2xl font-extrabold text-slate-900 dark:text-slate-100 mt-1 tabular-nums">
-                {earnedPoints} / {maxPoints} درجة ({pct}%)
+                {ev.scoreSummary(earnedPoints, maxPoints, pct)}
               </div>
               <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
-                تم تقييم {gradedCount} / {session.questions.length} مسائل
+                {ev.gradedCount(gradedCount, session.questions.length)}
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -183,11 +194,11 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
                   onClick={handleSaveResult}
                   className="px-3.5 py-2 rounded bg-emerald-600 hover:bg-emerald-700 disabled:opacity-45 text-white text-xs font-bold cursor-pointer"
                 >
-                  حفظ النتيجة
+                  {ev.saveResult}
                 </button>
               ) : (
                 <span className="px-3 py-2 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 text-xs font-bold">
-                  تم الحفظ
+                  {ev.saved}
                 </span>
               )}
               {wrongIds.length > 0 && (
@@ -199,7 +210,7 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
                   }}
                   className="px-3.5 py-2 rounded bg-blue-700 text-white text-xs font-bold cursor-pointer"
                 >
-                  مراجعة ({wrongIds.length})
+                  {ev.reviewCount(wrongIds.length)}
                 </button>
               )}
               <button
@@ -207,7 +218,7 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
                 onClick={() => setSession(null)}
                 className="px-3.5 py-2 rounded border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer"
               >
-                رجوع
+                {ev.back}
               </button>
             </div>
           </div>
@@ -218,7 +229,7 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
               const ch = chMap[cid];
               return (
                 <div key={cid} className="px-4 py-2 flex items-center justify-between text-xs font-bold">
-                  <span className="text-slate-800 dark:text-slate-200">{ch ? `${ch.code} · ${ch.titleAr}` : cid}</span>
+                  <span className="text-slate-800 dark:text-slate-200">{ch ? `${ch.code} · ${pickBi(lang, ch.titleAr, ch.titleEn)}` : cid}</span>
                   <span dir="ltr" className="font-mono text-slate-600 dark:text-slate-400 tabular-nums">{s.earned} / {s.max}</span>
                 </div>
               );
@@ -245,14 +256,14 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-extrabold text-slate-900 dark:text-slate-100">
-                      س {idx + 1} · {q.qLabel} ({pts} درجات)
+                      {ev.qRow(idx + 1, q.qLabel, pts)}
                     </span>
                     <div className="inline-flex items-center gap-1.5">
                       {(
                         [
-                          ['full', `كامل (${pts})`, 'bg-emerald-600 text-white border-emerald-600'],
-                          ['partial', `جزئي (${pts * 0.5})`, 'bg-amber-600 text-white border-amber-600'],
-                          ['wrong', 'خطأ (0)', 'bg-red-600 text-white border-red-600'],
+                          ['full', ev.gradeFull(pts), 'bg-emerald-600 text-white border-emerald-600'],
+                          ['partial', ev.gradePartial(pts * 0.5), 'bg-amber-600 text-white border-amber-600'],
+                          ['wrong', ev.gradeWrong, 'bg-red-600 text-white border-red-600'],
                         ] as const
                       ).map(([val, lbl, activeCls]) => (
                         <button
@@ -272,9 +283,10 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
                   <div dir="ltr" className="text-sm text-slate-900 dark:text-slate-100">
                     <MathText text={q.stem} dir="ltr" />
                   </div>
-                  <FigureLightbox paths={q.stemFigures} altPrefix={q.qLabel} />
+                  <FigureLightbox lang={lang} paths={q.stemFigures} altPrefix={q.qLabel} />
 
-                  <div className="border-t border-slate-200 dark:border-slate-800 pt-2.5 space-y-2 bg-[#FAFAF9] dark:bg-[#0B0F14] rounded p-3">
+                  <div dir="rtl" className="border-t border-slate-200 dark:border-slate-800 pt-2.5 space-y-2 bg-[#FAFAF9] dark:bg-[#0B0F14] rounded p-3">
+                    {arTag && <div dir="ltr" className="text-[10px] font-bold text-slate-500 text-start">Solution notes {arTag}</div>}
                     {q.solution.formula && <LatexBlock tex={q.solution.formula} displayMode={true} className="text-xs" />}
                     {q.solution.stepsAr.map((st, sIdx) => (
                       <div key={sIdx} className="text-slate-800 dark:text-slate-200 leading-6">
@@ -320,14 +332,14 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
               }}
               className="px-3 py-1.5 rounded bg-blue-700 text-white text-xs font-bold cursor-pointer"
             >
-              تسليم وتصحيح
+              {ev.submitAndGrade}
             </button>
             <button
               type="button"
               onClick={() => setSession(null)}
               className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-400 cursor-pointer"
             >
-              خروج
+              {ev.exit}
             </button>
           </div>
         </div>
@@ -352,13 +364,13 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
         {curQ && (
           <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-4 sm:p-6 space-y-4">
             <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
-              <span>سؤال {curIdx + 1} / {session.questions.length} · {curQ.qLabel}</span>
-              <span>{curQ.points} درجات</span>
+              <span>{ev.questionHeader(curIdx + 1, session.questions.length, curQ.qLabel)}</span>
+              <span>{ev.pointsHeader(curQ.points)}</span>
             </div>
             <div dir="ltr" className="text-[15px] sm:text-base text-slate-900 dark:text-slate-100 leading-relaxed font-medium">
               <MathText text={curQ.stem} dir="ltr" />
             </div>
-            <FigureLightbox paths={curQ.stemFigures} altPrefix={curQ.qLabel} />
+            <FigureLightbox lang={lang} paths={curQ.stemFigures} altPrefix={curQ.qLabel} />
             {curQ.subparts && curQ.subparts.length > 0 && (
               <div dir="ltr" className="space-y-1.5 pt-2 border-t border-slate-200 dark:border-slate-800">
                 {curQ.subparts.map((sp, sIdx) => (
@@ -366,14 +378,14 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
                     <span className="font-mono font-bold text-blue-700 dark:text-blue-400 shrink-0">{sp.label}</span>
                     <span>
                       <MathText text={sp.text} dir="ltr" />
-                      {sp.points ? <span className="ml-2 text-xs font-mono text-slate-500">({sp.points} pts)</span> : null}
+                      {sp.points ? <span className="ms-2 text-xs font-mono text-slate-500">({sp.points} pts)</span> : null}
                     </span>
                   </div>
                 ))}
               </div>
             )}
             <p className="text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
-              اكتب حلك على ورقة ثم اضغط «تسليم وتصحيح» لعرض معيار الدرجة الكاملة وتقييم نفسك.
+              {ev.paperHint}
             </p>
             <div className="flex items-center justify-between pt-1">
               <button
@@ -382,7 +394,7 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
                 onClick={() => setCurIdx((i) => Math.max(0, i - 1))}
                 className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 text-xs font-bold disabled:opacity-40 cursor-pointer"
               >
-                السابق
+                {ev.prev}
               </button>
               <button
                 type="button"
@@ -390,7 +402,7 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
                 onClick={() => setCurIdx((i) => Math.min(session.questions.length - 1, i + 1))}
                 className="px-3 py-1.5 rounded bg-blue-700 text-white text-xs font-bold disabled:opacity-40 cursor-pointer"
               >
-                التالي
+                {ev.next}
               </button>
             </div>
           </div>
@@ -409,7 +421,7 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
             subTab === 'past' ? 'bg-blue-700 text-white' : 'text-slate-600 dark:text-slate-400'
           }`}
         >
-          اختبارات سابقة
+          {ev.tabPast}
         </button>
         <button
           type="button"
@@ -418,7 +430,7 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
             subTab === 'mock' ? 'bg-blue-700 text-white' : 'text-slate-600 dark:text-slate-400'
           }`}
         >
-          محاكي
+          {ev.tabMock}
         </button>
       </div>
 
@@ -427,10 +439,10 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
           <div className="flex flex-wrap items-center gap-1.5">
             {(
               [
-                ['all', `الكل (${pastExamsAll.length})`],
-                ['final', `النهائي (${dataset.meta.totalFinalExams})`],
-                ['mid2', `النصفي 2 (${dataset.meta.totalMid2Exams})`],
-                ['mid1', `النصفي 1 (${dataset.meta.totalMid1Exams})`],
+                ['all', ev.allPast(pastExamsAll.length)],
+                ['final', ev.finalPast(dataset.meta.totalFinalExams)],
+                ['mid2', ev.mid2Past(dataset.meta.totalMid2Exams)],
+                ['mid1', ev.mid1Past(dataset.meta.totalMid1Exams)],
               ] as Array<[ScopeFilter, string]>
             ).map(([val, lbl]) => (
               <button
@@ -453,20 +465,20 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
               <div key={ex.id} className="px-4 py-3 flex items-center justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-bold text-slate-900 dark:text-slate-100">{ex.titleAr}</span>
+                    <span className="text-sm font-bold text-slate-900 dark:text-slate-100">{pickBi(lang, ex.titleAr, ex.titleEn)}</span>
                     {ex.isRecent && (
                       <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900">
-                        حديث
+                        {ev.recent}
                       </span>
                     )}
                     {!ex.isCompletePaper && (
                       <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
-                        مقتطفات
+                        {ev.partial}
                       </span>
                     )}
                   </div>
                   <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums mt-0.5">
-                    {ex.questionCount} مسائل · {ex.totalPoints} درجة
+                    {ev.metaRow(ex.questionCount, ex.totalPoints)}
                   </div>
                 </div>
                 <button
@@ -474,7 +486,7 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
                   onClick={() => startPastExam(ex.id)}
                   className="px-3.5 py-1.5 rounded bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer"
                 >
-                  ابدأ
+                  {ev.start}
                 </button>
               </div>
             ))}
@@ -485,9 +497,9 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
           {dataset.scopes.map((sc) => (
             <div key={sc.id} className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-4 flex flex-col justify-between gap-4">
               <div>
-                <div className="text-base font-extrabold text-slate-900 dark:text-slate-100">{sc.titleAr}</div>
+                <div className="text-base font-extrabold text-slate-900 dark:text-slate-100">{pickBi(lang, sc.titleAr, sc.titleEn)}</div>
                 <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
-                  {sc.mockCount} مسائل · {sc.durationMin} د
+                  {ev.mockMeta(sc.mockCount, sc.durationMin)}
                 </div>
               </div>
               <button
@@ -495,7 +507,7 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
                 onClick={() => startMockExam(sc.id)}
                 className="w-full py-2 rounded bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer"
               >
-                ابدأ
+                {ev.start}
               </button>
             </div>
           ))}
@@ -505,7 +517,7 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
       {examHistory.length > 0 && (
         <section className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
           <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 text-xs font-extrabold text-slate-900 dark:text-slate-100">
-            سجل المحاولات ({examHistory.length})
+            {ev.historyTitle(examHistory.length)}
           </div>
           <div className="divide-y divide-slate-200 dark:divide-slate-800">
             {examHistory.slice(0, 8).map((h) => (

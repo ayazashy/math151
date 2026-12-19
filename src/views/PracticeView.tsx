@@ -14,9 +14,10 @@ import {
 import { FigureLightbox } from '../components/FigureLightbox';
 import { FoundationPanel } from '../components/FoundationPanel';
 import { LatexBlock, MathText } from '../components/MathText';
+import { fmtPoints, getText, pickBi } from '../i18n';
 import type {
   ChapterInfo,
-  ExamKind,
+  Lang,
   Math151Dataset,
   PracticeFilterState,
   ProgressState,
@@ -28,6 +29,7 @@ import type {
 } from '../types';
 
 interface PracticeViewProps {
+  lang: Lang;
   dataset: Math151Dataset;
   progress: ProgressState;
   filters: PracticeFilterState;
@@ -42,21 +44,8 @@ interface PracticeViewProps {
   onSetQuestionNote: (qId: string, note: string) => void;
 }
 
-const EXAM_KIND_AR: Record<ExamKind, string> = {
-  mid1: 'النصفي 1',
-  mid2: 'النصفي 2',
-  final: 'النهائي',
-  exercise: 'تمارين',
-  hw: 'واجب',
-};
-
-const RATING_LABEL: Record<Exclude<QuestionSelfStatus, 'unseen'>, string> = {
-  mastered: 'متقن',
-  review: 'مراجعة',
-  hard: 'صعب',
-};
-
 interface WrittenCardProps {
+  lang: Lang;
   q: QuestionItem;
   orderNumber: number;
   totalInList: number;
@@ -75,6 +64,7 @@ interface WrittenCardProps {
 }
 
 const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
+  lang,
   q,
   orderNumber,
   totalInList,
@@ -91,6 +81,13 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
   onSetQuestionNote,
   revealSignal,
 }) => {
+  const t = getText(lang);
+  const pr = t.practice;
+  const arTag = lang === 'en' ? (
+    <span className="ms-1.5 px-1 py-0 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[9px] font-mono font-bold align-middle">
+      AR
+    </span>
+  ) : null;
   const sol = q.solution;
   const totalSteps = sol.stepsAr.length;
   const [showHint, setShowHint] = useState(false);
@@ -137,16 +134,16 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
             {orderNumber}/{totalInList}
           </span>
           <span className={`px-2 py-0.5 rounded border text-xs font-bold ${examBadgeCls}`}>
-            {q.term} · {EXAM_KIND_AR[q.examType]} · {q.qLabel}
+            {q.term} · {t.examKinds[q.examType]} · {q.qLabel}
           </span>
           {q.points > 0 && (
             <span className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-[11px] font-bold text-slate-700 dark:text-slate-300 tabular-nums">
-              {q.points} {q.points === 1 ? 'درجة' : q.points === 2 ? 'درجتان' : 'درجات'}
+              {fmtPoints(lang, q.points)}
             </span>
           )}
           {isRecentExam && (
             <span className="px-1.5 py-0.5 rounded text-[11px] font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900">
-              حديث
+              {pr.recentBadge}
             </span>
           )}
           {q.repeatCount > 1 && (
@@ -156,7 +153,7 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
           )}
           {q.includedInFinal === false && (
             <span className="px-1.5 py-0.5 rounded text-[11px] font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
-              غير داخل في منهج 461
+              {pr.excluded461Badge}
             </span>
           )}
           {skillExposed && chInfo && (
@@ -166,7 +163,7 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
           )}
           {skillExposed && skInfo && (
             <span className="hidden sm:inline text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-              {skInfo.titleAr}
+              {pickBi(lang, skInfo.titleAr, skInfo.titleEn)}
             </span>
           )}
           {rating && (
@@ -179,7 +176,7 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
                     : 'bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-400'
               }`}
             >
-              {RATING_LABEL[rating.status]}
+              {t.ratings[rating.status]}
             </span>
           )}
         </div>
@@ -191,7 +188,7 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
               onClick={() => setSkillExposed(true)}
               className="px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-blue-700 dark:text-blue-400 hover:border-blue-700 cursor-pointer"
             >
-              إظهار المهارة
+              {pr.exposeSkill}
             </button>
           )}
           <button
@@ -204,7 +201,7 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
             }`}
           >
             <StickyNote className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">ملاحظة</span>
+            <span className="hidden sm:inline">{pr.note}</span>
           </button>
           <button
             type="button"
@@ -216,7 +213,7 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
             }`}
           >
             <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-current' : ''}`} />
-            <span className="hidden sm:inline">{isBookmarked ? 'محفوظ' : 'حفظ'}</span>
+            <span className="hidden sm:inline">{isBookmarked ? pr.saved : pr.save}</span>
           </button>
         </div>
       </div>
@@ -227,7 +224,7 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
           <MathText text={q.stem} dir="ltr" />
         </div>
 
-        <FigureLightbox paths={q.stemFigures} altPrefix={q.qLabel} />
+        <FigureLightbox lang={lang} paths={q.stemFigures} altPrefix={q.qLabel} />
 
         {q.subparts && q.subparts.length > 0 && (
           <div dir="ltr" className="space-y-1.5 pt-2 border-t border-slate-200 dark:border-slate-800">
@@ -237,7 +234,7 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
                 <div className="min-w-0 flex-1">
                   <MathText text={sp.text} dir="ltr" />
                   {sp.points ? (
-                    <span className="ml-2 text-xs font-mono text-slate-500">({sp.points} pts)</span>
+                    <span className="ms-2 text-xs font-mono text-slate-500">({sp.points} pts)</span>
                   ) : null}
                 </div>
               </div>
@@ -259,7 +256,7 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
           }`}
         >
           <Lightbulb className="w-3.5 h-3.5" />
-          <span>تلميح</span>
+          <span>{pr.hint}</span>
         </button>
 
         {revealedCount < totalSteps && (
@@ -269,7 +266,7 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
             onClick={() => setRevealedCount((c) => Math.min(totalSteps, c + 1))}
             className="px-3 py-1.5 rounded bg-blue-700 hover:bg-blue-800 text-white font-bold cursor-pointer tabular-nums"
           >
-            {revealedCount === 0 ? `الخطوة الأولى (1/${totalSteps})` : `الخطوة التالية (${revealedCount + 1}/${totalSteps})`}
+            {revealedCount === 0 ? pr.firstStep(totalSteps) : pr.nextStep(revealedCount + 1, totalSteps)}
           </button>
         )}
 
@@ -281,7 +278,7 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-blue-300 dark:border-blue-800 bg-blue-50/70 dark:bg-blue-950/30 text-blue-800 dark:text-blue-300 font-bold hover:border-blue-700 cursor-pointer"
           >
             <Eye className="w-3.5 h-3.5" />
-            <span>الحل الكامل</span>
+            <span>{pr.fullSolution}</span>
           </button>
         ) : (
           <button
@@ -290,7 +287,7 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold cursor-pointer"
           >
             <EyeOff className="w-3.5 h-3.5" />
-            <span>إخفاء الحل</span>
+            <span>{pr.hideSolution}</span>
           </button>
         )}
       </div>
@@ -299,12 +296,13 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
       {showHint && (
         <div
           data-hint-box={q.id}
+          dir="rtl"
           className="bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/70 rounded px-3.5 py-2.5 text-xs text-amber-950 dark:text-amber-200 leading-6 space-y-1.5"
         >
           <div>
-            <span className="font-extrabold ml-1">تلميح:</span>
+            <span className="font-extrabold me-1">{pr.hintPrefix}{arTag}</span>
             {sol.methodLabel && (
-              <span dir="ltr" className="ml-1.5 px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-900/60 font-mono text-[11px] font-bold">
+              <span dir="ltr" className="me-1.5 px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-900/60 font-mono text-[11px] font-bold">
                 {sol.methodLabel}
               </span>
             )}
@@ -324,13 +322,16 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
           data-solution-box={q.id}
           className="bg-[#FAFAF9] dark:bg-[#0B0F14] border border-blue-200 dark:border-blue-900/70 rounded p-3.5 text-xs sm:text-[13px] space-y-3"
         >
+          {arTag && (
+            <div className="text-[10px] font-bold text-slate-500">Solution steps {arTag}</div>
+          )}
           {sol.formula && (
             <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded px-3 py-2">
               <LatexBlock tex={sol.formula} displayMode={true} className="text-sm text-slate-900 dark:text-slate-100" />
             </div>
           )}
 
-          <ol className="space-y-2 pr-0.5">
+          <ol dir="rtl" className="space-y-2 pe-0.5">
             {sol.stepsAr.slice(0, revealedCount).map((st, sIdx) => (
               <li
                 key={sIdx}
@@ -347,13 +348,13 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
           </ol>
 
           {allShown && q.solutionFigures.length > 0 && (
-            <FigureLightbox paths={q.solutionFigures} altPrefix={`${q.qLabel} solution`} />
+            <FigureLightbox lang={lang} paths={q.solutionFigures} altPrefix={`${q.qLabel} solution`} />
           )}
 
           {allShown && sol.rubricAr && sol.rubricAr.length > 0 && (
             <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded px-3 py-2.5 space-y-1.5">
-              <div className="text-[11px] font-extrabold text-slate-600 dark:text-slate-400">معيار الدرجة الكاملة</div>
-              <ul className="space-y-1 text-xs text-slate-700 dark:text-slate-300">
+              <div className="text-[11px] font-extrabold text-slate-600 dark:text-slate-400">{pr.rubricTitle}{arTag}</div>
+              <ul dir="rtl" className="space-y-1 text-xs text-slate-700 dark:text-slate-300">
                 {sol.rubricAr.map((r, rIdx) => (
                   <li key={rIdx} className="flex items-start gap-1.5">
                     <Check className="w-3.5 h-3.5 mt-0.5 shrink-0 text-emerald-600" />
@@ -365,15 +366,15 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
           )}
 
           {allShown && sol.trapAr && (
-            <div className="bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/70 rounded px-3 py-2 text-xs text-amber-950 dark:text-amber-200 leading-6">
-              <span className="font-extrabold ml-1">تنبيه:</span>
+            <div dir="rtl" className="bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/70 rounded px-3 py-2 text-xs text-amber-950 dark:text-amber-200 leading-6">
+              <span className="font-extrabold me-1">{pr.trapPrefix}{arTag}</span>
               <MathText dir="rtl" text={sol.trapAr} />
             </div>
           )}
 
           {allShown && (
-            <div className="px-3 py-2 rounded border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-950 dark:text-emerald-200 font-bold leading-7">
-              <span className="ml-1.5">الخلاصة:</span>
+            <div dir="rtl" className="px-3 py-2 rounded border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-950 dark:text-emerald-200 font-bold leading-7">
+              <span className="me-1.5">{pr.finalPrefix}{arTag}</span>
               <MathText dir="rtl" text={sol.finalAr} />
             </div>
           )}
@@ -386,19 +387,19 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
           rows={2}
           value={questionNote}
           onChange={(e) => onSetQuestionNote(q.id, e.target.value)}
-          placeholder="ملاحظتك على هذه المسألة..."
+          placeholder={pr.notePlaceholder}
           className="w-full px-3 py-2 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-700"
         />
       )}
 
       {/* Self-Rating Bar */}
       <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center gap-1.5 text-xs">
-        <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 ml-1">تقييمك:</span>
+        <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 me-1">{pr.yourRating}</span>
         {(
           [
-            ['mastered', 'متقن', 'bg-emerald-600 text-white border-emerald-600'],
-            ['review', 'مراجعة', 'bg-amber-600 text-white border-amber-600'],
-            ['hard', 'صعب', 'bg-red-600 text-white border-red-600'],
+            ['mastered', t.ratings.mastered, 'bg-emerald-600 text-white border-emerald-600'],
+            ['review', t.ratings.review, 'bg-amber-600 text-white border-amber-600'],
+            ['hard', t.ratings.hard, 'bg-red-600 text-white border-red-600'],
           ] as const
         ).map(([val, lbl, activeCls]) => {
           const active = rating?.status === val;
@@ -423,10 +424,10 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
           <button
             type="button"
             onClick={() => onClearRating(q.id)}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 font-bold cursor-pointer mr-auto"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 font-bold cursor-pointer ms-auto"
           >
             <RotateCcw className="w-3 h-3" />
-            <span>إعادة</span>
+            <span>{pr.resetRating}</span>
           </button>
         )}
       </div>
@@ -435,6 +436,7 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
 };
 
 export const PracticeView: React.FC<PracticeViewProps> = ({
+  lang,
   dataset,
   progress,
   filters,
@@ -448,6 +450,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   onSetSkillNote,
   onSetQuestionNote,
 }) => {
+  const t = getText(lang);
+  const pr = t.practice;
   const [index, setIndex] = useState(0);
   const [showFoundation, setShowFoundation] = useState<boolean>(Boolean(filters.openFoundation));
   const [viewMode, setViewMode] = useState<'list' | 'single'>(
@@ -597,19 +601,19 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-2.5 space-y-2">
         <div className="flex flex-wrap items-center gap-2">
           <select
-            aria-label="الفصل"
+            aria-label={pr.chapterAria}
             value={filters.chapterId}
             onChange={(e) => onFiltersChange({ ...filters, chapterId: e.target.value, skillId: 'all', focusIds: undefined })}
             className="px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-xs font-semibold text-slate-800 dark:text-slate-200 max-w-[170px]"
           >
-            <option value="all">كل الفصول</option>
+            <option value="all">{pr.allChapters}</option>
             {dataset.chapters.map((c) => (
-              <option key={c.id} value={c.id}>{c.code} · {c.titleAr}</option>
+              <option key={c.id} value={c.id}>{c.code} · {pickBi(lang, c.titleAr, c.titleEn)}</option>
             ))}
           </select>
 
           <select
-            aria-label="المهارة"
+            aria-label={pr.skillAria}
             value={filters.skillId}
             onChange={(e) => {
               const sid = e.target.value;
@@ -618,53 +622,53 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             }}
             className="px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-xs font-semibold text-slate-800 dark:text-slate-200 max-w-[190px]"
           >
-            <option value="all">كل المهارات</option>
+            <option value="all">{pr.allSkills}</option>
             {availableSkills.map((s) => (
-              <option key={s.id} value={s.id}>{s.id} · {s.titleAr} ({s.allCount})</option>
+              <option key={s.id} value={s.id}>{s.id} · {pickBi(lang, s.titleAr, s.titleEn)} ({s.allCount})</option>
             ))}
           </select>
 
           <select
-            aria-label="المصدر"
+            aria-label={pr.sourceAria}
             value={filters.examType}
             onChange={(e) => onFiltersChange({ ...filters, examType: e.target.value as ScopeFilter, examId: 'all', focusIds: undefined })}
             className="px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-xs font-semibold text-slate-800 dark:text-slate-200"
           >
-            <option value="all">كل المصادر</option>
-            <option value="final">النهائي</option>
-            <option value="mid2">النصفي 2</option>
-            <option value="mid1">النصفي 1</option>
-            <option value="exercise">تمارين وواجبات</option>
+            <option value="all">{pr.allSources}</option>
+            <option value="final">{t.examKinds.final}</option>
+            <option value="mid2">{t.examKinds.mid2}</option>
+            <option value="mid1">{t.examKinds.mid1}</option>
+            <option value="exercise">{pr.exerciseAndHw}</option>
           </select>
 
           <select
-            aria-label="الاختبار"
+            aria-label={pr.examAria}
             value={filters.examId}
             onChange={(e) => onFiltersChange({ ...filters, examId: e.target.value, focusIds: undefined })}
             className="px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-xs font-semibold text-slate-800 dark:text-slate-200 max-w-[170px]"
           >
-            <option value="all">كل الاختبارات</option>
+            <option value="all">{pr.allExams}</option>
             {availableExams.map((ex) => (
-              <option key={ex.id} value={ex.id}>{ex.titleAr} ({ex.questionCount})</option>
+              <option key={ex.id} value={ex.id}>{pickBi(lang, ex.titleAr, ex.titleEn)} ({ex.questionCount})</option>
             ))}
           </select>
 
           <select
-            aria-label="الحالة"
+            aria-label={pr.statusAria}
             value={filters.status}
             onChange={(e) => onFiltersChange({ ...filters, status: e.target.value as PracticeFilterState['status'], focusIds: undefined })}
             className="px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-xs font-semibold text-slate-800 dark:text-slate-200"
           >
-            <option value="all">الكل</option>
-            <option value="unseen">غير محلول</option>
-            <option value="review">مراجعة</option>
-            <option value="hard">صعب</option>
-            <option value="mastered">متقن</option>
-            <option value="bookmarked">المحفوظ</option>
+            <option value="all">{pr.allStatus}</option>
+            <option value="unseen">{pr.unseen}</option>
+            <option value="review">{t.ratings.review}</option>
+            <option value="hard">{t.ratings.hard}</option>
+            <option value="mastered">{t.ratings.mastered}</option>
+            <option value="bookmarked">{pr.bookmarked}</option>
           </select>
 
-          <span className="mr-auto text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums">
-            {filteredQuestions.length} مسألة
+          <span className="ms-auto text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums">
+            {pr.questionsCount(filteredQuestions.length)}
           </span>
         </div>
 
@@ -677,7 +681,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 filters.examType === 'all' && filters.recency === 'all' ? 'bg-blue-700 text-white' : 'text-slate-600 dark:text-slate-300'
               }`}
             >
-              الكل ({quickCounts.all})
+              {pr.allQuick(quickCounts.all)}
             </button>
             <button
               type="button"
@@ -686,7 +690,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 filters.examType === 'final' && filters.recency === 'all' ? 'bg-indigo-700 text-white' : 'text-slate-600 dark:text-slate-300'
               }`}
             >
-              النهائي ({quickCounts.finals})
+              {pr.finalQuick(quickCounts.finals)}
             </button>
             <button
               type="button"
@@ -695,7 +699,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 filters.examType === 'final' && filters.recency === 'recent' ? 'bg-rose-700 text-white' : 'text-slate-600 dark:text-slate-300'
               }`}
             >
-              الحديث ({quickCounts.recentFinals})
+              {pr.recentQuick(quickCounts.recentFinals)}
             </button>
           </div>
 
@@ -706,7 +710,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               filters.sortOrder === 'priority' ? 'bg-rose-700 text-white border-rose-700' : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
             }`}
           >
-            {filters.sortOrder === 'priority' ? 'النهائي أولاً' : 'الأحدث'}
+            {filters.sortOrder === 'priority' ? pr.finalFirst : pr.newest}
           </button>
 
           <button
@@ -716,7 +720,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               filters.repeatsOnly ? 'bg-blue-700 text-white border-blue-700' : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
             }`}
           >
-            متكرر
+            {pr.repeats}
           </button>
 
           <button
@@ -727,7 +731,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               filters.syllabus461Only ? 'bg-emerald-700 text-white border-emerald-700' : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
             }`}
           >
-            منهج 461 فقط
+            {pr.syllabus461Only}
           </button>
 
           <button
@@ -737,7 +741,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               filters.blindMode ? 'bg-slate-800 text-white border-slate-800 dark:bg-slate-200 dark:text-slate-900' : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
             }`}
           >
-            أعمى
+            {pr.blindMode}
           </button>
 
           {foundationKey && (
@@ -749,24 +753,24 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>التأسيس</span>
+              <span>{pr.foundation}</span>
             </button>
           )}
 
-          <div className="mr-auto inline-flex rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] p-0.5">
+          <div className="ms-auto inline-flex rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] p-0.5">
             <button
               type="button"
               onClick={() => setViewMode('single')}
               className={`px-2 py-0.5 rounded font-bold cursor-pointer ${viewMode === 'single' ? 'bg-blue-700 text-white' : 'text-slate-600 dark:text-slate-300'}`}
             >
-              فردي
+              {pr.viewSingle}
             </button>
             <button
               type="button"
               onClick={() => setViewMode('list')}
               className={`px-2 py-0.5 rounded font-bold cursor-pointer ${viewMode === 'list' ? 'bg-blue-700 text-white' : 'text-slate-600 dark:text-slate-300'}`}
             >
-              قائمة
+              {pr.viewList}
             </button>
           </div>
         </div>
@@ -775,6 +779,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       {/* Foundation Drawer */}
       {showFoundation && (activeFoundationSkill || activeFoundationChapter) && (
         <FoundationPanel
+          lang={lang}
           skill={activeFoundationSkill}
           chapter={activeFoundationChapter}
           chapterSkills={
@@ -801,11 +806,12 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       {/* Content */}
       {filteredQuestions.length === 0 ? (
         <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-6 text-center text-xs font-bold text-slate-500">
-          لا توجد مسائل مطابقة للتصفية الحالية.
+          {pr.empty}
         </div>
       ) : viewMode === 'single' && current ? (
         <div className="space-y-3">
           <WrittenQuestionCard
+            lang={lang}
             q={current}
             orderNumber={safeIndex + 1}
             totalInList={filteredQuestions.length}
@@ -830,11 +836,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               onClick={() => setIndex((i) => Math.max(0, i - 1))}
               className="inline-flex items-center gap-1 px-3.5 py-2 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131920] font-bold disabled:opacity-40 cursor-pointer"
             >
-              <ChevronRight className="w-4 h-4" />
-              <span>السابق</span>
+              {lang === 'ar' ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+              <span>{pr.prev}</span>
             </button>
             <span className="text-[11px] font-mono text-slate-500 hidden sm:inline">
-              اختصارات: H تلميح · S خطوة · F حل · N/P تنقل · B حفظ
+              {pr.shortcuts}
             </span>
             <button
               type="button"
@@ -842,8 +848,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               onClick={() => setIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))}
               className="inline-flex items-center gap-1 px-3.5 py-2 rounded bg-blue-700 hover:bg-blue-800 text-white font-bold disabled:opacity-40 cursor-pointer"
             >
-              <span>التالي</span>
-              <ChevronLeft className="w-4 h-4" />
+              <span>{pr.next}</span>
+              {lang === 'ar' ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
             </button>
           </div>
         </div>
@@ -852,6 +858,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           {listQuestions.map((q, idx) => (
             <WrittenQuestionCard
               key={q.id}
+              lang={lang}
               q={q}
               orderNumber={idx + 1}
               totalInList={filteredQuestions.length}
@@ -874,7 +881,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               onClick={() => setVisibleLimit((v) => v + 20)}
               className="w-full py-2.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131920] text-xs font-bold text-blue-700 dark:text-blue-400 hover:border-blue-700 cursor-pointer"
             >
-              عرض المزيد ({filteredQuestions.length - visibleLimit} متبقي)
+              {pr.loadMore(filteredQuestions.length - visibleLimit)}
             </button>
           )}
         </div>

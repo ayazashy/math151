@@ -3,6 +3,7 @@ export type ExamKind = 'mid1' | 'mid2' | 'final' | 'exercise' | 'hw';
 export type ScopeFilter = 'all' | ScopeId | 'exercise';
 export type NavTab = 'roadmap' | 'learn' | 'plan' | 'practice' | 'exams' | 'formulas';
 export type ThemeMode = 'light' | 'dark';
+export type Lang = 'ar' | 'en';
 export type DashboardTargetMode = 'all' | 'mid1' | 'mid2' | 'final' | 'exercise' | 'last_x';
 export type LearnerGoalTarget = 'all' | 'mid1' | 'mid2' | 'final';
 export type QuestionSelfStatus = 'unseen' | 'mastered' | 'review' | 'hard';
@@ -309,6 +310,7 @@ export interface CustomSkillList {
 export interface ProgressState {
   version: 1;
   theme: ThemeMode;
+  lang?: Lang;
   ratings: Record<string, RatingEntry>;
   bookmarks: Record<string, boolean>;
   examHistory: ExamAttemptRecord[];

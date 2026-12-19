@@ -11,9 +11,11 @@ import {
 } from 'lucide-react';
 import { FigureLightbox } from '../components/FigureLightbox';
 import { LatexBlock, MathText } from '../components/MathText';
-import type { LessonDefinition, Math151Dataset, ProgressState, SkillInfo } from '../types';
+import { getText, pickBi, pickSecondary } from '../i18n';
+import type { Lang, LessonDefinition, Math151Dataset, ProgressState, SkillInfo } from '../types';
 
 interface LearnViewProps {
+  lang: Lang;
   dataset: Math151Dataset;
   progress: ProgressState;
   selectedSkillId: string;
@@ -23,26 +25,15 @@ interface LearnViewProps {
   onOpenPractice: (skillId: string) => void;
 }
 
-const DEF_KIND_LABEL: Record<LessonDefinition['kind'], { ar: string; cls: string }> = {
-  definition: {
-    ar: 'تعريف',
-    cls: 'bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-900',
-  },
-  theorem: {
-    ar: 'مبرهنة',
-    cls: 'bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-900',
-  },
-  law: {
-    ar: 'قانون',
-    cls: 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-900',
-  },
-  table: {
-    ar: 'جدول مرجعي',
-    cls: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
-  },
+const DEF_KIND_CLS: Record<LessonDefinition['kind'], string> = {
+  definition: 'bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-900',
+  theorem: 'bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-900',
+  law: 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-900',
+  table: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
 };
 
 export const LearnView: React.FC<LearnViewProps> = ({
+  lang,
   dataset,
   progress,
   selectedSkillId,
@@ -51,6 +42,13 @@ export const LearnView: React.FC<LearnViewProps> = ({
   onSetSkillNote,
   onOpenPractice,
 }) => {
+  const t = getText(lang);
+  const lv = t.learn;
+  const arTag = lv.arabicProseTag ? (
+    <span className="ms-1.5 px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[10px] font-mono font-bold align-middle">
+      {lv.arabicProseTag}
+    </span>
+  ) : null;
   const [syllabusOnly, setSyllabusOnly] = useState(true);
   const [mobileListOpen, setMobileListOpen] = useState(false);
 
@@ -105,7 +103,7 @@ export const LearnView: React.FC<LearnViewProps> = ({
                 <span dir="ltr" className="font-mono text-blue-700 dark:text-blue-400 shrink-0">
                   {ch.code}
                 </span>
-                <span className="truncate text-slate-800 dark:text-slate-200">{ch.titleAr}</span>
+                <span className="truncate text-slate-800 dark:text-slate-200">{pickBi(lang, ch.titleAr, ch.titleEn)}</span>
               </div>
               <span dir="ltr" className="font-mono tabular-nums shrink-0">
                 {chRead}/{chSkills.length}
@@ -113,7 +111,7 @@ export const LearnView: React.FC<LearnViewProps> = ({
             </div>
 
             {ch.includedSections && (
-              <div dir="ltr" className="px-2 text-[10px] font-mono text-slate-400 dark:text-slate-500 text-right">
+              <div dir="ltr" className="px-2 text-[10px] font-mono text-slate-400 dark:text-slate-500 text-start">
                 {ch.includedSections}
               </div>
             )}
@@ -132,7 +130,7 @@ export const LearnView: React.FC<LearnViewProps> = ({
                       onSelectSkill(sk.id);
                       setMobileListOpen(false);
                     }}
-                    className={`w-full text-right px-2.5 py-2 rounded border text-xs flex items-start justify-between gap-2 transition-colors cursor-pointer ${
+                    className={`w-full text-start px-2.5 py-2 rounded border text-xs flex items-start justify-between gap-2 transition-colors cursor-pointer ${
                       selected
                         ? 'bg-blue-50 dark:bg-blue-950/40 border-blue-700 dark:border-blue-500 text-slate-900 dark:text-slate-100'
                         : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/50 text-slate-700 dark:text-slate-300'
@@ -145,13 +143,13 @@ export const LearnView: React.FC<LearnViewProps> = ({
                         </span>
                         {!sk.includedInFinal && (
                           <span className="px-1 py-0 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[9px] font-bold">
-                            مستثنى
+                            {lv.excludedShort}
                           </span>
                         )}
                       </div>
-                      <div className="font-bold leading-snug truncate">{sk.titleAr}</div>
+                      <div className="font-bold leading-snug truncate">{pickBi(lang, sk.titleAr, sk.titleEn)}</div>
                       <div className="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
-                        {exCount} أمثلة مشروحة
+                        {lv.examplesCount(exCount)}
                       </div>
                     </div>
                     <span
@@ -180,13 +178,13 @@ export const LearnView: React.FC<LearnViewProps> = ({
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 font-extrabold text-slate-900 dark:text-slate-100">
             <BookOpen className="w-4 h-4 text-blue-700 dark:text-blue-400" />
-            <span>دروس التأسيس والأمثلة الجاهزة</span>
+            <span>{lv.headerTitle}</span>
           </span>
           <span className="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 font-bold tabular-nums">
-            تم فهم {includedReadCount}/{includedSkills.length}
+            {lv.readProgress(includedReadCount, includedSkills.length)}
           </span>
           <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold tabular-nums hidden sm:inline">
-            {dataset.meta.totalWorkedExamples} مثال محلول ومشروح
+            {lv.totalWorkedExamples(dataset.meta.totalWorkedExamples)}
           </span>
         </div>
 
@@ -199,7 +197,7 @@ export const LearnView: React.FC<LearnViewProps> = ({
               syllabusOnly ? 'bg-blue-700 text-white' : 'text-slate-600 dark:text-slate-300'
             }`}
           >
-            منهج 461 للنهائي ({includedSkills.length})
+            {lv.syllabusToggle(includedSkills.length)}
           </button>
           <button
             type="button"
@@ -209,7 +207,7 @@ export const LearnView: React.FC<LearnViewProps> = ({
               !syllabusOnly ? 'bg-blue-700 text-white' : 'text-slate-600 dark:text-slate-300'
             }`}
           >
-            الكل ({dataset.skills.length})
+            {lv.allToggle(dataset.skills.length)}
           </button>
         </div>
       </section>
@@ -222,10 +220,10 @@ export const LearnView: React.FC<LearnViewProps> = ({
           className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs font-bold text-slate-900 dark:text-slate-100 cursor-pointer"
         >
           <span className="truncate">
-            <span dir="ltr" className="font-mono text-blue-700 dark:text-blue-400 ml-1.5">
+            <span dir="ltr" className="font-mono text-blue-700 dark:text-blue-400 me-1.5">
               {activeSkill.id}
             </span>
-            {activeSkill.titleAr}
+            {pickBi(lang, activeSkill.titleAr, activeSkill.titleEn)}
           </span>
           <ChevronDown className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${mobileListOpen ? 'rotate-180' : ''}`} />
         </button>
@@ -265,12 +263,12 @@ export const LearnView: React.FC<LearnViewProps> = ({
                 </span>
                 {activeSkill.includedInFinal ? (
                   <span className="px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-bold">
-                    داخل في النهائي · 461
+                    {lv.includedBadge}
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-300 font-bold">
                     <AlertTriangle className="w-3 h-3" />
-                    <span>غير داخل في النهائي · 461</span>
+                    <span>{lv.excludedBadge}</span>
                   </span>
                 )}
               </div>
@@ -285,21 +283,21 @@ export const LearnView: React.FC<LearnViewProps> = ({
                 }`}
               >
                 <Check className="w-3.5 h-3.5" />
-                <span>{isRead ? 'تم الفهم' : 'تحديد كمفهوم'}</span>
+                <span>{isRead ? lv.understood : lv.markUnderstood}</span>
               </button>
             </div>
 
             <div className="space-y-0.5">
               <h1 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-slate-100 leading-snug">
-                {activeSkill.titleAr}
+                {pickBi(lang, activeSkill.titleAr, activeSkill.titleEn)}
               </h1>
-              <p dir="ltr" className="text-xs font-semibold text-slate-500 dark:text-slate-400 text-right">
-                {activeSkill.titleEn}
+              <p dir={lang === 'en' ? 'rtl' : 'ltr'} className="text-xs font-semibold text-slate-500 dark:text-slate-400 text-start">
+                {pickSecondary(lang, activeSkill.titleAr, activeSkill.titleEn)}
               </p>
             </div>
 
             {activeSkill.malekRef && (
-              <div dir="ltr" className="text-[11px] font-mono text-slate-500 dark:text-slate-400 text-right pt-0.5">
+              <div dir="ltr" className="text-[11px] font-mono text-slate-500 dark:text-slate-400 text-start pt-0.5">
                 Ref: {activeSkill.malekRef}
               </div>
             )}
@@ -307,7 +305,7 @@ export const LearnView: React.FC<LearnViewProps> = ({
 
           {!activeSkill.includedInFinal && (
             <div className="mx-4 sm:mx-6 mt-4 px-3.5 py-2.5 rounded border border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/25 text-xs text-amber-950 dark:text-amber-200 leading-6">
-              <strong>تنبيه منهج 461:</strong> هذا القسم (Sec. {activeSkill.rosenSection || activeSkill.section}) مستثنى من الاختبار النهائي حسب ملف <code>Math 151-New Syllabus-461.pdf</code>، وأُبقي هنا كمرجع اختياري للمذاكرة أو النصفي فقط.
+              <strong>{lv.excludedBannerTitle}</strong> {lv.excludedBannerBody(activeSkill.rosenSection || activeSkill.section)}
             </div>
           )}
 
@@ -316,15 +314,30 @@ export const LearnView: React.FC<LearnViewProps> = ({
               {/* 1. Core Concept Intuition */}
               <section className="space-y-2">
                 <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-1.5">
-                  1. الفكرة الأساسية
+                  {lv.sec1}
                 </h2>
-                <div className="text-slate-800 dark:text-slate-200 leading-8 text-[14px]">
-                  <MathText dir="rtl" text={lesson.summaryAr} />
-                </div>
-                {lesson.summaryEn && (
-                  <div dir="ltr" className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                    <MathText text={lesson.summaryEn} dir="ltr" />
-                  </div>
+                {lang === 'en' ? (
+                  <>
+                    {lesson.summaryEn && (
+                      <div dir="ltr" className="text-slate-800 dark:text-slate-200 leading-7 text-[14px]">
+                        <MathText text={lesson.summaryEn} dir="ltr" />
+                      </div>
+                    )}
+                    <div dir="rtl" className="text-xs text-slate-500 dark:text-slate-400 leading-7 bg-[#FAFAF9] dark:bg-[#0B0F14] border border-slate-200/70 dark:border-slate-800 rounded px-3 py-2">
+                      <MathText dir="rtl" text={lesson.summaryAr} />
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="text-slate-800 dark:text-slate-200 leading-8 text-[14px]">
+                      <MathText dir="rtl" text={lesson.summaryAr} />
+                    </div>
+                    {lesson.summaryEn && (
+                      <div dir="ltr" className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        <MathText text={lesson.summaryEn} dir="ltr" />
+                      </div>
+                    )}
+                  </>
                 )}
 
                 {lesson.terms.length > 0 && (
@@ -335,9 +348,11 @@ export const LearnView: React.FC<LearnViewProps> = ({
                         className="px-3 py-2 rounded border border-slate-200 dark:border-slate-800 bg-[#FAFAF9] dark:bg-[#0B0F14] flex flex-wrap items-center justify-between gap-2 text-xs"
                       >
                         <div className="min-w-0">
-                          <div className="font-bold text-slate-900 dark:text-slate-100 leading-snug">{t.ar}</div>
-                          <div dir="ltr" className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
-                            <MathText text={t.en} dir="ltr" />
+                          <div className="font-bold text-slate-900 dark:text-slate-100 leading-snug">
+                            <MathText text={pickBi(lang, t.ar, t.en)} dir={lang === 'en' ? 'ltr' : 'rtl'} />
+                          </div>
+                          <div dir={lang === 'en' ? 'rtl' : 'ltr'} className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug text-start">
+                            <MathText text={pickSecondary(lang, t.ar, t.en)} dir={lang === 'en' ? 'rtl' : 'ltr'} />
                           </div>
                         </div>
                         {t.symbol && (
@@ -355,11 +370,12 @@ export const LearnView: React.FC<LearnViewProps> = ({
               {lesson.definitions.length > 0 && (
                 <section className="space-y-3">
                   <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-1.5">
-                    2. التعريفات والقوانين والجداول المعتمدة
+                    {lv.sec2}
+                    {arTag}
                   </h2>
                   <div className="space-y-3">
                     {lesson.definitions.map((def, dIdx) => {
-                      const badge = DEF_KIND_LABEL[def.kind] ?? DEF_KIND_LABEL.definition;
+                      const cls = DEF_KIND_CLS[def.kind] ?? DEF_KIND_CLS.definition;
                       return (
                         <div
                           key={dIdx}
@@ -367,19 +383,25 @@ export const LearnView: React.FC<LearnViewProps> = ({
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className={`px-2 py-0.5 rounded border text-[11px] font-bold ${badge.cls}`}>
-                                {badge.ar}
+                              <span className={`px-2 py-0.5 rounded border text-[11px] font-bold ${cls}`}>
+                                {lv.defKind[def.kind] ?? lv.defKind.definition}
                               </span>
                               <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100">
-                                <MathText dir="rtl" text={def.titleAr} />
+                                <MathText
+                                  dir={lang === 'en' ? 'ltr' : 'rtl'}
+                                  text={pickBi(lang, def.titleAr, def.titleEn)}
+                                />
                               </h3>
                             </div>
-                            <span dir="ltr" className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                              {def.titleEn}
+                            <span dir={lang === 'en' ? 'rtl' : 'ltr'} className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                              <MathText
+                                dir={lang === 'en' ? 'rtl' : 'ltr'}
+                                text={pickSecondary(lang, def.titleAr, def.titleEn)}
+                              />
                             </span>
                           </div>
 
-                          <div className="text-xs sm:text-[13px] text-slate-800 dark:text-slate-200 leading-7">
+                          <div dir="rtl" className="text-xs sm:text-[13px] text-slate-800 dark:text-slate-200 leading-7">
                             <MathText dir="rtl" text={def.bodyAr} />
                           </div>
 
@@ -390,7 +412,7 @@ export const LearnView: React.FC<LearnViewProps> = ({
                           )}
 
                           {def.table && def.table.headers.length > 0 && (
-                            <div className="overflow-x-auto rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131920]">
+                            <div dir="rtl" className="overflow-x-auto rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131920]">
                               <table className="w-full text-xs border-collapse">
                                 <thead className="bg-slate-100 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700">
                                   <tr>
@@ -417,7 +439,7 @@ export const LearnView: React.FC<LearnViewProps> = ({
                           )}
 
                           {def.noteAr && (
-                            <div className="text-xs text-blue-900 dark:text-blue-200 bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-900/60 rounded px-3 py-1.5 leading-6">
+                            <div dir="rtl" className="text-xs text-blue-900 dark:text-blue-200 bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-900/60 rounded px-3 py-1.5 leading-6">
                               <MathText dir="rtl" text={def.noteAr} />
                             </div>
                           )}
@@ -433,9 +455,9 @@ export const LearnView: React.FC<LearnViewProps> = ({
                 <section className="space-y-2.5">
                   <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-1.5 flex items-center gap-1.5">
                     <ListChecks className="w-4 h-4 text-blue-700 dark:text-blue-400" />
-                    <span>3. طريقة الحل القياسية</span>
+                    <span>{lv.sec3}{arTag}</span>
                   </h2>
-                  <ol className="space-y-2">
+                  <ol dir="rtl" className="space-y-2">
                     {lesson.playbookAr.map((st, idx) => (
                       <li
                         key={idx}
@@ -456,7 +478,8 @@ export const LearnView: React.FC<LearnViewProps> = ({
               {/* 4. Worked Examples — ALWAYS EXPANDED (Example-First Learning!) */}
               <section className="space-y-4">
                 <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-1.5">
-                  4. أمثلة محلولة ومشروحة خطوة بخطوة ({lesson.workedExamples.length})
+                  {lv.sec4(lesson.workedExamples.length)}
+                  {arTag}
                 </h2>
 
                 <div className="space-y-4">
@@ -467,7 +490,7 @@ export const LearnView: React.FC<LearnViewProps> = ({
                       className="rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131920] overflow-hidden"
                     >
                       <div className="px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <span className="font-extrabold text-slate-900 dark:text-slate-100">
+                        <span dir="rtl" className="font-extrabold text-slate-900 dark:text-slate-100">
                           <MathText dir="rtl" text={ex.titleAr} />
                         </span>
                         <span className="px-2 py-0.5 rounded border border-slate-200 dark:border-slate-600 bg-white dark:bg-[#131920] text-[11px] font-bold text-slate-600 dark:text-slate-300">
@@ -481,17 +504,17 @@ export const LearnView: React.FC<LearnViewProps> = ({
                           <div dir="ltr" className="text-slate-900 dark:text-slate-100 font-semibold leading-relaxed text-[13px] sm:text-sm">
                             <MathText text={ex.problem} dir="ltr" />
                           </div>
-                          {ex.figure && <FigureLightbox paths={[ex.figure]} altPrefix={ex.titleAr} />}
+                          {ex.figure && <FigureLightbox lang={lang} paths={[ex.figure]} altPrefix={ex.titleAr} />}
                         </div>
 
                         {/* Strategic Idea */}
-                        <div className="bg-blue-50/70 dark:bg-blue-950/25 border border-blue-200 dark:border-blue-900/60 rounded px-3 py-2 text-blue-950 dark:text-blue-200 leading-6">
-                          <span className="font-extrabold ml-1">فكرة الحل:</span>
+                        <div dir="rtl" className="bg-blue-50/70 dark:bg-blue-950/25 border border-blue-200 dark:border-blue-900/60 rounded px-3 py-2 text-blue-950 dark:text-blue-200 leading-6">
+                          <span className="font-extrabold me-1">{lv.ideaPrefix}</span>
                           <MathText dir="rtl" text={ex.ideaAr} />
                         </div>
 
                         {/* Detailed Steps */}
-                        <ol className="space-y-2">
+                        <ol dir="rtl" className="space-y-2">
                           {ex.stepsAr.map((st, sIdx) => (
                             <li
                               key={sIdx}
@@ -508,14 +531,14 @@ export const LearnView: React.FC<LearnViewProps> = ({
                         </ol>
 
                         {/* Final Answer */}
-                        <div className="px-3.5 py-2 rounded border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-950 dark:text-emerald-200 font-bold leading-7">
-                          <span className="ml-1.5">الخلاصة:</span>
+                        <div dir="rtl" className="px-3.5 py-2 rounded border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-950 dark:text-emerald-200 font-bold leading-7">
+                          <span className="me-1.5">{lv.answerPrefix}</span>
                           <MathText dir="rtl" text={ex.answerAr} />
                         </div>
 
                         {ex.checkAr && (
-                          <div className="text-xs text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/40 rounded px-3 py-1.5 leading-6">
-                            <span className="font-bold ml-1">تحقق / فائدة:</span>
+                          <div dir="rtl" className="text-xs text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/40 rounded px-3 py-1.5 leading-6">
+                            <span className="font-bold me-1">{lv.checkPrefix}</span>
                             <MathText dir="rtl" text={ex.checkAr} />
                           </div>
                         )}
@@ -529,9 +552,10 @@ export const LearnView: React.FC<LearnViewProps> = ({
               {lesson.pitfallsAr.length > 0 && (
                 <section className="space-y-2">
                   <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-1.5">
-                    5. أخطاء شائعة في الاختبار
+                    {lv.sec5}
+                    {arTag}
                   </h2>
-                  <ul className="space-y-1.5 bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/70 rounded-md p-3.5 text-xs sm:text-[13px] text-amber-950 dark:text-amber-200 leading-6">
+                  <ul dir="rtl" className="space-y-1.5 bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/70 rounded-md p-3.5 text-xs sm:text-[13px] text-amber-950 dark:text-amber-200 leading-6">
                     {lesson.pitfallsAr.map((pf, idx) => (
                       <li key={idx} className="flex items-start gap-2">
                         <AlertTriangle className="w-3.5 h-3.5 mt-1 shrink-0 text-amber-700 dark:text-amber-400" />
@@ -548,20 +572,20 @@ export const LearnView: React.FC<LearnViewProps> = ({
               <section className="space-y-1.5">
                 <label htmlFor="learn-skill-note" className="flex items-center gap-1.5 text-xs font-extrabold text-slate-700 dark:text-slate-300">
                   <StickyNote className="w-3.5 h-3.5 text-amber-600" />
-                  <span>ملاحظاتك على هذا الدرس</span>
+                  <span>{lv.notesLabel}</span>
                 </label>
                 <textarea
                   id="learn-skill-note"
                   rows={2}
                   value={skillNote}
                   onChange={(e) => onSetSkillNote(activeSkill.id, e.target.value)}
-                  placeholder="سجّل ملخصاً أو خطوة تريد تذكرها..."
+                  placeholder={lv.notesPlaceholder}
                   className="w-full px-3 py-2 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-700"
                 />
               </section>
             </div>
           ) : (
-            <div className="p-6 text-xs text-slate-500">لا يوجد درس تفصيلي مرفق لهذه المهارة بعد.</div>
+            <div className="p-6 text-xs text-slate-500">{lv.noLesson}</div>
           )}
 
           {/* Footer Navigation */}
@@ -573,7 +597,7 @@ export const LearnView: React.FC<LearnViewProps> = ({
                   onClick={() => onSelectSkill(prevSkill.id)}
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131920] font-bold text-slate-700 dark:text-slate-300 hover:border-blue-700 cursor-pointer"
                 >
-                  <ChevronRight className="w-4 h-4" />
+                  {lang === 'ar' ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
                   <span dir="ltr" className="font-mono">{prevSkill.id}</span>
                 </button>
               )}
@@ -582,7 +606,7 @@ export const LearnView: React.FC<LearnViewProps> = ({
                 onClick={() => onOpenPractice(activeSkill.id)}
                 className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131920] font-bold text-slate-700 dark:text-slate-300 hover:border-blue-700 cursor-pointer"
               >
-                مسائل تدريبية ({activeSkill.allCount})
+                {lv.practiceBtn(activeSkill.allCount)}
               </button>
             </div>
 
@@ -597,8 +621,8 @@ export const LearnView: React.FC<LearnViewProps> = ({
                   }}
                   className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded bg-blue-700 hover:bg-blue-800 text-white font-bold cursor-pointer"
                 >
-                  <span>فهمت ← التالي ({nextSkill.id})</span>
-                  <ChevronLeft className="w-4 h-4" />
+                  <span>{lv.nextBtn(nextSkill.id)}</span>
+                  {lang === 'ar' ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
                 </button>
               ) : (
                 <button
@@ -607,7 +631,7 @@ export const LearnView: React.FC<LearnViewProps> = ({
                   className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer"
                 >
                   <Check className="w-4 h-4" />
-                  <span>إتمام الدرس الأخير</span>
+                  <span>{lv.finishLastBtn}</span>
                 </button>
               )}
             </div>

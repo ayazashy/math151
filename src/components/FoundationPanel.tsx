@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { BookOpen, Check, ChevronUp } from 'lucide-react';
+import { getText, pickBi } from '../i18n';
 import { LatexBlock, MathText } from './MathText';
-import type { ChapterInfo, SkillInfo, SkillStudyStatus } from '../types';
+import type { ChapterInfo, Lang, SkillInfo, SkillStudyStatus } from '../types';
 
 interface FoundationPanelProps {
+  lang?: Lang;
   skill?: SkillInfo;
   chapter?: ChapterInfo;
   chapterSkills?: SkillInfo[];
@@ -18,13 +20,10 @@ interface FoundationPanelProps {
   onClose: () => void;
 }
 
-const STATUS_OPTS: Array<{ id: SkillStudyStatus; label: string }> = [
-  { id: 'not_started', label: 'لم يبدأ' },
-  { id: 'in_progress', label: 'قيد الدراسة' },
-  { id: 'mastered', label: 'متقن' },
-];
+const STATUS_IDS: SkillStudyStatus[] = ['not_started', 'in_progress', 'mastered'];
 
 export const FoundationPanel: React.FC<FoundationPanelProps> = ({
+  lang = 'ar',
   skill,
   chapter,
   chapterSkills = [],
@@ -39,6 +38,13 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
   onClose,
 }) => {
   const [tab, setTab] = useState<'concept' | 'example' | 'notes'>('concept');
+  const t = getText(lang);
+  const fp = t.foundationPanel;
+  const arTag = lang === 'en' ? (
+    <span className="ms-1.5 px-1 py-0 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[9px] font-mono font-bold align-middle">
+      AR
+    </span>
+  ) : null;
 
   if (skill && skill.foundation) {
     const f = skill.foundation;
@@ -55,7 +61,7 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
           <div className="flex flex-wrap items-center gap-2 min-w-0">
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-700 text-white text-[11px] font-bold">
               <BookOpen className="w-3 h-3" />
-              <span>التأسيس</span>
+              <span>{fp.badge}</span>
             </span>
             <span dir="ltr" className="font-mono text-xs font-extrabold text-blue-800 dark:text-blue-300">
               {skill.id}
@@ -64,12 +70,12 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
               Sec. {skill.section}
             </span>
             <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100 truncate">
-              {skill.titleAr}
+              {pickBi(lang, skill.titleAr, skill.titleEn)}
             </h3>
             {isRead && (
               <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 text-[10px] font-bold">
                 <Check className="w-3 h-3" />
-                <span>تم</span>
+                <span>{fp.done}</span>
               </span>
             )}
           </div>
@@ -77,10 +83,10 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
           <button
             type="button"
             onClick={onClose}
-            aria-label="إخفاء التأسيس"
+            aria-label={fp.hideAria}
             className="inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800 cursor-pointer"
           >
-            <span>إخفاء</span>
+            <span>{fp.hide}</span>
             <ChevronUp className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -88,9 +94,9 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
         <div className="flex items-center gap-1 px-3 pt-2 border-b border-slate-200 dark:border-slate-800 bg-[#FAFAF9] dark:bg-[#0B0F14]">
           {(
             [
-              ['concept', 'الشرح والخطوات'],
-              ['example', 'مثال محلول'],
-              ['notes', 'الحالة والملاحظات'],
+              ['concept', fp.tabConcept],
+              ['example', fp.tabExample],
+              ['notes', fp.tabNotes],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -113,20 +119,26 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
           {tab === 'concept' && (
             <>
               <div className="space-y-1">
-                <div className="text-slate-800 dark:text-slate-200 leading-7">
-                  <MathText dir="rtl" text={f.conceptAr} />
-                </div>
-                {f.conceptEn && (
-                  <p dir="ltr" className="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-relaxed">
-                    {f.conceptEn}
-                  </p>
+                {lang === 'en' && f.conceptEn ? (
+                  <div dir="ltr" className="text-slate-800 dark:text-slate-200 leading-7">
+                    <MathText dir="ltr" text={f.conceptEn} />
+                  </div>
+                ) : (
+                  <div className="text-slate-800 dark:text-slate-200 leading-7">
+                    <MathText dir="rtl" text={f.conceptAr} />
+                  </div>
+                )}
+                {lang === 'ar' && f.conceptEn && (
+                  <div dir="ltr" className="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-relaxed">
+                    <MathText dir="ltr" text={f.conceptEn} />
+                  </div>
                 )}
               </div>
 
               {terms.length > 0 && (
                 <div className="space-y-1.5">
                   <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
-                    المصطلحات والرموز (AR / EN)
+                    {fp.termsTitle}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
                     {terms.map((t, i) => (
@@ -154,7 +166,7 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
               {formulaCards.length > 0 && (
                 <div className="space-y-2">
                   <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
-                    القواعد والمبرهنات الأساسية
+                    {fp.rulesTitle}
                   </div>
                   {formulaCards.map((fc, i) => (
                     <div
@@ -179,8 +191,11 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
               )}
 
               <div className="space-y-1.5">
-                <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">خطوات الحل</div>
-                <ol className="space-y-1.5 pr-1">
+                <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                  {fp.stepsTitle}
+                  {arTag}
+                </div>
+                <ol dir="rtl" className="space-y-1.5 pe-1">
                   {f.stepsAr.map((st, idx) => (
                     <li key={idx} className="flex items-start gap-2 text-slate-800 dark:text-slate-200 leading-6">
                       <span className="shrink-0 w-5 h-5 mt-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-bold text-blue-700 dark:text-blue-400 flex items-center justify-center">
@@ -195,8 +210,11 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
               </div>
 
               <div className="bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/70 rounded px-3 py-2 text-amber-950 dark:text-amber-200 leading-6">
-                <span className="font-extrabold ml-1">تنبيه:</span>
-                <MathText dir="rtl" text={f.pitfallAr} />
+                <span className="font-extrabold me-1">
+                  {fp.pitfallPrefix}
+                  {arTag}
+                </span>
+                <div dir="rtl" className="inline"><MathText dir="rtl" text={f.pitfallAr} /></div>
               </div>
             </>
           )}
@@ -204,11 +222,11 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
           {tab === 'example' && (
             <div className="space-y-3">
               <div className="bg-[#FAFAF9] dark:bg-[#0B0F14] border border-slate-200 dark:border-slate-800 rounded px-3.5 py-2.5 leading-7 text-slate-900 dark:text-slate-100 font-semibold">
-                <span className="text-[11px] font-extrabold text-blue-700 dark:text-blue-400 ml-1.5">المثال:</span>
+                <span className="text-[11px] font-extrabold text-blue-700 dark:text-blue-400 me-1.5">{fp.examplePrefix}</span>
                 <MathText dir="ltr" text={f.example.problemAr} />
               </div>
 
-              <div className="space-y-2">
+              <div dir="rtl" className="space-y-2">
                 {f.example.stepsAr.map((st, idx) => (
                   <div
                     key={idx}
@@ -225,7 +243,7 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
               </div>
 
               <div className="px-3.5 py-2 rounded border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-950 dark:text-emerald-200 font-bold">
-                <span className="ml-1.5">الخلاصة:</span>
+                <span className="me-1.5">{fp.answerPrefix}{arTag}</span>
                 <MathText dir="rtl" text={f.example.answerAr} />
               </div>
             </div>
@@ -235,20 +253,20 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
             <div className="space-y-3">
               {onSetSkillStatus && (
                 <div className="space-y-1.5">
-                  <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">حالة المهارة</div>
+                  <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">{fp.statusTitle}</div>
                   <div className="flex flex-wrap gap-1.5">
-                    {STATUS_OPTS.map((opt) => (
+                    {STATUS_IDS.map((id) => (
                       <button
-                        key={opt.id}
+                        key={id}
                         type="button"
-                        onClick={() => onSetSkillStatus(skill.id, opt.id)}
+                        onClick={() => onSetSkillStatus(skill.id, id)}
                         className={`px-3 py-1.5 rounded border text-xs font-bold cursor-pointer ${
-                          skillStatus === opt.id
+                          skillStatus === id
                             ? 'bg-blue-700 text-white border-blue-700'
                             : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-400'
                         }`}
                       >
-                        {opt.label}
+                        {t.skillStatus[id]}
                       </button>
                     ))}
                   </div>
@@ -258,14 +276,14 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
               {onSetSkillNote && (
                 <div className="space-y-1.5">
                   <label htmlFor="skill-note-area" className="block text-[11px] font-bold text-slate-500 dark:text-slate-400">
-                    ملاحظاتك الخاصة
+                    {fp.notesLabel}
                   </label>
                   <textarea
                     id="skill-note-area"
                     rows={3}
                     value={skillNote}
                     onChange={(e) => onSetSkillNote(skill.id, e.target.value)}
-                    placeholder="سجّل فكرة أو خطأ تريد تذكره في هذه المهارة..."
+                    placeholder={fp.notesPlaceholder}
                     className="w-full px-3 py-2 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-700"
                   />
                 </div>
@@ -281,7 +299,7 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
                   onClick={() => setTab('example')}
                   className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 hover:border-blue-700 cursor-pointer"
                 >
-                  عرض المثال
+                  {fp.showExample}
                 </button>
               )}
             </div>
@@ -291,7 +309,7 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
               onClick={() => onMarkReadAndStart(skill.id)}
               className="px-3.5 py-1.5 rounded bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer"
             >
-              {isRead ? 'ابدأ الحل' : 'فهمت التأسيس ← ابدأ الحل'}
+              {isRead ? fp.startSolving : fp.markReadAndStart}
             </button>
           </div>
         </div>
@@ -312,16 +330,16 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
           <div className="flex flex-wrap items-center gap-2 min-w-0">
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-700 text-white text-[11px] font-bold">
               <BookOpen className="w-3 h-3" />
-              <span>تأسيس الفصل</span>
+              <span>{fp.chapterBadge}</span>
             </span>
             <span dir="ltr" className="font-mono text-xs font-extrabold text-blue-800 dark:text-blue-300">
               {chapter.code}
             </span>
             <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100 truncate">
-              {chapter.titleAr}
+              {pickBi(lang, chapter.titleAr, chapter.titleEn)}
             </h3>
-            <span dir="ltr" className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 hidden sm:inline">
-              ({chapter.titleEn})
+            <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 hidden sm:inline">
+              ({lang === 'en' ? chapter.titleAr : chapter.titleEn})
             </span>
           </div>
 
@@ -330,14 +348,15 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
             onClick={onClose}
             className="inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800 cursor-pointer"
           >
-            <span>إخفاء</span>
+            <span>{fp.hide}</span>
             <ChevronUp className="w-3.5 h-3.5" />
           </button>
         </div>
 
         <div className="p-4 space-y-3 text-xs sm:text-[13px]">
-          <div className="text-slate-800 dark:text-slate-200 leading-7">
+          <div dir="rtl" className="text-slate-800 dark:text-slate-200 leading-7">
             <MathText dir="rtl" text={cf.summaryAr} />
+            {arTag}
           </div>
 
           {glossary.length > 0 && (
@@ -361,7 +380,7 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
             </div>
           )}
 
-          <ul className="space-y-1.5 pr-1">
+          <ul dir="rtl" className="space-y-1.5 pe-1">
             {cf.keyPointsAr.map((kp, i) => (
               <li key={i} className="flex items-start gap-2 text-slate-800 dark:text-slate-200 leading-6">
                 <span className="mt-2 w-1.5 h-1.5 rounded-full bg-blue-700 dark:bg-blue-400 shrink-0" />
@@ -373,7 +392,10 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
           </ul>
 
           <div className="bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/70 rounded px-3 py-2 text-amber-950 dark:text-amber-200 leading-6">
-            <span className="font-extrabold ml-1">تركيز الاختبار:</span>
+            <span className="font-extrabold me-1">
+              {fp.examFocusPrefix}
+              {arTag}
+            </span>
             <MathText dir="rtl" text={cf.examFocusAr} />
           </div>
 
@@ -395,7 +417,7 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
                     <span dir="ltr" className="font-mono text-blue-700 dark:text-blue-400">
                       {sk.id}
                     </span>
-                    <span>{sk.titleAr}</span>
+                    <span>{pickBi(lang, sk.titleAr, sk.titleEn)}</span>
                   </button>
                 );
               })}
@@ -409,7 +431,7 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
               onClick={() => onMarkReadAndStart(chapter.id)}
               className="px-3.5 py-1.5 rounded bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer"
             >
-              {isRead ? 'ابدأ الحل' : 'فهمت التأسيس ← ابدأ الحل'}
+              {isRead ? fp.startSolving : fp.markReadAndStart}
             </button>
           </div>
         </div>

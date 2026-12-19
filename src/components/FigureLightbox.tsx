@@ -1,13 +1,18 @@
 import React, { useState } from 'react';
 import { X, ZoomIn } from 'lucide-react';
 
+import { getText } from '../i18n';
+import type { Lang } from '../types';
+
 interface FigureLightboxProps {
   paths: string[];
   altPrefix?: string;
+  lang?: Lang;
 }
 
-export const FigureLightbox: React.FC<FigureLightboxProps> = ({ paths, altPrefix = 'Figure' }) => {
+export const FigureLightbox: React.FC<FigureLightboxProps> = ({ paths, altPrefix = 'Figure', lang = 'ar' }) => {
   const [zoomSrc, setZoomSrc] = useState<string | null>(null);
+  const t = getText(lang);
   if (!paths || paths.length === 0) return null;
 
   const base = import.meta.env.BASE_URL || '/';
@@ -24,7 +29,7 @@ export const FigureLightbox: React.FC<FigureLightboxProps> = ({ paths, altPrefix
               type="button"
               onClick={() => setZoomSrc(src)}
               className="group relative bg-white p-2 rounded border border-slate-200 dark:border-slate-700 hover:border-blue-700 cursor-zoom-in overflow-hidden max-w-full"
-              aria-label={`تكبير الشكل ${idx + 1}`}
+              aria-label={t.lightbox.zoomAria(idx + 1)}
             >
               <img
                 src={src}
@@ -54,8 +59,8 @@ export const FigureLightbox: React.FC<FigureLightboxProps> = ({ paths, altPrefix
             <button
               type="button"
               onClick={() => setZoomSrc(null)}
-              aria-label="إغلاق"
-              className="sticky top-0 float-left p-1.5 rounded border border-slate-200 bg-white text-slate-700 hover:border-slate-400 cursor-pointer"
+              aria-label={t.lightbox.closeAria}
+              className="sticky top-0 float-end p-1.5 rounded border border-slate-200 bg-white text-slate-700 hover:border-slate-400 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

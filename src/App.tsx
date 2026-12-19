@@ -3,7 +3,8 @@ import { GoalSetupModal } from './components/GoalSetupModal';
 import { TopNav } from './components/TopNav';
 import { useProgress } from './store/useProgress';
 import { generateDailySkillPlan } from './utils/planGenerator';
-import type { Math151Dataset, NavTab, PracticeFilterState } from './types';
+import { getText } from './i18n';
+import type { Lang, Math151Dataset, NavTab, PracticeFilterState } from './types';
 import { ExamsView } from './views/ExamsView';
 import { FormulasView } from './views/FormulasView';
 import { LearnView } from './views/LearnView';
@@ -42,6 +43,7 @@ export default function App() {
   const {
     state: progress,
     toggleTheme,
+    toggleLang,
     saveProfile,
     dismissOnboarding,
     setQuestionRating,
@@ -64,6 +66,9 @@ export default function App() {
     resetProgress,
   } = useProgress();
 
+  const lang: Lang = progress.lang === 'en' ? 'en' : 'ar';
+  const isRtl = lang === 'ar';
+  const t = getText(lang);
   const isFirstRun = !progress.profile?.onboarded;
 
   useEffect(() => {
@@ -144,7 +149,7 @@ export default function App() {
   };
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#FAFAF9] dark:bg-[#0B0F14] text-slate-900 dark:text-slate-100">
+    <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen bg-[#FAFAF9] dark:bg-[#0B0F14] text-slate-900 dark:text-slate-100">
       <TopNav
         activeTab={activeTab}
         onTabChange={navigateTab}
@@ -152,6 +157,8 @@ export default function App() {
         onOpenGoalModal={() => setGoalModalOpen(true)}
         theme={progress.theme}
         onToggleTheme={toggleTheme}
+        lang={lang}
+        onToggleLang={toggleLang}
         onExportJson={exportProgressJson}
         onImportJson={importProgressJson}
         onResetProgress={resetProgress}
@@ -160,14 +167,15 @@ export default function App() {
       <main className={`${activeTab === 'learn' ? 'max-w-6xl' : 'max-w-5xl'} mx-auto px-3 sm:px-5 py-5`}>
         {loadErr ? (
           <div className="bg-white dark:bg-[#131920] border border-red-300 dark:border-red-800 rounded-md p-4 text-xs font-bold text-red-700 dark:text-red-400">
-            تعذر تحميل البيانات ({loadErr})
+            {t.loadError(loadErr)}
           </div>
         ) : !dataset ? (
           <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-6 text-xs font-bold text-slate-500">
-            جاري التحميل...
+            {t.loading}
           </div>
         ) : activeTab === 'roadmap' ? (
           <RoadmapView
+            lang={lang}
             dataset={dataset}
             progress={progress}
             onOpenGoalModal={() => setGoalModalOpen(true)}
@@ -186,6 +194,7 @@ export default function App() {
           />
         ) : activeTab === 'learn' ? (
           <LearnView
+            lang={lang}
             dataset={dataset}
             progress={progress}
             selectedSkillId={selectedLessonSkillId}
@@ -196,6 +205,7 @@ export default function App() {
           />
         ) : activeTab === 'plan' ? (
           <PlanView
+            lang={lang}
             dataset={dataset}
             progress={progress}
             onSetAutoPlan={setAutoPlan}
@@ -212,6 +222,7 @@ export default function App() {
           />
         ) : activeTab === 'practice' ? (
           <PracticeView
+            lang={lang}
             dataset={dataset}
             progress={progress}
             filters={practiceFilters}
@@ -227,6 +238,7 @@ export default function App() {
           />
         ) : activeTab === 'exams' ? (
           <ExamsView
+            lang={lang}
             dataset={dataset}
             examHistory={progress.examHistory}
             onRecordAttempt={recordExamAttempt}
@@ -234,6 +246,7 @@ export default function App() {
           />
         ) : (
           <FormulasView
+            lang={lang}
             dataset={dataset}
             onOpenChapter={(chapterId) => openPracticeWith({ chapterId })}
             onOpenChapterLesson={handleOpenChapterLesson}
@@ -242,6 +255,7 @@ export default function App() {
       </main>
 
       <GoalSetupModal
+        lang={lang}
         open={Boolean(dataset) && (goalModalOpen || isFirstRun)}
         initialProfile={progress.profile}
         recentFinalsCount={progress.recentFinalsCount ?? 5}

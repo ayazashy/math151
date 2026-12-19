@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
-import { Download, Moon, RotateCcw, Sun, Upload, User } from 'lucide-react';
-import type { NavTab, ThemeMode } from '../types';
+import { Download, Languages, Moon, RotateCcw, Sun, Upload, User } from 'lucide-react';
+import { getText } from '../i18n';
+import type { Lang, NavTab, ThemeMode } from '../types';
 
 interface TopNavProps {
   activeTab: NavTab;
@@ -9,19 +10,14 @@ interface TopNavProps {
   onOpenGoalModal: () => void;
   theme: ThemeMode;
   onToggleTheme: () => void;
+  lang: Lang;
+  onToggleLang: () => void;
   onExportJson: () => string;
   onImportJson: (raw: string, mode: 'merge' | 'replace') => boolean;
   onResetProgress: () => void;
 }
 
-const TABS: Array<{ id: NavTab; label: string }> = [
-  { id: 'roadmap', label: 'الخريطة' },
-  { id: 'learn', label: 'التعلم' },
-  { id: 'plan', label: 'الخطة' },
-  { id: 'practice', label: 'التدريب' },
-  { id: 'exams', label: 'الاختبارات' },
-  { id: 'formulas', label: 'القوانين' },
-];
+const TAB_IDS: NavTab[] = ['roadmap', 'learn', 'plan', 'practice', 'exams', 'formulas'];
 
 export const TopNav: React.FC<TopNavProps> = ({
   activeTab,
@@ -30,6 +26,8 @@ export const TopNav: React.FC<TopNavProps> = ({
   onOpenGoalModal,
   theme,
   onToggleTheme,
+  lang,
+  onToggleLang,
   onExportJson,
   onImportJson,
   onResetProgress,
@@ -37,6 +35,7 @@ export const TopNav: React.FC<TopNavProps> = ({
   const [backupOpen, setBackupOpen] = useState(false);
   const [backupMsg, setBackupMsg] = useState('');
   const fileRef = useRef<HTMLInputElement | null>(null);
+  const t = getText(lang);
 
   const handleDownload = () => {
     const json = onExportJson();
@@ -47,7 +46,7 @@ export const TopNav: React.FC<TopNavProps> = ({
     a.download = `math151_progress_${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setBackupMsg('تم التصدير');
+    setBackupMsg(t.topNav.exported);
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -56,7 +55,7 @@ export const TopNav: React.FC<TopNavProps> = ({
     const reader = new FileReader();
     reader.onload = () => {
       const ok = onImportJson(String(reader.result || ''), 'merge');
-      setBackupMsg(ok ? 'تم الدمج' : 'ملف غير صالح');
+      setBackupMsg(ok ? t.topNav.merged : t.topNav.invalidFile);
     };
     reader.readAsText(file);
     e.target.value = '';
@@ -71,25 +70,25 @@ export const TopNav: React.FC<TopNavProps> = ({
             onClick={() => onTabChange('roadmap')}
             className="font-extrabold text-base tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap cursor-pointer"
           >
-            151 ريض
+            {t.brand}
           </button>
 
           <nav className="hidden sm:flex items-center gap-1">
-            {TABS.map((t) => {
-              const active = activeTab === t.id;
+            {TAB_IDS.map((id) => {
+              const active = activeTab === id;
               return (
                 <button
-                  key={t.id}
+                  key={id}
                   type="button"
-                  data-nav-tab={t.id}
-                  onClick={() => onTabChange(t.id)}
+                  data-nav-tab={id}
+                  onClick={() => onTabChange(id)}
                   className={`h-14 px-2.5 text-sm whitespace-nowrap border-b-2 cursor-pointer ${
                     active
                       ? 'border-blue-700 dark:border-blue-400 text-blue-700 dark:text-blue-400 font-bold'
                       : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-medium'
                   }`}
                 >
-                  {t.label}
+                  {t.nav[id]}
                 </button>
               );
             })}
@@ -101,10 +100,10 @@ export const TopNav: React.FC<TopNavProps> = ({
             type="button"
             data-open-goal="nav"
             onClick={onOpenGoalModal}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-blue-700 dark:hover:border-blue-400 cursor-pointer whitespace-nowrap max-w-[110px] truncate"
+            className="inline-flex items-center gap-1 px-2 py-1.5 rounded text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-blue-700 dark:hover:border-blue-400 cursor-pointer whitespace-nowrap max-w-[96px] sm:max-w-[116px] truncate"
           >
             <User className="w-3.5 h-3.5 shrink-0 text-blue-700 dark:text-blue-400" />
-            <span className="truncate">{learnerName || 'الهدف'}</span>
+            <span className="truncate">{learnerName || t.topNav.goalFallback}</span>
           </button>
 
           <button
@@ -113,28 +112,40 @@ export const TopNav: React.FC<TopNavProps> = ({
               setBackupMsg('');
               setBackupOpen((v) => !v);
             }}
-            className="px-2.5 py-1.5 rounded text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-700 dark:hover:border-blue-400 cursor-pointer whitespace-nowrap"
+            className="px-2 py-1.5 rounded text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-700 dark:hover:border-blue-400 cursor-pointer whitespace-nowrap"
           >
-            النسخ
+            {t.topNav.backup}
+          </button>
+
+          <button
+            type="button"
+            data-lang-toggle="true"
+            onClick={onToggleLang}
+            aria-label={t.topNav.switchLangAria}
+            title={t.topNav.switchLangAria}
+            className="inline-flex items-center gap-1 px-2 py-1.5 rounded text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-700 dark:hover:border-blue-400 cursor-pointer whitespace-nowrap"
+          >
+            <Languages className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" />
+            <span>{t.topNav.switchLangLabel}</span>
           </button>
 
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label="تبديل المظهر"
+            aria-label={t.topNav.toggleTheme}
             className="p-1.5 rounded border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-700 dark:hover:border-blue-400 cursor-pointer"
           >
             {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
 
           {backupOpen && (
-            <div className="absolute left-0 top-12 w-52 bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-700 rounded-md p-2.5 z-50 space-y-2">
+            <div className="absolute end-0 top-12 w-52 bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-700 rounded-md p-2.5 z-50 space-y-2">
               <button
                 type="button"
                 onClick={handleDownload}
                 className="w-full flex items-center justify-between px-2.5 py-1.5 rounded text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
               >
-                <span>تصدير JSON</span>
+                <span>{t.topNav.exportJson}</span>
                 <Download className="w-3.5 h-3.5" />
               </button>
               <button
@@ -142,18 +153,18 @@ export const TopNav: React.FC<TopNavProps> = ({
                 onClick={() => fileRef.current?.click()}
                 className="w-full flex items-center justify-between px-2.5 py-1.5 rounded text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
               >
-                <span>استيراد JSON</span>
+                <span>{t.topNav.importJson}</span>
                 <Upload className="w-3.5 h-3.5" />
               </button>
               <button
                 type="button"
                 onClick={() => {
                   onResetProgress();
-                  setBackupMsg('تم التصفير');
+                  setBackupMsg(t.topNav.resetDone);
                 }}
                 className="w-full flex items-center justify-between px-2.5 py-1.5 rounded text-xs font-semibold text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer"
               >
-                <span>تصفير التقدم</span>
+                <span>{t.topNav.resetProgress}</span>
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
               {backupMsg && <p className="text-[11px] font-semibold text-blue-700 dark:text-blue-400 px-2">{backupMsg}</p>}
@@ -165,21 +176,21 @@ export const TopNav: React.FC<TopNavProps> = ({
 
       {/* Mobile navigation row — 6 terse 1-word tabs fit cleanly on 390px */}
       <nav className="sm:hidden grid grid-cols-6 border-t border-slate-200 dark:border-slate-800">
-        {TABS.map((t) => {
-          const active = activeTab === t.id;
+        {TAB_IDS.map((id) => {
+          const active = activeTab === id;
           return (
             <button
-              key={`mob-${t.id}`}
+              key={`mob-${id}`}
               type="button"
-              data-nav-tab={t.id}
-              onClick={() => onTabChange(t.id)}
+              data-nav-tab={id}
+              onClick={() => onTabChange(id)}
               className={`py-2.5 px-0.5 text-[10.5px] text-center border-b-2 cursor-pointer whitespace-nowrap truncate ${
                 active
                   ? 'border-blue-700 dark:border-blue-400 text-blue-700 dark:text-blue-400 font-bold'
                   : 'border-transparent text-slate-600 dark:text-slate-400 font-medium'
               }`}
             >
-              {t.label}
+              {t.nav[id]}
             </button>
           );
         })}

@@ -1,10 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import { Calendar, Check, ChevronDown, Plus, RefreshCw, SkipForward, StickyNote, Trash2 } from 'lucide-react';
-import type { AutoStudyPlan, LearnerGoalTarget, Math151Dataset, ProgressState, SkillStudyStatus } from '../types';
+import { getText, pickBi } from '../i18n';
+import type { AutoStudyPlan, Lang, LearnerGoalTarget, Math151Dataset, ProgressState, SkillStudyStatus } from '../types';
 import { generateDailySkillPlan, getTodayPlanDay, shiftUnfinishedDays, todayLocalIso } from '../utils/planGenerator';
 import type { OpenPracticeOptions } from './RoadmapView';
 
 interface PlanViewProps {
+  lang: Lang;
   dataset: Math151Dataset;
   progress: ProgressState;
   onSetAutoPlan: (plan: AutoStudyPlan | null) => void;
@@ -20,18 +22,7 @@ interface PlanViewProps {
   onOpenQuestion: (questionId: string) => void;
 }
 
-const TARGET_OPTS: Array<{ id: LearnerGoalTarget; label: string }> = [
-  { id: 'final', label: 'النهائي' },
-  { id: 'mid2', label: 'النصفي 2' },
-  { id: 'mid1', label: 'النصفي 1' },
-  { id: 'all', label: 'الكل' },
-];
-
-const STATUS_AR: Record<SkillStudyStatus, string> = {
-  not_started: 'لم يبدأ',
-  in_progress: 'قيد الدراسة',
-  mastered: 'متقن',
-};
+const TARGET_IDS: LearnerGoalTarget[] = ['final', 'mid2', 'mid1', 'all'];
 
 function addDays(days: number): string {
   const d = new Date();
@@ -40,6 +31,7 @@ function addDays(days: number): string {
 }
 
 export const PlanView: React.FC<PlanViewProps> = ({
+  lang,
   dataset,
   progress,
   onSetAutoPlan,
@@ -54,6 +46,8 @@ export const PlanView: React.FC<PlanViewProps> = ({
   onOpenSkill,
   onOpenQuestion,
 }) => {
+  const t = getText(lang);
+  const pv = t.plan;
   const [subTab, setSubTab] = useState<'daily' | 'checklist' | 'notes'>('daily');
   const [target, setTarget] = useState<LearnerGoalTarget>(
     progress.studyPlan?.autoPlan?.target ?? progress.profile?.goalTarget ?? 'final'
@@ -139,7 +133,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
       <section className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-3.5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <h1 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">خطة المهارات اليومية</h1>
+            <h1 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">{pv.title}</h1>
             {autoPlan && (
               <span dir="ltr" className="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-900 font-mono text-[11px] font-bold tabular-nums">
                 {planSummary.done}/{planSummary.total}
@@ -150,9 +144,9 @@ export const PlanView: React.FC<PlanViewProps> = ({
           <div className="inline-flex rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] p-0.5 text-xs">
             {(
               [
-                ['daily', 'خطة الأيام'],
-                ['checklist', `المهارات (${dataset.skills.length})`],
-                ['notes', `قوائمي (${customLists.length + skillNotesList.length + questionNotesList.length})`],
+                ['daily', pv.tabDaily],
+                ['checklist', pv.tabChecklist(dataset.skills.length)],
+                ['notes', pv.tabNotes(customLists.length + skillNotesList.length + questionNotesList.length)],
               ] as const
             ).map(([id, label]) => (
               <button
@@ -174,21 +168,21 @@ export const PlanView: React.FC<PlanViewProps> = ({
         {subTab === 'daily' && (
           <div className="pt-2.5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-end gap-2.5 text-xs">
             <div className="space-y-1">
-              <span className="block text-[11px] font-bold text-slate-500 dark:text-slate-400">الهدف</span>
+              <span className="block text-[11px] font-bold text-slate-500 dark:text-slate-400">{pv.targetLabel}</span>
               <select
                 value={target}
                 onChange={(e) => setTarget(e.target.value as LearnerGoalTarget)}
                 className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] font-bold text-slate-900 dark:text-slate-100"
               >
-                {TARGET_OPTS.map((o) => (
-                  <option key={o.id} value={o.id}>{o.label}</option>
+                {TARGET_IDS.map((id) => (
+                  <option key={id} value={id}>{t.goals[id]}</option>
                 ))}
               </select>
             </div>
 
             <div className="space-y-1">
               <label htmlFor="plan-daily" className="block text-[11px] font-bold text-slate-500 dark:text-slate-400">
-                الهدف اليومي (مسائل)
+                {pv.dailyGoalLabel}
               </label>
               <input
                 id="plan-daily"
@@ -206,7 +200,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
 
             <div className="space-y-1">
               <label htmlFor="plan-date" className="block text-[11px] font-bold text-slate-500 dark:text-slate-400">
-                تاريخ الاختبار
+                {pv.examDateLabel}
               </label>
               <div className="flex items-center gap-1">
                 <input
@@ -224,20 +218,20 @@ export const PlanView: React.FC<PlanViewProps> = ({
                     onClick={() => setExamDate(addDays(d))}
                     className="px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:border-blue-700 cursor-pointer"
                   >
-                    +{d}ي
+                    {pv.plusDays(d)}
                   </button>
                 ))}
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 mr-auto">
+            <div className="flex items-center gap-1.5 ms-auto">
               <button
                 type="button"
                 onClick={handleGenerate}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-blue-700 hover:bg-blue-800 text-white font-bold cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
-                <span>{autoPlan ? 'تحديث الخطة' : 'توليد الخطة'}</span>
+                <span>{autoPlan ? pv.updatePlan : pv.generatePlan}</span>
               </button>
               {autoPlan && autoPlan.days.length > 1 && (
                 <button
@@ -246,7 +240,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
                   className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/30 text-amber-900 dark:text-amber-300 font-bold cursor-pointer"
                 >
                   <SkipForward className="w-3.5 h-3.5" />
-                  <span>ترحيل المتأخر</span>
+                  <span>{pv.shiftUnfinished}</span>
                 </button>
               )}
             </div>
@@ -258,14 +252,14 @@ export const PlanView: React.FC<PlanViewProps> = ({
         (!autoPlan ? (
           <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-6 text-center space-y-3">
             <p className="text-xs font-bold text-slate-600 dark:text-slate-400">
-              أنشئ خطتك لتوزيع مهارات 151 ريض حسب أولوية الاختبار النهائي ({dailyGoal} مسائل/يوم)
+              {pv.emptyDesc(dailyGoal)}
             </p>
             <button
               type="button"
               onClick={handleGenerate}
               className="px-4 py-2 rounded bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer"
             >
-              توليد الخطة اليومية
+              {pv.generateBtn}
             </button>
           </div>
         ) : (
@@ -299,7 +293,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
                               : 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200'
                         }`}
                       >
-                        {isToday ? `اليوم · ${day.dayIndex}` : `اليوم ${day.dayIndex}`}
+                        {isToday ? pv.todayDay(day.dayIndex) : pv.dayLabel(day.dayIndex)}
                       </span>
                       <span dir="ltr" className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-500 dark:text-slate-400">
                         <Calendar className="w-3 h-3" />
@@ -307,7 +301,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
                       </span>
                       {day.isReviewDay && (
                         <span className="px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-[10px] font-bold">
-                          مراجعة شاملة
+                          {pv.reviewDay}
                         </span>
                       )}
                     </div>
@@ -340,7 +334,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
                               {sk.id}
                             </span>
                             <span className={`font-bold truncate ${checked ? 'line-through text-slate-400' : 'text-slate-900 dark:text-slate-100'}`}>
-                              {sk.titleAr}
+                              {pickBi(lang, sk.titleAr, sk.titleEn)}
                             </span>
                           </label>
                           <div className="flex items-center gap-1.5 shrink-0">
@@ -352,14 +346,14 @@ export const PlanView: React.FC<PlanViewProps> = ({
                               onClick={() => onOpenLesson(sk.id)}
                               className="px-2.5 py-0.5 rounded bg-blue-700 hover:bg-blue-800 text-white text-[11px] font-bold cursor-pointer"
                             >
-                              ادرس
+                              {pv.studyShort}
                             </button>
                             <button
                               type="button"
                               onClick={() => onOpenSkill(sk.id)}
                               className="px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-300 hover:border-blue-700 cursor-pointer"
                             >
-                              مسائل
+                              {pv.problemsShort}
                             </button>
                           </div>
                         </div>
@@ -383,7 +377,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
                   groupBy === 'chapter' ? 'bg-blue-700 text-white' : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
-                حسب الفصول
+                {pv.groupChapter}
               </button>
               <button
                 type="button"
@@ -392,7 +386,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
                   groupBy === 'tier' ? 'bg-rose-700 text-white' : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
-                أولوية النهائي
+                {pv.groupTier}
               </button>
             </div>
 
@@ -408,7 +402,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
                       : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
                   }`}
                 >
-                  {sc === 'all' ? 'الكل' : sc === 'mid1' ? 'ن1' : sc === 'mid2' ? 'ن2' : 'نهائي'}
+                  {sc === 'all' ? pv.allShort : sc === 'mid1' ? pv.mid1Short : sc === 'mid2' ? pv.mid2Short : pv.finalShort}
                 </button>
               ))}
             </div>
@@ -417,7 +411,6 @@ export const PlanView: React.FC<PlanViewProps> = ({
           <div className="divide-y divide-slate-200 dark:divide-slate-800">
             {filteredMasterSkills.map((sk) => {
               const st: SkillStudyStatus = progress.skillStatus?.[sk.id] ?? 'not_started';
-              const isRead = Boolean(progress.foundationRead?.[sk.id]);
               const ok = skillStats.mastered[sk.id] ?? 0;
               const tot = skillStats.total[sk.id] ?? sk.allCount;
               const nextSt: SkillStudyStatus =
@@ -442,7 +435,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
                       {st === 'mastered' && <Check className="w-3.5 h-3.5" />}
                     </button>
                     <span dir="ltr" className="font-mono font-bold text-blue-700 dark:text-blue-400 shrink-0">{sk.id}</span>
-                    <span className="font-bold text-slate-900 dark:text-slate-100 truncate">{sk.titleAr}</span>
+                    <span className="font-bold text-slate-900 dark:text-slate-100 truncate">{pickBi(lang, sk.titleAr, sk.titleEn)}</span>
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
@@ -457,7 +450,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
                             : 'border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400'
                       }`}
                     >
-                      {STATUS_AR[st]}
+                      {t.skillStatus[st]}
                     </button>
                     <span dir="ltr" className="font-mono text-[11px] text-slate-600 dark:text-slate-400 tabular-nums w-12 text-center">
                       {ok}/{tot}
@@ -467,14 +460,14 @@ export const PlanView: React.FC<PlanViewProps> = ({
                       onClick={() => onOpenLesson(sk.id)}
                       className="px-2.5 py-1 rounded bg-blue-700 hover:bg-blue-800 text-white text-[11px] font-bold cursor-pointer"
                     >
-                      ادرس
+                      {pv.studyShort}
                     </button>
                     <button
                       type="button"
                       onClick={() => onOpenSkill(sk.id)}
                       className="px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-300 cursor-pointer"
                     >
-                      مسائل
+                      {pv.problemsShort}
                     </button>
                   </div>
                 </div>
@@ -487,13 +480,13 @@ export const PlanView: React.FC<PlanViewProps> = ({
       {subTab === 'notes' && (
         <div className="space-y-4">
           <section className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-4 space-y-3 text-xs">
-            <h2 className="font-extrabold text-slate-900 dark:text-slate-100">قائمة مراجعة مخصصة</h2>
+            <h2 className="font-extrabold text-slate-900 dark:text-slate-100">{pv.customListTitle}</h2>
             <div className="flex flex-wrap items-center gap-2">
               <input
                 type="text"
                 value={newListName}
                 onChange={(e) => setNewListName(e.target.value)}
-                placeholder="اسم القائمة (مثلاً: ليلة النهائي)..."
+                placeholder={pv.customListPlaceholder}
                 className="flex-1 min-w-[180px] px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] font-semibold text-slate-900 dark:text-slate-100"
               />
               <button
@@ -501,7 +494,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
                 onClick={() => setPickerOpen((v) => !v)}
                 className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 font-bold text-slate-700 dark:text-slate-300 cursor-pointer"
               >
-                <span>اختيار المهارات ({pickedSkills.length})</span>
+                <span>{pv.pickSkills(pickedSkills.length)}</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${pickerOpen ? 'rotate-180' : ''}`} />
               </button>
               <button
@@ -516,7 +509,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
                 className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded bg-blue-700 disabled:opacity-45 text-white font-bold cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
-                <span>إنشاء</span>
+                <span>{pv.create}</span>
               </button>
             </div>
 
@@ -544,7 +537,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
                         className="accent-blue-700"
                       />
                       <span dir="ltr" className="font-mono font-bold text-blue-700 dark:text-blue-400">{sk.id}</span>
-                      <span className="truncate font-semibold text-slate-800 dark:text-slate-200">{sk.titleAr}</span>
+                      <span className="truncate font-semibold text-slate-800 dark:text-slate-200">{pickBi(lang, sk.titleAr, sk.titleEn)}</span>
                     </label>
                   );
                 })}
@@ -581,10 +574,10 @@ export const PlanView: React.FC<PlanViewProps> = ({
                                 className="accent-blue-700"
                               />
                               <span dir="ltr" className="font-mono font-bold text-blue-700 dark:text-blue-400">{sk.id}</span>
-                              <span className={`truncate ${done ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-200'}`}>{sk.titleAr}</span>
+                              <span className={`truncate ${done ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-200'}`}>{pickBi(lang, sk.titleAr, sk.titleEn)}</span>
                             </label>
                             <button type="button" onClick={() => onOpenSkill(sk.id)} className="px-2 py-0.5 rounded bg-blue-700 text-white text-[10px] font-bold cursor-pointer">
-                              تدرب
+                              {pv.practiceBtn}
                             </button>
                           </div>
                         );
@@ -599,21 +592,21 @@ export const PlanView: React.FC<PlanViewProps> = ({
           <section className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-4 space-y-3 text-xs">
             <div className="flex items-center gap-2 font-extrabold text-slate-900 dark:text-slate-100">
               <StickyNote className="w-4 h-4 text-amber-600" />
-              <span>ملاحظاتي ({skillNotesList.length + questionNotesList.length})</span>
+              <span>{pv.myNotesTitle(skillNotesList.length + questionNotesList.length)}</span>
             </div>
 
             {skillNotesList.length === 0 && questionNotesList.length === 0 ? (
               <p className="text-slate-500 dark:text-slate-400 py-2">
-                لا توجد ملاحظات مسجلة بعد.
+                {pv.noNotes}
               </p>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                 {skillNotesList.map(({ sid, text, skill }) => (
                   <div key={`sn-${sid}`} className="border border-amber-200 dark:border-amber-900/60 bg-amber-50/40 dark:bg-amber-950/15 rounded p-3 space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span dir="ltr" className="font-mono font-bold text-blue-700 dark:text-blue-400">{sid} · {skill?.titleAr}</span>
+                      <span dir="ltr" className="font-mono font-bold text-blue-700 dark:text-blue-400">{sid} · {skill ? pickBi(lang, skill.titleAr, skill.titleEn) : ''}</span>
                       <div className="flex items-center gap-1.5">
-                        <button type="button" onClick={() => onOpenSkill(sid, { openFoundation: true })} className="text-[11px] font-bold text-blue-700 dark:text-blue-400 hover:underline cursor-pointer">فتح</button>
+                        <button type="button" onClick={() => onOpenSkill(sid, { openFoundation: true })} className="text-[11px] font-bold text-blue-700 dark:text-blue-400 hover:underline cursor-pointer">{pv.open}</button>
                         <button type="button" onClick={() => onSetSkillNote(sid, '')} className="text-red-600 cursor-pointer"><Trash2 className="w-3.5 h-3.5" /></button>
                       </div>
                     </div>
@@ -626,7 +619,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-bold text-slate-800 dark:text-slate-200">{q!.term} · {q!.qLabel} ({q!.skillId})</span>
                       <div className="flex items-center gap-1.5">
-                        <button type="button" onClick={() => onOpenQuestion(qid)} className="text-[11px] font-bold text-blue-700 dark:text-blue-400 hover:underline cursor-pointer">فتح</button>
+                        <button type="button" onClick={() => onOpenQuestion(qid)} className="text-[11px] font-bold text-blue-700 dark:text-blue-400 hover:underline cursor-pointer">{pv.open}</button>
                         <button type="button" onClick={() => onSetQuestionNote(qid, '')} className="text-red-600 cursor-pointer"><Trash2 className="w-3.5 h-3.5" /></button>
                       </div>
                     </div>
