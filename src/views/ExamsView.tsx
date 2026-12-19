@@ -47,11 +47,8 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
 }) => {
   const t = getText(lang);
   const ev = t.exams;
-  const arTag = lang === 'en' ? (
-    <span className="ms-1.5 px-1 py-0 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[9px] font-mono font-bold align-middle">
-      AR
-    </span>
-  ) : null;
+  const isEn = lang === 'en';
+  const dir: 'ltr' | 'rtl' = isEn ? 'ltr' : 'rtl';
   const [subTab, setSubTab] = useState<'past' | 'mock'>('past');
   const [pastTypeFilter, setPastTypeFilter] = useState<ScopeFilter>('all');
   const [session, setSession] = useState<ActiveSession | null>(null);
@@ -285,26 +282,26 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
                   </div>
                   <FigureLightbox lang={lang} paths={q.stemFigures} altPrefix={q.qLabel} />
 
-                  <div dir="rtl" className="border-t border-slate-200 dark:border-slate-800 pt-2.5 space-y-2 bg-[#FAFAF9] dark:bg-[#0B0F14] rounded p-3">
-                    {arTag && <div dir="ltr" className="text-[10px] font-bold text-slate-500 text-start">Solution notes {arTag}</div>}
+                  <div dir={dir} className="border-t border-slate-200 dark:border-slate-800 pt-2.5 space-y-2 bg-[#FAFAF9] dark:bg-[#0B0F14] rounded p-3">
                     {q.solution.formula && <LatexBlock tex={q.solution.formula} displayMode={true} className="text-xs" />}
-                    {q.solution.stepsAr.map((st, sIdx) => (
+                    {(isEn && q.solution.stepsEn?.length ? q.solution.stepsEn : q.solution.stepsAr).map((st, sIdx) => (
                       <div key={sIdx} className="text-slate-800 dark:text-slate-200 leading-6">
-                        <MathText dir="rtl" text={st} />
+                        <MathText dir={dir} text={st} />
                       </div>
                     ))}
-                    {q.solution.rubricAr && q.solution.rubricAr.length > 0 && (
-                      <ul className="space-y-1 pt-1 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300">
-                        {q.solution.rubricAr.map((r, rIdx) => (
-                          <li key={rIdx} className="flex items-start gap-1.5">
-                            <Check className="w-3.5 h-3.5 shrink-0 text-emerald-600 mt-0.5" />
-                            <span><MathText dir="rtl" text={r} /></span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+                    {(isEn && q.solution.rubricEn?.length ? q.solution.rubricEn : q.solution.rubricAr) &&
+                      (isEn && q.solution.rubricEn?.length ? q.solution.rubricEn : q.solution.rubricAr)!.length > 0 && (
+                        <ul className="space-y-1 pt-1 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300">
+                          {(isEn && q.solution.rubricEn?.length ? q.solution.rubricEn : q.solution.rubricAr)!.map((r, rIdx) => (
+                            <li key={rIdx} className="flex items-start gap-1.5">
+                              <Check className="w-3.5 h-3.5 shrink-0 text-emerald-600 mt-0.5" />
+                              <span><MathText dir={dir} text={r} /></span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     <div className="font-bold text-emerald-800 dark:text-emerald-300">
-                      <MathText dir="rtl" text={q.solution.finalAr} />
+                      <MathText dir={dir} text={pickBi(lang, q.solution.finalAr, q.solution.finalEn)} />
                     </div>
                   </div>
                 </div>

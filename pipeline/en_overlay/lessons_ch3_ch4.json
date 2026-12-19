@@ -1,0 +1,1111 @@
+{
+  "S3.1": {
+    "definitions": [
+      {
+        "bodyEn": "Let $A$ and $B$ be sets. A binary relation $R$ from $A$ to $B$ is any subset of the Cartesian product $A \\times B$. We write $aRb$ when $(a,b) \\in R$, and $a \\not R b$ when $(a,b) \\notin R$. If $A = B$, it is called a relation on $A$. The domain of $R$ is the set of all first elements in its ordered pairs, and its range (image) is the set of all second elements.",
+        "noteEn": "If $|A| = m$ and $|B| = n$, then the number of distinct relations from $A$ to $B$ is $2^{mn}$.",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "The following table summarizes all operations required in Sections 9.1 and 9.3 according to the curriculum and Syllabus 461, including the complementary relation $\\bar{R}$, the inverse relation $R^{-1}$, and the adopted Boolean product order.",
+        "noteEn": "Watch the order! In KSU and Rosen: we start with $R$ and then $S$ in the composition $S \\circ R$, so we place $M_R$ on the left and $M_S$ on the right in $M_R \\odot M_S$.",
+        "tableEn": {
+          "headers": [
+            "Operation",
+            "Symbol",
+            "Ordered-Pair Definition",
+            "Matrix Equivalent"
+          ],
+          "rows": [
+            [
+              "Union",
+              "$R_1 \\cup R_2$",
+              "$(a,b) \\in R_1 \\lor (a,b) \\in R_2$",
+              "$M_{R_1} \\lor M_{R_2}$ (Join)"
+            ],
+            [
+              "Intersection",
+              "$R_1 \\cap R_2$",
+              "$(a,b) \\in R_1 \\land (a,b) \\in R_2$",
+              "$M_{R_1} \\land M_{R_2}$ (Meet)"
+            ],
+            [
+              "Difference",
+              "$R_1 - R_2$",
+              "$(a,b) \\in R_1 \\land (a,b) \\notin R_2$",
+              "$m^{(1)}_{ij} = 1 \\land m^{(2)}_{ij} = 0$"
+            ],
+            [
+              "Symmetric Difference",
+              "$R_1 \\oplus R_2$",
+              "$(R_1 \\cup R_2) - (R_1 \\cap R_2)$",
+              "$m^{(1)}_{ij} \\neq m^{(2)}_{ij}$"
+            ],
+            [
+              "Inverse Relation",
+              "$R^{-1}$",
+              "$\\{(b,a) : (a,b) \\in R\\}$",
+              "$M_{R^{-1}} = M_R^T$ (Transpose)"
+            ],
+            [
+              "Complementary Relation (461)",
+              "$\\bar{R}$",
+              "$(A \\times B) \\setminus R$",
+              "$\\overline{M_R}$ (flip 0 and 1)"
+            ],
+            [
+              "Composition",
+              "$S \\circ R$",
+              "$\\exists b:\\, (a,b) \\in R \\land (b,c) \\in S$",
+              "$M_{S \\circ R} = M_R \\odot M_S$"
+            ],
+            [
+              "Powers",
+              "$R^n$",
+              "$R^1 = R,\\; R^{n+1} = R^n \\circ R$",
+              "$M_{R^n} = M_R^{[n]}$"
+            ]
+          ]
+        }
+      },
+      {
+        "bodyEn": "If $A = \\{a_1,\\dots,a_m\\}$ and $B = \\{b_1,\\dots,b_n\\}$, the relation matrix $M_R = [m_{ij}]$ is an $m \\times n$ matrix whose $(i,j)$-entry is $1$ if $(a_i, b_j) \\in R$ and $0$ otherwise. For two Boolean matrices $A$ of size $m \\times n$ and $B$ of size $n \\times p$, the Boolean product $C = A \\odot B$ is an $m \\times p$ matrix defined by replacing addition with $\\lor$ and multiplication with $\\land$.",
+        "noteEn": "",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "For a relation $R$ on a finite set $A$, we draw a vertex (dot) for each element, and for each ordered pair $(a,b) \\in R$ we draw an arrow starting at the initial vertex $a$ and ending at the terminal vertex $b$. If $(a,a) \\in R$, the arrow points back to the same vertex and is called a loop.",
+        "noteEn": "",
+        "tableEn": null
+      }
+    ],
+    "playbookEn": [
+      "Identify the sets $A$ and $B$ and the exact ordering of their elements before building any table, matrix, or complement $\\bar{R}$.",
+      "To compute the complementary relation $\\bar{R}$: first compute the size of $A \\times B$ ($|A|\\cdot|B|$), then verify that $|R| + |\\bar{R}| = |A|\\cdot|B|$.",
+      "To compute the composition $S \\circ R$: work from right to left; take a pair $(a,b) \\in R$ and find every pair $(b,c) \\in S$ starting with $b$ to produce $(a,c)$, then remove duplicates.",
+      "In the Boolean product $M_{S \\circ R} = M_R \\odot M_S$: check dimension compatibility $(m \\times n)\\odot(n \\times p) = (m \\times p)$; any matching $(1,1)$ pair between row and column immediately makes the entry $1$ with no numerical addition.",
+      "When converting between a matrix and a digraph: row $i$ represents arrows leaving $a_i$, column $j$ represents arrows entering $a_j$, and the main diagonal represents loops."
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Example 1: Ordered Pairs, Domain, Range, Inverse & Complement",
+        "sourceTagEn": "KSU Beamer Ex. 1.11 + Malek (4.1) Ex. 6",
+        "problemEn": "Let $A = \\{1, 2, 3\\}$ and $B = \\{1, 2, 3, 4\\}$, and let the relation $R$ from $A$ to $B$ be given by $R = \\{(1,1), (1,4), (2,3), (3,1), (3,4)\\}$. Find: (a) the domain $\\mathrm{Dom}(R)$ and range $\\mathrm{Im}(R)$, (b) the inverse relation $R^{-1}$, (c) the complementary relation $\\bar{R}$.",
+        "ideaEn": "The inverse $R^{-1}$ is a relation from $B$ to $A$ obtained by swapping coordinates, while the complement $\\bar{R}$ is a relation from $A$ to $B$ containing all pairs in $A \\times B$ not in $R$.",
+        "stepsEn": [
+          "The domain is the set of all first elements in pairs of $R$: $\\mathrm{Dom}(R) = \\{1, 2, 3\\}$.",
+          "The range is the set of all second elements in pairs of $R$: $\\mathrm{Im}(R) = \\{1, 3, 4\\}$ (note that $2 \\notin \\mathrm{Im}(R)$).",
+          "To form $R^{-1}$, reverse each pair $(a,b)$ to $(b,a)$: $R^{-1} = \\{(1,1), (4,1), (3,2), (1,3), (4,3)\\}$.",
+          "To compute $\\bar{R}$, list the full space $A \\times B$ consisting of $3 \\times 4 = 12$ pairs, then exclude the 5 pairs in $R$.",
+          "For row $a=1$: $(1,2), (1,3)$ remain. For row $a=2$: $(2,1), (2,2), (2,4)$ remain. For row $a=3$: $(3,2), (3,3)$ remain.",
+          "Collect the seven pairs: $\\bar{R} = \\{(1,2), (1,3), (2,1), (2,2), (2,4), (3,2), (3,3)\\}$."
+        ],
+        "answerEn": "$\\mathrm{Dom}(R)=\\{1,2,3\\}$, $\\mathrm{Im}(R)=\\{1,3,4\\}$, $R^{-1}=\\{(1,1),(1,3),(3,2),(4,1),(4,3)\\}$, $\\bar{R}=\\{(1,2),(1,3),(2,1),(2,2),(2,4),(3,2),(3,3)\\}$.",
+        "checkEn": "$|R| + |\\bar{R}| = 5 + 7 = 12 = |A|\\cdot|B|$, $|R^{-1}| = |R| = 5$, and $R \\cap \\bar{R} = \\emptyset$.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 2: Composition $S \\circ R$ and Powers $R^n$",
+        "sourceTagEn": "KSU Beamer Ex. 1.7 & Ex. 1.9 + Malek (4.1) Ex. 4 & 5",
+        "problemEn": "(a) Let $R = \\{(1,1),(1,4),(2,3),(3,1),(3,4)\\}$ from $\\{1,2,3\\}$ to $\\{1,2,3,4\\}$, and $S = \\{(1,0),(2,0),(3,1),(3,2),(4,1)\\}$ from $\\{1,2,3,4\\}$ to $\\{0,1,2\\}$. Find $S \\circ R$. (b) Let $T = \\{(1,1),(2,1),(3,2),(4,3)\\}$ on $\\{1,2,3,4\\}$. Find $T^2$, $T^3$, and $T^4$.",
+        "ideaEn": "In $S \\circ R$, connect the end of each arrow in $R$ to the start of an arrow in $S$. For powers $T^n$, compose repeatedly: $T^2 = T \\circ T$ and $T^{n+1} = T^n \\circ T$.",
+        "stepsEn": [
+          "Part (a): Trace each pair $(a,b) \\in R$ and match it with pairs $(b,c) \\in S$:",
+          "From $(1,1) \\in R$ with $(1,0) \\in S$, we get $(1,0)$. From $(1,4) \\in R$ with $(4,1) \\in S$, we get $(1,1)$.",
+          "From $(2,3) \\in R$ with $(3,1), (3,2) \\in S$, we get $(2,1), (2,2)$.",
+          "From $(3,1) \\in R$ with $(1,0) \\in S$, we get $(3,0)$. From $(3,4) \\in R$ with $(4,1) \\in S$, we get $(3,1)$.",
+          "Hence $S \\circ R = \\{(1,0),(1,1),(2,1),(2,2),(3,0),(3,1)\\}$.",
+          "Part (b): To compute $T^2 = T \\circ T$: $(1,1)\\to(1,1)$, $(2,1)\\to(1,1)$, $(3,2)\\to(2,1)$, $(4,3)\\to(3,2)$. Hence $T^2 = \\{(1,1),(2,1),(3,1),(4,2)\\}$.",
+          "To compute $T^3 = T^2 \\circ T$: $(1,1)\\to(1,1)$, $(2,1)\\to(1,1)$, $(3,2)\\to(2,1)$, $(4,3)\\to(3,1)$. Hence $T^3 = \\{(1,1),(2,1),(3,1),(4,1)\\}$.",
+          "To compute $T^4 = T^3 \\circ T$: every element maps to $1$, so $T^4 = \\{(1,1),(2,1),(3,1),(4,1)\\} = T^3$ (and the powers stabilize for all $n \\ge 3$)."
+        ],
+        "answerEn": "$S \\circ R = \\{(1,0),(1,1),(2,1),(2,2),(3,0),(3,1)\\}$, $T^2 = \\{(1,1),(2,1),(3,1),(4,2)\\}$, $T^n = \\{(1,1),(2,1),(3,1),(4,1)\\}$ for all $n \\ge 3$.",
+        "checkEn": "The pair $(2,0)$ is not in $S \\circ R$ because $2$ does not appear as a second element in any pair of $R$.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 3: Boolean Matrix Product $M_{S \\circ R} = M_R \\odot M_S$",
+        "sourceTagEn": "KSU Beamer Ex. 2.4 + Malek (4.1) Ex. 10",
+        "problemEn": "Let $R$ and $S$ be two relations on a 3-element set whose matrices are: $$M_R = \\begin{bmatrix} 1 & 0 & 1 \\\\ 1 & 1 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}, \\qquad M_S = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 1 \\\\ 1 & 0 & 1 \\end{bmatrix}.$$ Find the composition matrix $M_{S \\circ R}$.",
+        "ideaEn": "Use the KSU and Rosen ordering: $M_{S \\circ R} = M_R \\odot M_S$. For each entry $(i,j)$, take row $i$ of $M_R$ and column $j$ of $M_S$, and apply OR to the AND results.",
+        "stepsEn": [
+          "Write the formula in the correct order: $M_{S \\circ R} = M_R \\odot M_S$ (size $3 \\times 3$).",
+          "Row 1 of $M_R$ is $(1,0,1)$: with col 1 $(0,0,1)$ gives $(0 \\lor 0 \\lor 1) = 1$; with col 2 $(1,0,0)$ gives $1$; with col 3 $(0,1,1)$ gives $1$. Thus row 1 is $(1, 1, 1)$.",
+          "Row 2 of $M_R$ is $(1,1,0)$: with col 1 $(0,0,1)$ gives $0$; with col 2 $(1,0,0)$ gives $1$; with col 3 $(0,1,1)$ gives $1$. Thus row 2 is $(0, 1, 1)$.",
+          "Row 3 of $M_R$ is $(0,0,0)$: gives the zero row $(0, 0, 0)$ with every column.",
+          "Remember that $(1 \\land 1) \\lor (1 \\land 1) = 1$, not $2$, because the product is Boolean."
+        ],
+        "answerEn": "$$M_{S \\circ R} = M_R \\odot M_S = \\begin{bmatrix} 1 & 1 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 0 \\end{bmatrix}.$$",
+        "checkEn": "To verify entry $(1,3)$: $(a_1, a_3) \\in R$ and $(a_3, a_3) \\in S$, so $(a_1, a_3) \\in S \\circ R$, matching $m_{13}=1$. Reversing the order to $M_S \\odot M_R$ gives a completely wrong matrix (its third row is not zero!).",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 4: Converting Between Digraph, Matrix, Complement & Inverse",
+        "sourceTagEn": "KSU Beamer Ex. 2.7 + Final 44-1 Q2(c) style",
+        "problemEn": "A relation $R$ on $A = \\{1,2,3,4\\}$ is represented by a digraph with loops at $2$ and $3$, and arrows $1\\to 3$, $1\\to 4$, $2\\to 1$, $2\\to 3$, $3\\to 1$, $4\\to 1$, $4\\to 3$. Write $R$ as ordered pairs, construct its matrix $M_R$, then find $M_{R^{-1}}$ and $M_{\\bar{R}}$.",
+        "ideaEn": "Each arrow $x \\to y$ corresponds to $(x,y) \\in R$ and puts a $1$ in position $(x,y)$ of $M_R$. Loops $(x,x)$ correspond to $1$ on the main diagonal.",
+        "stepsEn": [
+          "List the nine pairs (loops + arrows between distinct vertices): $R = \\{(1,3),(1,4),(2,1),(2,2),(2,3),(3,1),(3,3),(4,1),(4,3)\\}$.",
+          "Order $A$ as $(1,2,3,4)$ and fill each row with its outgoing arrows:",
+          "Row 1: $(0,0,1,1)$; row 2: $(1,1,1,0)$; row 3: $(1,0,1,0)$; row 4: $(1,0,1,0)$.",
+          "To compute $M_{R^{-1}} = M_R^T$, swap rows and columns.",
+          "To compute $M_{\\bar{R}} = \\overline{M_R}$, flip every $0$ to $1$ and every $1$ to $0$."
+        ],
+        "answerEn": "$$M_R = \\begin{bmatrix} 0 & 0 & 1 & 1 \\\\ 1 & 1 & 1 & 0 \\\\ 1 & 0 & 1 & 0 \\\\ 1 & 0 & 1 & 0 \\end{bmatrix}, \\quad M_{R^{-1}} = \\begin{bmatrix} 0 & 1 & 1 & 1 \\\\ 0 & 1 & 0 & 0 \\\\ 1 & 1 & 1 & 1 \\\\ 1 & 0 & 0 & 0 \\end{bmatrix}, \\quad M_{\\bar{R}} = \\begin{bmatrix} 1 & 1 & 0 & 0 \\\\ 0 & 0 & 0 & 1 \\\\ 0 & 1 & 0 & 1 \\\\ 0 & 1 & 0 & 1 \\end{bmatrix}.$$",
+        "checkEn": "Number of 1s in $M_R$ is $2+3+2+2 = 9$, in $M_{R^{-1}}$ is $9$, and in $M_{\\bar{R}}$ is $16 - 9 = 7$.",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Most common exam mistake: computing $M_{S \\circ R}$ as $M_S \\odot M_R$ instead of the correct order $M_R \\odot M_S$.",
+      "Forgetting that the Boolean product yields only $0$ or $1$ (never write $2$ or $3$ inside a Boolean matrix!).",
+      "Confusing the inverse relation $R^{-1}$ with the complement $\\bar{R}$: the inverse reverses pair direction and keeps the same number of pairs, while the complement takes everything not in $R$ inside $A \\times B$.",
+      "For the complementary relation $\\bar{R}$, remember the universal set is $A \\times B$ even if some elements do not appear in the domain or range of $R$."
+    ]
+  },
+  "S3.2": {
+    "definitions": [
+      {
+        "bodyEn": "The most important table for quick memorization and understanding in Chapter 3: how to verify or disprove each property using the definition, the matrix $M_R$, and the digraph.",
+        "noteEn": "Loops $(a,a)$ are allowed and never violate antisymmetry! Also, symmetry and antisymmetry are not opposites: a relation can be both (like equality $=$) or neither.",
+        "tableEn": {
+          "headers": [
+            "Property",
+            "Definition on A",
+            "How to Disprove (Counterexample)",
+            "Matrix Test MR",
+            "Digraph Test"
+          ],
+          "rows": [
+            [
+              "Reflexive",
+              "$\\forall a \\in A:\\, (a,a) \\in R$",
+              "One element $a \\in A$ with $(a,a) \\notin R$",
+              "Entire main diagonal is $1$: $m_{ii}=1$",
+              "A loop exists at every vertex"
+            ],
+            [
+              "Symmetric",
+              "$(a,b) \\in R \\Rightarrow (b,a) \\in R$",
+              "A pair $(a,b) \\in R$ with $(b,a) \\notin R$",
+              "Symmetric: $M_R = M_R^T$ ($m_{ij}=m_{ji}$)",
+              "Every arrow between distinct vertices has a reverse arrow"
+            ],
+            [
+              "Antisymmetric",
+              "$(a,b),(b,a)\\in R \\Rightarrow a=b$",
+              "$a \\neq b$ with $(a,b)\\in R$ and $(b,a)\\in R$",
+              "For all $i \\neq j$: never both $m_{ij}=1$ and $m_{ji}=1$",
+              "No opposing arrows between any two distinct vertices"
+            ],
+            [
+              "Transitive",
+              "$(a,b),(b,c)\\in R \\Rightarrow (a,c)\\in R$",
+              "$(a,b),(b,c)\\in R$ with $(a,c) \\notin R$",
+              "$M_R^{[2]} \\le M_R$ (every $1$ in $M_R^{[2]}$ has a $1$ in $M_R$)",
+              "Every length-2 path ($a\\to b\\to c$) has a direct arrow ($a\\to c$)"
+            ]
+          ]
+        }
+      },
+      {
+        "bodyEn": "For quick verification on finite sets, you can use the inverse relation $R^{-1}$ for symmetry and the relation square $R^2 = R \\circ R$ for transitivity (the method used in Dr. Malek's handouts and the slides).",
+        "noteEn": "Finding even one pair in $R^2$ that is not in $R$ immediately proves that $R$ is not transitive (and gives the counterexample itself!).",
+        "tableEn": null
+      }
+    ],
+    "playbookEn": [
+      "When proving a property, use general variables ($a, b, c \\in A$) rather than numerical examples; when disproving, a single precise counterexample in $A$ with justification suffices.",
+      "For reflexivity: make sure you check all elements of the original set $A$, not just those appearing in pairs of $R$.",
+      "For antisymmetry: immediately look for any pair $(a,b)$ with $a \\neq b$ and check whether its reverse $(b,a)$ is present; if so, it is not antisymmetric; otherwise, antisymmetry holds.",
+      "For transitivity on a small set: compute $R^2 = R \\circ R$ and compare it with $R$; pay special attention to reverse pairs $(a,b)$ and $(b,a)$ because they force loops $(a,a)$ and $(b,b)$!",
+      "For matrices: $M_R$ reveals reflexivity from the diagonal, symmetry and antisymmetry by comparing $(i,j)$ with $(j,i)$ above and below the diagonal, and transitivity from $M_R^{[2]} \\le M_R$."
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Example 1: Testing All Four Properties on a Finite Set (with $R^2 \\subseteq R$)",
+        "sourceTagEn": "Malek (4.4) Exercise 1",
+        "problemEn": "Let $T = \\{(a,a), (a,b), (b,b), (c,c)\\}$ be a relation defined on $A = \\{a, b, c\\}$. Determine whether $T$ is reflexive, symmetric, antisymmetric, and/or transitive, with justification.",
+        "ideaEn": "Use the ordered pairs directly, checking $T^{-1}$ for symmetry and $T^2 \\subseteq T$ for transitivity.",
+        "stepsEn": [
+          "Reflexive: every element of $A$ has a loop in $T$ since $(a,a),(b,b),(c,c) \\in T$. Thus $T$ is reflexive.",
+          "Symmetric: we have $(a,b) \\in T$ but $(b,a) \\notin T$ (or $T^{-1} = \\{(a,a),(b,a),(b,b),(c,c)\\} \\neq T$). Thus $T$ is not symmetric.",
+          "Antisymmetric: the only pair with distinct elements is $(a,b)$, and its reverse $(b,a) \\notin T$. Thus there are no opposing pairs of distinct elements, so $T$ is antisymmetric.",
+          "Transitive: compute $T^2 = T \\circ T$: $(a,a)\\circ(a,a)\\to(a,a)$, $(a,a)\\circ(a,b)\\to(a,b)$, $(a,b)\\circ(b,b)\\to(a,b)$, $(b,b)\\circ(b,b)\\to(b,b)$, $(c,c)\\circ(c,c)\\to(c,c)$.",
+          "Thus $T^2 = \\{(a,a),(a,b),(b,b),(c,c)\\} \\subseteq T$. Hence $T$ is transitive."
+        ],
+        "answerEn": "$T$ is reflexive, not symmetric, antisymmetric, and transitive (and therefore a partial ordering!).",
+        "checkEn": "A relation does not need to be symmetric to be transitive; having all loops also ensures $T \\subseteq T^2$, giving equality $T^2 = T$.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 2: Relation Defined by an Equation or Inequality on $\\mathbb{Z}$",
+        "sourceTagEn": "Malek (4.4) Exercise 8",
+        "problemEn": "Let $T$ be a relation on the integers $\\mathbb{Z}$ defined by: $mTn \\iff m + n \\ge 2$. Determine its four properties (reflexive, symmetric, antisymmetric, transitive) with a proof or counterexample.",
+        "ideaEn": "Commutativity of addition guarantees symmetry. For reflexivity, antisymmetry, and transitivity, test integers (especially negative ones!) to search for counterexamples.",
+        "stepsEn": [
+          "Reflexive? Choose $m = -1 \\in \\mathbb{Z}$: $(-1) + (-1) = -2 < 2$, so $(-1,-1) \\notin T$. Therefore $T$ is not reflexive.",
+          "Symmetric? Let $m, n \\in \\mathbb{Z}$ such that $mTn$. Then $m + n \\ge 2$. Since addition is commutative, $n + m \\ge 2$, so $nTm$. Therefore $T$ is symmetric.",
+          "Antisymmetric? Choose $m = 3, n = 2$: $3+2=5 \\ge 2$ ($3T2$) and $2+3=5 \\ge 2$ ($2T3$), yet $3 \\neq 2$. Therefore $T$ is not antisymmetric.",
+          "Transitive? Choose $m = -3, n = 6, p = -2$: $-3+6=3 \\ge 2$ ($-3T6$) and $6+(-2)=4 \\ge 2$ ($6T(-2)$), yet $-3+(-2)=-5 < 2$ ($-3 \\not T (-2)$). Therefore $T$ is not transitive."
+        ],
+        "answerEn": "$T$ is symmetric only (not reflexive, not antisymmetric, not transitive).",
+        "checkEn": "If the relation were defined on $\\{1, 2, 3, \\dots\\}$, reflexivity would change (it would become reflexive since $m+m = 2m \\ge 2$!); always check the domain set.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 3: Checking All Four Properties from the Matrix $M_R$",
+        "sourceTagEn": "KSU Beamer Ex. 2.8 (extended with transitivity)",
+        "problemEn": "A relation $R$ on $A = \\{a,b,c\\}$ is represented by the matrix: $$M_R = \\begin{bmatrix} 1 & 1 & 0 \\\\ 1 & 1 & 1 \\\\ 0 & 1 & 1 \\end{bmatrix}.$$ Determine whether $R$ is reflexive, symmetric, antisymmetric, and/or transitive.",
+        "ideaEn": "Read reflexivity from the diagonal, symmetry and antisymmetry by comparing $m_{ij}$ with $m_{ji}$, and transitivity by computing the Boolean square $M_R^{[2]}$.",
+        "stepsEn": [
+          "Reflexive: the main diagonal entries are $m_{11}=m_{22}=m_{33}=1$. Thus $R$ is reflexive.",
+          "Symmetric: we observe $m_{12}=m_{21}=1$, $m_{13}=m_{31}=0$, $m_{23}=m_{32}=1$, i.e., $M_R = M_R^T$. Thus $R$ is symmetric.",
+          "Antisymmetric: we have $m_{12}=1$ and $m_{21}=1$ with $1 \\neq 2$. Thus $R$ is not antisymmetric.",
+          "Transitive: compute entry $(1,3)$ of $M_R^{[2]} = M_R \\odot M_R$:",
+          "Row 1 $(1,1,0)$ and column 3 $(0,1,1)$ yield $(1\\land 0)\\lor(1\\land 1)\\lor(0\\land 1) = 1$.",
+          "Thus entry $(1,3)$ is $1$ in $M_R^{[2]}$ while it is $0$ in $M_R$! Therefore $R^2 \\not\\subseteq R$, so $R$ is not transitive."
+        ],
+        "answerEn": "$R$ is reflexive and symmetric, but not antisymmetric and not transitive.",
+        "checkEn": "In ordered-pair form: $(a,b) \\in R$ and $(b,c) \\in R$, yet $(a,c) \\notin R$.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 4: Checking All Four Properties from a Digraph",
+        "sourceTagEn": "Malek (4.4) Digraph Ex. 1",
+        "problemEn": "Let $\\mathcal{R}$ be the relation represented by the digraph on $\\{a, b, c\\}$ with pairs: $\\mathcal{R} = \\{(a,a), (a,b), (b,b), (b,c), (c,c), (c,b), (c,a)\\}$. Determine whether $\\mathcal{R}$ is reflexive, symmetric, antisymmetric, and/or transitive.",
+        "ideaEn": "Inspect loops, bidirectional arrows, and length-2 paths missing a direct shortcut arrow.",
+        "stepsEn": [
+          "Reflexive: there is a loop at every vertex $a, b, c$. Thus $\\mathcal{R}$ is reflexive.",
+          "Symmetric: there is an arrow $a \\to b$ with no reverse arrow $b \\to a$ (and similarly $c \\to a$ without $a \\to c$). Thus $\\mathcal{R}$ is not symmetric.",
+          "Antisymmetric: there are opposing arrows between the distinct vertices $b$ and $c$, i.e., $(b,c),(c,b) \\in \\mathcal{R}$ with $b \\neq c$. Thus $\\mathcal{R}$ is not antisymmetric.",
+          "Transitive: there is a length-2 path $a \\to b \\to c$, but no direct arrow $a \\to c$, i.e., $(a,c) \\notin \\mathcal{R}$. Thus $\\mathcal{R}$ is not transitive."
+        ],
+        "answerEn": "$\\mathcal{R}$ is reflexive only (not symmetric, not antisymmetric, not transitive).",
+        "checkEn": "The path $a \\to b \\to c$ puts $(a,c) \\in \\mathcal{R}^2$, and since $(a,c) \\notin \\mathcal{R}$, we have $\\mathcal{R}^2 \\not\\subseteq \\mathcal{R}$.",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Classic mistake: assuming \"not symmetric\" means \"antisymmetric\" — a relation can be neither symmetric nor antisymmetric at the same time (as in Example 4).",
+      "To disprove antisymmetry, saying $(a,a) \\in R$ is not enough; you need opposing pairs $(a,b)$ and $(b,a)$ for distinct elements $a \\neq b$.",
+      "When checking transitivity, students often miss the case $c = a$: if $(a,b),(b,a) \\in R$, then $(a,a) \\in R$ must hold!",
+      "When testing transitivity on $\\mathbb{Z}$ or $\\mathbb{R}$, trying only positive integers can hide negative counterexamples like in $m+n \\ge 2$."
+    ]
+  },
+  "S3.3": {
+    "definitions": [
+      {
+        "bodyEn": "A relation $R$ on a set $A$ is called an equivalence relation if it is reflexive, symmetric, and transitive; related elements are said to be equivalent ($a \\sim b$). The equivalence class of an element $a \\in A$ is the set of all elements related to $a$.",
+        "noteEn": "Because $R$ is symmetric, there is no difference between $\\{b : aRb\\}$ and $\\{b : bRa\\}$.",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "If $R$ is an equivalence relation on $A$, the four statements below are equivalent for all $a, b \\in A$. By taking the contrapositive, negating any one of them is equivalent to negating all the others!",
+        "noteEn": "Contrapositive: $a \\not R b \\iff a \\notin [b] \\iff [a] \\neq [b] \\iff [a] \\cap [b] = \\emptyset$.",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "A family $\\mathcal{F} = \\{A_i : i \\in I\\}$ of subsets of $S$ forms a partition of $S$ if: (1) every $A_i \\neq \\emptyset$, (2) they are pairwise disjoint ($A_i \\cap A_j = \\emptyset$ for $i \\neq j$), and (3) their union equals $S$ ($\\bigcup_{i\\in I} A_i = S$). Theorem 2 states that the equivalence classes of any equivalence relation on $S$ form a partition of $S$, and conversely every partition induces a unique equivalence relation $aRb \\iff \\exists i:\\, a,b \\in A_i$.",
+        "noteEn": "",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "Write the three steps in clear order with algebraic justification for every line: (1) Reflexive: let $x \\in A$ and prove $xRx$. (2) Symmetric: let $x,y \\in A$, assume $xRy$, and prove $yRx$. (3) Transitive: let $x,y,z \\in A$, assume $xRy$ and $yRz$, and prove $xRz$. Finally, state the conclusion: since it is reflexive, symmetric, and transitive, it is an equivalence relation.",
+        "noteEn": "",
+        "tableEn": null
+      }
+    ],
+    "playbookEn": [
+      "In divisibility problems $m \\mid f(a,b)$: immediately convert divisibility into the equation $f(a,b) = mk$ and explicitly state $k \\in \\mathbb{Z}$!",
+      "To prove or check $x \\in [a]$, you do not need to list all elements of $[a]$: use Theorem 1 and simply test whether $xRa$ holds.",
+      "To prove $[a] = [b]$, it suffices to prove $aRb$ (no need for double inclusion unless explicitly asked).",
+      "When extracting equivalence classes from a finite set: start with the first element, write its class, then pick an element not yet listed, and repeat until all elements are covered, verifying the sets are disjoint.",
+      "For relations on ordered pairs (such as $\\mathbb{Z} \\times \\mathbb{Z}^+$), make sure to state $d \\neq 0$ before dividing in the transitivity step."
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Example 1 (Official Syllabus 461 Example): $a\\mathcal{R}b \\iff 6a \\equiv b \\pmod{5}$",
+        "sourceTagEn": "Syllabus 461 + Malek (4.2) Exercise 1",
+        "problemEn": "Let $\\mathcal{R}$ be a relation on $\\mathbb{Z}$ defined by: $a\\mathcal{R}b \\iff 6a \\equiv b \\pmod{5} \\iff 5 \\mid (6a - b)$. (i) Prove that $\\mathcal{R}$ is an equivalence relation on $\\mathbb{Z}$. (ii) Find the equivalence class $[0]$. (iii) Is $9 \\in [4]$? Justify your answer.",
+        "ideaEn": "Convert divisibility by $5$ into an integer equation $6a - b = 5k$. For symmetry, notice that $6b - a = 5(a+b) - (6a-b)$!",
+        "stepsEn": [
+          "(i) Reflexive: for all $a \\in \\mathbb{Z}$, we have $6a - a = 5a$, and since $a \\in \\mathbb{Z}$, $5 \\mid (6a - a)$, so $a\\mathcal{R}a$. Thus $\\mathcal{R}$ is reflexive.",
+          "Symmetric: let $a,b \\in \\mathbb{Z}$ with $a\\mathcal{R}b$. Then there exists $k \\in \\mathbb{Z}$ such that $6a - b = 5k$. Notice that $6b - a = 5a + 5b - (6a - b) = 5(a + b - k)$. Since $a+b-k \\in \\mathbb{Z}$, $5 \\mid (6b - a)$, so $b\\mathcal{R}a$. Thus $\\mathcal{R}$ is symmetric.",
+          "Transitive: let $a,b,c \\in \\mathbb{Z}$ with $a\\mathcal{R}b$ and $b\\mathcal{R}c$. Then $6a - b = 5k_1$ and $6b - c = 5k_2$ for some $k_1, k_2 \\in \\mathbb{Z}$. Adding the two equations gives $6a + 5b - c = 5(k_1 + k_2) \\implies 6a - c = 5(k_1 + k_2 - b)$. Hence $5 \\mid (6a - c)$, i.e., $a\\mathcal{R}c$. Thus $\\mathcal{R}$ is transitive.",
+          "Therefore, $\\mathcal{R}$ is an equivalence relation on $\\mathbb{Z}$.",
+          "(ii) Equivalence class $[0]$: $[0] = \\{b \\in \\mathbb{Z} : 0\\mathcal{R}b\\} = \\{b \\in \\mathbb{Z} : 5 \\mid (6(0) - b)\\} = \\{b \\in \\mathbb{Z} : 5 \\mid (-b)\\} = \\{5k : k \\in \\mathbb{Z}\\} = 5\\mathbb{Z} = \\{\\dots, -10, -5, 0, 5, 10, \\dots\\}$.",
+          "(iii) Testing $9 \\in [4]$: by Theorem 1, $9 \\in [4] \\iff 4\\mathcal{R}9 \\iff 5 \\mid (6(4) - 9)$. Compute: $6(4) - 9 = 24 - 9 = 15 = 5(3)$, which is divisible by $5$. Therefore, yes, $9 \\in [4]$."
+        ],
+        "answerEn": "(i) $\\mathcal{R}$ is an equivalence relation; (ii) $[0] = 5\\mathbb{Z} = \\{5k : k \\in \\mathbb{Z}\\}$; (iii) Yes, $9 \\in [4]$ since $6(4)-9 = 15$ is divisible by $5$.",
+        "checkEn": "Smart observation: since $6a = 5a + a \\equiv a \\pmod{5}$, the relation is completely equivalent to $a \\equiv b \\pmod{5}$, its five classes are $[0], [1], [2], [3], [4]$, and $9 \\equiv 4 \\pmod{5}$.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 2: Equivalence Relation on Ordered Pairs $(a,b)E(c,d) \\iff ad = bc$",
+        "sourceTagEn": "Classic KSU / Malek (4.2) style",
+        "problemEn": "Let $E$ be a relation on $S = \\mathbb{Z} \\times \\mathbb{Z}^+$ defined by: $(a,b)E(c,d) \\iff ad = bc$. (i) Prove that $E$ is an equivalence relation. (ii) Find the equivalence class $[(1,2)]$.",
+        "ideaEn": "This relation captures equality of fractions $\\frac{a}{b} = \\frac{c}{d}$. We can prove transitivity algebraically by cross-multiplying and dividing by $d \\neq 0$ (since $d \\in \\mathbb{Z}^+$).",
+        "stepsEn": [
+          "Reflexive: for all $(a,b) \\in S$, $ab = ba$ (commutativity of multiplication in $\\mathbb{Z}$), so $(a,b)E(a,b)$.",
+          "Symmetric: assume $(a,b)E(c,d)$, so $ad = bc$. By symmetry of equality and commutativity, $cb = da$, so $(c,d)E(a,b)$.",
+          "Transitive: assume $(a,b)E(c,d)$ and $(c,d)E(e,f)$. Then $ad = bc$ and $cf = de$.",
+          "Multiply the first equation by $f$ and the second by $b$: we obtain $adf = bcf$ and $bcf = bde$. Thus $adf = bde$.",
+          "Since $d \\in \\mathbb{Z}^+$, we have $d \\neq 0$. Dividing both sides by $d$ yields $af = be$, i.e., $(a,b)E(e,f)$.",
+          "Computing $[(1,2)]$: $[(1,2)] = \\{(x,y) \\in \\mathbb{Z} \\times \\mathbb{Z}^+ : 1 \\cdot y = 2 \\cdot x\\} = \\{(x, 2x) : x \\in \\mathbb{Z}^+\\}$."
+        ],
+        "answerEn": "$E$ is an equivalence relation on $\\mathbb{Z} \\times \\mathbb{Z}^+$, and $[(1,2)] = \\{(x, 2x) : x \\in \\mathbb{Z}^+\\} = \\{(1,2), (2,4), (3,6), \\dots\\}$.",
+        "checkEn": "Watch out: since $y \\in \\mathbb{Z}^+$ in $S = \\mathbb{Z} \\times \\mathbb{Z}^+$, $y = 2x > 0$ forces $x > 0$, i.e., $x \\in \\mathbb{Z}^+$! (For example, $(-1,-2) \\notin S$).",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 3: Equivalence Relation on Real Numbers $x^2 - y^2 \\in \\mathbb{Z}$",
+        "sourceTagEn": "KSU Beamer Ex. 3.2 variant",
+        "problemEn": "Let $R$ be a relation on $\\mathbb{R}$ defined by: $xRy \\iff x^2 - y^2 \\in \\mathbb{Z}$. (i) Prove that $R$ is an equivalence relation on $\\mathbb{R}$. (ii) Find the equivalence class $[0]$, and determine whether $[1] = [0]$.",
+        "ideaEn": "All three steps rely on $\\mathbb{Z}$ containing $0$ and being closed under negation and addition. To compare $[1]$ and $[0]$, use Theorem 1 directly.",
+        "stepsEn": [
+          "Reflexive: for all $x \\in \\mathbb{R}$, $x^2 - x^2 = 0 \\in \\mathbb{Z}$, so $xRx$.",
+          "Symmetric: assume $xRy$, so $x^2 - y^2 \\in \\mathbb{Z}$. Then $y^2 - x^2 = -(x^2 - y^2) \\in \\mathbb{Z}$, so $yRx$.",
+          "Transitive: assume $xRy$ and $yRz$, so $x^2 - y^2 \\in \\mathbb{Z}$ and $y^2 - z^2 \\in \\mathbb{Z}$. Adding gives $x^2 - z^2 = (x^2 - y^2) + (y^2 - z^2) \\in \\mathbb{Z}$, so $xRz$.",
+          "Therefore, $R$ is an equivalence relation on $\\mathbb{R}$.",
+          "Computing $[0]$: $[0] = \\{y \\in \\mathbb{R} : 0^2 - y^2 \\in \\mathbb{Z}\\} = \\{y \\in \\mathbb{R} : y^2 \\in \\mathbb{Z}\\}$. Since $y^2 \\ge 0$, we have $y^2 = n$ for $n \\in \\{0, 1, 2, 3, \\dots\\}$, so $[0] = \\{\\pm\\sqrt{n} : n \\in \\mathbb{Z}_{\\ge 0}\\} = \\{0, \\pm 1, \\pm\\sqrt{2}, \\pm\\sqrt{3}, \\pm 2, \\dots\\}$.",
+          "Is $[1] = [0]$? Test $1R0$: $1^2 - 0^2 = 1 \\in \\mathbb{Z}$, so $1R0$ is true. By Theorem 1, $[1] = [0]$."
+        ],
+        "answerEn": "$R$ is an equivalence relation on $\\mathbb{R}$, $[0] = \\{\\pm\\sqrt{n} : n \\in \\{0,1,2,\\dots\\}\\}$, and yes, $[1] = [0]$.",
+        "checkEn": "Check $\\sqrt{3} \\in [0]$: $(\\sqrt{3})^2 - 0^2 = 3 \\in \\mathbb{Z}$ holds. However, $\\frac{1}{2} \\notin [0]$ because $\\frac{1}{4} \\notin \\mathbb{Z}$.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 4: Extracting Classes & Partition on a Finite Set and Vice Versa",
+        "sourceTagEn": "Malek (4.2) Ex. 2 & Exercise 11",
+        "problemEn": "(a) Let $S = \\{(a,a),(a,c),(b,b),(b,e),(c,a),(c,c),(d,d),(e,b),(e,e)\\}$ be an equivalence relation on $A = \\{a,b,c,d,e\\}$. Find all equivalence classes and the corresponding partition. (b) Write the ordered pairs of the equivalence relation induced by the partition $A_1=\\{1,2\\}$, $A_2=\\{3,4,5\\}$ on $\\{1,2,3,4,5\\}$.",
+        "ideaEn": "Group mutually related elements into disjoint classes; in the reverse direction, take the union of $A_i \\times A_i$.",
+        "stepsEn": [
+          "Part (a): Start with $a$: elements related to $a$ are $a, c$, so $[a] = [c] = \\{a, c\\}$.",
+          "Pick an element not yet listed, $b$: elements related to $b$ are $b, e$, so $[b] = [e] = \\{b, e\\}$.",
+          "Take the remaining element $d$: it is related only to itself, so $[d] = \\{d\\}$.",
+          "Thus the partition is $\\mathcal{F} = \\{\\{a, c\\}, \\{b, e\\}, \\{d\\}\\}$ (number of distinct classes = 3).",
+          "Part (b): The relation is $(A_1 \\times A_1) \\cup (A_2 \\times A_2)$: $A_1$ gives $2^2 = 4$ pairs, and $A_2$ gives $3^2 = 9$ pairs."
+        ],
+        "answerEn": "(a) The classes are $\\{a,c\\}, \\{b,e\\}, \\{d\\}$; (b) there are $4+9=13$ pairs: $\\{(1,1),(1,2),(2,1),(2,2),(3,3),(3,4),(3,5),(4,3),(4,4),(4,5),(5,3),(5,4),(5,5)\\}$.",
+        "checkEn": "In (a): $\\{a,c\\}\\cup\\{b,e\\}\\cup\\{d\\} = A$ and the sets are pairwise disjoint. In (b): sum of squares $2^2 + 3^2 = 13$.",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "In equivalence relation proofs, dividing by an element that could be zero (like $c/c$ or canceling $d$ without verifying $d \\neq 0$) loses marks.",
+      "Counting $[a] = [c]$ as two separate classes when counting distinct equivalence classes — remember $\\{a,c\\}$ is one class with two representatives!",
+      "Forgetting to verify or state the condition $A_i \\neq \\emptyset$ when proving a family of subsets is a partition.",
+      "Confusing $(a \\text{ divides } b)$ with an equivalence relation: divisibility $\\mid$ on $\\mathbb{Z}^+$ is not symmetric ($2 \\mid 4$ but $4 \\nmid 2$); it is a partial order, not an equivalence relation."
+    ]
+  },
+  "S3.4": {
+    "definitions": [
+      {
+        "bodyEn": "A relation $\\preceq$ on a nonempty set $S$ is called a partial ordering if it is: (1) reflexive, (2) antisymmetric, and (3) transitive. The pair $(S, \\preceq)$ is called a partially ordered set (poset). Classic examples: $(\\mathbb{Z}, \\le)$, $(\\mathbb{Z}, \\ge)$, $(\\mathbb{Z}^+, \\mid)$, and $(\\mathcal{P}(S), \\subseteq)$.",
+        "noteEn": "Note: divisibility $\\mid$ is a partial order on $\\mathbb{Z}^+$, but NOT on $\\mathbb{Z}$ because $3 \\mid (-3)$ and $(-3) \\mid 3$ while $3 \\neq -3$!",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "In a poset $(S, \\preceq)$, two elements $a, b$ are comparable if $a \\preceq b$ or $b \\preceq a$; otherwise, they are incomparable. If every two elements in $S$ are comparable, the relation is called a total (or linear) order, and $S$ is called a chain — the Hasse diagram of a total order is a single vertical line.",
+        "noteEn": "",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "Remember that a Hasse diagram hides loops, transitive edges, and arrowheads, so you must master both directions:",
+        "noteEn": "In a Hasse diagram, maximal elements lie at the top (no edge above them) and minimal elements lie at the bottom (no edge below them); there may be more than one maximal or minimal element.",
+        "tableEn": {
+          "headers": [
+            "Direction",
+            "Step 1",
+            "Step 2",
+            "Step 3",
+            "Step 4"
+          ],
+          "rows": [
+            [
+              "Build Hasse from relation",
+              "Start with the full digraph of the relation",
+              "Remove all loops $(a,a)$",
+              "Remove transitive edges $(x,y)$ that have an intermediate $z$ ($x \\prec z \\prec y$)",
+              "Arrange edges upward (smaller below, larger above) and drop arrowheads"
+            ],
+            [
+              "Read relation from Hasse",
+              "Add all reflexive loops $(x,x)$ for every vertex $x \\in S$",
+              "Add every direct upward edge $(x,y)$ ($x$ below $y$)",
+              "Add every multi-step upward path $(x,z)$ (transitivity!)",
+              "Do NOT add any downward pair or pair between unconnected branches!"
+            ]
+          ]
+        }
+      }
+    ],
+    "playbookEn": [
+      "When proving a partial order on $\\mathbb{Z}^+$ or $\\mathbb{Q}^+$ (such as divisibility), pay close attention to antisymmetry: $b=m_1 a$ and $a=m_2 b \\Rightarrow m_1 m_2 = 1 \\Rightarrow m_1=m_2=1 \\Rightarrow a=b$.",
+      "When drawing the Hasse diagram for divisibility, connect $a$ to $b$ only when $b/a$ is prime within the set (no intermediate element between them!).",
+      "When reading ordered pairs from a Hasse diagram, work layer by layer or vertex by vertex: for each vertex list (1) itself, and (2) every vertex reachable by continuously moving upward.",
+      "To prove a poset is not a total order: simply cite two incomparable elements (i.e., no upward path connects one to the other in the Hasse diagram)."
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Example 1: Building the Hasse Diagram for Divisibility on $\\{1,2,3,4,6,8,12\\}$",
+        "sourceTagEn": "KSU Beamer Ex. 4.8",
+        "problemEn": "Give a clear description of the Hasse diagram for the partial ordering $R = \\{(a,b) : a \\mid b\\}$ on $S = \\{1, 2, 3, 4, 6, 8, 12\\}$, and identify the edges removed due to transitivity.",
+        "ideaEn": "Remove the seven loops $(a,a)$, then remove every pair $(a,b)$ that has an intermediate divisor $c \\in S$ such that $a \\mid c \\mid b$ ($a < c < b$).",
+        "stepsEn": [
+          "Reflexive pairs removed (loops, 7 pairs): $(1,1), (2,2), (3,3), (4,4), (6,6), (8,8), (12,12)$.",
+          "Remaining pairs after removing loops (15 pairs): $(1,2),(1,3),(1,4),(1,6),(1,8),(1,12),(2,4),(2,6),(2,8),(2,12),(3,6),(3,12),(4,8),(4,12),(6,12)$.",
+          "Remove transitive pairs (those with an intermediate element): $(1,4)$ (via 2), $(1,6)$ (via 2 or 3), $(1,8)$ (via 2 or 4), $(1,12)$ (via 2, 3, 4, or 6), $(2,8)$ (via 4), $(2,12)$ (via 4 or 6), $(3,12)$ (via 6). Total removed = 7 pairs.",
+          "Remaining Hasse diagram edges (covering edges, 8 edges): $1-2$, $1-3$, $2-4$, $2-6$, $3-6$, $4-8$, $4-12$, $6-12$.",
+          "Arrange vertices in upward layers: Level 0: $\\{1\\}$; Level 1: $\\{2, 3\\}$; Level 2: $\\{4, 6\\}$; Level 3: $\\{8, 12\\}$."
+        ],
+        "answerEn": "Hasse diagram layers (bottom to top): $\\{1\\} \\leftarrow \\{2,3\\} \\leftarrow \\{4,6\\} \\leftarrow \\{8,12\\}$ with direct edges: $(1,2),(1,3),(2,4),(2,6),(3,6),(4,8),(4,12),(6,12)$. Minimal element: $1$; maximal elements: $8$ and $12$.",
+        "checkEn": "Total pairs in the relation: $7\\text{ (loops)} + 8\\text{ (covering)} + 7\\text{ (transitive)} = 22$ pairs. Not a total order because $2$ and $3$ are incomparable.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 2: Hasse Diagram for a Partial Order Given as Ordered Pairs",
+        "sourceTagEn": "Malek (4.3) Example 3",
+        "problemEn": "Let $\\mathcal{R} = \\{(1,1),(2,2),(3,3),(4,4),(1,2),(1,3),(1,4),(2,4),(3,4)\\}$ on $A = \\{1, 2, 3, 4\\}$. Show how to construct its Hasse diagram, and determine whether it is a total order.",
+        "ideaEn": "Remove loops and pairs formed by a two-step path, then arrange elements upward.",
+        "stepsEn": [
+          "Remove the four loops: $(1,1), (2,2), (3,3), (4,4)$.",
+          "Inspect the remaining pairs: $(1,2), (1,3), (1,4), (2,4), (3,4)$.",
+          "Is there an intermediate element for $(1,4)$? Yes! $1 \\prec 2 \\prec 4$ and also $1 \\prec 3 \\prec 4$. So remove $(1,4)$.",
+          "Four covering edges remain: $1-2$, $1-3$, $2-4$, $3-4$ (a diamond shape).",
+          "Vertical arrangement from bottom to top: $1$ at the bottom, $2$ and $3$ side by side in the middle, and $4$ at the top.",
+          "Is it a total order? No! Because $(2,3) \\notin \\mathcal{R}$ and $(3,2) \\notin \\mathcal{R}$, so $2$ and $3$ are incomparable."
+        ],
+        "answerEn": "Diamond-shaped Hasse diagram: $1$ at the bottom connected to $2$ and $3$ in the middle, both connected to $4$ at the top. Not a total order because $2$ and $3$ are incomparable.",
+        "checkEn": "Total: loops (4) + diamond edges (4) + transitive path $(1,4)$ (1) = 9 pairs, matching $\\mathcal{R}$ exactly.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 3: Reverse Reading — Extracting All Pairs from a Hasse Diagram (Official Final)",
+        "sourceTagEn": "Final 1444-1 Q2(b) — Official KSU Exam",
+        "problemEn": "Let $P$ be a partial order on $A = \\{a, b, c, d, e, f\\}$ represented by the given Hasse diagram. (i) List all ordered pairs in $P$. (ii) Is $P$ a total order? Justify your answer.",
+        "ideaEn": "The diagram consists of two separate components: on the left, $e$ at the bottom connected to $b$ and $a$, then $b$ connected to $d$ at the top; on the right, $f$ at the bottom connected to $c$ above it. Remember to list loops + direct edges + transitive pairs!",
+        "stepsEn": [
+          "Step 1 — Reflexive pairs (6 pairs): $(a,a), (b,b), (c,c), (d,d), (e,e), (f,f)$.",
+          "Step 2 — Direct upward edges (4 pairs): $(e,b), (e,a), (b,d), (f,c)$.",
+          "Step 3 — Transitive pairs (1 pair): from the upward path $e \\to b \\to d$, add the pair $(e,d)$.",
+          "No other upward paths exist (note: $a$ and $b$ are at the same level with no upward path connecting them; and the component $\\{f,c\\}$ is completely disconnected from $\\{e,b,a,d\\}$).",
+          "Thus the total number of pairs = $6 + 4 + 1 = 11$ pairs.",
+          "(ii) Is $P$ a total order? No! Because $a$ and $b$ are incomparable: $(a,b) \\notin P$ and $(b,a) \\notin P$ (and similarly $e$ and $f$ are incomparable)."
+        ],
+        "answerEn": "(i) $P = \\{(a,a),(b,b),(c,c),(d,d),(e,e),(f,f),(e,a),(e,b),(b,d),(e,d),(f,c)\\}$ (11 pairs). (ii) No, $P$ is not a total order because $a$ and $b$ are incomparable.",
+        "checkEn": "Check: every pair $(x,y) \\in P$ starts at $x$ and reaches $y$ by staying put or moving strictly upward. Minimal elements: $e, f$; maximal elements: $d, a, c$.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 4: Comparing Total vs. Non-Total Orders for Divisibility",
+        "sourceTagEn": "Malek (4.3) Example 1",
+        "problemEn": "Let $\\mathcal{R}$ be the divisibility relation: $a \\mathcal{R} b \\iff a \\mid b$. (i) Is $\\mathcal{R}$ a partial order on $\\mathbb{Z}$? Justify. (ii) Is $(\\mathbb{Z}^+, \\mid)$ a total order? (iii) Is $(B, \\mid)$ a total order when $B = \\{1, 3, 9, 27, 81\\}$?",
+        "ideaEn": "Antisymmetry is what fails on $\\mathbb{Z}$ due to negative integers, while comparability holds only when all elements are powers of the same base.",
+        "stepsEn": [
+          "(i) On $\\mathbb{Z}$: choose $3$ and $-3$. We have $3 \\mid (-3)$ and $(-3) \\mid 3$, yet $3 \\neq -3$. Thus the relation is not antisymmetric on $\\mathbb{Z}$, and therefore not a partial order on $\\mathbb{Z}$.",
+          "(ii) On $\\mathbb{Z}^+$: it is a partial order (reflexive, antisymmetric since $a,b>0$, and transitive). However, it is not a total order because $3, 5 \\in \\mathbb{Z}^+$ are incomparable ($3 \\nmid 5$ and $5 \\nmid 3$).",
+          "(iii) On $B = \\{3^0, 3^1, 3^2, 3^3, 3^4\\}$: for any two elements $3^i, 3^j \\in B$, either $i \\le j$ so $3^i \\mid 3^j$, or $j \\le i$ so $3^j \\mid 3^i$. Hence every pair of elements is comparable, so $(B, \\mid)$ is a total order (chain).",
+          "The Hasse diagram of $(B, \\mid)$ is a single vertical chain: $1 - 3 - 9 - 27 - 81$ from bottom to top."
+        ],
+        "answerEn": "(i) No, not a partial order on $\\mathbb{Z}$; (ii) No, $(\\mathbb{Z}^+, \\mid)$ is not a total order; (iii) Yes, $(B, \\mid)$ is a total order (chain).",
+        "checkEn": "Total number of pairs on a chain of $n$ elements is $\\frac{n(n+1)}{2}$; here $n=5$, so there are $15$ pairs.",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Most frequent final exam mistake when reading a Hasse diagram: forgetting reflexive pairs $(x,x)$ or transitive pairs $(e,d)$!",
+      "Leaving a transitive edge in a Hasse diagram, such as $(1,4)$ despite $1-2-4$ — this violates the core rule of Hasse diagrams.",
+      "Assuming a connected Hasse diagram must be a total order; wrong! A diamond is connected yet has two incomparable elements. A total order is a single vertical chain only.",
+      "Reversing pair direction when reading a Hasse diagram: if $x$ is below $y$, the ordered pair is $(x, y)$, NOT $(y, x)$."
+    ]
+  },
+  "S4.1": {
+    "definitions": [
+      {
+        "bodyEn": "Graphs are classified by edge type and whether multiple edges or loops are allowed.",
+        "noteEn": "Syllabus 461 Notice: The Graph Models section (modeling applications in 10.1) is excluded from the final exam; only the basic definitions are required.",
+        "tableEn": {
+          "headers": [
+            "Graph Type",
+            "Edges",
+            "Multiple Edges Allowed?",
+            "Loops Allowed?"
+          ],
+          "rows": [
+            [
+              "Simple graph",
+              "Undirected",
+              "No",
+              "No"
+            ],
+            [
+              "Multigraph",
+              "Undirected",
+              "Yes",
+              "No"
+            ],
+            [
+              "Pseudograph",
+              "Undirected",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Directed graph",
+              "Directed",
+              "No",
+              "Yes (per Rosen)"
+            ],
+            [
+              "Directed multigraph",
+              "Directed",
+              "Yes",
+              "Yes"
+            ]
+          ]
+        }
+      },
+      {
+        "bodyEn": "In an undirected graph, vertices $u, v$ are adjacent if an edge $e$ connects them, and $e$ is said to be incident with $u$ and $v$. The neighborhood of $v$, denoted $N(v)$, is the set of all vertices adjacent to $v$. The degree $\\deg(v)$ is the number of edges incident with $v$, with each loop contributing $2$ to the degree! If $\\deg(v) = 0$, the vertex is isolated; if $\\deg(v) = 1$, it is pendant. In a directed graph, a loop contributes $1$ to $\\deg^-(v)$ and $1$ to $\\deg^+(v)$.",
+        "noteEn": "",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "(1) In any undirected graph $G = (V, E)$ (even with multiple edges and loops), the sum of the degrees of all vertices equals twice the number of edges. (2) Consequently, every undirected graph has an even number of vertices of odd degree. (3) In any directed graph, the sum of in-degrees equals the sum of out-degrees equals the number of edges $|E|$.",
+        "noteEn": "",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "To check whether a sequence $(d_1 \\ge d_2 \\ge \\dots \\ge d_n)$ can be the degree sequence of a simple graph on $n$ vertices: (1) All $d_i$ are nonnegative integers. (2) The sum $\\sum d_i$ is even (i.e., an even number of odd values). (3) The largest degree satisfies $d_1 \\le n - 1$ (no loops or multiple edges). (4) Necessary and sufficient test (Havel-Hakimi algorithm): remove the largest degree $k = d_1$, subtract $1$ from the next $k$ largest degrees, and re-sort; repeat until you get all zeros (graphical/possible) or a negative number appears (impossible).",
+        "noteEn": "",
+        "tableEn": null
+      }
+    ],
+    "playbookEn": [
+      "In any undirected graph with a loop: count the loop twice toward the vertex degree, and remember the Handshaking Theorem still holds exactly!",
+      "In problems asking for an unknown $n$, $b$, or $r$: immediately write $\\sum \\deg(v) = 2|E|$ and substitute to get a quick algebraic equation.",
+      "When testing a degree sequence for a simple graph: always check (a) even sum and (b) $d_{\\max} \\le n-1$ first; if both pass, apply largest-degree removal (Havel-Hakimi) to confirm.",
+      "In directed graphs: note that total degree $\\deg(v)$ (if asked) equals $\\deg^-(v) + \\deg^+(v)$, and $\\sum \\deg^- = \\sum \\deg^+ = |E|$."
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Example 1: Degrees, Neighborhoods, Isolated & Pendant Vertices",
+        "sourceTagEn": "KSU Beamer Ex. 2.1 + Malek (5.1+5.2) Ex. 1",
+        "problemEn": "Let $G$ be the simple graph on $\\{a,b,c,d,e,f,g\\}$ with edges $\\{a,b\\},\\{a,f\\},\\{b,c\\},\\{b,e\\},\\{b,f\\},\\{c,d\\},\\{c,e\\},\\{c,f\\},\\{e,f\\}$ (and $g$ has no edges). Find the degree and neighborhood of every vertex, identify isolated and pendant vertices, and verify the Handshaking Theorem.",
+        "ideaEn": "Count the edges incident to each vertex and sum them to compare with $2|E|$.",
+        "stepsEn": [
+          "Neighborhood of each vertex: $N(a)=\\{b,f\\}$, $N(b)=\\{a,c,e,f\\}$, $N(c)=\\{b,d,e,f\\}$, $N(d)=\\{c\\}$, $N(e)=\\{b,c,f\\}$, $N(f)=\\{a,b,c,e\\}$, $N(g)=\\emptyset$.",
+          "Degree of each vertex: $\\deg(a)=2$, $\\deg(b)=4$, $\\deg(c)=4$, $\\deg(d)=1$, $\\deg(e)=3$, $\\deg(f)=4$, $\\deg(g)=0$.",
+          "Isolated vertex (degree 0): $g$. Pendant vertex (degree 1): $d$.",
+          "Number of odd-degree vertices: two vertices, $d$ (degree 1) and $e$ (degree 3), which is even!",
+          "Sum of degrees: $2 + 4 + 4 + 1 + 3 + 4 + 0 = 18 = 2 \\times 9 = 2|E|$."
+        ],
+        "answerEn": "$\\deg$: $a:2, b:4, c:4, d:1, e:3, f:4, g:0$; isolated: $g$; pendant: $d$; degree sum $18 = 2(9)$.",
+        "checkEn": "Notice that each neighborhood size $|N(v)|$ equals its degree here because the graph is simple (no loops or multiple edges).",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 2: Handshaking Theorem in Undirected & Directed Graphs",
+        "sourceTagEn": "KSU Beamer Ex. 2.2 & Ex. 2.3",
+        "problemEn": "(a) How many edges are in an undirected graph with $10$ vertices each of degree $6$? (b) In a directed graph on $\\{a,b,c,d,e,f\\}$, the in-degrees are $(2,2,3,2,3,0)$ and the out-degrees are $(4,1,2,2,3,0)$. Find the number of directed edges and verify the theorem.",
+        "ideaEn": "Apply $\\sum \\deg = 2|E|$ for the undirected graph and $\\sum \\deg^- = \\sum \\deg^+ = |E|$ for the directed graph.",
+        "stepsEn": [
+          "Part (a): sum of degrees $= 10 \\times 6 = 60$. By the Handshaking Theorem: $2|E| = 60 \\implies |E| = 30$.",
+          "Part (b): sum of in-degrees $= 2+2+3+2+3+0 = 12$.",
+          "Sum of out-degrees $= 4+1+2+2+3+0 = 12$.",
+          "Since both sums are equal, $|E| = 12$ directed edges."
+        ],
+        "answerEn": "(a) $|E| = 30$ edges; (b) $|E| = 12$ directed edges.",
+        "checkEn": "Key difference: in undirected graphs divide the sum by $2$, whereas in directed graphs the sum of in-degrees (or out-degrees alone) equals $|E|$ directly without dividing.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 3: Finding an Unknown Degree or Parameter via Handshaking",
+        "sourceTagEn": "Final 1444-1 Q3(a) & Q3(b) — Official KSU Exam",
+        "problemEn": "(a) Let $G = (V, E)$ be an $r$-regular graph with $|V| = |E|$. Find the value of $r$. (b) Let $H$ be a graph with degree sequence $(b-1, b, b+1, b+2)$ and $9$ edges. Find the value of $b$.",
+        "ideaEn": "Convert both questions directly into linear equations using the Handshaking Theorem.",
+        "stepsEn": [
+          "(a) Since $G$ is $r$-regular, $\\sum_{v \\in V} \\deg(v) = r|V|$. By Handshaking, $r|V| = 2|E|$.",
+          "Substituting $|E| = |V|$ (with $|V| \\ge 1$ since $G$ is nonempty): $r|V| = 2|V| \\implies r = 2$.",
+          "(b) Sum of degrees of $H$: $(b-1) + b + (b+1) + (b+2) = 4b + 2$.",
+          "By the Handshaking Theorem: $4b + 2 = 2|E| = 2(9) = 18 \\implies 4b = 16 \\implies b = 4$."
+        ],
+        "answerEn": "(a) $r = 2$; (b) $b = 4$ (giving degree sequence $(3,4,5,6)$).",
+        "checkEn": "Check (b): $3+4+5+6 = 18 = 2 \\times 9$. (Note: since $6 > 3 = n-1$, graph $H$ is not simple — it must contain loops or multiple edges!).",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 4: Testing Whether Degree Sequences Are Graphical (Simple Graph)",
+        "sourceTagEn": "KSU Math 151 Standard Practice",
+        "problemEn": "Determine which of the following sequences can be the degree sequence of a simple graph: (a) $(4,3,3,2,2,1)$, (b) $(5,4,3,2,1,1)$, (c) $(3,3,2,2,2)$.",
+        "ideaEn": "Apply the parity check, the $n-1$ bound, and then the Havel-Hakimi algorithm to sequences passing the first two checks.",
+        "stepsEn": [
+          "(a) $(4,3,3,2,2,1)$: sum $= 4+3+3+2+2+1 = 15$ (odd!). Impossible (for any undirected graph at all, even with loops and multiple edges!).",
+          "(b) $(5,4,3,2,1,1)$: $n = 6$, sum $= 16$ (even), max degree $5 \\le 6-1$. Apply Havel-Hakimi:",
+          "Remove $5$ and subtract $1$ from the next five values: $(3,2,1,0,0)$. Repeat: remove $3$ and subtract $1$ from the next three values: $(1,0,-1)$ — negative number appears! Thus impossible as a simple graph.",
+          "(c) $(3,3,2,2,2)$: $n = 5$, sum $= 12$ (even), max degree $3 \\le 4$. Remove $3$ and subtract $1$ from the first three: $(2,1,1,2) \\xrightarrow{\\text{sort}} (2,2,1,1)$.",
+          "Remove $2$ and subtract $1$ from the first two: $(1,0,1) \\xrightarrow{\\text{sort}} (1,1,0)$. Remove $1$ and subtract $1$ from the first: $(0,0)$. All zeros! Thus graphical (possible)."
+        ],
+        "answerEn": "(a) Impossible; (b) impossible as a simple graph; (c) possible as a simple graph.",
+        "checkEn": "Quick intuition for (b): a vertex of degree 5 among 6 vertices must connect to all 5 others, but once it does, the degree-4 vertex cannot connect to the remaining vertices because both degree-1 vertices are already used up!",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Counting a loop as degree $1$ instead of $2$ in an undirected graph — a fatal mistake in the Handshaking Theorem!",
+      "Declaring a degree sequence \"graphical for a simple graph\" just because its sum is even (sequence (b) above has sum $16$ and max degree $\\le 5$, yet is still impossible!).",
+      "Assuming $|N(v)|$ always equals $\\deg(v)$: in a simple graph $|N(v)| = \\deg(v)$, but with multiple edges or loops they are not equal.",
+      "Wasting time studying Graph Models from Section 10.1; it is excluded from the final exam per Syllabus 461."
+    ]
+  },
+  "S4.2": {
+    "definitions": [
+      {
+        "bodyEn": "Summary of all graph families required by the curriculum and Dr. Malek's handouts, with vertex counts, edge counts, degrees, and bipartiteness.",
+        "noteEn": "In $W_n$, triangles form between the center and any edge of the cycle $C_n$, so a wheel is never bipartite! Also, $K_n$ is $(n-1)$-regular.",
+        "tableEn": {
+          "headers": [
+            "Type",
+            "Symbol",
+            "Vertices |V|",
+            "Edges |E|",
+            "Vertex Degrees",
+            "Bipartite?"
+          ],
+          "rows": [
+            [
+              "Regular of degree r",
+              "$r$-regular",
+              "$n$",
+              "$\\frac{nr}{2}$",
+              "All $r$",
+              "Depends on graph"
+            ],
+            [
+              "Complete",
+              "$K_n$",
+              "$n$",
+              "$\\frac{n(n-1)}{2}$",
+              "All $n-1$",
+              "Only $n \\le 2$"
+            ],
+            [
+              "Cycle",
+              "$C_n\\; (n\\ge 3)$",
+              "$n$",
+              "$n$",
+              "All $2$",
+              "Only if $n$ is even"
+            ],
+            [
+              "Wheel",
+              "$W_n\\; (n\\ge 3)$",
+              "$n+1$",
+              "$2n$",
+              "$n$ (center) and $3$ (rim)",
+              "Never (contains triangles)"
+            ],
+            [
+              "Complete bipartite",
+              "$K_{m,n}$",
+              "$m+n$",
+              "$mn$",
+              "$m$ of degree $n$, $n$ of degree $m$",
+              "Yes, always"
+            ],
+            [
+              "Complement of simple graph",
+              "$\\overline{G}$",
+              "$n$",
+              "$\\frac{n(n-1)}{2} - |E(G)|$",
+              "$(n-1) - \\deg_G(v)$",
+              "Depends on graph"
+            ]
+          ]
+        }
+      },
+      {
+        "bodyEn": "For any simple graph $G$, the following three statements are equivalent: (1) $G$ is bipartite ($V$ can be partitioned into disjoint sets $V_1, V_2$ so every edge connects a vertex in $V_1$ to one in $V_2$). (2) $G$ contains no simple cycle of odd length (no $C_3, C_5, C_7, \\dots$). (3) The vertices of $G$ can be 2-colored (e.g., red and blue) so that no two adjacent vertices share the same color.",
+        "noteEn": "",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "The complement of a simple graph $G=(V,E)$ is defined as $\\overline{G}=(V,\\overline{E})$, where $\\overline{E}$ consists of all edges between distinct vertices that are not in $E$. Consequently, the union of the edges of $G$ and $\\overline{G}$ forms the complete graph $K_n$. If $G$ is $r$-regular, then $\\overline{G}$ is $(n - 1 - r)$-regular.",
+        "noteEn": "",
+        "tableEn": null
+      }
+    ],
+    "playbookEn": [
+      "To prove a graph is bipartite: use 2-coloring (start by coloring a vertex red, color all its neighbors blue, and continue), then state the bipartition $(V_1, V_2)$ explicitly.",
+      "To prove a graph is NOT bipartite: immediately locate the shortest odd cycle (such as a triangle $C_3$ or pentagon $C_5$) and list its vertices by name!",
+      "When computing $|E(\\overline{G})|$: do not count complement edges one by one; subtract $|E(G)|$ from $\\frac{n(n-1)}{2}$ directly.",
+      "To compute the edge count of the complement of $K_{m,n}$: use the direct formula $|E(\\overline{K_{m,n}})| = \\frac{m(m-1)}{2} + \\frac{n(n-1)}{2}$ (since its complement is the disjoint union $K_m \\cup K_n$!)."
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Example 1: An $r$-Regular Graph and Its Complement",
+        "sourceTagEn": "Malek (5.3) Q11 & Q18",
+        "problemEn": "If $G$ is a simple $4$-regular graph with $8$ vertices: (a) find $|E(G)|$; (b) prove that its complement $\\overline{G}$ is regular and determine its degree and edge count.",
+        "ideaEn": "Use $|E| = \\frac{nr}{2}$ and the fact that each vertex degree in the complement is $(n-1) - \\deg_G(v)$.",
+        "stepsEn": [
+          "(a) From the regular graph formula: $|E(G)| = \\frac{nr}{2} = \\frac{8 \\times 4}{2} = 16$ edges.",
+          "(b) For every vertex $v \\in V(\\overline{G})$: its degree in the complement is $\\deg_{\\overline{G}}(v) = (n - 1) - \\deg_G(v) = (8 - 1) - 4 = 3$.",
+          "Since every vertex in $\\overline{G}$ has the same degree $3$, $\\overline{G}$ is a $3$-regular graph.",
+          "Number of edges in $\\overline{G}$: $|E(\\overline{G})| = \\frac{8 \\times 3}{2} = 12$ edges."
+        ],
+        "answerEn": "$|E(G)| = 16$, and $\\overline{G}$ is a $3$-regular graph with $|E(\\overline{G})| = 12$ edges.",
+        "checkEn": "$|E(G)| + |E(\\overline{G})| = 16 + 12 = 28 = \\frac{8 \\times 7}{2} = |E(K_8)|$!",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 2: Complete Graph $K_n$, Cycle $C_n$, and Wheel $W_n$",
+        "sourceTagEn": "KSU Beamer Ex. 2.4–2.6",
+        "problemEn": "(a) What is $n$ if the complete graph $K_n$ has $45$ edges? (b) Compare $C_6$ and $W_6$ in terms of vertex count, edge count, and bipartiteness.",
+        "ideaEn": "Solve the quadratic equation for $K_n$, and apply the reference table rules to $C_6$ and $W_6$.",
+        "stepsEn": [
+          "(a) $|E(K_n)| = \\frac{n(n-1)}{2} = 45 \\implies n(n-1) = 90$.",
+          "Look for two consecutive integers whose product is $90$: $10 \\times 9 = 90$, so $n = 10$.",
+          "(b) For $C_6$: $|V| = 6$, $|E| = 6$, and every vertex has degree $2$. Since the cycle length $6$ is even, $C_6$ is bipartite: $V_1=\\{v_1,v_3,v_5\\}$ and $V_2=\\{v_2,v_4,v_6\\}$.",
+          "For $W_6$: add a center vertex $c$ connected to all six rim vertices, so $|V|=6+1=7$ and $|E|=2(6)=12$. The center has degree $6$ and all other vertices have degree $3$. It is NOT bipartite because it contains the triangle $c-v_1-v_2-c$."
+        ],
+        "answerEn": "(a) $n = 10$; (b) $C_6$ ($6$ vertices, $6$ edges, bipartite), and $W_6$ ($7$ vertices, $12$ edges, not bipartite).",
+        "checkEn": "Degree sum of $W_6$: $6 + 6(3) = 24 = 2 \\times 12$.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 3: 2-Coloring, $K_{m,n}$, and Its Complement",
+        "sourceTagEn": "KSU Beamer Ex. 2.9–2.10 + Malek (5.3) Ex. 4 & Q13",
+        "problemEn": "(a) List all non-isomorphic complete bipartite graphs $K_{m,n}$ with $6$ total vertices. (b) Find the number of edges in $\\overline{K_{4,7}}$. (c) Use 2-coloring to determine whether $C_5$ is bipartite.",
+        "ideaEn": "Solve $m+n=6$ with $1 \\le m \\le n$ (since $K_{m,n} \\cong K_{n,m}$), and use $\\overline{K_{m,n}} = K_m \\cup K_n$.",
+        "stepsEn": [
+          "(a) We need positive integers $m + n = 6$ with $m \\le n$ to avoid duplicates: the pairs are $(1,5), (2,4), (3,3)$.",
+          "Thus the graphs are: $K_{1,5}$ (5 edges), $K_{2,4}$ (8 edges), $K_{3,3}$ (9 edges).",
+          "(b) For $K_{4,7}$: vertex count $n = 4+7 = 11$, and edge count $= 4 \\times 7 = 28$.",
+          "The edge count of $K_{11}$ is $\\frac{11 \\times 10}{2} = 55$. Thus $|E(\\overline{K_{4,7}})| = 55 - 28 = 27$.",
+          "(c) In $C_5$ ($v_1-v_2-v_3-v_4-v_5-v_1$): color $v_1$ red $\\to$ $v_2$ blue $\\to$ $v_3$ red $\\to$ $v_4$ blue $\\to$ $v_5$ red. But $v_5$ is adjacent to $v_1$ and both are red! Conflict, so $C_5$ is not bipartite."
+        ],
+        "answerEn": "(a) $K_{1,5}, K_{2,4}, K_{3,3}$; (b) $|E(\\overline{K_{4,7}})| = 27$; (c) $C_5$ is not bipartite.",
+        "checkEn": "Alternative check for (b): $|E(K_4)| + |E(K_7)| = \\frac{4\\cdot 3}{2} + \\frac{7\\cdot 6}{2} = 6 + 21 = 27$!",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 4: Finding Vertex Count $n$ from Edge Counts of $G$ and $\\overline{G}$",
+        "sourceTagEn": "Malek (5.3) Q4 & Q8",
+        "problemEn": "(a) Let $G$ be a simple graph with $n$ vertices and $56$ edges, and let its complement $\\overline{G}$ have $80$ edges. Find $n$. (b) Let $H$ be a simple graph with degree sequence $(3,3,3,3,4)$. Find the number of edges in $\\overline{H}$.",
+        "ideaEn": "Add the edge counts of the graph and its complement to obtain $|E(K_n)| = \\frac{n(n-1)}{2}$.",
+        "stepsEn": [
+          "(a) $|E(G)| + |E(\\overline{G})| = 56 + 80 = 136$.",
+          "Thus $\\frac{n(n-1)}{2} = 136 \\implies n(n-1) = 272$.",
+          "Testing consecutive integers near $\\sqrt{272} \\approx 16.5$: $17 \\times 16 = 272$. Thus $n = 17$.",
+          "(b) In $H$: $n = 5$, and degree sum $= 3+3+3+3+4 = 16 \\implies |E(H)| = 8$.",
+          "The edge count of $K_5$ is $\\frac{5 \\times 4}{2} = 10$. Thus $|E(\\overline{H})| = 10 - 8 = 2$."
+        ],
+        "answerEn": "(a) $n = 17$; (b) $|E(\\overline{H})| = 2$ edges.",
+        "checkEn": "In (b): the degrees of $\\overline{H}$ are $(4-3, 4-3, 4-3, 4-3, 4-4) = (1,1,1,1,0)$, summing to $4 = 2 \\times 2$.",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Confusing $W_n$ with $K_n$ in vertex count: the wheel $W_n$ has $n+1$ vertices and $2n$ edges (NOT $n$ vertices!).",
+      "Assuming every bipartite graph must have an edge between every vertex of $V_1$ and every vertex of $V_2$ — that applies only to $K_{m,n}$, not to bipartite graphs in general.",
+      "When counting complete bipartite graphs $K_{m,n}$: count $K_{2,4}$ and $K_{4,2}$ as one graph since they are isomorphic.",
+      "Forgetting that $C_n$ is bipartite only for even $n$, not for odd $n$."
+    ]
+  },
+  "S4.3": {
+    "definitions": [
+      {
+        "bodyEn": "For a simple graph $G=(V,E)$ with ordered vertices $v_1,\\dots,v_n$, the adjacency matrix $A_G = [a_{ij}]$ is a symmetric $n \\times n$ matrix whose entry is $a_{ij}=1$ if $\\{v_i,v_j\\}\\in E$ and $0$ otherwise. In a simple graph: the diagonal is all zeros, the sum of row $i$ equals $\\deg(v_i)$, and half the sum of all entries equals $|E|$. Adjacency lists directly record the list of neighbors for each vertex. (A bipartite graph, with its vertices suitably ordered, has an adjacency matrix with zero blocks along the main diagonal!)",
+        "noteEn": "For pseudographs (allowing multiple edges): $a_{ij}$ is the number of edges between $v_i$ and $v_j$; a loop is recorded as $1$ on the diagonal (per Rosen: counted once in $a_{ii}$ and twice when computing the degree).",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "In an undirected graph (per KSU slides and Rosen Def 4.1): a path (walk) of length $n$ from $u$ to $v$ is a sequence of edges $e_1,\\dots,e_n$ traversing vertices $x_0=u, x_1,\\dots,x_n=v$. It is a circuit (closed walk) if $u=v$ and $n > 0$. It is simple if no edge is repeated. (Some textbooks use walk to allow repeated edges, trail for no repeated edges, and path for no repeated vertices.)",
+        "noteEn": "",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "An undirected graph is connected if there is a path between every pair of distinct vertices. Theorem 1 (Theorem 4.1): there is a simple path between every pair of distinct vertices of a connected undirected graph. A connected component is a maximal connected subgraph (not contained in a larger connected subgraph). A cut vertex and a cut edge (bridge) are a vertex or edge whose removal increases the number of connected components.",
+        "noteEn": "",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "If $A$ is the adjacency matrix of a graph (directed or undirected, allowing loops), then the number of distinct paths (walks) of length $r$ from $v_i$ to $v_j$ equals the $(i,j)$-entry of the ordinary matrix power $A^r$ (standard arithmetic matrix multiplication, NOT Boolean multiplication!).",
+        "noteEn": "",
+        "tableEn": null
+      }
+    ],
+    "playbookEn": [
+      "When reading a graph from its adjacency matrix $A_G$: draw the vertices first, then read only the upper triangle ($j > i$) and draw one edge per $1$; this avoids drawing each edge twice.",
+      "The length of a path is the number of edges, NOT vertices! The path $a,b,c,d$ has $4$ vertices but length $3$.",
+      "To count paths of length $r$: use ordinary matrix multiplication ($1+1=2$, not $1$!). As a check on a simple graph, the diagonal entry $(A^2)_{ii}$ equals $\\deg(v_i)$!",
+      "When testing whether a vertex sequence forms a path, verify that every consecutive pair of vertices is joined by an actual edge in the graph."
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Example 1: Building an Adjacency Matrix and Reading a Graph from One",
+        "sourceTagEn": "KSU Beamer Ex. 3.1 & Ex. 3.2",
+        "problemEn": "(a) Write the adjacency matrix $A_G$ for the simple graph on $\\{a,b,c,d\\}$ with edges $\\{a,b\\}, \\{a,c\\}, \\{a,d\\}, \\{b,c\\}$. (b) Read the edges, degrees, and edge count from the matrix below (ordered $a,b,c,d$): $$A_H = \\begin{bmatrix} 0 & 1 & 1 & 0 \\\\ 1 & 0 & 0 & 1 \\\\ 1 & 0 & 0 & 1 \\\\ 0 & 1 & 1 & 0 \\end{bmatrix}.$$",
+        "ideaEn": "For a simple graph, fill the matrix symmetrically with a zero diagonal; when reading one, sum each row for degrees and scan the upper triangle for edges.",
+        "stepsEn": [
+          "(a) Row $a$: adjacent to $b,c,d \\to (0,1,1,1)$. Row $b$: adjacent to $a,c \\to (1,0,1,0)$. Row $c$: adjacent to $a,b \\to (1,1,0,0)$. Row $d$: adjacent to $a \\to (1,0,0,0)$.",
+          "(b) Read the upper triangle of $A_H$: row 1 gives $\\{a,b\\},\\{a,c\\}$; row 2 gives $\\{b,d\\}$; row 3 gives $\\{c,d\\}$.",
+          "Thus $H$ is the 4-cycle $a-b-d-c-a \\cong C_4$ with $4$ edges, and every vertex has degree $2$ (each row sums to $2$).",
+          "Notice $H$ is also bipartite: the sets $\\{a,d\\}$ and $\\{b,c\\}$ have no internal edges (reordering vertices as $a,d,b,c$ reveals two $2\\times 2$ zero blocks on the diagonal!)."
+        ],
+        "answerEn": "(a) $$A_G = \\begin{bmatrix} 0 & 1 & 1 & 1 \\\\ 1 & 0 & 1 & 0 \\\\ 1 & 1 & 0 & 0 \\\\ 1 & 0 & 0 & 0 \\end{bmatrix}$$ (b) Edges of $H$ are $\\{a,b\\},\\{a,c\\},\\{b,d\\},\\{c,d\\}$ (cycle $C_4$), and every vertex has degree $2$.",
+        "checkEn": "In $A_G$: sum of rows $= 3+2+2+1 = 8 = 2|E| \\implies |E|=4$. In $A_H$: sum of rows $= 8 = 2 \\times 4$.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 2: Adjacency Lists & Incidence Matrix",
+        "sourceTagEn": "KSU Beamer Ex. 3.3",
+        "problemEn": "Let $G$ be the simple graph on $V = \\{v_1,v_2,v_3,v_4,v_5\\}$ with edges $e_1=\\{v_1,v_2\\}$, $e_2=\\{v_1,v_3\\}$, $e_3=\\{v_2,v_3\\}$, $e_4=\\{v_2,v_4\\}$, $e_5=\\{v_3,v_5\\}$, $e_6=\\{v_4,v_5\\}$. Write the adjacency lists and the incidence matrix $M$ of the graph.",
+        "ideaEn": "The adjacency list gives each vertex's neighbors; the incidence matrix has size $|V| \\times |E|$ (here $5 \\times 6$) with a $1$ wherever a vertex meets an edge.",
+        "stepsEn": [
+          "Adjacency lists: $v_1: v_2,v_3$; $v_2: v_1,v_3,v_4$; $v_3: v_1,v_2,v_5$; $v_4: v_2,v_5$; $v_5: v_3,v_4$.",
+          "In the incidence matrix $M$, each column $e_j$ represents an edge and contains exactly two 1s (its two endpoints):",
+          "$e_1$: rows $1,2$; $e_2$: rows $1,3$; $e_3$: rows $2,3$; $e_4$: rows $2,4$; $e_5$: rows $3,5$; $e_6$: rows $4,5$.",
+          "Check each row sum: $\\deg(v_1)=2, \\deg(v_2)=3, \\deg(v_3)=3, \\deg(v_4)=2, \\deg(v_5)=2$."
+        ],
+        "answerEn": "$$M = \\begin{bmatrix} 1 & 1 & 0 & 0 & 0 & 0 \\\\ 1 & 0 & 1 & 1 & 0 & 0 \\\\ 0 & 1 & 1 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 & 0 & 1 \\\\ 0 & 0 & 0 & 0 & 1 & 1 \\end{bmatrix}.$$",
+        "checkEn": "Sum of 1s across columns $= 6 \\times 2 = 12$, and across rows $= 2+3+3+2+2 = 12$.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 3: Classifying Paths, Circuits, Connectedness & Components",
+        "sourceTagEn": "KSU Beamer Ex. 4.1 & Ex. 4.3",
+        "problemEn": "In a simple graph on $\\{a,b,c,d,e,f\\}$ with edges $\\{a,b\\},\\{a,d\\},\\{b,c\\},\\{b,e\\},\\{c,d\\},\\{c,f\\},\\{d,e\\},\\{e,f\\}$ (and no edge $\\{e,c\\}$), classify each sequence: (a) $a,d,c,f,e$, (b) $d,e,c,a$, (c) $b,c,f,e,b$, (d) $a,b,e,d,a,b$.",
+        "ideaEn": "Check three things for each sequence: (1) Is every consecutive pair an existing edge? (2) Does start equal end? (3) Is any edge repeated?",
+        "stepsEn": [
+          "(a) $a,d,c,f,e$: edges $\\{a,d\\},\\{d,c\\},\\{c,f\\},\\{f,e\\}$ all exist with no repeats, and start $a \\neq e$. Thus a simple path of length $4$.",
+          "(b) $d,e,c,a$: the edge $\\{e,c\\}$ does not exist in the graph! Thus not a path.",
+          "(c) $b,c,f,e,b$: edges $\\{b,c\\},\\{c,f\\},\\{f,e\\},\\{e,b\\}$ all exist with no repeats, starting and ending at $b$. Thus a simple circuit of length $4$.",
+          "(d) $a,b,e,d,a,b$: all edges exist, but the edge $\\{a,b\\}$ is repeated twice! Thus a non-simple path of length $5$.",
+          "Is the graph connected? Yes, there is a path between any two vertices (only one connected component)."
+        ],
+        "answerEn": "(a) Simple path (length 4); (b) not a path; (c) simple circuit (length 4); (d) non-simple path (length 5).",
+        "checkEn": "Watch the edge count: $a,d,c,f,e$ contains $5$ vertices but has length $4$ edges only.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 4: Counting Walks of Length 4 Using $A^4$",
+        "sourceTagEn": "KSU Beamer Ex. 4.6",
+        "problemEn": "Let $G$ be the simple graph $C_4$ with vertices $a, b, c, d$ (in that order) and edges $\\{a,b\\},\\{a,c\\},\\{b,d\\},\\{c,d\\}$. How many distinct paths (walks) of length $4$ are there from $a$ to $d$? List them all.",
+        "ideaEn": "Compute $A^2 = A \\cdot A$ and then $A^4 = (A^2)^2$ using ordinary matrix multiplication, and read entry $(1,4)$.",
+        "stepsEn": [
+          "Adjacency matrix (order $a,b,c,d$): $$A = \\begin{bmatrix} 0 & 1 & 1 & 0 \\\\ 1 & 0 & 0 & 1 \\\\ 1 & 0 & 0 & 1 \\\\ 0 & 1 & 1 & 0 \\end{bmatrix}.$$",
+          "Compute $A^2 = A \\cdot A$ by ordinary multiplication: $$A^2 = \\begin{bmatrix} 2 & 0 & 0 & 2 \\\\ 0 & 2 & 2 & 0 \\\\ 0 & 2 & 2 & 0 \\\\ 2 & 0 & 0 & 2 \\end{bmatrix}.$$",
+          "Compute $A^4 = A^2 \\cdot A^2$: $$A^4 = \\begin{bmatrix} 8 & 0 & 0 & 8 \\\\ 0 & 8 & 8 & 0 \\\\ 0 & 8 & 8 & 0 \\\\ 8 & 0 & 0 & 8 \\end{bmatrix}.$$",
+          "Entry $(1,4)$ of $A^4$ corresponds to walks from $a$ (row 1) to $d$ (column 4), and equals $8$.",
+          "List of all eight walks: (1) $a,b,a,b,d$, (2) $a,b,a,c,d$, (3) $a,b,d,b,d$, (4) $a,b,d,c,d$, (5) $a,c,a,b,d$, (6) $a,c,a,c,d$, (7) $a,c,d,b,d$, (8) $a,c,d,c,d$."
+        ],
+        "answerEn": "The number of paths of length $4$ from $a$ to $d$ is $(A^4)_{1,4} = 8$.",
+        "checkEn": "Why the zeros in $A^4$? Because $C_4$ is bipartite with parts $\\{a,d\\}$ and $\\{b,c\\}$, any walk of even length starting at $a$ must end in $\\{a,d\\}$ (it cannot reach $b$ or $c$ in an even number of steps!).",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Using the Boolean product $\\odot$ instead of ordinary arithmetic multiplication when computing $A^r$ to count walks — the Boolean product tells you only whether a path exists, not how many!",
+      "Counting vertices instead of edges as the path length (a path with 5 vertices has length 4).",
+      "Forgetting to check that every consecutive edge actually exists in the graph (such as the missing edge $\\{e,c\\}$ in Example 3(b)).",
+      "Assuming the number of edges in a simple graph equals the full sum of entries of $A_G$ — it is actually half the sum."
+    ]
+  },
+  "S4.4": {
+    "definitions": [
+      {
+        "bodyEn": "Two simple graphs $G = (V_1, E_1)$ and $H = (V_2, E_2)$ are isomorphic ($G \\cong H$) if there exists a bijection (one-to-one and onto function) $f: V_1 \\to V_2$ such that for all $a, b \\in V_1$: $a$ and $b$ are adjacent in $G$ if and only if $f(a)$ and $f(b)$ are adjacent in $H$.",
+        "noteEn": "",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "Check these invariants in order from fastest to sharpest. If any single invariant fails, stop immediately and conclude $G \\not\\cong H$!",
+        "noteEn": "Matching all invariants is necessary, NOT sufficient! To prove $G \\cong H$, you must give an explicit bijection $f$ and verify that all edges are preserved (or show their adjacency matrices match after reordering).",
+        "tableEn": {
+          "headers": [
+            "Order",
+            "Invariant",
+            "How to Check",
+            "Key Note"
+          ],
+          "rows": [
+            [
+              "1",
+              "Vertex count $|V|$",
+              "Count all vertices",
+              "Primary necessary condition"
+            ],
+            [
+              "2",
+              "Edge count $|E|$",
+              "Count edges or half the degree sum",
+              "Necessary condition"
+            ],
+            [
+              "3",
+              "Degree sequence",
+              "Count vertices of each degree $d$",
+              "Counts must match for every degree"
+            ],
+            [
+              "4",
+              "Connected components",
+              "Are both connected? How many components?",
+              "From Dr. Malek's theorems"
+            ],
+            [
+              "5",
+              "Bipartiteness",
+              "Are both 2-colorable?",
+              "Equivalent to no odd cycles"
+            ],
+            [
+              "6",
+              "Simple cycles $C_k$",
+              "Count/existence of $C_3, C_4, C_5, \\dots$",
+              "Great for spotting a triangle in $H$ absent in $G$!"
+            ],
+            [
+              "7",
+              "Neighbor-degree lists",
+              "For each vertex of degree $d$, what are its neighbors' degrees?",
+              "Isomorphism fails if lists do not match"
+            ]
+          ]
+        }
+      },
+      {
+        "bodyEn": "To prove $G \\cong H$ (like Example 2 below from KSU Slides Ex. 3.4), fix a vertex bijection and match every edge in $G$ to its image in $H$ using an explicit verification table.",
+        "noteEn": "Completion check: verify that $f$ is a bijection (every vertex appears once) and that $|E(G)| = |E(H)|$ (here $4 = 4$).",
+        "tableEn": {
+          "headers": [
+            "Edge $\\{x,y\\} \\in E(G)$",
+            "Vertex images $(f(x), f(y))$",
+            "Is $\\{f(x), f(y)\\} \\in E(H)$?",
+            "Verified"
+          ],
+          "rows": [
+            [
+              "$\\{u_1, u_2\\}$",
+              "$(v_1, v_4)$",
+              "$\\{v_1, v_4\\} \\in E(H)$",
+              "Yes"
+            ],
+            [
+              "$\\{u_1, u_3\\}$",
+              "$(v_1, v_3)$",
+              "$\\{v_1, v_3\\} \\in E(H)$",
+              "Yes"
+            ],
+            [
+              "$\\{u_2, u_4\\}$",
+              "$(v_4, v_2)$",
+              "$\\{v_4, v_2\\} \\in E(H)$",
+              "Yes"
+            ],
+            [
+              "$\\{u_3, u_4\\}$",
+              "$(v_3, v_2)$",
+              "$\\{v_3, v_2\\} \\in E(H)$",
+              "Yes"
+            ]
+          ]
+        }
+      },
+      {
+        "bodyEn": "If $G \\cong \\overline{G}$, then $|E(G)| = |E(\\overline{G})|$. Since their sum is $\\frac{n(n-1)}{2}$, the edge count must equal $\\frac{n(n-1)}{4}$, which requires $n(n-1)$ to be divisible by $4$ (i.e., $n \\equiv 0 \\text{ or } 1 \\pmod{4}$).",
+        "noteEn": "",
+        "tableEn": null
+      }
+    ],
+    "playbookEn": [
+      "To prove $G \\not\\cong H$: follow the ordered invariant checklist and give a specific named witness (e.g., \"$H$ contains the triangle $1-2-3-1$, whereas $G$ is bipartite and has no odd cycles\").",
+      "To prove $G \\cong H$: begin by matching vertices with rare or unique degrees, then use neighborhoods and cycles to complete the bijection $f$.",
+      "After proposing the bijection $f$: build an explicit verification table matching every edge $\\{u,v\\} \\in E(G)$ to its image $\\{f(u), f(v)\\} \\in E(H)$ (confirming $|E(G)| = |E(H)|$ and that $f$ is bijective).",
+      "Quick test for 3-regular graphs on 6 vertices: there are only two famous non-isomorphic graphs — $K_{3,3}$ (bipartite) and the triangular prism (contains two triangles $C_3$)!"
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Example 1 (Official Syllabus 461 Example): Graphs $p,q,r,s,t,u$ and $1,\\dots,6$",
+        "sourceTagEn": "Syllabus 461 Official Figure — KSU Exam Standard",
+        "problemEn": "Determine whether the two simple graphs $G$ (vertices $p,q,r,s,t,u$) and $H$ (vertices $1,2,3,4,5,6$) in the attached figure are isomorphic or not, with full justification.",
+        "ideaEn": "Both have the same vertex count, edge count, and degrees ($3$-regular), so inspect invariants 5 and 6: bipartiteness and existence of a 3-cycle (triangle $C_3$)!",
+        "stepsEn": [
+          "Invariant 1 (Vertices): $|V(G)| = 6$ and $|V(H)| = 6$ (match).",
+          "Invariant 2 (Edges): $|E(G)| = 9$ and $|E(H)| = 9$ (match).",
+          "Invariant 3 (Degrees): every vertex in $G$ has degree $3$, and every vertex in $H$ has degree $3$; both are $3$-regular with sequence $(3,3,3,3,3,3)$.",
+          "Invariant 5 (Bipartiteness): in $G$, the edges connect $p$ to $\\{q,s,u\\}$, $r$ to $\\{q,s,u\\}$, and $t$ to $\\{q,s,u\\}$. Thus $V(G)$ partitions into $V_1 = \\{p,r,t\\}$ and $V_2 = \\{q,s,u\\}$ with every edge between the two parts — so $G \\cong K_{3,3}$ is bipartite.",
+          "Since $G$ is bipartite, it contains no odd-length cycle (in particular, no triangle $C_3$).",
+          "By contrast, $H$ contains the simple 3-cycle (triangle) $1 - 2 - 3 - 1$ (as well as $4 - 5 - 6 - 4$), so $H$ is not bipartite and contains $C_3$.",
+          "Since having a simple cycle of length $3$ (or being bipartite) is an isomorphism invariant, we conclude $G \\not\\cong H$."
+        ],
+        "answerEn": "$G \\not\\cong H$ (not isomorphic), because $G \\cong K_{3,3}$ is bipartite and has no triangles $C_3$, whereas $H$ contains the triangle $1-2-3-1$ (and is not bipartite).",
+        "checkEn": "Summary: both have $|V|=6, |E|=9, r=3$; matching the first three invariants is never sufficient to conclude isomorphism!",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 2: Proving Two Graphs Are Isomorphic via an Explicit Bijection $f$",
+        "sourceTagEn": "KSU Beamer Ex. 3.4",
+        "problemEn": "Let $G$ have edges $\\{u_1,u_2\\},\\{u_1,u_3\\},\\{u_2,u_4\\},\\{u_3,u_4\\}$ on $\\{u_1,u_2,u_3,u_4\\}$, and let $H$ have edges $\\{v_1,v_4\\},\\{v_1,v_3\\},\\{v_4,v_2\\},\\{v_3,v_2\\}$ on $\\{v_1,v_2,v_3,v_4\\}$. Prove that $G \\cong H$.",
+        "ideaEn": "Define a vertex bijection $f$ and verify edge by edge that all edges are preserved.",
+        "stepsEn": [
+          "Initial check: $|V(G)|=|V(H)|=4$, $|E(G)|=|E(H)|=4$, and all vertices have degree $2$.",
+          "Define $f: V(G) \\to V(H)$ by: $f(u_1)=v_1$, $f(u_2)=v_4$, $f(u_3)=v_3$, $f(u_4)=v_2$.",
+          "Clearly $f$ is a bijection since every vertex in $V(H)$ is the image of a unique vertex in $V(G)$.",
+          "Verify that all four edges are preserved:",
+          "1) $\\{u_1,u_2\\} \\in E(G) \\longmapsto \\{f(u_1),f(u_2)\\} = \\{v_1,v_4\\} \\in E(H)$ (Yes).",
+          "2) $\\{u_1,u_3\\} \\in E(G) \\longmapsto \\{f(u_1),f(u_3)\\} = \\{v_1,v_3\\} \\in E(H)$ (Yes).",
+          "3) $\\{u_2,u_4\\} \\in E(G) \\longmapsto \\{f(u_2),f(u_4)\\} = \\{v_4,v_2\\} \\in E(H)$ (Yes).",
+          "4) $\\{u_3,u_4\\} \\in E(G) \\longmapsto \\{f(u_3),f(u_4)\\} = \\{v_3,v_2\\} \\in E(H)$ (Yes).",
+          "Since $|E(G)| = |E(H)| = 4$ and the four images are distinct edges in $E(H)$, an edge exists in $G$ if and only if its image exists in $H$."
+        ],
+        "answerEn": "$G \\cong H$, with isomorphism $f(u_1)=v_1,\\; f(u_2)=v_4,\\; f(u_3)=v_3,\\; f(u_4)=v_2$.",
+        "checkEn": "Quick check: the non-adjacent pair $\\{u_1,u_4\\}$ maps to $\\{v_1,v_2\\} \\notin E(H)$, and $\\{u_2,u_3\\}$ maps to $\\{v_4,v_3\\} \\notin E(H)$.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 3: Disproving Isomorphism via the Neighbor-Degree Invariant",
+        "sourceTagEn": "KSU Beamer Ex. 3.6",
+        "problemEn": "In graph $G$ on $\\{a,b,c,d,e,f,g,h\\}$ with edges $\\{a,e\\},\\{a,h\\},\\{b,e\\},\\{b,f\\},\\{c,f\\},\\{c,g\\},\\{d,g\\},\\{d,h\\},\\{e,f\\},\\{g,h\\}$, and graph $H$ on $\\{p,q,r,s,t,u,x,y\\}$ with edges $\\{t,u\\},\\{t,p\\},\\{u,q\\},\\{x,y\\},\\{x,r\\},\\{y,s\\},\\{p,q\\},\\{q,r\\},\\{r,s\\},\\{s,p\\}$, is $G \\cong H$? Justify.",
+        "ideaEn": "Although $|V|=8$, $|E|=10$, and the degree sequences match, check invariant 7: the degrees of neighbors of degree-2 vertices!",
+        "stepsEn": [
+          "In $G$: degree-$2$ vertices are $\\{a,b,c,d\\}$, and degree-$3$ vertices are $\\{e,f,g,h\\}$.",
+          "In $H$: degree-$2$ vertices are $\\{t,u,x,y\\}$, and degree-$3$ vertices are $\\{p,q,r,s\\}$.",
+          "So the first three invariants match: $|V|=8$, $|E|=10$, four vertices of degree $2$ and four of degree $3$.",
+          "Check the neighbors of a degree-$2$ vertex in $G$: the neighbors of $a$ are $e, h$, both of degree $3$ (no degree-$2$ vertex is adjacent to another degree-$2$ vertex in $G$!).",
+          "In $H$: a degree-$2$ vertex (e.g., $t$) is adjacent to $u$, which also has degree $2$ (and similarly $x$ is adjacent to $y$).",
+          "Since any isomorphism must preserve vertex degrees and the degrees of their neighbors, $a \\in V(G)$ cannot map to any vertex in $\\{t,u,x,y\\}$ in $H$."
+        ],
+        "answerEn": "$G \\not\\cong H$ (despite agreeing in $|V|$, $|E|$, and degree sequence).",
+        "checkEn": "In $G$, every degree-2 vertex has neighbor-degree list $(3,3)$, while in $H$ it is $(2,3)$.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Example 4: Proving $C_5$ Is Self-Complementary ($C_5 \\cong \\overline{C_5}$)",
+        "sourceTagEn": "Malek (5.3) Example 6 & Q3, Q7, Q12",
+        "problemEn": "(a) Does there exist a self-complementary simple graph with $7$ edges? Or with $6$ vertices and $7$ edges? (b) Prove that $C_5$ (vertices $v_1,v_2,v_3,v_4,v_5$ in order) is isomorphic to its complement $\\overline{C_5}$.",
+        "ideaEn": "For (a), use the necessary condition $|E| = \\frac{n(n-1)}{4}$; for (b), jump by step 2 around the cycle to build a bijection from $C_5$ to $\\overline{C_5}$.",
+        "stepsEn": [
+          "(a) If $G \\cong \\overline{G}$, then $2|E| = \\frac{n(n-1)}{2} \\implies n(n-1) = 4|E|$.",
+          "If $|E| = 7$, then $n(n-1) = 28$. No two consecutive integers multiply to $28$ ($5\\times 6=30$ and $4\\times 5=20$). Thus no such graph exists!",
+          "And if $n = 6$ and $|E| = 7$: $|E(K_6)| = 15$, so $|E(\\overline{G})| = 15 - 7 = 8 \\neq 7$. Hence it is not self-complementary.",
+          "(b) The five edges of $C_5$ are $\\{v_1,v_2\\},\\{v_2,v_3\\},\\{v_3,v_4\\},\\{v_4,v_5\\},\\{v_5,v_1\\}$. The edges of $\\overline{C_5}$ are the five diagonals: $\\{v_1,v_3\\},\\{v_3,v_5\\},\\{v_5,v_2\\},\\{v_2,v_4\\},\\{v_4,v_1\\}$.",
+          "Define the bijection $f: V(C_5) \\to V(\\overline{C_5})$ by: $f(v_1)=v_1$, $f(v_2)=v_3$, $f(v_3)=v_5$, $f(v_4)=v_2$, $f(v_5)=v_4$.",
+          "Verify the images of the edges of $C_5$: $\\{v_1,v_2\\}\\to\\{v_1,v_3\\}$, $\\{v_2,v_3\\}\\to\\{v_3,v_5\\}$, $\\{v_3,v_4\\}\\to\\{v_5,v_2\\}$, $\\{v_4,v_5\\}\\to\\{v_2,v_4\\}$, $\\{v_5,v_1\\}\\to\\{v_4,v_1\\}$ — exactly the five edges of $\\overline{C_5}$!"
+        ],
+        "answerEn": "(a) No self-complementary graph has $7$ edges, and a graph with $6$ vertices and $7$ edges is not self-complementary. (b) $C_5 \\cong \\overline{C_5}$ via $f(v_1)=v_1, f(v_2)=v_3, f(v_3)=v_5, f(v_4)=v_2, f(v_5)=v_4$.",
+        "checkEn": "Check for $n=5$: $5(4)/4 = 5 = |E(C_5)|$, satisfying the necessary condition!",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Fatal mistake: writing \"$G$ and $H$ have the same number of vertices, edges, and degrees, so $G \\cong H$\"! That is blatantly false (see Examples 1 and 3!).",
+      "When proving isomorphism, giving a bijection $f$ without verifying that all $|E|$ edges are preserved loses most of the marks.",
+      "When disproving isomorphism via a triangle $C_3$, you must name all three vertices of the triangle in one graph and prove the other has no triangle (e.g., because it is bipartite).",
+      "Mapping $f(v)$ to a vertex with a different degree from $v$ immediately invalidates the isomorphism; always match equal degrees."
+    ]
+  }
+}

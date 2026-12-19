@@ -1,0 +1,992 @@
+{
+  "mid2_46_1_q1_a": {
+    "hintEn": "The relation $x+y=40$ is commutative so it is symmetric, but test reflexivity, antisymmetry, and transitivity with counterexamples satisfying $x+y=40$.",
+    "methodLabelEn": "Properties of Relations",
+    "stepsEn": [
+      "Reflexivity: Not reflexive. Take $x = -2 \\in \\mathbb{R}$ (or any $x \\neq 20$); we get $-2 + (-2) = -4 \\neq 40$, so $(-2, -2) \\notin R$.",
+      "Symmetry: Symmetric. For any $x, y \\in \\mathbb{R}$, if $xRy$ then $x + y = 40$. Since addition is commutative, $y + x = 40$, so $yRx$.",
+      "Antisymmetry: Not antisymmetric. Take $x = 10, y = 30$; we have $10R30$ ($10+30=40$) and $30R10$ ($30+10=40$), but $10 \\neq 30$.",
+      "Transitivity: Not transitive. Take $x = 5, y = 35, z = 5$; we have $5R35$ ($5+35=40$) and $35R5$ ($35+5=40$), but $5 + 5 = 10 \\neq 40$, so $5 \\not R 5$."
+    ],
+    "rubricEn": [
+      "Disproving reflexivity with a counterexample (1).",
+      "Proving symmetry in general (1).",
+      "Disproving antisymmetry with a counterexample (1).",
+      "Disproving transitivity with a counterexample (1)."
+    ],
+    "finalEn": "The relation $R$ is symmetric only (neither reflexive, nor antisymmetric, nor transitive).",
+    "trapEn": "The handwritten solution on page (p18) is completely correct; remember that $20R20$ holding does not prove reflexivity, because reflexivity must hold for every $x \\in \\mathbb{R}$."
+  },
+  "mid2_46_1_q1_b": {
+    "hintEn": "Make full use of the fact that elements of $A$ are even integers ($m = 2x$), which always makes $3m = 6x$ a multiple of $6$!",
+    "methodLabelEn": "Equivalence Relation on Even Integers",
+    "stepsEn": [
+      "(i) Reflexivity: Let $m \\in A$, so $m = 2x$ for some $x \\in \\mathbb{Z}$. We compute $2m + m = 3m = 3(2x) = 6x$. Thus $6 \\mid (2m + m)$, and hence $mEm$.",
+      "(i) Symmetry: Let $m, n \\in A$ such that $mEn$, so $2m + n = 6k$ for some $k \\in \\mathbb{Z}$, giving $n = 6k - 2m$. We want to show $6 \\mid (2n+m)$: we compute $2n + m = 2(6k - 2m) + m = 12k - 3m$. Since $m = 2x$ is even, $2n + m = 12k - 6x = 6(2k - x)$ where $2k - x \\in \\mathbb{Z}$. Thus $nEm$.",
+      "(i) Transitivity: Let $m, n, p \\in A$ such that $mEn$ and $nEp$, so $2m + n = 6k_1$ and $2n + p = 6k_2$. Adding the two equations gives $2m + 3n + p = 6(k_1 + k_2)$. Since $n = 2x$ is even, $3n = 6x$, so $2m + p = 6(k_1 + k_2 - x)$ where $k_1 + k_2 - x \\in \\mathbb{Z}$. Thus $mEp$. Hence $E$ is an equivalence relation on $A$.",
+      "(ii) Finding $[0]$: $[0] = \\{t \\in A : 0Et\\} = \\{t \\in A : 6 \\mid (2(0) + t)\\} = \\{t \\in A : 6 \\mid t\\}$. Since every multiple of $6$ is automatically even, $[0] = \\{6k : k \\in \\mathbb{Z}\\} = \\{\\dots, -18, -12, -6, 0, 6, 12, 18, \\dots\\}$.",
+      "(ii) Proving $2 \\notin [-2]$: We compute $2(2) + (-2) = 4 - 2 = 2$. Since $6 \\nmid 2$, we have $2 \\not E (-2)$, and therefore $2 \\notin [-2]$."
+    ],
+    "rubricEn": [
+      "(i) Proving reflexivity (1), symmetry using evenness of $m$ (1), and transitivity using evenness of $n$ (1).",
+      "(ii) Finding the equivalence class $[0] = \\{6k : k \\in \\mathbb{Z}\\}$ (1).",
+      "(ii) Showing $6 \\nmid (2(2)+(-2))$ and concluding $2 \\notin [-2]$ (1)."
+    ],
+    "finalEn": "(i) $E$ is an equivalence relation on the set of even integers $A$. (ii) $[0] = \\{6k : k \\in \\mathbb{Z}\\} = \\{\\dots,-12,-6,0,6,12,\\dots\\}$, and $2 \\notin [-2]$ because $6 \\nmid 2$.",
+    "trapEn": "The handwritten solution on pages (p19 and p20) is completely correct; pay attention to why the domain is assumed to be the even integers $A$ rather than $\\mathbb{Z}$: without $m,n$ being even, the relation is neither symmetric nor transitive!"
+  },
+  "mid2_46_1_q1_c": {
+    "hintEn": "Notice that element $a$ lies between $\\{b, d\\}$ at the bottom and $c$ at the top, so the arrows $b \\to c$ and $d \\to c$ follow from transitivity and are removed in the Hasse diagram.",
+    "methodLabelEn": "Partial Order, Digraph & Hasse Diagram",
+    "stepsEn": [
+      "(i) Directed graph (Digraph): Contains vertices $a, b, c, d$ with a self-loop at each vertex, and $5$ directed edges: $a \\to c$, $b \\to a$, $b \\to c$, $d \\to a$, $d \\to c$.",
+      "(ii) Reflexivity: All diagonal pairs $(a,a), (b,b), (c,c), (d,d)$ are in $P$, so $P$ is reflexive.",
+      "(ii) Antisymmetry: The non-diagonal pairs in $P$ are $(a,c), (b,a), (b,c), (d,a), (d,c)$, and none of their reverses is in $P$ ($(c,a), (a,b), (c,b), (a,d), (c,d) \\notin P$), so $P$ is antisymmetric.",
+      "(ii) Transitivity: The only two chains of non-diagonal pairs are: $(b,a) \\in P \\land (a,c) \\in P$ and we have $(b,c) \\in P$; and $(d,a) \\in P \\land (a,c) \\in P$ and we have $(d,c) \\in P$. Thus $P$ is transitive. Therefore $P$ is a partial order.",
+      "(iii) Is $P$ a total order? No; because elements $b$ and $d$ are incomparable: $(b,d) \\notin P$ and $(d,b) \\notin P$.",
+      "(iv) Hasse diagram: Place $b$ and $d$ on the bottom level, connect them with edges up to $a$ on the middle level, then connect $a$ with an edge up to $c$ on the top level (an inverted Y shape; remove the edges $b-c$ and $d-c$ because both pass through $a$)."
+    ],
+    "rubricEn": [
+      "(i) Drawing the digraph with all vertices, self-loops, and five directed edges (1).",
+      "(ii) Proving reflexivity (1), antisymmetry (1), and transitivity (1).",
+      "(iii) Ruling out a total order by noting that $b, d$ are incomparable (1).",
+      "(iv) Drawing the Hasse diagram by removing loops and transitive edges ($b-c$ and $d-c$), keeping the three edges $b-a, d-a, a-c$ (2)."
+    ],
+    "finalEn": "$P$ is a partial order and not a total order (since $b, d$ are incomparable). In the Hasse diagram: $b$ and $d$ are below $a$, and $a$ is below $c$.",
+    "trapEn": "The handwritten solution on pages (p20 and p21) is completely correct. In (iv), be sure to remove the arrows $b \\to c$ and $d \\to c$ in the Hasse diagram because they follow by transitivity through $a$."
+  },
+  "mid2_46_1_q2_a": {
+    "hintEn": "Apply the Handshaking Theorem: the sum of degrees equals twice the number of edges.",
+    "methodLabelEn": "Handshaking Theorem",
+    "stepsEn": [
+      "Sum the terms of the degree sequence: $x + x + 2x + 2x + 2x + 3x + 3x = 14x$.",
+      "By the Handshaking Theorem: $14x = 2|E| = 2(14) = 28$.",
+      "Divide by $14$ to get: $x = 2$.",
+      "Check: The sequence becomes $2, 2, 4, 4, 4, 6, 6$ on $7$ vertices, which is a valid graphic sequence for a simple graph (maximum degree $6 = 7-1$ and sum $28 = 2 \\times 14$)."
+    ],
+    "rubricEn": [
+      "Writing the Handshaking Theorem equation $14x = 2(14)$ (1).",
+      "Finding the value $x = 2$ (1)."
+    ],
+    "finalEn": "$x = 2$.",
+    "trapEn": "The handwritten solution on page (p21) is correct and gives $x = 2$ (just be careful to write the upper summation limit as $7$ rather than $n$ when the number of vertices is known)."
+  },
+  "mid2_46_1_q2_b": {
+    "hintEn": "Start by solving for $n$ from the vertex count equation $n + n^2 = 12$, then substitute into the edge count formula $n \\cdot n^2 = n^3$.",
+    "methodLabelEn": "Complete Bipartite Graph",
+    "stepsEn": [
+      "From the given vertex count of $12$: $n + n^2 = 12 \\implies n^2 + n - 12 = 0$.",
+      "Factoring: $(n + 4)(n - 3) = 0 \\implies n = -4$ or $n = 3$.",
+      "Since the part size $n$ must be a positive integer, reject $n = -4$ and accept $n = 3$.",
+      "Compute the number of edges for $K_{3,9}$: $|E(K_{3,9})| = 3 \\times 9 = 27$ (or $n^3 = 3^3 = 27$)."
+    ],
+    "rubricEn": [
+      "Forming the quadratic equation $n^2 + n - 12 = 0$ (1).",
+      "Solving it, choosing $n = 3$, and rejecting $n = -4$ (1).",
+      "Computing $|E| = n^3 = 27$ (1)."
+    ],
+    "finalEn": "The number of edges is $27$ (since $n = 3$ and the graph is $K_{3,9}$).",
+    "trapEn": "The handwritten solution on page (p22) is completely correct. Do not forget to exclude the negative root $n = -4$, and do not stop at finding $n = 3$ — remember to compute the edge count $n^3 = 27$."
+  },
+  "mid2_46_1_q2_c": {
+    "hintEn": "Match the two degree-$3$ vertices in $H$ with the two degree-$3$ vertices in $I$, then match the three degree-$2$ vertices.",
+    "methodLabelEn": "Graph Isomorphism (Explicit Bijection)",
+    "stepsEn": [
+      "Invariants: $|V(H)| = |V(I)| = 5$, and $|E(H)| = |E(I)| = 6$.",
+      "Degrees in $H$: $\\deg(a)=\\deg(d)=3$ and $\\deg(b)=\\deg(c)=\\deg(e)=2$. Degrees in $I$: $\\deg(2)=\\deg(5)=3$ and $\\deg(1)=\\deg(3)=\\deg(4)=2$.",
+      "Define the bijection $f: V(H) \\to V(I)$ as follows: $f(a)=2, \\; f(b)=1, \\; f(c)=4, \\; f(d)=5, \\; f(e)=3$ (both graphs are in fact $K_{2,3}$).",
+      "Verify preservation of all six edges: $\\{a,b\\}\\mapsto\\{2,1\\}$, $\\{a,c\\}\\mapsto\\{2,4\\}$, $\\{a,e\\}\\mapsto\\{2,3\\}$, $\\{b,d\\}\\mapsto\\{1,5\\}$, $\\{c,d\\}\\mapsto\\{4,5\\}$, $\\{d,e\\}\\mapsto\\{5,3\\}$; all of them belong to $E(I)$."
+    ],
+    "rubricEn": [
+      "Stating equal invariants (number of vertices, edges, and degrees) and writing a valid bijection $f$ (1).",
+      "Verifying that all six edges are preserved (1)."
+    ],
+    "finalEn": "Yes, $H \\cong I$ (and both are isomorphic to $K_{2,3}$) via the bijection $f(a)=2, f(b)=1, f(c)=4, f(d)=5, f(e)=3$.",
+    "trapEn": "In the handwritten solution (p22), the bijection $f$ is correct, but the student did not explicitly verify that all six edges are preserved. Always write out the edge check to guarantee full credit."
+  },
+  "mid2_46_1_q2_d": {
+    "hintEn": "Color vertex $a$ with the first color; then all its neighbors $b, c, e$ get the second color, and the remaining endpoint $d$ gets the first color.",
+    "methodLabelEn": "2-Coloring (Bipartite Representation)",
+    "stepsEn": [
+      "Place $a \\in V_1$; its neighbors are $b, c, e$, so place all of them in $V_2 = \\{b, c, e\\}$.",
+      "The remaining vertex $d$ has neighbors $b, c, e \\subseteq V_2$, so place $d \\in V_1$.",
+      "Check all six edges: $\\{a,b\\}, \\{a,c\\}, \\{a,e\\}, \\{d,b\\}, \\{d,c\\}, \\{d,e\\}$; all connect $V_1 = \\{a, d\\}$ to $V_2 = \\{b, c, e\\}$.",
+      "Bipartite representation: place $a, d$ in one row and $b, c, e$ in the opposite row, and draw all six edges between the two rows (which is $K_{2,3}$)."
+    ],
+    "rubricEn": [
+      "Identifying the two parts $V_1 = \\{a, d\\}$ and $V_2 = \\{b, c, e\\}$ (1).",
+      "Drawing the bipartite representation with all six edges (1)."
+    ],
+    "finalEn": "Yes, $H$ is a bipartite graph with bipartition $V_1 = \\{a, d\\}$ and $V_2 = \\{b, c, e\\}$ (it is $K_{2,3}$).",
+    "trapEn": "The handwritten solution on page (p22) is completely correct and matches exactly."
+  },
+  "mid2_45_2_q1_a": {
+    "hintEn": "The inequality $x + y < 10$ is symmetric in $x, y$, but test reflexivity with a large number and test transitivity and antisymmetry with counterexamples.",
+    "methodLabelEn": "Properties of Relations",
+    "stepsEn": [
+      "Reflexivity: Not reflexive. Take $x = 5 \\in \\mathbb{Z}$; we have $5 + 5 = 10 \\not< 10$, so $(5, 5) \\notin R$.",
+      "Symmetry: Symmetric. For any $x, y \\in \\mathbb{Z}$, if $xRy$ then $x + y < 10$. Since addition is commutative, $y + x < 10$, so $yRx$.",
+      "Antisymmetry: Not antisymmetric. Take $x = 1, y = 2$; we have $1R2$ ($3 < 10$) and $2R1$ ($3 < 10$), but $1 \\neq 2$.",
+      "Transitivity: Not transitive. Take $x = 8, y = 1, z = 8$; we have $8R1$ ($9 < 10$) and $1R8$ ($9 < 10$), but $8 + 8 = 16 \\not< 10$, so $8 \\not R 8$."
+    ],
+    "rubricEn": [
+      "Disproving reflexivity with a counterexample (1).",
+      "Proving symmetry in general (1).",
+      "Disproving antisymmetry with a counterexample (1).",
+      "Disproving transitivity with a counterexample (1)."
+    ],
+    "finalEn": "The relation $R$ is symmetric only (neither reflexive, nor antisymmetric, nor transitive).",
+    "trapEn": "Remember that transitivity cannot be proved by examples, though it can be disproved by an explicit counterexample. Also watch the strict inequality ($<$): $5+5=10$ is not less than $10$."
+  },
+  "mid2_45_2_q1_b": {
+    "hintEn": "Notice that $3a + b = 4a + (b - a)$, so $4 \\mid (3a + b) \\iff 4 \\mid (b - a) \\iff a \\equiv b \\pmod{4}$.",
+    "methodLabelEn": "Finite Equivalence Relation",
+    "stepsEn": [
+      "(i) Check all pairs $(a,b) \\in A \\times A$: when $a=0$: $4 \\mid b \\implies b \\in \\{0, 4\\}$. When $a=1$: $4 \\mid (3+b) \\implies b \\in \\{1, 5\\}$. When $a=4$: $4 \\mid (12+b) \\implies b \\in \\{0, 4\\}$. When $a=5$: $4 \\mid (15+b) \\implies b \\in \\{1, 5\\}$. Thus: $$E = \\{(0,0), (0,4), (1,1), (1,5), (4,0), (4,4), (5,1), (5,5)\\}.$$",
+      "(ii) Directed graph: four vertices $\\{0, 1, 4, 5\\}$, a self-loop at each vertex, opposite arrows between $0$ and $4$ ($0 \\leftrightarrow 4$), and opposite arrows between $1$ and $5$ ($1 \\leftrightarrow 5$).",
+      "(iii) Reflexivity: $(0,0), (1,1), (4,4), (5,5) \\in E$, so $E$ is reflexive.",
+      "(iii) Symmetry: $E^{-1} = E$ (since $(0,4),(4,0) \\in E$ and $(1,5),(5,1) \\in E$), so $E$ is symmetric.",
+      "(iii) Transitivity: Computing the composition $E^2 = E \\circ E = E \\subseteq E$, so $E$ is transitive. (Or algebraically: if $3a+b=4k_1$ and $3b+c=4k_2$, adding them gives $3a+4b+c=4(k_1+k_2) \\implies 3a+c=4(k_1+k_2-b)$.) Thus $E$ is an equivalence relation on $A$.",
+      "(iv) There are only two distinct equivalence classes: $[0] = \\{0, 4\\}$ (which equals $[4]$), and $[1] = \\{1, 5\\}$ (which equals $[5]$)."
+    ],
+    "rubricEn": [
+      "(i) Listing all eight ordered pairs correctly (2).",
+      "(ii) Drawing the digraph with self-loops and bidirectional arrows (1).",
+      "(iii) Proving reflexivity (1), symmetry (1), and transitivity (1).",
+      "(iv) Writing the two distinct classes $[0]=\\{0,4\\}$ and $[1]=\\{1,5\\}$ (1)."
+    ],
+    "finalEn": "$E = \\{(0,0),(0,4),(1,1),(1,5),(4,0),(4,4),(5,1),(5,5)\\}$, and it is an equivalence relation with distinct classes $[0]=\\{0,4\\}$ and $[1]=\\{1,5\\}$.",
+    "trapEn": "The handwritten solution on page (p14) is completely correct. In (iv), list only the *distinct* classes: do not repeat $[4]$ and $[5]$ as separate classes."
+  },
+  "mid2_45_2_q1_c": {
+    "hintEn": "When proving antisymmetry, handle the case $m = 1$ separately from $m > 1$! And in the Hasse diagram, remember that $4P2$ means $4$ is *below* $2$.",
+    "methodLabelEn": "Partial Order via Exponentiation",
+    "stepsEn": [
+      "(i) Reflexivity: For any $m \\in \\mathbb{N}$, take $k = 1 \\in \\mathbb{N}$ to get $m = m^1$, so $mPm$.",
+      "(i) Antisymmetry: Suppose $mPn$ and $nPm$; then there exist $k_1, k_2 \\in \\mathbb{N}$ such that $m = n^{k_1}$ and $n = m^{k_2}$. Substituting: $m = (m^{k_2})^{k_1} = m^{k_1 k_2}$. If $m = 1$, then $n = 1^{k_2} = 1 = m$. If $m > 1$, then $k_1 k_2 = 1$, and since $k_1, k_2 \\in \\{1, 2, 3, \\dots\\}$, we must have $k_1 = k_2 = 1$, hence $m = n^1 = n$. Thus $P$ is antisymmetric.",
+      "(i) Transitivity: Suppose $mPn$ and $nPp$; then there exist $k_1, k_2 \\in \\mathbb{N}$ such that $m = n^{k_1}$ and $n = p^{k_2}$. Substituting: $m = (p^{k_2})^{k_1} = p^{k_1 k_2}$. Since $k_1 k_2 \\in \\mathbb{N}$, we have $mPp$. Thus $P$ is transitive. Therefore $P$ is a partial order on $\\mathbb{N}$.",
+      "(ii) Is $P$ a total order? No; because $2$ and $3$ are incomparable: there is no $k \\in \\mathbb{N}$ with $2 = 3^k$ (since $3^k \\ge 3$), and no $k \\in \\mathbb{N}$ with $3 = 2^k$ (since $2^1 = 2 < 3 < 4 = 2^2$).",
+      "(iii) Hasse diagram on $B = \\{1, 2, 3, 4, 27\\}$: The only non-diagonal pairs in $P|_B$ are $(4, 2)$ because $4 = 2^2$, and $(27, 3)$ because $27 = 3^3$. Thus the diagram consists of three disconnected components: an isolated vertex $\\{1\\}$, a segment connecting $4$ below to $2$ above, and a segment connecting $27$ below to $3$ above."
+    ],
+    "rubricEn": [
+      "(i) Proving reflexivity (1), antisymmetry including the $m=1$ case (1), and transitivity (1).",
+      "(ii) Ruling out a total order by giving two incomparable elements such as $2$ and $3$ (1).",
+      "(iii) Drawing the correct Hasse diagram: $\\{1\\}$ isolated, $4$ below $2$, and $27$ below $3$ (2)."
+    ],
+    "finalEn": "(i) $P$ is a partial order on $\\mathbb{N}$. (ii) Not a total order (e.g., $2, 3$ are incomparable). (iii) Hasse diagram: $1$ is an isolated vertex, $4$ is below $2$, and $27$ is below $3$.",
+    "trapEn": "Two very common mistakes on this question: (1) forgetting to handle the case $m=1$ when equating exponents in $m = m^{k_1 k_2}$; (2) reversing the direction of the Hasse diagram — here $4 = 2^2$ means $4P2$, i.e., $4$ is *below* $2$ and $27$ is *below* $3$."
+  },
+  "mid2_45_2_q2_a": {
+    "hintEn": "Apply the Handshaking Theorem to find $a + b$, then check every nonnegative integer pair $(a, b)$ to verify that it can be realized as a simple graph.",
+    "methodLabelEn": "Handshaking Theorem & Graphicality",
+    "stepsEn": [
+      "By the Handshaking Theorem: $1 + 1 + 3 + 3 + a + b = 2(5) = 10$.",
+      "Simplify: $8 + a + b = 10 \\implies a + b = 2$.",
+      "Since vertex degrees are nonnegative integers ($a, b \\in \\mathbb{Z}_{\\ge 0}$), the possible pairs for $(a, b)$ are: $(0, 2)$, $(1, 1)$, and $(2, 0)$.",
+      "Graphicality check as a simple graph (Havel-Hakimi): (1) $(3,3,2,1,1,0) \\to (2,1,0,0,0) \\to (0,0,0)$ is graphic! (2) $(3,3,1,1,1,1) \\to (2,0,0,1,1) \\to (0,0,0)$ is graphic!"
+    ],
+    "rubricEn": [
+      "Writing the Handshaking equation and deriving $a + b = 2$ (1).",
+      "Listing all nonnegative integer cases: $\\{a, b\\} = \\{0, 2\\}$ or $\\{a, b\\} = \\{1, 1\\}$ (i.e., $(0,2), (2,0), (1,1)$) (2)."
+    ],
+    "finalEn": "The possible values for $(a, b)$ are: $(0, 2)$, $(2, 0)$, or $(1, 1)$.",
+    "trapEn": "A vertex degree can be zero (an isolated vertex)! Do not exclude the case $a = 0, b = 2$ (or vice versa), since $(3,3,2,1,1,0)$ is a completely valid graphic sequence."
+  },
+  "mid2_45_2_q2_b": {
+    "hintEn": "Find all positive divisor pairs of $24$ (with $mn = 24$ and $m \\le n$), then compute the sum $|V| = m + n$ for each pair.",
+    "methodLabelEn": "Factorization of Edge Count in Complete Bipartite Graph",
+    "stepsEn": [
+      "In the complete bipartite graph $K_{m,n}$, we have $mn = 24$ with $m, n \\in \\mathbb{Z}^+$.",
+      "List all factorizations of $24$ into two positive integers ($m \\le n$): $(1, 24)$, $(2, 12)$, $(3, 8)$, and $(4, 6)$.",
+      "Compute the vertex count $|V| = m + n$ for each case: $1+24=25$, $2+12=14$, $3+8=11$, $4+6=10$."
+    ],
+    "rubricEn": [
+      "Writing $mn = 24$ and listing all four factor pairs $(1,24), (2,12), (3,8), (4,6)$ (2).",
+      "Computing the possible numbers of vertices: $10, 11, 14, 25$ (1)."
+    ],
+    "finalEn": "The possible numbers of vertices are: $10, 11, 14, 25$.",
+    "trapEn": "Make sure not to forget the trivial case $K_{1,24}$, which gives $25$ vertices; it is a valid complete bipartite graph (a star with $24$ leaves)."
+  },
+  "mid2_45_2_q2_c": {
+    "hintEn": "Notice that graph $H$ is drawn as two rows of $3$ vertices; alternate colors: $a, c, e$ with one color and $b, d, f$ with the other.",
+    "methodLabelEn": "2-Coloring & Recognition of K_{3,3}",
+    "stepsEn": [
+      "List the edges of graph $H$ ($9$ edges): $\\{a,b\\}, \\{a,d\\}, \\{a,f\\}, \\{b,c\\}, \\{b,e\\}, \\{c,d\\}, \\{c,f\\}, \\{d,e\\}, \\{e,f\\}$.",
+      "Choose the bipartition $V_1 = \\{a, c, e\\}$ and $V_2 = \\{b, d, f\\}$.",
+      "Verify that every vertex in $V_1$ is adjacent to all three vertices in $V_2$, and there is no edge inside $V_1$ or inside $V_2$.",
+      "Bipartite representation: place $\\{a, c, e\\}$ in one row and $\\{b, d, f\\}$ in the opposite row, and connect every vertex in the first row to every vertex in the second row (this is the complete bipartite graph $K_{3,3}$)."
+    ],
+    "rubricEn": [
+      "Identifying the two parts $V_1 = \\{a, c, e\\}$ and $V_2 = \\{b, d, f\\}$ (1).",
+      "Drawing the bipartite representation with all nine edges ($K_{3,3}$) (1)."
+    ],
+    "finalEn": "Yes, $H$ is a bipartite graph with bipartition $V_1 = \\{a, c, e\\}$ and $V_2 = \\{b, d, f\\}$ (it is $K_{3,3}$).",
+    "trapEn": "The crossing point of the middle edges $\\{a,d\\}, \\{b,e\\}, \\{c,f\\}$ is not a vertex! Although the drawing looks like a grid of two rectangles, it is actually $K_{3,3}$."
+  },
+  "final_45_1_q1_a": {
+    "hintEn": "Convert every conditional using $a \\to b \\equiv \\neg a \\lor b$, then apply De Morgan's, Distributive, and Identity laws.",
+    "methodLabelEn": "Logical Equivalences (No Truth Tables)",
+    "stepsEn": [
+      "Start with the LHS and expand the inner conditional: $(\\neg p \\to q) \\to p \\equiv (\\neg(\\neg p) \\lor q) \\to p \\equiv (p \\lor q) \\to p$ (Conditional and Double Negation laws).",
+      "Expand the outer conditional: $(p \\lor q) \\to p \\equiv \\neg(p \\lor q) \\lor p$.",
+      "Apply De Morgan's law: $\\equiv (\\neg p \\land \\neg q) \\lor p$.",
+      "Apply the Distributive law: $\\equiv (\\neg p \\lor p) \\land (\\neg q \\lor p)$.",
+      "Since $\\neg p \\lor p \\equiv \\mathbf{T}$ (Negation law): $\\equiv \\mathbf{T} \\land (\\neg q \\lor p) \\equiv \\neg q \\lor p$ (Identity law).",
+      "Rewrite as a conditional statement: $\\equiv q \\to p$, which is the RHS."
+    ],
+    "rubricEn": [
+      "Correctly expanding the inner and outer conditionals (1 pt).",
+      "Applying De Morgan's and the Distributive law correctly (1 pt).",
+      "Reaching $\\neg q \\lor p \\equiv q \\to p$ with the law names stated (1 pt)."
+    ],
+    "finalEn": "$(\\neg p \\to q) \\to p \\equiv \\neg q \\lor p \\equiv q \\to p$.",
+    "trapEn": "Be careful not to drop parentheses when applying De Morgan's law to $\\neg(p \\lor q)$; the correct result is $\\neg p \\land \\neg q$, not $\\neg p \\lor \\neg q$."
+  },
+  "final_45_1_q1_b": {
+    "hintEn": "Start with the base case $n = 0$ because the question specifies $n \\ge 0$, then expand $(k+1)^3 + 5(k+1)$ and isolate $k^3 + 5k$ to use the inductive hypothesis.",
+    "methodLabelEn": "Mathematical Induction (Divisibility)",
+    "stepsEn": [
+      "Define the predicate $P(n)$: $n^3 + 5n$ is divisible by $3$, i.e., $3 \\mid (n^3 + 5n)$ for all $n \\ge 0$.",
+      "Basis Step: At $n = 0$, compute $0^3 + 5(0) = 0 = 3(0)$. Since $3 \\mid 0$, $P(0)$ is true.",
+      "Inductive Hypothesis: Assume $P(k)$ holds for some integer $k \\ge 0$, i.e., $k^3 + 5k = 3c$ for some integer $c \\in \\mathbb{Z}$.",
+      "Inductive Step: Prove $P(k+1)$ holds, i.e., $(k+1)^3 + 5(k+1) = 3h$ for some integer $h \\in \\mathbb{Z}$.",
+      "Expand the expression: $(k+1)^3 + 5(k+1) = (k^3 + 3k^2 + 3k + 1) + (5k + 5) = (k^3 + 5k) + (3k^2 + 3k + 6)$.",
+      "Substitute the inductive hypothesis $k^3 + 5k = 3c$ and factor out $3$: $= 3c + 3(k^2 + k + 2) = 3(c + k^2 + k + 2)$.",
+      "Since $h = c + k^2 + k + 2 \\in \\mathbb{Z}$, we have $3 \\mid ((k+1)^3 + 5(k+1))$, so $P(k+1)$ is true. By mathematical induction, $P(n)$ is true for all $n \\ge 0$."
+    ],
+    "rubricEn": [
+      "Defining $P(n)$ and verifying the base case $n = 0$ (1 pt).",
+      "Stating the inductive hypothesis $k^3 + 5k = 3c$ (1 pt).",
+      "Expanding $(k+1)^3 + 5(k+1)$, substituting the hypothesis, factoring out $3$, and concluding (2 pts)."
+    ],
+    "finalEn": "By mathematical induction, $3 \\mid (n^3 + 5n)$ for every integer $n \\ge 0$.",
+    "trapEn": "The handwritten solution in `p07.jpg` is mathematically correct; just make sure to start at $n = 0$ rather than $n = 1$, and double-check the coefficient of $k$ in $(k+1)^3 = k^3 + 3k^2 + 3k + 1$."
+  },
+  "final_45_1_q1_c": {
+    "hintEn": "Start by negating the conclusion: assume both $a$ and $b$ are odd, then prove that $a^2 - b^2$ is even (so it cannot equal $33$).",
+    "methodLabelEn": "Proof by Contraposition",
+    "stepsEn": [
+      "Identify: $p$: $a^2 - b^2 = 33$, and $q$: $a$ is even or $b$ is even.",
+      "Negate the conclusion $\\neg q$: $a$ is odd **and** $b$ is odd (by De Morgan's law).",
+      "Thus there exist integers $k, h \\in \\mathbb{Z}$ such that $a = 2k + 1$ and $b = 2h + 1$.",
+      "Substitute into $a^2 - b^2$:",
+      "$$a^2 - b^2 = (2k+1)^2 - (2h+1)^2 = (4k^2 + 4k + 1) - (4h^2 + 4h + 1)$$",
+      "$$a^2 - b^2 = 4(k^2 + k - h^2 - h) = 2\\bigl(2(k^2 + k - h^2 - h)\\bigr)$$",
+      "Since $2(k^2 + k - h^2 - h) \\in \\mathbb{Z}$, $a^2 - b^2$ is even (and in fact a multiple of $4$).",
+      "Since $33$ is odd, $a^2 - b^2 \\neq 33$, so $\\neg p$ holds. Thus $\\neg q \\to \\neg p$, and hence $p \\to q$ is true."
+    ],
+    "rubricEn": [
+      "Writing $\\neg q$ correctly (both are odd) with $k, h \\in \\mathbb{Z}$ (1 pt).",
+      "Computing $a^2 - b^2 = 4(k^2 + k - h^2 - h)$ and proving it is even (1.5 pts).",
+      "Concluding $a^2 - b^2 \\neq 33$ because $33$ is odd and completing the proof (0.5 pt)."
+    ],
+    "finalEn": "When $a, b$ are both odd, $a^2 - b^2$ is a multiple of $4$ (even) so it cannot equal $33$; thus by contraposition the statement is true.",
+    "trapEn": "Do not forget to explicitly explain why $4(k^2+k-h^2-h) \\neq 33$: because the left-hand side is even (or divisible by $4$) while $33$ is odd."
+  },
+  "final_45_1_q2_a": {
+    "hintEn": "Since $3 > 0$, $3mn > 0$ is equivalent to $m$ and $n$ having the same sign. Use the fact that $n^2 > 0$ for every $n \\in \\mathbb{Z} - \\{0\\}$.",
+    "methodLabelEn": "Equivalence Relation & Classes",
+    "stepsEn": [
+      "(i) Reflexivity: For any $m \\in \\mathbb{Z} - \\{0\\}$, we have $m^2 > 0$ and thus $3m^2 > 0$, so $mEm$. Hence $E$ is reflexive.",
+      "(i) Symmetry: For any $m, n \\in \\mathbb{Z} - \\{0\\}$, if $mEn$ then $3mn > 0$, and by commutativity of multiplication $3nm > 0$, so $nEm$. Hence $E$ is symmetric.",
+      "(i) Transitivity: For any $m, n, p \\in \\mathbb{Z} - \\{0\\}$, assume $mEn$ and $nEp$, so $3mn > 0$ and $3np > 0$. Multiplying the two inequalities gives $9n^2 mp > 0$. Since $n \\neq 0$, we have $9n^2 > 0$; dividing by it yields $mp > 0$ and thus $3mp > 0$, so $mEp$. Therefore $E$ is transitive, hence an equivalence relation.",
+      "(ii) Compute the equivalence class of $1$: $[1] = \\{m \\in \\mathbb{Z} - \\{0\\} : 3m(1) > 0\\} = \\{m \\in \\mathbb{Z} : m > 0\\} = \\mathbb{Z}^+ = \\{1, 2, 3, \\dots\\}$.",
+      "(ii) Compute the equivalence class of $-1$: $[-1] = \\{m \\in \\mathbb{Z} - \\{0\\} : 3m(-1) > 0\\} = \\{m \\in \\mathbb{Z} : m < 0\\} = \\mathbb{Z}^- = \\{-1, -2, -3, \\dots\\}$."
+    ],
+    "rubricEn": [
+      "(i) Proving reflexivity (1), symmetry (1), and transitivity (1).",
+      "(ii) Finding $[1] = \\mathbb{Z}^+$ (1) and $[-1] = \\mathbb{Z}^-$ (1)."
+    ],
+    "finalEn": "(i) $E$ is an equivalence relation on $\\mathbb{Z} - \\{0\\}$. (ii) $[1] = \\mathbb{Z}^+$ and $[-1] = \\mathbb{Z}^-$.",
+    "trapEn": "Remember that zero is excluded from the set! Since $0$ is not in $\\mathbb{Z} - \\{0\\}$; if $0$ were in the domain, reflexivity would fail because $3(0)(0) = 0 \\not> 0$."
+  },
+  "final_45_1_q2_b": {
+    "hintEn": "Remember that squaring drops the negative sign, so $x^2 = y^2$ can hold without $x = y$.",
+    "methodLabelEn": "Properties of Relations & Partial Order Check",
+    "stepsEn": [
+      "(i) Reflexive: Reflexive. For any $x \\in \\mathbb{Z}$, we always have $x^2 \\ge x^2$, so $xRx$.",
+      "(i) Symmetric: Not symmetric. Counterexample: take $x = 2, y = 1$; we get $2^2 = 4 \\ge 1 = 1^2$ so $2R1$, but $1^2 = 1 \\not\\ge 4 = 2^2$ so $1 \\not R 2$.",
+      "(i) Antisymmetric: Not antisymmetric. Counterexample: take $x = 1, y = -1$; we have $1^2 = 1 \\ge 1 = (-1)^2$ so $1R(-1)$, and $(-1)^2 = 1 \\ge 1 = 1^2$ so $(-1)R1$, yet $1 \\neq -1$.",
+      "(i) Transitive: Transitive. For any $x, y, z \\in \\mathbb{Z}$, if $xRy$ and $yRz$, then $x^2 \\ge y^2$ and $y^2 \\ge z^2$; by transitivity of $\\ge$ on $\\mathbb{Z}$, $x^2 \\ge z^2$, so $xRz$.",
+      "(ii) Is $R$ a partial order? No, because a partial order requires reflexivity, antisymmetry, and transitivity simultaneously, and here $R$ is not antisymmetric."
+    ],
+    "rubricEn": [
+      "(i) Reflexivity (1), non-symmetry with counterexample (1), non-antisymmetry with counterexample (1), transitivity (1).",
+      "(ii) Answering \"No\" with the justification that it is not antisymmetric (1)."
+    ],
+    "finalEn": "(i) $R$ is reflexive and transitive, and neither symmetric nor antisymmetric. (ii) No, it is not a partial order because it is not antisymmetric.",
+    "trapEn": "The common mistake is assuming $x^2 \\ge y^2$ and $y^2 \\ge x^2$ imply $x = y$; in $\\mathbb{Z}$ they only imply $|x| = |y|$, i.e., $x = \\pm y$."
+  },
+  "final_45_1_q3_a": {
+    "hintEn": "Apply the Handshaking Theorem to find $x$, and check whether there is an isolated vertex of degree zero.",
+    "methodLabelEn": "Handshaking Theorem",
+    "stepsEn": [
+      "Since the graph is undirected with $|E| = 6$ edges, the sum of degrees equals $2|E| = 2 \\times 6 = 12$.",
+      "Thus: $4 + 3 + 2 + 2 + 1 + x = 12 \\implies 12 + x = 12 \\implies x = 0$.",
+      "Having a vertex of degree $0$ alongside $5$ other vertices means it is an isolated vertex not connected to any other vertex, so the graph cannot be connected."
+    ],
+    "rubricEn": [
+      "Applying the Handshaking Theorem and finding $x = 0$ (1 pt).",
+      "Explaining that an isolated vertex prevents the graph from being connected (1 pt)."
+    ],
+    "finalEn": "$x = 0$, so there is an isolated vertex, and therefore the graph cannot be connected.",
+    "trapEn": "Check the sum of degrees carefully: $4+3+2+2+1 = 12$, not $11$; any connected graph on $6$ vertices must have every vertex of degree at least $1$."
+  },
+  "final_45_1_q3_b": {
+    "hintEn": "Use the complete graph edge formula $|E(K_n)| = \\frac{n(n-1)}{2}$ and look for two consecutive integers whose product is $72$.",
+    "methodLabelEn": "Complete Graph Edge Formula",
+    "stepsEn": [
+      "Substitute $|E(K_n)| = 36$ into the formula: $\\frac{n(n-1)}{2} = 36$.",
+      "Multiply both sides by $2$: $n(n-1) = 72 \\implies n^2 - n - 72 = 0$.",
+      "Factor the quadratic: $(n - 9)(n + 8) = 0$.",
+      "Since the number of vertices $n > 0$, reject $n = -8$ and take $n = 9$."
+    ],
+    "rubricEn": [
+      "Writing the equation $\\frac{n(n-1)}{2} = 36$ (1 pt).",
+      "Solving the equation and rejecting the negative root to get $n = 9$ (1 pt)."
+    ],
+    "finalEn": "$n = 9$ vertices.",
+    "trapEn": "Do not forget to multiply by $2$! Many students directly equate $n(n-1)$ to $36$."
+  },
+  "final_45_1_q3_c": {
+    "hintEn": "Compare the vertex degrees in $G$ and $H$, then map the degree-$1$ vertex to its counterpart and the degree-$2$ vertex to its counterpart.",
+    "methodLabelEn": "Graph Isomorphism (Explicit Bijection)",
+    "stepsEn": [
+      "Number of vertices: $|V(G)| = |V(H)| = 5$, and number of edges: $|E(G)| = |E(H)| = 6$.",
+      "Degrees in $G$: $\\deg(a)=3,\\; \\deg(b)=3,\\; \\deg(d)=3,\\; \\deg(c)=2,\\; \\deg(e)=1$.",
+      "Degrees in $H$: $\\deg(1)=3,\\; \\deg(2)=3,\\; \\deg(4)=3,\\; \\deg(3)=2,\\; \\deg(5)=1$.",
+      "Since $e$ is adjacent to the unique degree-$3$ vertex not in the triangle with $c$ (namely $a$), and in $H$ vertex $5$ is adjacent to vertex $4$, define the bijection $f$: $f(a)=4,\\; f(b)=1,\\; f(c)=3,\\; f(d)=2,\\; f(e)=5$.",
+      "Verify preservation of all 6 edges: $\\{a,b\\}\\mapsto\\{4,1\\}$, $\\{b,c\\}\\mapsto\\{1,3\\}$, $\\{c,d\\}\\mapsto\\{3,2\\}$, $\\{d,a\\}\\mapsto\\{2,4\\}$, $\\{b,d\\}\\mapsto\\{1,2\\}$, $\\{a,e\\}\\mapsto\\{4,5\\}$. All belong to $E(H)$!"
+    ],
+    "rubricEn": [
+      "Checking graph invariants (vertex count, edge count, and degree sequence) (0.5 pt).",
+      "Providing a valid bijection and verifying edge preservation (1.5 pts)."
+    ],
+    "finalEn": "Yes, $G \\cong H$ via the bijection $f(a)=4,\\; f(b)=1,\\; f(c)=3,\\; f(d)=2,\\; f(e)=5$ (or by swapping the images of $b$ and $d$).",
+    "trapEn": "Having the same degree sequence alone does not prove isomorphism; you must provide an explicit bijection and verify that all edges are preserved."
+  },
+  "final_45_1_q3_d": {
+    "hintEn": "Look for a cycle of odd length (such as a triangle $C_3$) inside graph $G$.",
+    "methodLabelEn": "Odd Cycle Criterion for Bipartite Graphs",
+    "stepsEn": [
+      "Notice that graph $G$ contains the edges $\\{a, b\\}, \\{b, d\\}, \\{d, a\\}$.",
+      "These edges form a cycle of length $3$ (the triangle $a - b - d - a$), which is an odd length.",
+      "Since a bipartite graph cannot contain any cycle of odd length, $G$ is not bipartite."
+    ],
+    "rubricEn": [
+      "Answering \"No\" and citing the odd cycle $a-b-d-a$ (1 pt)."
+    ],
+    "finalEn": "No, graph $G$ is not bipartite because it contains an odd cycle of length $3$: $a - b - d - a$.",
+    "trapEn": "Watch out for the pen markings (`+` and `-`) on the page; they are an incorrect attempt to 2-color $G$, because vertices $b$ and $d$ are connected by a diagonal edge yet have the same sign `-`!"
+  },
+  "final_45_1_q3_e": {
+    "hintEn": "Order neighbors alphabetically at each step: in DFS go deep along a single path until hitting a dead end then backtrack; in BFS add all neighbors of the current level before moving to the next level.",
+    "methodLabelEn": "DFS & BFS Spanning Trees (Root a)",
+    "stepsEn": [
+      "Alphabetical adjacency lists of $G$: $N(a)=\\{b,d,e\\}$, $N(b)=\\{a,c,d\\}$, $N(c)=\\{b,d\\}$, $N(d)=\\{a,b,c\\}$, $N(e)=\\{a\\}$.",
+      "(i) DFS from root $a$: traverse $a \\to b \\to c \\to d$ (all neighbors of $d$ are visited: $a,b,c$). Backtrack to $c$, then $b$, then $a$, and from $a$ move to the remaining vertex $e$. Tree edges: $\\{a,b\\}, \\{b,c\\}, \\{c,d\\}, \\{a,e\\}$.",
+      "(ii) BFS from root $a$: level $1$ consists of all neighbors of $a$: $b, d, e$ via edges $\\{a,b\\}, \\{a,d\\}, \\{a,e\\}$. Move to the first vertex in level $1$, namely $b$, and visit its unvisited neighbor $c$ via edge $\\{b,c\\}$. Tree edges: $\\{a,b\\}, \\{a,d\\}, \\{a,e\\}, \\{b,c\\}$."
+    ],
+    "rubricEn": [
+      "(i) Valid DFS spanning tree rooted at $a$ with $4$ edges (1 pt).",
+      "(ii) Valid BFS spanning tree rooted at $a$ with $4$ edges (1 pt)."
+    ],
+    "finalEn": "(i) DFS edges (alphabetical order): $\\{a,b\\}, \\{b,c\\}, \\{c,d\\}, \\{a,e\\}$. (ii) BFS edges: $\\{a,b\\}, \\{a,d\\}, \\{a,e\\}, \\{b,c\\}$.",
+    "trapEn": "Other valid trees may exist depending on neighbor ordering, but the resulting tree must contain all $5$ vertices and exactly $4$ edges with no cycles."
+  },
+  "final_45_1_q3_f": {
+    "hintEn": "Insert the words one by one starting with Mother as the root; alphabetically smaller words go left and larger words go right.",
+    "methodLabelEn": "Binary Search Tree (BST) Insertion",
+    "stepsEn": [
+      "Mother: becomes the root.",
+      "Father < Mother: left child of Mother.",
+      "Son > Mother: right child of Mother.",
+      "Daughter < Mother, and Daughter < Father: left child of Father.",
+      "Aunt < Mother, < Father, < Daughter: left child of Daughter.",
+      "Uncle > Mother, and Uncle > Son: right child of Son.",
+      "Cousin < Mother, < Father, < Daughter, and Cousin > Aunt: right child of Aunt."
+    ],
+    "rubricEn": [
+      "Placing root Mother and building the right branch Son → Uncle (0.5 pt).",
+      "Building the left branch Father → Daughter → Aunt → Cousin (right of Aunt) accurately (1.5 pts)."
+    ],
+    "finalEn": "Root Mother; left Father → left Daughter → left Aunt → right Cousin; right Son → right Uncle.",
+    "trapEn": "Be sure to compare each new word starting from the root until reaching an empty spot; Cousin comes after Aunt, so it is placed to the right of Aunt, not to the left of Daughter."
+  },
+  "final_45_1_q4_a": {
+    "hintEn": "Apply the Distributive law to the LHS $\\bar{x} + xy$, then rewrite using De Morgan's law to match the RHS.",
+    "methodLabelEn": "Boolean Algebra Proof",
+    "stepsEn": [
+      "Start with the LHS and apply the Distributive law: $\\bar{x} + xy = (\\bar{x} + x)(\\bar{x} + y)$.",
+      "By the Complement law $\\bar{x} + x = 1$ and then Identity: $= 1 \\cdot (\\bar{x} + y) = \\bar{x} + y$.",
+      "Use Double Complement $y = \\overline{\\bar{y}}$: $= \\bar{x} + \\overline{\\bar{y}}$.",
+      "Apply De Morgan's law in reverse: $= \\overline{x\\bar{y}}$, which is the RHS."
+    ],
+    "rubricEn": [
+      "Simplifying the LHS to $\\bar{x} + y$ (1 pt).",
+      "Applying De Morgan's law to reach $\\overline{x\\bar{y}}$ (1 pt)."
+    ],
+    "finalEn": "$\\bar{x} + xy = (\\bar{x} + x)(\\bar{x} + y) = \\bar{x} + y = \\bar{x} + \\overline{\\bar{y}} = \\overline{x\\bar{y}}$.",
+    "trapEn": "Notice that the faint pencil notes beside the question ($\\bar{x}+y$ and $(\\bar{x}+x)(\\bar{x}+y)$) show the exact right start to the proof!"
+  },
+  "final_45_1_q4_b": {
+    "hintEn": "First simplify $f$ by distributing, then restore missing variables by multiplying by $(v + \\bar{v})$. To find CPS, take the missing minterms (the remaining $5$) and complement every variable.",
+    "methodLabelEn": "Canonical Forms (CSP & CPS)",
+    "stepsEn": [
+      "(i) Distribute $x$: $f(x,y,z) = x\\bar{y} + xx\\bar{z} = x\\bar{y} + x\\bar{z}$ (Idempotent law $xx = x$).",
+      "(i) Restore the missing variable in each term: $x\\bar{y} = x\\bar{y}(z + \\bar{z}) = x\\bar{y}z + x\\bar{y}\\bar{z}$, and $x\\bar{z} = x(y + \\bar{y})\\bar{z} = xy\\bar{z} + x\\bar{y}\\bar{z}$.",
+      "(i) Sum and drop the duplicate $x\\bar{y}\\bar{z}$ (Idempotent law): $\\mathrm{CSP}(f) = xy\\bar{z} + x\\bar{y}z + x\\bar{y}\\bar{z}$ (corresponding to triples $(1,1,0),(1,0,1),(1,0,0)$).",
+      "(ii) The missing minterms (where $f = 0$) are the five triples: $(0,0,0),(0,0,1),(0,1,0),(0,1,1),(1,1,1)$, i.e., $\\bar{f} = \\bar{x}\\bar{y}\\bar{z} + \\bar{x}\\bar{y}z + \\bar{x}y\\bar{z} + \\bar{x}yz + xyz$.",
+      "(ii) Take the complement (De Morgan's law) to obtain CPS: $\\mathrm{CPS}(f) = (x+y+z)(x+y+\\bar{z})(x+\\bar{y}+z)(x+\\bar{y}+\\bar{z})(\\bar{x}+\\bar{y}+\\bar{z})$."
+    ],
+    "rubricEn": [
+      "(i) Distributing, completing variables, and dropping the duplicate term to reach $3$ minterms (2 pts).",
+      "(ii) Identifying the five missing minterms and converting them into $5$ correct maxterms (2 pts)."
+    ],
+    "finalEn": "(i) $\\mathrm{CSP}(f) = xy\\bar{z} + x\\bar{y}z + x\\bar{y}\\bar{z}$. (ii) $\\mathrm{CPS}(f) = (x+y+z)(x+y+\\bar{z})(x+\\bar{y}+z)(x+\\bar{y}+\\bar{z})(\\bar{x}+\\bar{y}+\\bar{z})$.",
+    "trapEn": "Always check that (number of CSP terms) + (number of CPS factors) = $2^3 = 8$! Here $3 + 5 = 8$."
+  },
+  "final_45_1_q4_c": {
+    "hintEn": "Draw a Karnaugh map with two rows ($x, \\bar{x}$) and four columns in Gray code order ($yz, y\\bar{z}, \\bar{y}\\bar{z}, \\bar{y}z$), and remember that isolated cells remain as single minterms.",
+    "methodLabelEn": "3-Variable Karnaugh Map (MSP)",
+    "stepsEn": [
+      "(i) Karnaugh map for $g$ (first row $x$, second row $\\bar{x}$; columns $yz, y\\bar{z}, \\bar{y}\\bar{z}, \\bar{y}z$): $$\\begin{array}{c|c|c|c|c} x \\backslash yz & yz & y\\bar{z} & \\bar{y}\\bar{z} & \\bar{y}z \\\\ \\hline x & 1 & 0 & 1 & 0 \\\\ \\hline \\bar{x} & 0 & 1 & 1 & 1 \\end{array}$$",
+      "(ii) Form the largest possible groups (powers of $2$): first, cell $xyz$ is isolated with no adjacent $1$s, so it remains $xyz$.",
+      "(ii) The vertical pair $\\{x\\bar{y}\\bar{z}, \\bar{x}\\bar{y}\\bar{z}\\}$ gives $\\bar{y}\\bar{z}$ (the only group covering $x\\bar{y}\\bar{z}$).",
+      "(ii) The wrap-around horizontal pair $\\{\\bar{x}y\\bar{z}, \\bar{x}\\bar{y}\\bar{z}\\}$ gives $\\bar{x}\\bar{z}$ (the only group covering $\\bar{x}y\\bar{z}$).",
+      "(ii) The adjacent horizontal pair $\\{\\bar{x}\\bar{y}\\bar{z}, \\bar{x}\\bar{y}z\\}$ gives $\\bar{x}\\bar{y}$ (the only group covering $\\bar{x}\\bar{y}z$).",
+      "All four terms are essential and none can be omitted if every $1$ is to be covered."
+    ],
+    "rubricEn": [
+      "(i) Building the correct K-map in Gray code order with all five ones placed accurately (1 pt).",
+      "(ii) Identifying the four essential groups and writing the correct MSP (2 pts)."
+    ],
+    "finalEn": "$\\mathrm{MSP}(g) = xyz + \\bar{y}\\bar{z} + \\bar{x}\\bar{z} + \\bar{x}\\bar{y}$.",
+    "trapEn": "Cell $\\bar{x}\\bar{y}\\bar{z}$ is shared among three overlapping pairs, which is allowed and necessary in Karnaugh maps to cover its three neighbors $x\\bar{y}\\bar{z}$, $\\bar{x}y\\bar{z}$, and $\\bar{x}\\bar{y}z$."
+  },
+  "mid2_45_1_q1_a": {
+    "hintEn": "Just like $x+y<10$, this relation is symmetric only because addition is commutative, and it fails the other three properties by simple counterexamples.",
+    "methodLabelEn": "Properties of Relations",
+    "stepsEn": [
+      "Reflexivity: Not reflexive. Take $a = 0 \\in \\mathbb{Z}$ (or $a = 6$); we have $0 + 0 = 0 \\not> 12$, so $(0, 0) \\notin R$.",
+      "Symmetry: Symmetric. For any $a, b \\in \\mathbb{Z}$, if $aRb$ then $a + b > 12$, and by commutativity of addition $b + a > 12$, so $bRa$.",
+      "Antisymmetry: Not antisymmetric. Take $a = 10, b = 5$; we have $10R5$ ($15 > 12$) and $5R10$ ($15 > 12$), but $10 \\neq 5$.",
+      "Transitivity: Not transitive. Take $a = 1, b = 12, c = 1$; we have $1R12$ ($13 > 12$) and $12R1$ ($13 > 12$), but $1 + 1 = 2 \\not> 12$, so $1 \\not R 1$."
+    ],
+    "rubricEn": [
+      "Disproving reflexivity with a counterexample (1).",
+      "Proving symmetry in general (1).",
+      "Disproving antisymmetry with a counterexample (1).",
+      "Disproving transitivity with a counterexample (1)."
+    ],
+    "finalEn": "The relation $R$ is symmetric only (neither reflexive, nor antisymmetric, nor transitive).",
+    "trapEn": "Do not confuse $6+6=12$ with the strict inequality $>12$: the number $6$ does not satisfy $6R6$ because it is not strictly greater than $12$."
+  },
+  "mid2_45_1_q1_b": {
+    "hintEn": "Use the definition of divisibility $2m - 2n = 6k$, and in (ii) be sure to simplify $2x = 6k$ to $x = 3k$, not $6k$!",
+    "methodLabelEn": "Equivalence Relation (Congruence Modulo 3)",
+    "stepsEn": [
+      "(i) Reflexivity: For any $m \\in \\mathbb{Z}$, we have $2m - 2m = 0 = 6(0)$, so $6 \\mid (2m - 2m)$, and hence $mEm$.",
+      "(i) Symmetry: For any $m, n \\in \\mathbb{Z}$, assume $mEn$, so $2m - 2n = 6k$ for some $k \\in \\mathbb{Z}$. Multiplying by $-1$ gives $2n - 2m = 6(-k)$ where $-k \\in \\mathbb{Z}$, so $nEm$.",
+      "(i) Transitivity: For any $m, n, p \\in \\mathbb{Z}$, assume $mEn$ and $nEp$, so $2m - 2n = 6k_1$ and $2n - 2p = 6k_2$. Adding the two equations gives $2m - 2p = 6(k_1 + k_2)$ where $k_1 + k_2 \\in \\mathbb{Z}$, so $mEp$. Therefore $E$ is an equivalence relation on $\\mathbb{Z}$.",
+      "(ii) Finding $[0]$: $$[0] = \\{x \\in \\mathbb{Z} : xE0\\} = \\{x \\in \\mathbb{Z} : 2x - 0 = 6k, \\; k \\in \\mathbb{Z}\\} = \\{x \\in \\mathbb{Z} : x = 3k, \\; k \\in \\mathbb{Z}\\} = 3\\mathbb{Z}.$$ That is, $[0] = \\{\\dots, -9, -6, -3, 0, 3, 6, 9, \\dots\\}$."
+    ],
+    "rubricEn": [
+      "(i) Proving reflexivity (1), symmetry (1), and transitivity (1).",
+      "(ii) Simplifying to $x = 3k$ and writing $[0] = 3\\mathbb{Z} = \\{\\dots,-6,-3,0,3,6,\\dots\\}$ (1)."
+    ],
+    "finalEn": "(i) $E$ is an equivalence relation on $\\mathbb{Z}$. (ii) $[0] = 3\\mathbb{Z} = \\{\\dots, -9, -6, -3, 0, 3, 6, 9, \\dots\\}$.",
+    "trapEn": "The handwritten solution on page (p24) is completely correct. The most common trap here is writing $[0] = 6\\mathbb{Z}$ instead of $3\\mathbb{Z}$; remember that $6 \\mid 2x \\iff 3 \\mid x$."
+  },
+  "mid2_45_1_q1_c": {
+    "hintEn": "Notice the ordering $2, 3 \\prec 4 \\prec 1$, which is identical to the structure of the Hasse diagram in exam 1446-1 (an inverted Y shape) with $1$ as the greatest element.",
+    "methodLabelEn": "Partial Order, Digraph & Hasse Diagram",
+    "stepsEn": [
+      "(i) Directed graph: four vertices $\\{1, 2, 3, 4\\}$ with a self-loop at each vertex, and five directed edges: $2 \\to 4$, $3 \\to 4$, $4 \\to 1$, $2 \\to 1$, $3 \\to 1$.",
+      "(ii) Reflexivity: All diagonal pairs $(1,1), (2,2), (3,3), (4,4)$ are in $P$, so $P$ is reflexive.",
+      "(ii) Antisymmetry: The non-diagonal pairs are $(2,1), (2,4), (3,1), (3,4), (4,1)$, and none of their reverses is in $P$ ($(1,2), (4,2), (1,3), (4,3), (1,4) \\notin P$), so $P$ is antisymmetric.",
+      "(ii) Transitivity: The only two chains of non-diagonal pairs are $(2,4), (4,1) \\in P$ with $(2,1) \\in P$, and $(3,4), (4,1) \\in P$ with $(3,1) \\in P$. Thus $P$ is transitive. Therefore $P$ is a partial order.",
+      "(iii) Is $P$ a total order? No; because elements $2$ and $3$ are incomparable: $(2,3) \\notin P$ and $(3,2) \\notin P$.",
+      "(iv) Hasse diagram: Place $2$ and $3$ on the bottom level, connected by two edges up to $4$ on the middle level, then connect $4$ by an edge up to $1$ on the top level (remove self-loops and the edges $2-1$ and $3-1$ since they follow by transitivity through $4$)."
+    ],
+    "rubricEn": [
+      "(i) Drawing the digraph with all vertices, self-loops, and five directed edges (1).",
+      "(ii) Proving reflexivity (1), antisymmetry (1), and transitivity (1).",
+      "(iii) Ruling out a total order by noting that $2, 3$ are incomparable (1).",
+      "(iv) Drawing the correct Hasse diagram with only three edges: $2-4, 3-4, 4-1$ (2)."
+    ],
+    "finalEn": "$P$ is a partial order and not a total order (since $2, 3$ are incomparable). Hasse diagram: $2$ and $3$ at the bottom connected to $4$, and $4$ connected to $1$ at the top.",
+    "trapEn": "Do not be misled by the numerical values! The order here is defined by $P$, not the usual numerical order, so $1$ is the greatest element in the Hasse diagram because all arrows end at it."
+  },
+  "mid2_45_1_q2_a": {
+    "hintEn": "Form a quadratic equation from the Handshaking Theorem, then reject the negative root because vertex degrees are nonnegative.",
+    "methodLabelEn": "Handshaking Theorem",
+    "stepsEn": [
+      "By the Handshaking Theorem: $1 + 1 + x + x + x^2 = 2(5) = 10$.",
+      "Simplify: $x^2 + 2x + 2 = 10 \\implies x^2 + 2x - 8 = 0$.",
+      "Factor: $(x + 4)(x - 2) = 0 \\implies x = -4$ or $x = 2$.",
+      "Reject $x = -4$ because a degree must be a nonnegative integer; hence $x = 2$.",
+      "Check: The sequence becomes $1, 1, 2, 2, 4$ on $5$ vertices (max degree $4$ and sum $10$), which is a valid graphic sequence (not the star $K_{1,4}$; specifically: one vertex of degree $4$ connected to all four other vertices, plus one extra edge between two of them)."
+    ],
+    "rubricEn": [
+      "Writing the equation $x^2 + 2x - 8 = 0$ (1).",
+      "Solving it, choosing $x = 2$, and rejecting $x = -4$ (1)."
+    ],
+    "finalEn": "$x = 2$.",
+    "trapEn": "Do not forget to discard the negative solution $x = -4$, since every vertex degree satisfies $\\deg(v) \\ge 0$."
+  },
+  "mid2_45_1_q2_b": {
+    "hintEn": "Start by coloring vertex $a$, then color its neighbors $b, d, f$ with the opposite color, and check vertices $c, e$.",
+    "methodLabelEn": "2-Coloring (Bipartite Representation)",
+    "stepsEn": [
+      "List the edges of graph $H$ ($8$ edges): $\\{a,b\\}, \\{a,d\\}, \\{a,f\\}, \\{b,c\\}, \\{b,e\\}, \\{c,d\\}, \\{d,e\\}, \\{e,f\\}$.",
+      "Place $a \\in V_1$; its neighbors $b, d, f$ must be in $V_2$.",
+      "Place $c$ and $e$ in $V_1$; the neighbors of $c$ are $b, d \\in V_2$, and the neighbors of $e$ are $b, d, f \\in V_2$.",
+      "Verify all eight edges: all connect $V_1 = \\{a, c, e\\}$ to $V_2 = \\{b, d, f\\}$ (this is $K_{3,3}$ with edge $\\{c, f\\}$ removed)."
+    ],
+    "rubricEn": [
+      "Identifying the two parts $V_1 = \\{a, c, e\\}$ and $V_2 = \\{b, d, f\\}$ (1).",
+      "Drawing the bipartite representation with all eight edges (1)."
+    ],
+    "finalEn": "Yes, $H$ is a bipartite graph with bipartition $V_1 = \\{a, c, e\\}$ and $V_2 = \\{b, d, f\\}$.",
+    "trapEn": "Watch out for the missing edge $\\{c, f\\}$; only vertices $c$ and $f$ have degree $2$, while all other vertices have degree $3$."
+  },
+  "mid2_45_1_q2_c": {
+    "hintEn": "Notice that both graphs are bipartite with $6$ vertices and $8$ edges (i.e., $K_{3,3}$ minus one edge!), so match the two degree-$2$ vertices to each other.",
+    "methodLabelEn": "Graph Isomorphism (Explicit Bijection)",
+    "stepsEn": [
+      "Invariants: $|V(H)| = |V(L)| = 6$, $|E(H)| = |E(L)| = 8$, and both have degree sequence $(3, 3, 3, 3, 2, 2)$.",
+      "In $H$: bipartition $V_1 = \\{a, c, e\\}$ and $V_2 = \\{b, d, f\\}$, and the edge missing from $K_{3,3}$ is $\\{c, f\\}$. In $L$: bipartition $U_1 = \\{1, 3, 5\\}$ and $U_2 = \\{2, 4, 6\\}$, and the edge missing from $K_{3,3}$ is $\\{1, 4\\}$.",
+      "Define the bijection $f: V(H) \\to V(L)$ sending $V_1$ to $U_2$ and $V_2$ to $U_1$ with $f(c)=4$ and $f(f)=1$: $$f(a)=2, \\quad f(b)=3, \\quad f(c)=4, \\quad f(d)=5, \\quad f(e)=6, \\quad f(f)=1.$$",
+      "Verify all eight edges: $\\{a,b\\}\\mapsto\\{2,3\\}$, $\\{a,d\\}\\mapsto\\{2,5\\}$, $\\{a,f\\}\\mapsto\\{2,1\\}$, $\\{b,c\\}\\mapsto\\{3,4\\}$, $\\{b,e\\}\\mapsto\\{3,6\\}$, $\\{c,d\\}\\mapsto\\{4,5\\}$, $\\{d,e\\}\\mapsto\\{5,6\\}$, $\\{e,f\\}\\mapsto\\{6,1\\}$; all belong to $E(L)$."
+    ],
+    "rubricEn": [
+      "Stating equal invariants and defining a valid bijection $f$ (1).",
+      "Verifying preservation of all eight edges (1)."
+    ],
+    "finalEn": "Yes, $H \\cong L$ via the bijection $f(a)=2, f(b)=3, f(c)=4, f(d)=5, f(e)=6, f(f)=1$.",
+    "trapEn": "When checking, make sure the missing edge $\\{c, f\\}$ in $H$ maps exactly to the missing edge $\\{4, 1\\}$ in $L$."
+  },
+  "mid2_45_1_q2_d": {
+    "hintEn": "From the requirement that isomorphic graphs have the same edge count, equate $|E(K_{2n})|$ and $|E(K_{n,n})|$, then check isomorphism for the resulting value.",
+    "methodLabelEn": "Graph Isomorphism Invariant (Edge Count)",
+    "stepsEn": [
+      "For $K_{2n} \\cong K_{n,n}$, both the vertex counts (already equal since $2n = n + n$) and edge counts must match.",
+      "Equate edge counts: $\\frac{2n(2n-1)}{2} = n^2 \\implies n(2n - 1) = n^2$.",
+      "Simplify: $2n^2 - n - n^2 = 0 \\implies n^2 - n = 0 \\implies n(n - 1) = 0$.",
+      "Since $n \\ge 1$ in $K_{n,n}$, the only solution is $n = 1$.",
+      "Check: When $n = 1$, we have $K_2$ and $K_{1,1}$, both of which are a graph with two vertices and a single edge between them; hence $K_2 \\cong K_{1,1}$."
+    ],
+    "rubricEn": [
+      "Equating edge counts and solving to get $n = 1$ (excluding $n = 0$) (1).",
+      "Verifying that $K_2 \\cong K_{1,1}$ (1)."
+    ],
+    "finalEn": "The only value is $n = 1$ (where $K_2 \\cong K_{1,1}$).",
+    "trapEn": "Useful quick check: $K_{2n}$ contains a triangle for every $n \\ge 2$, whereas the bipartite graph $K_{n,n}$ never contains any odd cycle; so they cannot be isomorphic for $n \\ge 2$."
+  },
+  "mid2_45_1_q2_e": {
+    "hintEn": "Use the formula $|E(\\overline{G})| = |E(K_{|V|})| - |E(G)|$, or note that the complement of $K_{4,6}$ is the disjoint union of $K_4$ and $K_6$.",
+    "methodLabelEn": "Complement of a Graph",
+    "stepsEn": [
+      "The number of vertices of $K_{4,6}$ is $|V| = 4 + 6 = 10$.",
+      "The number of edges of the complete graph $K_{10}$ is $|E(K_{10})| = \\frac{10 \\times 9}{2} = 45$.",
+      "The number of edges of $K_{4,6}$ is $|E(K_{4,6})| = 4 \\times 6 = 24$.",
+      "Thus the number of edges of the complement is: $|E(\\overline{K_{4,6}})| = 45 - 24 = 21$.",
+      "Alternative check: the complement of $K_{4,6}$ is $K_4 \\cup K_6$, which has $\\binom{4}{2} + \\binom{6}{2} = 6 + 15 = 21$ edges."
+    ],
+    "rubricEn": [
+      "Computing $|E(K_{10})| = 45$ and $|E(K_{4,6})| = 24$ (1).",
+      "Subtracting to obtain $|E(\\overline{K_{4,6}})| = 21$ (1)."
+    ],
+    "finalEn": "The number of edges in the complement of $K_{4,6}$ is $21$.",
+    "trapEn": "Be careful not to use $6$ or $4$ instead of the total $4 + 6 = 10$ when computing the edges of $K_{10}$."
+  },
+  "final_44_3_q1_a": {
+    "hintEn": "Expand the outer conditional, then apply De Morgan's and the Associative laws to reach $p \\lor \\neg p \\equiv \\mathbf{T}$ directly.",
+    "methodLabelEn": "Tautology via Logical Equivalences",
+    "stepsEn": [
+      "Apply the Conditional law to the outer implication: $[p \\land (\\neg q \\to p)] \\to p \\equiv \\neg[p \\land (\\neg q \\to p)] \\lor p$.",
+      "Apply De Morgan's law: $\\equiv (\\neg p \\lor \\neg(\\neg q \\to p)) \\lor p$.",
+      "Use Associativity and Commutativity: $\\equiv (\\neg p \\lor p) \\lor \\neg(\\neg q \\to p)$.",
+      "Since $\\neg p \\lor p \\equiv \\mathbf{T}$ (Negation law): $\\equiv \\mathbf{T} \\lor \\neg(\\neg q \\to p) \\equiv \\mathbf{T}$ (Domination law).",
+      "Thus the proposition is equivalent to $\\mathbf{T}$, so it is a tautology."
+    ],
+    "rubricEn": [
+      "Expanding the outer conditional and applying De Morgan's law (1.5 pts).",
+      "Grouping $\\neg p \\lor p \\equiv \\mathbf{T}$ and using the Domination law to conclude (1.5 pts)."
+    ],
+    "finalEn": "The proposition is logically equivalent to $\\mathbf{T}$, so it is a tautology.",
+    "trapEn": "Notice we didn't even need to expand $\\neg q \\to p$! (Still, expanding it gives $p \\land (q \\lor p) \\equiv p$ by Absorption, then $p \\to p \\equiv \\mathbf{T}$, which is another great proof!)"
+  },
+  "final_44_3_q1_b": {
+    "hintEn": "After substituting the inductive hypothesis, do not expand the parentheses directly — factor out $(k+1)(k+2)$!",
+    "methodLabelEn": "Mathematical Induction (Summation)",
+    "stepsEn": [
+      "Basis Step ($n = 1$): LHS is $3(1)(2) = 6$, and RHS is $1(2)(3) = 6$. Thus $P(1)$ holds.",
+      "Inductive Hypothesis: Assume $P(k)$ holds for some $k \\ge 1$: $6 + 18 + \\dots + 3k(k+1) = k(k+1)(k+2)$.",
+      "Inductive Step: Add the next term $3(k+1)(k+2)$ to the sum: $k(k+1)(k+2) + 3(k+1)(k+2)$.",
+      "Factor out $(k+1)(k+2)$: $= (k+1)(k+2)(k+3)$.",
+      "This is exactly the RHS of $P(k+1)$, so $P(k+1)$ holds. By mathematical induction, $P(n)$ holds for all $n \\ge 1$."
+    ],
+    "rubricEn": [
+      "Verifying the basis step $n = 1$ (1 pt).",
+      "Writing the inductive hypothesis and target $P(k+1)$ (1 pt).",
+      "Adding $3(k+1)(k+2)$, factoring out the common factor, and concluding (2 pts)."
+    ],
+    "finalEn": "By mathematical induction, $6 + 18 + 36 + \\dots + 3n(n+1) = n(n+1)(n+2)$ for all $n \\ge 1$.",
+    "trapEn": "Factoring out $(k+1)(k+2)$ saves a lot of algebra and prevents cubic expansion errors!"
+  },
+  "final_44_3_q1_c": {
+    "hintEn": "The negation of $l \\nmid n$ is $l \\mid n$; write $n = kl$ and substitute it into $mn + l^2$.",
+    "methodLabelEn": "Proof by Contraposition",
+    "stepsEn": [
+      "Identify: $p$: $l \\nmid (mn + l^2)$, and $q$: $l \\nmid n$.",
+      "Assume $\\neg q$: i.e., $l \\mid n$ (with $l \\neq 0$ by the definition of divisibility).",
+      "By the definition of divisibility, there exists $k \\in \\mathbb{Z}$ such that $n = kl$.",
+      "Substitute into $mn + l^2$:",
+      "$$mn + l^2 = m(kl) + l^2 = (mk + l)l$$",
+      "Since $m, k, l \\in \\mathbb{Z}$, we have $h = mk + l \\in \\mathbb{Z}$, so $mn + l^2 = hl$ and hence $l \\mid (mn + l^2)$, i.e., $\\neg p$ holds.",
+      "Since $\\neg q \\to \\neg p$ is true, the original statement $p \\to q$ is true."
+    ],
+    "rubricEn": [
+      "Stating $\\neg q$: $l \\mid n \\implies n = kl$ with $k \\in \\mathbb{Z}$ (0.5 pt).",
+      "Substituting and factoring out $l$ to obtain $(mk+l)l$ (1 pt).",
+      "Concluding $l \\mid (mn+l^2)$, i.e., $\\neg p$, and finishing the proof (0.5 pt)."
+    ],
+    "finalEn": "If $l \\mid n$, then $mn + l^2 = (mk + l)l$, so $l \\mid (mn + l^2)$; by contraposition, the statement is true.",
+    "trapEn": "Watch the notation carefully: $\\mid$ means \"divides\", whereas $\\nmid$ means \"does not divide\"."
+  },
+  "final_44_3_q2_a": {
+    "hintEn": "Recall the definition of even: $x$ is even $\\iff \\exists k \\in \\mathbb{Z},\\; x = 2k$. To prove $[0] \\neq [1]$, show $0 \\not E 1$.",
+    "methodLabelEn": "Equivalence Relation (Parity)",
+    "stepsEn": [
+      "(i) Reflexivity: For any $m \\in \\mathbb{Z}$, we have $m - m = 0 = 2(0)$, which is even, so $mEm$.",
+      "(i) Symmetry: If $mEn$, then $m - n = 2k$ ($k \\in \\mathbb{Z}$), so $n - m = -2k = 2(-k)$, which is even, hence $nEm$.",
+      "(i) Transitivity: If $mEn$ and $nEp$, then $m - n = 2k_1$ and $n - p = 2k_2$ ($k_1, k_2 \\in \\mathbb{Z}$). Adding gives $m - p = 2(k_1 + k_2)$, which is even, so $mEp$. Therefore $E$ is an equivalence relation on $\\mathbb{Z}$.",
+      "(ii) For any $m \\in \\mathbb{Z}$, compute $m - (-m) = 2m$, which is even, so $mE(-m)$, i.e., $(m, -m) \\in E$.",
+      "(ii) To show $[0] \\neq [1]$: compute $0 - 1 = -1$, which is odd (not even), so $(0, 1) \\notin E$; by the properties of equivalence classes, $[0] \\neq [1]$."
+    ],
+    "rubricEn": [
+      "(i) Reflexivity (1), symmetry (1), and transitivity (1).",
+      "(ii) Proving $(m,-m) \\in E$ (1) and proving $[0] \\neq [1]$ (1)."
+    ],
+    "finalEn": "(i) $E$ is an equivalence relation. (ii) $m - (-m) = 2m$ is even so $(m,-m) \\in E$, and $0 - 1 = -1$ is not even so $[0] \\neq [1]$.",
+    "trapEn": "When proving $(m, -m) \\in E$, be sure to subtract the two numbers: $m - (-m) = 2m$, not $m + (-m) = 0$!"
+  },
+  "final_44_3_q2_b": {
+    "hintEn": "Since $a \\mid a$ always holds, the condition $a \\mid (a + b)$ is simply equivalent to $a \\mid b$ (the standard divisibility relation on $A$).",
+    "methodLabelEn": "Divisibility Partial Order & Hasse Diagram",
+    "stepsEn": [
+      "(i) Check all pairs $(a,b) \\in A \\times A$ with $a \\mid (a+b)$ (equivalently $a \\mid b$): for $a=1$: $(1,1),(1,2),(1,3),(1,6)$; for $a=2$: $(2,2),(2,6)$; for $a=3$: $(3,3),(3,6)$; for $a=6$: $(6,6)$. Total: $9$ pairs.",
+      "(ii) Reflexivity: For all $a \\in A$, $a + a = 2a = a(2)$, so $a \\mid (a+a)$ and hence $(a,a) \\in P$.",
+      "(ii) Antisymmetry: If $aPb$ and $bPa$, then $a \\mid b$ and $b \\mid a$; since all elements of $A$ are positive, $a = b$. (Also, no two distinct reversed pairs appear in the list.)",
+      "(ii) Transitivity: If $aPb$ and $bPc$, then $a \\mid b$ and $b \\mid c$, so $a \\mid c$ and hence $a \\mid (a+c)$, giving $aPc$. Thus $P$ is a partial order.",
+      "(iii) No, it is not a total order, because $2$ and $3$ are incomparable: $(2,3) \\notin P$ and $(3,2) \\notin P$.",
+      "(iv) Diamond-shaped Hasse diagram: least element $1$ at the bottom, above it $2$ (left) and $3$ (right) connected to $1$, and greatest element $6$ at the top connected to both $2$ and $3$ (with no direct edge between $1$ and $6$)."
+    ],
+    "rubricEn": [
+      "(i) Listing all $9$ pairs accurately (2 pts).",
+      "(ii) Proving reflexivity (1), antisymmetry (1), and transitivity (1).",
+      "(iii) Answering \"No\" and noting that $2, 3$ are incomparable (1 pt).",
+      "(iv) Drawing the diamond Hasse diagram $1 - \\{2,3\\} - 6$ without transitive edges or loops (1 pt)."
+    ],
+    "finalEn": "(i) $P = \\{(1,1),(1,2),(1,3),(1,6),(2,2),(2,6),(3,3),(3,6),(6,6)\\}$. (ii) $P$ is a partial order. (iii) No, since $2, 3$ are incomparable. (iv) Diamond diagram: $1$ bottom, $2$ and $3$ middle, $6$ top.",
+    "trapEn": "Do not draw a direct edge between $1$ and $6$ in the Hasse diagram! It is a transitive edge passing through $2$ (or $3$)."
+  },
+  "final_44_3_q3_a": {
+    "hintEn": "Assume such a graph exists and set $\\frac{n(n-1)}{2}$ equal to $n^2 - 1$ to obtain a contradiction with $n \\ge 2$.",
+    "methodLabelEn": "Complete Graph Edge Formula (Contradiction)",
+    "stepsEn": [
+      "Assume for contradiction that there exists a complete graph $K_n$ ($n \\ge 2$) with $n^2 - 1$ edges.",
+      "We know $|E(K_n)| = \\frac{n(n-1)}{2}$, so: $\\frac{n(n-1)}{2} = n^2 - 1$.",
+      "Multiply by $2$: $n^2 - n = 2n^2 - 2 \\implies n^2 + n - 2 = 0$.",
+      "Factor: $(n + 2)(n - 1) = 0 \\implies n = -2$ or $n = 1$.",
+      "Both solutions contradict the condition $n \\ge 2$. Therefore, no such complete graph exists."
+    ],
+    "rubricEn": [
+      "Setting $\\frac{n(n-1)}{2} = n^2 - 1$ and forming the quadratic equation (1 pt).",
+      "Finding $n = 1, -2$ and showing the contradiction with $n \\ge 2$ (1 pt)."
+    ],
+    "finalEn": "The only solutions to $\\frac{n(n-1)}{2} = n^2 - 1$ are $n = 1$ and $n = -2$, contradicting $n \\ge 2$; thus no such complete graph exists.",
+    "trapEn": "This can also be proved with an inequality: for all $n \\ge 2$, $\\frac{n(n-1)}{2} < \\frac{n^2}{2} \\le n^2 - 2 < n^2 - 1$. Both proofs are completely valid."
+  },
+  "final_44_3_q3_b": {
+    "hintEn": "Watch the vertex labels in the center ($e$) and bottom-right ($c$). Test 2-coloring and you will discover it is the famous graph $K_{3,3}$!",
+    "methodLabelEn": "Bipartite Representation & Adjacency Matrix",
+    "stepsEn": [
+      "(i) Yes, graph $G$ is bipartite. Choose $V_1 = \\{a, b, d\\}$ and $V_2 = \\{c, e, f\\}$.",
+      "(i) Checking all $9$ edges: every vertex in $V_1$ ($a, b, d$) is connected to all three vertices in $V_2$ ($c, e, f$), with no edge inside $V_1$ or inside $V_2$. Thus $G$ is the complete bipartite graph $K_{3,3}$ (bipartite representation: top row $a, b, d$ and bottom row $c, e, f$ with all edges between them).",
+      "(ii) Adjacency matrix in vertex order $(a, b, c, d, e, f)$: $$A_G = \\begin{pmatrix} 0 & 0 & 1 & 0 & 1 & 1 \\\\ 0 & 0 & 1 & 0 & 1 & 1 \\\\ 1 & 1 & 0 & 1 & 0 & 0 \\\\ 0 & 0 & 1 & 0 & 1 & 1 \\\\ 1 & 1 & 0 & 1 & 0 & 0 \\\\ 1 & 1 & 0 & 1 & 0 & 0 \\end{pmatrix}$$"
+    ],
+    "rubricEn": [
+      "(i) Proving bipartiteness, identifying $V_1 = \\{a,b,d\\}$ and $V_2 = \\{c,e,f\\}$, and drawing the representation (2 pts).",
+      "(ii) Writing the symmetric $6 \\times 6$ adjacency matrix accurately with the row/column order stated (1 pt)."
+    ],
+    "finalEn": "(i) Yes, bipartite ($K_{3,3}$) with bipartition $V_1 = \\{a, b, d\\}$ and $V_2 = \\{c, e, f\\}$. (ii) The adjacency matrix $A_G$ is shown above.",
+    "trapEn": "Always state the vertex ordering next to the adjacency matrix (e.g., $a,b,c,d,e,f$), because changing the order changes the matrix entries; also verify it is symmetric, has zeros on the diagonal, and every row sums to $3$."
+  },
+  "final_44_3_q3_c": {
+    "hintEn": "Each graph has a unique degree-$2$ vertex ($5$ in $H$ and $d$ in $I$). Match them together, then match their neighbors and notice the two triangles sharing an edge!",
+    "methodLabelEn": "Graph Isomorphism (Explicit Bijection)",
+    "stepsEn": [
+      "Both $H$ and $I$ have $5$ vertices and $7$ edges, with degree sequence $(3, 3, 3, 3, 2)$.",
+      "The unique degree-$2$ vertex is $5$ in $H$ (adjacent to $1$ and $4$), and $d$ in $I$ (adjacent to $e$ and $c$). Choose $f(5)=d,\\; f(1)=c,\\; f(4)=e$.",
+      "The two triangles in $H$ are $\\{1,2,3\\}$ and $\\{2,3,4\\}$ (sharing edge $\\{2,3\\}$), and the two triangles in $I$ are $\\{a,b,c\\}$ and $\\{a,b,e\\}$ (sharing edge $\\{a,b\\}$). Complete the bijection with $f(2)=a,\\; f(3)=b$.",
+      "Verify all 7 edges: $\\{1,5\\}\\mapsto\\{c,d\\}$, $\\{4,5\\}\\mapsto\\{e,d\\}$, $\\{1,2\\}\\mapsto\\{c,a\\}$, $\\{1,3\\}\\mapsto\\{c,b\\}$, $\\{2,4\\}\\mapsto\\{a,e\\}$, $\\{3,4\\}\\mapsto\\{b,e\\}$, $\\{2,3\\}\\mapsto\\{a,b\\}$. All belong to $E(I)$!"
+    ],
+    "rubricEn": [
+      "Checking graph invariants (vertex count, edge count, and degree sequence) (0.5 pt).",
+      "Providing a valid bijection and verifying preservation of all seven edges (1.5 pts)."
+    ],
+    "finalEn": "Yes, $H \\cong I$ via the bijection $f(1)=c,\\; f(2)=a,\\; f(3)=b,\\; f(4)=e,\\; f(5)=d$.",
+    "trapEn": "Be sure to notice the outer curved edge $\\{1,3\\}$ in $H$ and edge $\\{a,c\\}$ in $I$! They turn each graph into two triangles sharing an edge, plus a degree-$2$ vertex."
+  },
+  "final_44_3_q4_a": {
+    "hintEn": "Vertex $s$ is adjacent to $r, t, u, v$, and vertex $v$ has degree $1$ (adjacent only to $s$). Follow alphabetical order of neighbors at each step.",
+    "methodLabelEn": "DFS & BFS Spanning Trees (Root r)",
+    "stepsEn": [
+      "Alphabetical adjacency lists in $J$: $N(r)=\\{s,w\\}$, $N(s)=\\{r,t,u,v\\}$, $N(t)=\\{s,u,w\\}$, $N(u)=\\{s,t\\}$, $N(v)=\\{s\\}$, $N(w)=\\{r,t\\}$.",
+      "(i) DFS from root $r$: traverse $r \\to s \\to t \\to u$ (all neighbors of $u$ are visited), backtrack to $t \\to w$ (all neighbors of $w$ are visited), backtrack to $t$, then $s \\to v$. Tree edges: $\\{r,s\\}, \\{s,t\\}, \\{t,u\\}, \\{t,w\\}, \\{s,v\\}$.",
+      "(ii) BFS from root $r$: level $1$ consists of the neighbors of $r$, namely $s, w$, via $\\{r,s\\}, \\{r,w\\}$. Starting at $s$, add its unvisited neighbors $t, u, v$ via $\\{s,t\\}, \\{s,u\\}, \\{s,v\\}$. Tree edges: $\\{r,s\\}, \\{r,w\\}, \\{s,t\\}, \\{s,u\\}, \\{s,v\\}$."
+    ],
+    "rubricEn": [
+      "(i) Valid DFS tree rooted at $r$ with $5$ edges (1 pt).",
+      "(ii) Valid BFS tree rooted at $r$ with $5$ edges (1 pt)."
+    ],
+    "finalEn": "(i) DFS: $\\{r,s\\}, \\{s,t\\}, \\{t,u\\}, \\{t,w\\}, \\{s,v\\}$. (ii) BFS: $\\{r,s\\}, \\{r,w\\}, \\{s,t\\}, \\{s,u\\}, \\{s,v\\}$.",
+    "trapEn": "In graph `J`, note that edges $\\{w,t\\}$, $\\{s,v\\}$, and $\\{s,u\\}$ merely cross in the drawing without any vertex at the crossing point."
+  },
+  "final_44_3_q4_b": {
+    "hintEn": "A tree with $n$ vertices has exactly $n - 1$ edges, so the sum of its degrees equals $2(n - 1)$.",
+    "methodLabelEn": "Tree Edges & Handshaking Theorem",
+    "stepsEn": [
+      "Number of vertices: $n = 3 + 5 = 8$ vertices.",
+      "Since $T$ is a tree, $|E| = n - 1 = 7$, and the sum of degrees is $2|E| = 14$.",
+      "Thus: $4 + 3 + 2 + 5x = 14 \\implies 9 + 5x = 14 \\implies 5x = 5 \\implies x = 1$."
+    ],
+    "rubricEn": [
+      "Writing $4 + 3 + 2 + 5x = 2(8 - 1) = 14$ and finding $x = 1$ (1 pt)."
+    ],
+    "finalEn": "$x = 1$.",
+    "trapEn": "Double-check how many times $x$ appears: five times, not four!"
+  },
+  "final_44_3_q4_c": {
+    "hintEn": "Remember to compare the second letter when the first letter matches: `Ma` (`Mars`) is smaller than `Me` (`Mercury`)!",
+    "methodLabelEn": "Binary Search Tree (BST) Insertion",
+    "stepsEn": [
+      "Mercury: root.",
+      "Venus > Mercury: right of Mercury.",
+      "Earth < Mercury: left of Mercury.",
+      "Mars < Mercury (`a < e`) and > Earth: right of Earth.",
+      "Jupiter < Mercury, > Earth, and < Mars: left of Mars.",
+      "Saturn > Mercury and < Venus: left of Venus.",
+      "Uranus > Mercury, < Venus, and > Saturn: right of Saturn.",
+      "Neptune > Mercury, < Venus, and < Saturn: left of Saturn."
+    ],
+    "rubricEn": [
+      "Left branch: Mercury → Earth → Mars (right) → Jupiter (left) (1 pt).",
+      "Right branch: Mercury → Venus → Saturn (left) with children Neptune (left) and Uranus (right) (1 pt)."
+    ],
+    "finalEn": "Root Mercury; left child Earth (right Mars, whose left is Jupiter); right child Venus (left Saturn, whose left is Neptune and right is Uranus).",
+    "trapEn": "The most frequent mistake on this question is placing Mars to the right of Mercury! Compare the second letter: `Ma` (Mars) precedes `Me` (Mercury) alphabetically."
+  },
+  "final_44_3_q5_a": {
+    "hintEn": "Complete term $x\\bar{y}$ with variable $z$ and term $z$ with variables $x, y$, then take the $3$ missing triples to convert them into CPS factors.",
+    "methodLabelEn": "Canonical Forms (CSP & CPS)",
+    "stepsEn": [
+      "(i) Complete $x\\bar{y}$: $x\\bar{y}(z + \\bar{z}) = x\\bar{y}z + x\\bar{y}\\bar{z}$.",
+      "(i) Complete $z$: $(x + \\bar{x})(y + \\bar{y})z = xyz + x\\bar{y}z + \\bar{x}yz + \\bar{x}\\bar{y}z$.",
+      "(i) Summing and dropping the duplicate $x\\bar{y}z$: $\\mathrm{CSP}(f) = xyz + x\\bar{y}z + x\\bar{y}\\bar{z} + \\bar{x}yz + \\bar{x}\\bar{y}z$ (five terms at triples $(1,1,1),(1,0,1),(1,0,0),(0,1,1),(0,0,1)$).",
+      "(ii) Missing triples (where $f = 0$): $(0,0,0), (0,1,0), (1,1,0)$, i.e., $\\bar{f} = \\bar{x}\\bar{y}\\bar{z} + \\bar{x}y\\bar{z} + xy\\bar{z}$.",
+      "(ii) Taking the complement (De Morgan's law): $\\mathrm{CPS}(f) = (x + y + z)(x + \\bar{y} + z)(\\bar{x} + \\bar{y} + z)$."
+    ],
+    "rubricEn": [
+      "(i) Finding all five minterms without duplicates (2 pts).",
+      "(ii) Finding all three correct maxterms (2 pts)."
+    ],
+    "finalEn": "(i) $\\mathrm{CSP}(f) = xyz + x\\bar{y}z + x\\bar{y}\\bar{z} + \\bar{x}yz + \\bar{x}\\bar{y}z$. (ii) $\\mathrm{CPS}(f) = (x+y+z)(x+\\bar{y}+z)(\\bar{x}+\\bar{y}+z)$.",
+    "trapEn": "Quick check: $5$ CSP terms + $3$ CPS factors = $8 = 2^3$! Also $f=0 \\iff z=0 \\text{ and } x\\bar{y}=0$."
+  },
+  "final_44_3_q5_b": {
+    "hintEn": "Notice that the function contains $7$ out of $8$ minterms — the only empty cell is $\\bar{x}\\bar{y}\\bar{z}$! That means three quads!",
+    "methodLabelEn": "3-Variable Karnaugh Map (MSP)",
+    "stepsEn": [
+      "(i) Karnaugh map for $g$: $$\\begin{array}{c|c|c|c|c} x \\backslash yz & yz & y\\bar{z} & \\bar{y}\\bar{z} & \\bar{y}z \\\\ \\hline x & 1 & 1 & 1 & 1 \\\\ \\hline \\bar{x} & 1 & 1 & 0 & 1 \\end{array}$$",
+      "(ii) Form three essential quads to cover the seven $1$s:",
+      "First quad (entire top row): gives $x$ (essential to cover $x\\bar{y}\\bar{z}$).",
+      "Second quad (first two columns $yz, y\\bar{z}$): gives $y$ (essential to cover $\\bar{x}y\\bar{z}$).",
+      "Third quad (wrap-around first and last columns $yz, \\bar{y}z$): gives $z$ (essential to cover $\\bar{x}\\bar{y}z$)."
+    ],
+    "rubricEn": [
+      "(i) Building the K-map with the single zero at $\\bar{x}\\bar{y}\\bar{z}$ (1 pt).",
+      "(ii) Grouping the three quads and obtaining $x + y + z$ (2 pts)."
+    ],
+    "finalEn": "$\\mathrm{MSP}(g) = x + y + z$.",
+    "trapEn": "Instant check: the only cell equal to $0$ is $(x,y,z)=(0,0,0)$, which matches the function $x + y + z$ exactly!"
+  },
+  "final_44_2_q1_a": {
+    "hintEn": "Convert every implication arrow using $A \\to B \\equiv \\neg A \\lor B$, then apply De Morgan's, Associative, and equivalence laws.",
+    "methodLabelEn": "Logical Equivalences (No Truth Table)",
+    "stepsEn": [
+      "Convert the inner implication: $[(p \\to q) \\land p] \\to q \\equiv [(\\neg p \\lor q) \\land p] \\to q$.",
+      "Convert the outer implication: $\\equiv \\neg[(\\neg p \\lor q) \\land p] \\lor q$.",
+      "Apply De Morgan's law to the negation: $\\equiv [\\neg(\\neg p \\lor q) \\lor \\neg p] \\lor q$.",
+      "Apply De Morgan's and Double Negation again: $\\equiv [(p \\land \\neg q) \\lor \\neg p] \\lor q$.",
+      "Or simplify directly from Step 1 using Distributivity: $(\\neg p \\lor q) \\land p \\equiv (\\neg p \\land p) \\lor (q \\land p) \\equiv \\mathbf{F} \\lor (p \\land q) \\equiv p \\land q$.",
+      "Continue the shorter path: $(p \\land q) \\to q \\equiv \\neg(p \\land q) \\lor q \\equiv (\\neg p \\lor \\neg q) \\lor q \\equiv \\neg p \\lor (\\neg q \\lor q) \\equiv \\neg p \\lor \\mathbf{T} \\equiv \\mathbf{T}$.",
+      "Since the proposition is logically equivalent to $\\mathbf{T}$, it is a tautology (the rule of Modus Ponens)."
+    ],
+    "rubricEn": [
+      "1 pt: Correctly converting the inner and outer implications.",
+      "1 pt: Applying Distributivity or De Morgan's law to reach $\\neg p \\lor (\\neg q \\lor q)$.",
+      "1 pt: Using the Complement law $\\neg q \\lor q \\equiv \\mathbf{T}$ and Domination $\\neg p \\lor \\mathbf{T} \\equiv \\mathbf{T}$ to conclude."
+    ],
+    "finalEn": "Proved: $[(p \\to q) \\land p] \\to q \\equiv \\mathbf{T}$, so the proposition is a tautology.",
+    "trapEn": "Avoid using a truth table because the question explicitly forbids it, and place parentheses carefully when distributing negation via De Morgan's law."
+  },
+  "final_44_2_q4_b": {
+    "hintEn": "Compare the number of edges of a tree on $12$ vertices with the number of edges of the complete graph $K_{12}$.",
+    "methodLabelEn": "Tree vs Complete Graph Edge Count",
+    "stepsEn": [
+      "If $T$ is a tree with $|V| = 12$ vertices, then its number of edges must be: $$|E(T)| = |V| - 1 = 12 - 1 = 11.$$",
+      "On the other hand, the complete graph $K_{12}$ has edge count: $$|E(K_{12})| = \\frac{12(12 - 1)}{2} = \\frac{12 \\times 11}{2} = 66.$$",
+      "Since $11 \\neq 66$, a tree with $12$ vertices cannot be a complete graph."
+    ],
+    "rubricEn": [
+      "Computing $|E(T)| = 11$ and $|E(K_{12})| = 66$ and comparing them to conclude (1 pt)."
+    ],
+    "finalEn": "Since $|E(T)| = 11 \\neq 66 = |E(K_{12})|$, the tree cannot be complete.",
+    "trapEn": "Additional note: for any $n \\geq 3$, the complete graph $K_n$ contains cycles ($K_3$), whereas a tree is acyclic."
+  },
+  "final_44_2_q1_b": {
+    "hintEn": "Define $P(n)$, verify the basis step $n=1$, then assume $P(k)$ holds and add the $(k+1)$-th term $8(k+1)-4$ to both sides.",
+    "methodLabelEn": "Mathematical Induction",
+    "stepsEn": [
+      "Let $P(n): \\; 4 + 12 + 20 + \\dots + (8n - 4) = (2n)^2$ for every integer $n \\ge 1$.",
+      "**Basis Step:** At $n = 1$: $\\text{LHS} = 8(1) - 4 = 4$, and $\\text{RHS} = [2(1)]^2 = 2^2 = 4$. Since $\\text{LHS} = \\text{RHS}$, $P(1)$ holds.",
+      "**Inductive Step:** Let $k \\in \\mathbb{Z}$ with $k \\ge 1$, and assume $P(k)$ holds (inductive hypothesis): $$4 + 12 + 20 + \\dots + (8k - 4) = (2k)^2$$",
+      "We want to prove $P(k+1)$: $$4 + 12 + 20 + \\dots + (8k - 4) + [8(k+1) - 4] = [2(k+1)]^2$$",
+      "Add $8(k+1) - 4$ to both sides of the inductive hypothesis: $$\\text{LHS} = (2k)^2 + [8(k+1) - 4] = 4k^2 + (8k + 8 - 4) = 4k^2 + 8k + 4$$",
+      "Factor out $4$ and then factor the quadratic: $$4(k^2 + 2k + 1) = 4(k + 1)^2 = [2(k + 1)]^2 = \\text{RHS}$$",
+      "Thus $P(k+1)$ holds, and by mathematical induction $P(n)$ holds for all integers $n \\ge 1$."
+    ],
+    "rubricEn": [
+      "1 pt: Correct basis step at $n=1$ matching both sides.",
+      "1 pt: Clearly stating the inductive hypothesis $P(k)$ and target $P(k+1)$.",
+      "1.5 pts: Adding $8(k+1)-4$ and simplifying to $4(k+1)^2 = [2(k+1)]^2$.",
+      "0.5 pt: Concluding statement invoking mathematical induction."
+    ],
+    "finalEn": "Proved by mathematical induction that $4 + 12 + 20 + \\dots + (8n - 4) = (2n)^2$ for all $n \\ge 1$.",
+    "trapEn": "In the handwritten sheet, the term $8k-4$ was accidentally omitted when writing the Goal line, though it was restored in the actual proof line; make sure to include the last term of $P(k)$ before the new term of $P(k+1)$."
+  },
+  "final_44_2_q1_c": {
+    "hintEn": "The contrapositive of $p \\to q$ is $\\neg q \\to \\neg p$. Remember De Morgan's law: negating (or) turns it into (and).",
+    "methodLabelEn": "Proof by Contraposition",
+    "stepsEn": [
+      "Identify the statements: $p$: $4 \\mid (m^2 + n^2)$, and $q$: $m$ is even or $n$ is even.",
+      "Negate the conclusion $\\neg q$: both $m$ and $n$ are odd (i.e., $m$ odd **and** $n$ odd).",
+      "Assuming $\\neg q$, there exist $k, h \\in \\mathbb{Z}$ such that $m = 2k + 1$ and $n = 2h + 1$.",
+      "Compute $m^2 + n^2$:",
+      "$$m^2 + n^2 = (2k+1)^2 + (2h+1)^2 = (4k^2 + 4k + 1) + (4h^2 + 4h + 1)$$",
+      "$$m^2 + n^2 = 4(k^2 + k + h^2 + h) + 2 = 4M + 2 \\quad (M = k^2+k+h^2+h \\in \\mathbb{Z})$$",
+      "Since the remainder of $m^2 + n^2$ upon division by $4$ is $2 \\neq 0$, we have $4 \\nmid (m^2 + n^2)$, so $\\neg p$ holds.",
+      "Thus $\\neg q \\to \\neg p$ holds, and by logical equivalence the original statement $p \\to q$ holds."
+    ],
+    "rubricEn": [
+      "Stating $\\neg q$ correctly: both integers are odd (1 pt).",
+      "Expanding squares and reaching the form $4M + 2$ with $M \\in \\mathbb{Z}$ (1.5 pts).",
+      "Concluding $4 \\nmid (m^2 + n^2)$ and completing the proof by equivalence (0.5 pt)."
+    ],
+    "finalEn": "If both $m$ and $n$ are odd, then $m^2 + n^2 = 4M + 2$, which is not divisible by $4$; thus by contraposition the statement is true.",
+    "trapEn": "The most common mistake is negating \"$m$ or $n$ is even\" as \"$m$ or $n$ is odd\". By De Morgan's law, the correct negation is \"$m$ is odd **and** $n$ is odd\"."
+  },
+  "final_44_2_q5": {
+    "hintEn": "Substitute the fundamental tree relation $e = v - 1$ into the given equation and check whether $v$ is a positive integer.",
+    "methodLabelEn": "Tree Edge-Vertex Relation",
+    "stepsEn": [
+      "If a tree $T$ existed, it would satisfy $e = v - 1$ with $v \\in \\mathbb{N}$ ($v \\geq 1$).",
+      "Substitute $e = v - 1$ into $3v = 5e$: $$3v = 5(v - 1) \\implies 3v = 5v - 5 \\implies 2v = 5 \\implies v = \\frac{5}{2}.$$",
+      "Since $\\frac{5}{2} \\notin \\mathbb{N}$ (the number of vertices must be a positive integer), such a tree **does not exist**."
+    ],
+    "rubricEn": [
+      "Substituting $e = v - 1$, solving to get $v = \\frac{5}{2} \\notin \\mathbb{N}$, and concluding \"does not exist\"."
+    ],
+    "finalEn": "No tree has this property because $v = \\frac{5}{2} \\notin \\mathbb{N}$.",
+    "trapEn": "Be careful not to flip the relation to $v = e - 1$! The number of vertices is always one more than the number of edges ($v = e + 1$)."
+  },
+  "final_44_2_q2_a": {
+    "hintEn": "Write the relation condition as $\\frac{x}{y} \\in \\mathbb{Q}^+$ and use the fact that the positive rationals are closed under reciprocals and multiplication and contain $1$.",
+    "methodLabelEn": "Equivalence Relation Verification & Classes",
+    "stepsEn": [
+      "**(i) Proving it is an equivalence relation on $\\mathbb{R}^* = \\mathbb{R} - \\{0\\}$:**",
+      "• **Reflexive:** For every $x \\in \\mathbb{R}^*$, we have $\\frac{x}{x} = 1 \\in \\mathbb{Q}^+$ (since $x \\neq 0$). Thus $xEx$, so the relation is reflexive.",
+      "• **Symmetric:** Let $x, y \\in \\mathbb{R}^*$ with $xEy$. Then $\\frac{x}{y} = m_1 \\in \\mathbb{Q}^+$ (and since $m_1 > 0$, $m_1 \\neq 0$). Taking reciprocals gives $\\frac{y}{x} = \\frac{1}{m_1} \\in \\mathbb{Q}^+$. Thus $yEx$, so the relation is symmetric.",
+      "• **Transitive:** Let $x, y, z \\in \\mathbb{R}^*$ with $xEy$ and $yEz$. Then $\\frac{x}{y} = m_1 \\in \\mathbb{Q}^+$ and $\\frac{y}{z} = m_2 \\in \\mathbb{Q}^+$. Multiplying the two equations gives $\\frac{x}{z} = \\frac{x}{y} \\cdot \\frac{y}{z} = m_1 m_2 \\in \\mathbb{Q}^+$ (the product of two positive rationals is a positive rational). Thus $xEz$, so the relation is transitive.",
+      "Since $E$ is reflexive, symmetric, and transitive, it is an equivalence relation on $\\mathbb{R} - \\{0\\}$.",
+      "**(ii) Finding the equivalence class $[1]$:** $$[1] = \\{x \\in \\mathbb{R}^* : xE1\\} = \\left\\{x \\in \\mathbb{R}^* : \\frac{x}{1} \\in \\mathbb{Q}^+\\right\\} = \\mathbb{Q}^+$$",
+      "**(iii) Checking whether $\\sqrt{27} \\in [-\\sqrt{12}]$:** Compute the ratio: $$\\frac{\\sqrt{27}}{-\\sqrt{12}} = \\frac{3\\sqrt{3}}{-2\\sqrt{3}} = -\\frac{3}{2} \\notin \\mathbb{Q}^+$$ (because it is negative!). Thus $\\sqrt{27} \\not E (-\\sqrt{12})$, and therefore $\\sqrt{27} \\notin [-\\sqrt{12}]$."
+    ],
+    "rubricEn": [
+      "1 pt: Proving reflexivity while noting $x \\neq 0$.",
+      "1 pt: Proving symmetry by taking reciprocals.",
+      "1 pt: Proving transitivity by multiplication and closure of $\\mathbb{Q}^+$ under multiplication.",
+      "1 pt: Identifying $[1] = \\mathbb{Q}^+$.",
+      "1 pt: Simplifying the ratio to $-\\frac{3}{2}$ and correctly concluding non-membership."
+    ],
+    "finalEn": "(i) $E$ is an equivalence relation. (ii) $[1] = \\mathbb{Q}^+$. (iii) No, $\\sqrt{27} \\notin [-\\sqrt{12}]$ because the ratio is $-\\frac{3}{2} < 0$.",
+    "trapEn": "Note that $-\\frac{3}{2}$ is rational, but it is **negative**, while the relation requires a **positive** rational. There is also a minor slip in the last line of the handwritten solution where $\\sqrt{27} \\notin (-\\sqrt{12})$ was written instead of $\\sqrt{27} \\not E (-\\sqrt{12})$."
+  },
+  "final_44_2_q6": {
+    "hintEn": "Think of the smallest graph with a single edge; does it satisfy all three conditions simultaneously?",
+    "methodLabelEn": "Special Graph Families",
+    "stepsEn": [
+      "The example is the graph $K_2$ (two vertices connected by a single edge).",
+      "- **Complete:** Yes, because it is $K_2$, where every pair of distinct vertices is adjacent.",
+      "- **Complete Bipartite:** Yes, because it equals $K_{1,1}$ (two nonempty sets of size $1$ with one edge between them).",
+      "- **Tree:** Yes, because it is connected and acyclic ($|V| = 2, |E| = 1 = |V| - 1$)."
+    ],
+    "rubricEn": [
+      "Identifying the example $K_2 \\cong K_{1,1}$, drawing it, and verifying all three properties."
+    ],
+    "finalEn": "$$K = K_2 \\cong K_{1,1}$$",
+    "trapEn": "Do not choose $K_3$, because it contains a cycle and is neither a tree nor bipartite; also avoid $K_1$, because the standard definition of a bipartite graph requires partitioning into two nonempty sets."
+  },
+  "final_44_2_q5_a": {
+    "hintEn": "Simplify the expression under the overbar using distributivity of addition (+) over multiplication (·), or apply De Morgan's law directly and then distribute.",
+    "methodLabelEn": "Boolean Algebra Laws",
+    "stepsEn": [
+      "Start from the LHS: $\\text{LHS} = \\overline{x\\bar{y} + y}$.",
+      "Apply the distributivity of addition over multiplication inside the bar: $x\\bar{y} + y = (x + y)(\\bar{y} + y)$.",
+      "By the Complement law $\\bar{y} + y = 1$, we get: $\\overline{(x + y) \\cdot 1}$.",
+      "By the Identity law $(x + y) \\cdot 1 = x + y$, we get: $\\overline{x + y} = \\text{RHS}$."
+    ],
+    "rubricEn": [
+      "1 pt: Applying the Distributive law $x\\bar{y} + y = (x + y)(\\bar{y} + y)$.",
+      "1 pt: Applying the Complement and Identity laws to reach $\\overline{x + y}$."
+    ],
+    "finalEn": "Proved: $\\overline{x\\bar{y} + y} = \\overline{x + y}$.",
+    "trapEn": "This can also be proved by De Morgan's law: $\\overline{x\\bar{y}+y} = \\overline{x\\bar{y}} \\cdot \\bar{y} = (\\bar{x}+y)\\bar{y} = \\bar{x}\\bar{y} + y\\bar{y} = \\bar{x}\\bar{y} = \\overline{x+y}$; both methods are valid and equivalent."
+  },
+  "final_44_2_q5_b": {
+    "hintEn": "Expand the parentheses first to obtain an SP form, then fill in the Karnaugh map to read CSP terms from the 1-cells and CPS factors by negating the minterms of the 0-cells.",
+    "methodLabelEn": "Expansion + K-Map for CSP & CPS",
+    "stepsEn": [
+      "Expand by distribution: $$f(x,y,z) = (x + yz)(y + \\bar{z}) = xy + x\\bar{z} + yz + yz\\bar{z}$$",
+      "Since $z\\bar{z} = 0$, we obtain the sum-of-products form: $f(x,y,z) = xy + x\\bar{z} + yz$.",
+      "Build the Karnaugh map (columns $yz, y\\bar{z}, \\bar{y}\\bar{z}, \\bar{y}z$ and rows $x, \\bar{x}$):",
+      "• Row $x$: values $[1, 1, 1, 0]$ (from $xy$ we get $xyz, xy\\bar{z}$; from $x\\bar{z}$ we get $xy\\bar{z}, x\\bar{y}\\bar{z}$; from $yz$ we get $xyz$).",
+      "• Row $\\bar{x}$: values $[1, 0, 0, 0]$ (from $yz$ we get $\\bar{x}yz$).",
+      "**(i) Canonical CSP form** (from cells with value $1$): $$\\text{CSP}(f) = xyz + xy\\bar{z} + x\\bar{y}\\bar{z} + \\bar{x}yz$$",
+      "**(ii) Canonical CPS form** (first write $\\text{CSP}(\\bar{f})$ from cells with value $0$): $$\\text{CSP}(\\bar{f}) = x\\bar{y}z + \\bar{x}y\\bar{z} + \\bar{x}\\bar{y}\\bar{z} + \\bar{x}\\bar{y}z$$",
+      "Take the complement by applying De Morgan's law: $$\\text{CPS}(f) = \\overline{\\text{CSP}(\\bar{f})} = (\\bar{x} + y + \\bar{z})(x + \\bar{y} + z)(x + y + z)(x + y + \\bar{z})$$"
+    ],
+    "rubricEn": [
+      "1 pt: Simplifying to $xy + x\\bar{z} + yz$ and determining all eight cell values.",
+      "1 pt: Writing all four terms of $\\text{CSP}(f)$.",
+      "1 pt: Writing $\\text{CSP}(\\bar{f})$ for the four zero cells.",
+      "1 pt: Properly applying De Morgan's law to produce all factors of $\\text{CPS}(f)$."
+    ],
+    "finalEn": "$\\text{CSP}(f) = xyz + xy\\bar{z} + x\\bar{y}\\bar{z} + \\bar{x}yz$, and $\\text{CPS}(f) = (\\bar{x} + y + \\bar{z})(x + \\bar{y} + z)(x + y + z)(x + y + \\bar{z})$.",
+    "trapEn": "Watch the standard column order of the Karnaugh map ($yz, y\\bar{z}, \\bar{y}\\bar{z}, \\bar{y}z$), and do not forget to complement every variable and swap $+$ and $\\cdot$ when going from $\\text{CSP}(\\bar{f})$ to $\\text{CPS}(f)$."
+  }
+}

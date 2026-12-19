@@ -83,13 +83,16 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
 }) => {
   const t = getText(lang);
   const pr = t.practice;
-  const arTag = lang === 'en' ? (
-    <span className="ms-1.5 px-1 py-0 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[9px] font-mono font-bold align-middle">
-      AR
-    </span>
-  ) : null;
+  const isEn = lang === 'en';
+  const dir: 'ltr' | 'rtl' = isEn ? 'ltr' : 'rtl';
   const sol = q.solution;
-  const totalSteps = sol.stepsAr.length;
+  const solSteps = isEn && sol.stepsEn?.length ? sol.stepsEn : sol.stepsAr;
+  const solRubric = isEn && sol.rubricEn?.length ? sol.rubricEn : sol.rubricAr;
+  const solHint = pickBi(lang, sol.hintAr, sol.hintEn);
+  const solFinal = pickBi(lang, sol.finalAr, sol.finalEn);
+  const solTrap = pickBi(lang, sol.trapAr, sol.trapEn);
+  const solMethod = isEn && sol.methodLabelEn ? sol.methodLabelEn : sol.methodLabel;
+  const totalSteps = solSteps.length;
   const [showHint, setShowHint] = useState(false);
   const [revealedCount, setRevealedCount] = useState(0);
   const [showNoteBox, setShowNoteBox] = useState(false);
@@ -296,17 +299,17 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
       {showHint && (
         <div
           data-hint-box={q.id}
-          dir="rtl"
+          dir={dir}
           className="bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/70 rounded px-3.5 py-2.5 text-xs text-amber-950 dark:text-amber-200 leading-6 space-y-1.5"
         >
           <div>
-            <span className="font-extrabold me-1">{pr.hintPrefix}{arTag}</span>
-            {sol.methodLabel && (
+            <span className="font-extrabold me-1">{pr.hintPrefix}</span>
+            {solMethod && (
               <span dir="ltr" className="me-1.5 px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-900/60 font-mono text-[11px] font-bold">
-                {sol.methodLabel}
+                {solMethod}
               </span>
             )}
-            <MathText dir="rtl" text={sol.hintAr} />
+            <MathText dir={dir} text={solHint} />
           </div>
           {sol.formula && revealedCount === 0 && (
             <div className="pt-1 border-t border-amber-200/70 dark:border-amber-900/50">
@@ -322,17 +325,14 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
           data-solution-box={q.id}
           className="bg-[#FAFAF9] dark:bg-[#0B0F14] border border-blue-200 dark:border-blue-900/70 rounded p-3.5 text-xs sm:text-[13px] space-y-3"
         >
-          {arTag && (
-            <div className="text-[10px] font-bold text-slate-500">Solution steps {arTag}</div>
-          )}
           {sol.formula && (
             <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded px-3 py-2">
               <LatexBlock tex={sol.formula} displayMode={true} className="text-sm text-slate-900 dark:text-slate-100" />
             </div>
           )}
 
-          <ol dir="rtl" className="space-y-2 pe-0.5">
-            {sol.stepsAr.slice(0, revealedCount).map((st, sIdx) => (
+          <ol dir={dir} className="space-y-2 pe-0.5">
+            {solSteps.slice(0, revealedCount).map((st, sIdx) => (
               <li
                 key={sIdx}
                 className="flex items-start gap-2.5 bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded px-3 py-2 text-slate-800 dark:text-slate-200 leading-7"
@@ -341,7 +341,7 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
                   {sIdx + 1}
                 </span>
                 <div className="min-w-0 flex-1 overflow-x-auto">
-                  <MathText dir="rtl" text={st} />
+                  <MathText dir={dir} text={st} />
                 </div>
               </li>
             ))}
@@ -351,31 +351,31 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
             <FigureLightbox lang={lang} paths={q.solutionFigures} altPrefix={`${q.qLabel} solution`} />
           )}
 
-          {allShown && sol.rubricAr && sol.rubricAr.length > 0 && (
+          {allShown && solRubric && solRubric.length > 0 && (
             <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded px-3 py-2.5 space-y-1.5">
-              <div className="text-[11px] font-extrabold text-slate-600 dark:text-slate-400">{pr.rubricTitle}{arTag}</div>
-              <ul dir="rtl" className="space-y-1 text-xs text-slate-700 dark:text-slate-300">
-                {sol.rubricAr.map((r, rIdx) => (
+              <div className="text-[11px] font-extrabold text-slate-600 dark:text-slate-400">{pr.rubricTitle}</div>
+              <ul dir={dir} className="space-y-1 text-xs text-slate-700 dark:text-slate-300">
+                {solRubric.map((r, rIdx) => (
                   <li key={rIdx} className="flex items-start gap-1.5">
                     <Check className="w-3.5 h-3.5 mt-0.5 shrink-0 text-emerald-600" />
-                    <div className="min-w-0 flex-1"><MathText dir="rtl" text={r} /></div>
+                    <div className="min-w-0 flex-1"><MathText dir={dir} text={r} /></div>
                   </li>
                 ))}
               </ul>
             </div>
           )}
 
-          {allShown && sol.trapAr && (
-            <div dir="rtl" className="bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/70 rounded px-3 py-2 text-xs text-amber-950 dark:text-amber-200 leading-6">
-              <span className="font-extrabold me-1">{pr.trapPrefix}{arTag}</span>
-              <MathText dir="rtl" text={sol.trapAr} />
+          {allShown && solTrap && (
+            <div dir={dir} className="bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/70 rounded px-3 py-2 text-xs text-amber-950 dark:text-amber-200 leading-6">
+              <span className="font-extrabold me-1">{pr.trapPrefix}</span>
+              <MathText dir={dir} text={solTrap} />
             </div>
           )}
 
           {allShown && (
-            <div dir="rtl" className="px-3 py-2 rounded border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-950 dark:text-emerald-200 font-bold leading-7">
-              <span className="me-1.5">{pr.finalPrefix}{arTag}</span>
-              <MathText dir="rtl" text={sol.finalAr} />
+            <div dir={dir} className="px-3 py-2 rounded border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-950 dark:text-emerald-200 font-bold leading-7">
+              <span className="me-1.5">{pr.finalPrefix}</span>
+              <MathText dir={dir} text={solFinal} />
             </div>
           )}
         </div>

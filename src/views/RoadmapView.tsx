@@ -663,8 +663,13 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                       <div className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100 truncate">
                         {pickBi(lang, ch.titleAr, ch.titleEn)}
                       </div>
-                      <div dir={lang === 'en' ? 'rtl' : 'ltr'} className="text-[11px] text-slate-500 dark:text-slate-400 truncate text-start">
-                        {pickSecondary(lang, ch.titleAr, ch.titleEn)} · <span dir="ltr" className="font-mono text-emerald-700 dark:text-emerald-400">{ch.includedSections || ch.sections}</span>
+                      <div dir="ltr" className="text-[11px] text-slate-500 dark:text-slate-400 truncate text-start">
+                        {pickSecondary(lang, ch.titleAr, ch.titleEn) ? (
+                          <>{pickSecondary(lang, ch.titleAr, ch.titleEn)} · </>
+                        ) : null}
+                        <span className="font-mono text-emerald-700 dark:text-emerald-400">
+                          {pickBi(lang, ch.includedSections || ch.sections, ch.includedSectionsEn || ch.sections)}
+                        </span>
                       </div>
                       {ch.excludedSectionsAr && (
                         <div className="text-[10px] text-amber-800 dark:text-amber-300 truncate mt-0.5">
@@ -863,7 +868,9 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                         <span dir="ltr" className="font-mono font-bold text-blue-700 dark:text-blue-400">{sk.id}</span>
                         <span className="font-bold text-slate-900 dark:text-slate-100">{pickBi(lang, sk.titleAr, sk.titleEn)}</span>
                       </div>
-                      <div dir={lang === 'en' ? 'rtl' : 'ltr'} className="text-[10px] text-slate-500 dark:text-slate-400 text-start">{pickSecondary(lang, sk.titleAr, sk.titleEn)}</div>
+                      {pickSecondary(lang, sk.titleAr, sk.titleEn) && (
+                        <div dir="ltr" className="text-[10px] text-slate-500 dark:text-slate-400 text-start">{pickSecondary(lang, sk.titleAr, sk.titleEn)}</div>
+                      )}
                     </td>
                     <td className="px-2 py-2 text-center">
                       <span className={`px-1.5 py-0.5 rounded border text-[10px] font-bold ${tierBadgeClass(sk.finalTier)}`}>

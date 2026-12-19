@@ -40,11 +40,8 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
   const [tab, setTab] = useState<'concept' | 'example' | 'notes'>('concept');
   const t = getText(lang);
   const fp = t.foundationPanel;
-  const arTag = lang === 'en' ? (
-    <span className="ms-1.5 px-1 py-0 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[9px] font-mono font-bold align-middle">
-      AR
-    </span>
-  ) : null;
+  const isEn = lang === 'en';
+  const dir: 'ltr' | 'rtl' = isEn ? 'ltr' : 'rtl';
 
   if (skill && skill.foundation) {
     const f = skill.foundation;
@@ -147,10 +144,14 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
                         className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-800 bg-[#FAFAF9] dark:bg-[#0B0F14] flex items-center justify-between gap-2 text-[11px]"
                       >
                         <div className="min-w-0">
-                          <div className="font-bold text-slate-900 dark:text-slate-100 truncate">{t.ar}</div>
-                          <div dir="ltr" className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
-                            {t.en}
+                          <div className="font-bold text-slate-900 dark:text-slate-100 truncate">
+                            {pickBi(lang, t.ar, t.en)}
                           </div>
+                          {!isEn && (
+                            <div dir="ltr" className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                              {t.en}
+                            </div>
+                          )}
                         </div>
                         {t.symbol && (
                           <div dir="ltr" className="font-bold text-blue-700 dark:text-blue-400 shrink-0">
@@ -174,13 +175,15 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
                       className="bg-[#FAFAF9] dark:bg-[#0B0F14] border border-slate-200 dark:border-slate-800 rounded px-3 py-2.5 space-y-1.5"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                        <span className="font-extrabold text-slate-800 dark:text-slate-200">{fc.labelAr}</span>
-                        <span dir="ltr" className="font-semibold text-slate-500 dark:text-slate-400">
-                          {fc.labelEn}
-                        </span>
+                        <span className="font-extrabold text-slate-800 dark:text-slate-200">{pickBi(lang, fc.labelAr, fc.labelEn)}</span>
+                        {!isEn && (
+                          <span dir="ltr" className="font-semibold text-slate-500 dark:text-slate-400">
+                            {fc.labelEn}
+                          </span>
+                        )}
                       </div>
                       <LatexBlock tex={fc.tex} displayMode={true} className="text-sm text-slate-900 dark:text-slate-100" />
-                      {fc.noteAr && (
+                      {!isEn && fc.noteAr && (
                         <div className="text-[11px] text-slate-600 dark:text-slate-400">
                           <MathText dir="rtl" text={fc.noteAr} />
                         </div>
@@ -193,28 +196,26 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
               <div className="space-y-1.5">
                 <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
                   {fp.stepsTitle}
-                  {arTag}
                 </div>
-                <ol dir="rtl" className="space-y-1.5 pe-1">
-                  {f.stepsAr.map((st, idx) => (
+                <ol dir={dir} className="space-y-1.5 pe-1">
+                  {(isEn && f.stepsEn?.length ? f.stepsEn : f.stepsAr).map((st, idx) => (
                     <li key={idx} className="flex items-start gap-2 text-slate-800 dark:text-slate-200 leading-6">
                       <span className="shrink-0 w-5 h-5 mt-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-bold text-blue-700 dark:text-blue-400 flex items-center justify-center">
                         {idx + 1}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <MathText dir="rtl" text={st} />
+                        <MathText dir={dir} text={st} />
                       </div>
                     </li>
                   ))}
                 </ol>
               </div>
 
-              <div className="bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/70 rounded px-3 py-2 text-amber-950 dark:text-amber-200 leading-6">
+              <div dir={dir} className="bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/70 rounded px-3 py-2 text-amber-950 dark:text-amber-200 leading-6">
                 <span className="font-extrabold me-1">
                   {fp.pitfallPrefix}
-                  {arTag}
                 </span>
-                <div dir="rtl" className="inline"><MathText dir="rtl" text={f.pitfallAr} /></div>
+                <div dir={dir} className="inline"><MathText dir={dir} text={pickBi(lang, f.pitfallAr, f.pitfallEn)} /></div>
               </div>
             </>
           )}
@@ -223,11 +224,11 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
             <div className="space-y-3">
               <div className="bg-[#FAFAF9] dark:bg-[#0B0F14] border border-slate-200 dark:border-slate-800 rounded px-3.5 py-2.5 leading-7 text-slate-900 dark:text-slate-100 font-semibold">
                 <span className="text-[11px] font-extrabold text-blue-700 dark:text-blue-400 me-1.5">{fp.examplePrefix}</span>
-                <MathText dir="ltr" text={f.example.problemAr} />
+                <MathText dir="ltr" text={pickBi(lang, f.example.problemAr, f.example.problemEn)} />
               </div>
 
-              <div dir="rtl" className="space-y-2">
-                {f.example.stepsAr.map((st, idx) => (
+              <div dir={dir} className="space-y-2">
+                {(isEn && f.example.stepsEn?.length ? f.example.stepsEn : f.example.stepsAr).map((st, idx) => (
                   <div
                     key={idx}
                     className="flex items-start gap-2 px-3 py-2 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131920] leading-6 text-slate-800 dark:text-slate-200"
@@ -236,15 +237,15 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
                       {idx + 1}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <MathText dir="rtl" text={st} />
+                      <MathText dir={dir} text={st} />
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="px-3.5 py-2 rounded border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-950 dark:text-emerald-200 font-bold">
-                <span className="me-1.5">{fp.answerPrefix}{arTag}</span>
-                <MathText dir="rtl" text={f.example.answerAr} />
+              <div dir={dir} className="px-3.5 py-2 rounded border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-950 dark:text-emerald-200 font-bold">
+                <span className="me-1.5">{fp.answerPrefix}</span>
+                <MathText dir={dir} text={pickBi(lang, f.example.answerAr, f.example.answerEn)} />
               </div>
             </div>
           )}
@@ -338,9 +339,11 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
             <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100 truncate">
               {pickBi(lang, chapter.titleAr, chapter.titleEn)}
             </h3>
-            <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 hidden sm:inline">
-              ({lang === 'en' ? chapter.titleAr : chapter.titleEn})
-            </span>
+            {!isEn && (
+              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 hidden sm:inline">
+                ({chapter.titleEn})
+              </span>
+            )}
           </div>
 
           <button
@@ -354,9 +357,8 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
         </div>
 
         <div className="p-4 space-y-3 text-xs sm:text-[13px]">
-          <div dir="rtl" className="text-slate-800 dark:text-slate-200 leading-7">
-            <MathText dir="rtl" text={cf.summaryAr} />
-            {arTag}
+          <div dir={dir} className="text-slate-800 dark:text-slate-200 leading-7">
+            <MathText dir={dir} text={pickBi(lang, cf.summaryAr, cf.summaryEn)} />
           </div>
 
           {glossary.length > 0 && (
@@ -367,10 +369,12 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
                   className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-800 bg-[#FAFAF9] dark:bg-[#0B0F14] flex items-center justify-between gap-2 text-[11px]"
                 >
                   <div className="min-w-0">
-                    <div className="font-bold text-slate-900 dark:text-slate-100 truncate">{g.nameAr}</div>
-                    <div dir="ltr" className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
-                      {g.nameEn}
-                    </div>
+                    <div className="font-bold text-slate-900 dark:text-slate-100 truncate">{pickBi(lang, g.nameAr, g.nameEn)}</div>
+                    {!isEn && (
+                      <div dir="ltr" className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                        {g.nameEn}
+                      </div>
+                    )}
                   </div>
                   <div dir="ltr" className="font-bold text-blue-700 dark:text-blue-400 shrink-0">
                     <MathText text={`$${g.symbol}$`} />
@@ -380,23 +384,22 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
             </div>
           )}
 
-          <ul dir="rtl" className="space-y-1.5 pe-1">
-            {cf.keyPointsAr.map((kp, i) => (
+          <ul dir={dir} className="space-y-1.5 pe-1">
+            {(isEn && cf.keyPointsEn?.length ? cf.keyPointsEn : cf.keyPointsAr).map((kp, i) => (
               <li key={i} className="flex items-start gap-2 text-slate-800 dark:text-slate-200 leading-6">
                 <span className="mt-2 w-1.5 h-1.5 rounded-full bg-blue-700 dark:bg-blue-400 shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <MathText dir="rtl" text={kp} />
+                  <MathText dir={dir} text={kp} />
                 </div>
               </li>
             ))}
           </ul>
 
-          <div className="bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/70 rounded px-3 py-2 text-amber-950 dark:text-amber-200 leading-6">
+          <div dir={dir} className="bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/70 rounded px-3 py-2 text-amber-950 dark:text-amber-200 leading-6">
             <span className="font-extrabold me-1">
               {fp.examFocusPrefix}
-              {arTag}
             </span>
-            <MathText dir="rtl" text={cf.examFocusAr} />
+            <MathText dir={dir} text={pickBi(lang, cf.examFocusAr, cf.examFocusEn)} />
           </div>
 
           {chapterSkills.length > 0 && onSelectSkill && (

@@ -41,21 +41,29 @@ export interface SkillFormulaCard {
 
 export interface ChapterFoundation {
   summaryAr: string;
+  summaryEn?: string;
   keyPointsAr: string[];
+  keyPointsEn?: string[];
   examFocusAr: string;
+  examFocusEn?: string;
 }
 
 export interface SkillWorkedExample {
   problemAr: string;
+  problemEn?: string;
   stepsAr: string[];
+  stepsEn?: string[];
   answerAr: string;
+  answerEn?: string;
 }
 
 export interface SkillFoundation {
   conceptAr: string;
   conceptEn?: string;
   stepsAr: string[];
+  stepsEn?: string[];
   pitfallAr: string;
+  pitfallEn?: string;
   terms?: SkillTerm[];
   formulaCards?: SkillFormulaCard[];
   example: SkillWorkedExample;
@@ -71,20 +79,32 @@ export interface LessonDefinition {
   titleAr: string;
   titleEn: string;
   bodyAr: string;
+  bodyEn?: string;
   tex?: string;
   table?: LessonTable;
+  tableEn?: LessonTable;
   noteAr?: string;
+  noteEn?: string;
 }
 
 export interface LessonWorkedExample {
   titleAr: string;
+  titleEn?: string;
   sourceTag: string;
+  sourceTagEn?: string;
   problem: string;
+  problemEn?: string;
   figure?: string;
+  table?: LessonTable;
+  tableEn?: LessonTable;
   ideaAr: string;
+  ideaEn?: string;
   stepsAr: string[];
+  stepsEn?: string[];
   answerAr: string;
+  answerEn?: string;
   checkAr?: string;
+  checkEn?: string;
 }
 
 export interface SkillLesson {
@@ -93,8 +113,10 @@ export interface SkillLesson {
   terms: SkillTerm[];
   definitions: LessonDefinition[];
   playbookAr: string[];
+  playbookEn?: string[];
   workedExamples: LessonWorkedExample[];
   pitfallsAr: string[];
+  pitfallsEn?: string[];
 }
 
 export interface LearnerProfile {
@@ -129,7 +151,9 @@ export interface ChapterInfo {
   scope: ScopeId;
   sections: string;
   includedSections?: string;
+  includedSectionsEn?: string;
   excludedSectionsAr?: string;
+  excludedSectionsEn?: string;
   titleAr: string;
   titleEn: string;
   skillIds: string[];
@@ -150,6 +174,7 @@ export interface SkillInfo {
   section: string;
   rosenSection?: string;
   malekRef?: string;
+  malekRefEn?: string;
   includedInFinal: boolean;
   scope: ScopeId;
   titleAr: string;
@@ -197,12 +222,18 @@ export interface QuestionOccurrence {
 
 export interface QuestionSolution {
   hintAr: string;
+  hintEn?: string;
   methodLabel?: string;
+  methodLabelEn?: string;
   formula?: string;
   stepsAr: string[];
+  stepsEn?: string[];
   rubricAr?: string[];
+  rubricEn?: string[];
   finalAr: string;
+  finalEn?: string;
   trapAr?: string;
+  trapEn?: string;
 }
 
 export interface QuestionItem {

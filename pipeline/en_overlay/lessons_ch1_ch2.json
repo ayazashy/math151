@@ -1,0 +1,1376 @@
+{
+  "S1.1": {
+    "definitions": [
+      {
+        "bodyEn": "A proposition is a declarative sentence that is either true ($T$) or false ($F$), but not both. We denote propositional variables by letters such as $p, q, r, s$. Combining one or more propositions using logical connectives yields a compound proposition. Statements that contain an unspecified variable such as $x + y = z$ are not propositions until values are assigned to the variables.",
+        "noteEn": "If $n=1$, there are $2$ rows; if $n=2$, $4$ rows; if $n=3$, $8$ rows; if $n=4$, $16$ rows.",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "Memorize the single exception condition for each connective rather than memorizing every row: conjunction $\\land$ is true only when both operands are $T$; disjunction $\\lor$ is false only when both operands are $F$; the conditional $\\to$ is false only when $p=T$ and $q=F$; the biconditional $\\leftrightarrow$ is true when the values match, whereas exclusive or $\\oplus$ is true when they differ.",
+        "noteEn": "Note the direct relationship: $p \\oplus q \\equiv \\neg(p \\leftrightarrow q)$ (keep this handy as a quick rule for multiple-choice questions).",
+        "tableEn": {
+          "headers": [
+            "$p$",
+            "$q$",
+            "$\\neg p$",
+            "$p \\land q$",
+            "$p \\lor q$",
+            "$p \\oplus q$",
+            "$p \\to q$",
+            "$p \\leftrightarrow q$"
+          ],
+          "rows": [
+            [
+              "$T$",
+              "$T$",
+              "$F$",
+              "$T$",
+              "$T$",
+              "$F$",
+              "$T$",
+              "$T$"
+            ],
+            [
+              "$T$",
+              "$F$",
+              "$F$",
+              "$F$",
+              "$T$",
+              "$T$",
+              "$F$",
+              "$F$"
+            ],
+            [
+              "$F$",
+              "$T$",
+              "$T$",
+              "$F$",
+              "$T$",
+              "$T$",
+              "$T$",
+              "$F$"
+            ],
+            [
+              "$F$",
+              "$F$",
+              "$T$",
+              "$F$",
+              "$F$",
+              "$F$",
+              "$T$",
+              "$T$"
+            ]
+          ]
+        }
+      },
+      {
+        "bodyEn": "When parentheses are omitted in a compound expression, operations are evaluated from highest precedence (1) to lowest (5). Parentheses always have the highest priority over all connectives.",
+        "noteEn": "On exams, watch out that $\\neg p \\to q$ means $(\\neg p) \\to q$, not $\\neg(p \\to q)$!",
+        "tableEn": {
+          "headers": [
+            "Precedence",
+            "Logical Operator",
+            "Name",
+            "Illustrative Example"
+          ],
+          "rows": [
+            [
+              "1 (Highest)",
+              "$\\neg$",
+              "Negation",
+              "$\\neg p \\land q$ is read as $(\\neg p) \\land q$"
+            ],
+            [
+              "2",
+              "$\\land$",
+              "Conjunction",
+              "$p \\lor q \\land r$ is read as $p \\lor (q \\land r)$"
+            ],
+            [
+              "3",
+              "$\\lor$",
+              "Disjunction",
+              "$p \\lor q \\to r$ is read as $(p \\lor q) \\to r$"
+            ],
+            [
+              "4",
+              "$\\to$",
+              "Conditional",
+              "$p \\to q \\leftrightarrow r$ is read as $(p \\to q) \\leftrightarrow r$"
+            ],
+            [
+              "5 (Lowest)",
+              "$\\leftrightarrow$",
+              "Biconditional",
+              "Evaluated last unless forced by parentheses"
+            ]
+          ]
+        }
+      }
+    ],
+    "playbookEn": [
+      "Count the distinct variables $n$, then compute the number of rows in the truth table: $2^n$.",
+      "Arrange variable values in a systematic pattern so no row is missed: the first column is half $T$ then half $F$, and each subsequent column halves the block size.",
+      "Add intermediate columns in precedence order: start with negation $\\neg$, then inner parentheses, then $\\land$ and $\\lor$, then $\\to$ and $\\leftrightarrow$.",
+      "Check each column using the quick exception rule instead of laboriously thinking through every row.",
+      "To classify the final column: all $T$ $\\implies$ Tautology; all $F$ $\\implies$ Contradiction; a mix of $T$ and $F$ $\\implies$ Contingency."
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Identifying Propositions and Negating Them",
+        "sourceTagEn": "KSU Slides (Ch.1 Ex.1.1–1.3)",
+        "problemEn": "Classify each sentence as a proposition (with truth value $T$/$F$) or not a proposition, and negate the propositions: (a) $\\sqrt{2}$ is a real number. (b) What time is it? (c) $x + 1 = 2$. (d) $6 \\le 4$. (e) $-1$ is a negative integer.",
+        "ideaEn": "Apply two quick tests: is the sentence declarative (not a question or command)? And can we determine whether it is $T$ or $F$ right now without knowing an unknown variable? When negating inequalities, flip the sign and reverse whether equality is included ($\\le$ becomes $>$, and $<$ becomes $\\ge$).",
+        "stepsEn": [
+          "(a) A true declarative sentence $\\implies$ proposition with truth value $T$. Negation: $\\sqrt{2}$ is not a real number.",
+          "(b) A question, not a declarative sentence $\\implies$ not a proposition.",
+          "(c) Contains an unknown variable $x$ $\\implies$ not a proposition (it becomes a proposition once a value is assigned to $x$).",
+          "(d) A false declarative sentence $\\implies$ proposition with truth value $F$. Negation: $6 > 4$ (note that equality disappears when negating $\\le$).",
+          "(e) A true declarative sentence $\\implies$ proposition with truth value $T$. Negation: $-1$ is a non-negative integer (careful: not \"positive\", because zero is neither negative nor positive!)."
+        ],
+        "answerEn": "The propositions are (a) $T$, (d) $F$, and (e) $T$; while (b) and (c) are not propositions.",
+        "checkEn": "Classic KSU exam trap: the negation of \"negative\" is \"non-negative\" (i.e., $\\ge 0$), not \"positive\" ($> 0$).",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Two-Variable Truth Table and Classification",
+        "sourceTagEn": "Dr. Malek Slides (Ex#2) + KSU Slides (Ex.1.9)",
+        "problemEn": "Construct the truth table of $(p \\lor \\neg q) \\to (p \\land q)$ and classify it.",
+        "ideaEn": "There are two variables ($n = 2$), so the table has $2^2 = 4$ rows. Prepare the intermediate columns in order: $\\neg q$, then the left side $p \\lor \\neg q$, then the right side $p \\land q$, then evaluate the final conditional.",
+        "stepsEn": [
+          "Write the values of $(p, q)$ in standard order: $(T,T), (T,F), (F,T), (F,F)$.",
+          "Compute $\\neg q$ by flipping column $q$: $F, T, F, T$.",
+          "Compute $p \\lor \\neg q$ (false only if both are $F$): $T, T, F, T$.",
+          "Compute $p \\land q$ (true only if both are $T$): $T, F, F, F$.",
+          "Compute $(p \\lor \\neg q) \\to (p \\land q)$ (false only if left is $T$ and right is $F$): Row 1: $T \\to T = T$; Row 2: $T \\to F = F$; Row 3: $F \\to F = T$; Row 4: $T \\to F = F$."
+        ],
+        "answerEn": "The final column is $(T, F, T, F)$. Since it contains both $T$ and $F$, the statement is a Contingency.",
+        "checkEn": "Table summary: $(T,T)\\mapsto T,\\; (T,F)\\mapsto F,\\; (F,T)\\mapsto T,\\; (F,F)\\mapsto F$. Notice that the final column matches column $q$!",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Three-Variable Truth Table (8 Rows) — Proving a Contradiction",
+        "sourceTagEn": "Dr. Malek Slides (Ex#3)",
+        "problemEn": "Construct the truth table of $p \\land \\neg[q \\to (p \\lor r)]$ and classify it.",
+        "ideaEn": "With 3 variables ($p, q, r$), there are $2^3 = 8$ rows. Before building the table, think logically: for $p \\land \\neg[q \\to (p \\lor r)]$ to be true, we must have $p = T$, which forces $p \\lor r = T$, so $q \\to T = T$, whose negation is $F$! So we expect all rows to be $F$ (Contradiction).",
+        "stepsEn": [
+          "Create the 8 rows for $(p, q, r)$: the first 4 rows have $p = T$ and the last 4 rows have $p = F$.",
+          "Compute $p \\lor r$: it is $T$ in rows 1, 2, 3, 4, 5, 7, and $F$ only in rows 6 and 8.",
+          "Compute $q \\to (p \\lor r)$: it is $F$ only when $q=T$ and $p\\lor r = F$, i.e., only in row 6 $(F,T,F)$. All other seven rows are $T$.",
+          "Compute $\\neg[q \\to (p \\lor r)]$: it is $T$ only in row 6, and $F$ in all other rows (1–5 and 7–8).",
+          "Finally compute $p \\land \\neg[q \\to (p \\lor r)]$: in row 6, $p = F$ so $F \\land T = F$; in all remaining rows the second operand is $F$, giving $F$. Thus all 8 rows are $F$."
+        ],
+        "answerEn": "The final column is $(F, F, F, F, F, F, F, F)$, so the statement is a Contradiction.",
+        "checkEn": "Instant logical check: to verify quickly on an exam, ask: \"Can we make both sides of $\\land$ equal to $T$?\" Here that is impossible.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Three-Variable Truth Table with Negation and Conditional Precedence",
+        "sourceTagEn": "Dr. Malek Slides (Ex#8 / Exercise 18)",
+        "problemEn": "Construct the truth table of $\\neg(p \\land \\neg q) \\to (\\neg p \\lor r)$ and determine its classification.",
+        "ideaEn": "Watch the parentheses! The negation outside the first parenthesis covers all of $(p \\land \\neg q)$, while in the second part $\\neg p \\lor r$ the negation applies only to $p$ (because $\\neg$ has higher precedence than $\\lor$). We need 8 rows; when evaluating the final conditional, look for any row where the antecedent is $T$ and the consequent is $F$.",
+        "stepsEn": [
+          "Prepare intermediate columns: $\\neg p$, $\\neg q$, $p \\land \\neg q$, $\\neg(p \\land \\neg q)$, $\\neg p \\lor r$.",
+          "Compute $\\neg(p \\land \\neg q)$: it is $F$ only when $p=T$ and $q=F$ (rows 3 and 4), and $T$ in rows 1, 2, 5, 6, 7, 8.",
+          "Compute $\\neg p \\lor r$: it is $F$ only when $p=T$ and $r=F$ (rows 2 and 4), and $T$ in rows 1, 3, 5, 6, 7, 8.",
+          "Compute the conditional $\\neg(p \\land \\neg q) \\to (\\neg p \\lor r)$: look for a row where the left is $T$ and the right is $F$. Row 2 is $(T, T, F)$: left is $T$ and right is $F$ $\\implies$ result is $F$!",
+          "In row 4, left is $F$ and right is $F$ $\\implies F \\to F = T$. In all other rows the right is $T$ $\\implies T$. Thus the final values ordered from $(T,T,T)$ to $(F,F,F)$ are: $(T, F, T, T, T, T, T, T)$."
+        ],
+        "answerEn": "The result is $(T, F, T, T, T, T, T, T)$; it is false in only one case, $(p,q,r)=(T,T,F)$, so the statement is a Contingency.",
+        "checkEn": "Quick algebraic check: the expression is equivalent to $(p\\land\\neg q)\\lor(\\neg p\\lor r) \\equiv \\neg p\\lor\\neg q\\lor r$, which is $F$ only when $p=T, q=T, r=F$!",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Confusing inclusive or ($\\lor$) with exclusive or ($\\oplus$): in mathematics and logic, the word \"or\" means inclusive (allowing both to be true) unless stated otherwise.",
+      "Forgetting the zero case or equality when negating: the negation of $x > 0$ is $x \\le 0$, not $x < 0$, and the negation of \"negative\" is \"non-negative\".",
+      "Operator precedence mistakes: treating $\\neg p \\lor q$ as $\\neg(p \\lor q)$ ruins every row of the truth table.",
+      "Dropping a row with 3 variables: always verify there are $2^3 = 8$ rows and that column $p$ begins with four $T$s followed by four $F$s."
+    ]
+  },
+  "S1.2": {
+    "definitions": [
+      {
+        "bodyEn": "Memorize the arrow direction for every phrasing carefully; many Math 151 students flip \"$p$ only if $q$\" or \"$q$ whenever $p$\" and lose an entire question.",
+        "noteEn": "Golden exam rule: whenever you see \"if\", \"whenever\", or \"sufficient\", place what follows on the LEFT of the arrow ($p$). Whenever you see \"only if\" or \"necessary\", place what follows on the RIGHT of the arrow ($q$).",
+        "tableEn": {
+          "headers": [
+            "English Phrasing",
+            "Symbolic Translation",
+            "Trap or Quick Note"
+          ],
+          "rows": [
+            [
+              "if $p$, then $q$ / if $p$, $q$",
+              "$p \\to q$",
+              "Direct form"
+            ],
+            [
+              "$p$ implies $q$",
+              "$p \\to q$",
+              "Direct"
+            ],
+            [
+              "$p$ only if $q$",
+              "$p \\to q$",
+              "Watch out: arrow goes from $p$ to $q$, not the reverse!"
+            ],
+            [
+              "$q$ if $p$",
+              "$p \\to q$",
+              "What follows \"if\" is always the hypothesis $p$"
+            ],
+            [
+              "$q$ whenever $p$ / $q$ when $p$",
+              "$p \\to q$",
+              "What follows \"whenever\" / \"when\" is $p$"
+            ],
+            [
+              "$p$ is sufficient for $q$",
+              "$p \\to q$",
+              "Sufficient = hypothesis $p$"
+            ],
+            [
+              "$q$ is necessary for $p$",
+              "$p \\to q$",
+              "Necessary = conclusion $q$"
+            ],
+            [
+              "$q$ follows from $p$",
+              "$p \\to q$",
+              "$q$ follows as a consequence of $p$"
+            ],
+            [
+              "$q$ unless $\\neg p$",
+              "$p \\to q$",
+              "Means: if $\\neg p$ does not hold (i.e., $p$), then $q$"
+            ],
+            [
+              "$p$ if and only if $q$ ($p$ iff $q$)",
+              "$p \\leftrightarrow q$",
+              "Equivalent to $(p\\to q)\\land(q\\to p)$"
+            ],
+            [
+              "$p$ is necessary and sufficient for $q$",
+              "$p \\leftrightarrow q$",
+              "Both directions together"
+            ]
+          ]
+        }
+      },
+      {
+        "bodyEn": "The four statements group into two logically equivalent pairs: Original $\\equiv$ Contrapositive, and Converse $\\equiv$ Inverse. Note that the original statement is NOT equivalent to its converse or inverse in general!",
+        "noteEn": "When $p$ or $q$ is a compound statement containing \"and\"/\"or\", apply De Morgan's laws when taking $\\neg p$ or $\\neg q$!",
+        "tableEn": {
+          "headers": [
+            "Name",
+            "Form",
+            "Logically Equivalent To",
+            "Note"
+          ],
+          "rows": [
+            [
+              "Original",
+              "$p \\to q$",
+              "$\\neg q \\to \\neg p$",
+              "Base statement"
+            ],
+            [
+              "Converse",
+              "$q \\to p$",
+              "$\\neg p \\to \\neg q$",
+              "Swap the two sides only"
+            ],
+            [
+              "Inverse",
+              "$\\neg p \\to \\neg q$",
+              "$q \\to p$",
+              "Negate both sides only"
+            ],
+            [
+              "Contrapositive",
+              "$\\neg q \\to \\neg p$",
+              "$p \\to q$",
+              "Swap + negate (used in proofs!)"
+            ]
+          ]
+        }
+      }
+    ],
+    "playbookEn": [
+      "First rewrite the English sentence into \"If $p$, then $q$\" form to unambiguously identify the hypothesis $p$ and conclusion $q$ (watch for \"whenever\", \"only if\", and \"unless\").",
+      "Write the exact negations $\\neg p$ and $\\neg q$ on the side; remember to flip $\\land \\leftrightarrow \\lor$ (De Morgan) and flip inequalities ($<$ $\\leftrightarrow$ $\\ge$, $>$ $\\leftrightarrow$ $\\le$, $=$ $\\leftrightarrow$ $\\neq$).",
+      "Form the requested statement accurately: Converse $= q \\to p$, Inverse $= \\neg p \\to \\neg q$, Contrapositive $= \\neg q \\to \\neg p$.",
+      "If asked \"which statement is equivalent to the original?\", the answer is always the contrapositive $\\neg q \\to \\neg p$ (or $\\neg p \\lor q$)."
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Translating \"whenever\" and Extracting the Three Related Statements",
+        "sourceTagEn": "Dr. Malek Slides (p.34 Q5) + KSU Slides (Ex.1.7)",
+        "problemEn": "State the converse, inverse, and contrapositive of: 'I sleep until noon, whenever I stay up late the night before.'",
+        "ideaEn": "The sentence is written in the form \"$q$ whenever $p$\". The trap here is that the clause appearing first is NOT the hypothesis $p$! Instead, what follows \"whenever\" is the hypothesis $p$.",
+        "stepsEn": [
+          "Rephrase as \"If $p$, then $q$\": 'If I stay up late the night before, then I sleep until noon.'",
+          "Identify: $p$: I stay up late the night before, and $q$: I sleep until noon.",
+          "Write the negations: $\\neg p$: I do not stay up late the night before, and $\\neg q$: I do not sleep until noon.",
+          "Converse ($q \\to p$): If I sleep until noon, then I stay up late the night before.",
+          "Inverse ($\\neg p \\to \\neg q$): If I do not stay up late the night before, then I do not sleep until noon.",
+          "Contrapositive ($\\neg q \\to \\neg p$): If I do not sleep until noon, then I do not stay up late the night before."
+        ],
+        "answerEn": "All three related statements have been extracted accurately, and the contrapositive is the only one equivalent to the original sentence.",
+        "checkEn": "Compare with KSU Slides (Ex.1.7): '$\\sqrt{2}$ exists whenever the real number $2$ is positive' rewrites as 'If $2$ is positive, then $\\sqrt{2}$ exists'.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Contrapositive with Inequalities and Conjunction (De Morgan's Law)",
+        "sourceTagEn": "Dr. Malek Slides (p.32 Q1 & p.42 Q3)",
+        "problemEn": "State the converse, inverse, and contrapositive of: 'If $x \\ge 3$ and $y < 3$, then $x - y > 0$.'",
+        "ideaEn": "The hypothesis $p$ contains the connective **and** ($\\land$). When negating it to form the inverse or contrapositive, you must apply De Morgan's law—turning \"and\" into **or** and negating each inequality accurately!",
+        "stepsEn": [
+          "Identify: $p$: ($x \\ge 3 \\land y < 3$), and $q$: ($x - y > 0$).",
+          "Negate $p$ using De Morgan's law: $\\neg p$: ($x < 3 \\lor y \\ge 3$). Notice $\\ge$ became $<$, $<$ became $\\ge$, and \"and\" became \"or\".",
+          "Negate $q$: $\\neg q$: ($x - y \\le 0$).",
+          "Converse ($q \\to p$): If $x - y > 0$, then $x \\ge 3$ and $y < 3$.",
+          "Inverse ($\\neg p \\to \\neg q$): If $x < 3$ or $y \\ge 3$, then $x - y \\le 0$.",
+          "Contrapositive ($\\neg q \\to \\neg p$): If $x - y \\le 0$, then $x < 3$ or $y \\ge 3$."
+        ],
+        "answerEn": "Contrapositive: 'If $x - y \\le 0$, then $x < 3$ or $y \\ge 3$'.",
+        "checkEn": "This is the same trap as Dr. Malek's Q3: the contrapositive of 'If $a+b=0$ and $a>0$, then $b<0$' is 'If $b\\ge 0$, then $a+b\\neq 0$ **or** $a\\le 0$' (choice d, not b!).",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Finding Truth Values That Make a Conditional False",
+        "sourceTagEn": "Dr. Malek Slides (p.42 Q4 & Q5)",
+        "problemEn": "(a) Find the truth values of $p$ and $q$ that make $q \\to \\neg p$ false. (b) Which implication is logically equivalent to $\\neg r \\to s$?",
+        "ideaEn": "A conditional $A \\to B$ is false in only one case: hypothesis $A = T$ and conclusion $B = F$. To find an equivalent implication, take its contrapositive $\\neg B \\to \\neg A$ and apply double negation.",
+        "stepsEn": [
+          "(a) For $q \\to \\neg p$ to be false, the hypothesis must be true ($q = T$) and the conclusion must be false ($\\neg p = F$).",
+          "From $\\neg p = F$, we deduce $p = T$. Thus $(p, q) = (T, T)$.",
+          "(b) Take the contrapositive of $\\neg r \\to s$: swap the two sides and negate both to obtain $\\neg s \\to \\neg(\\neg r)$.",
+          "By the double negation law $\\neg(\\neg r) \\equiv r$, we obtain $\\neg s \\to r$."
+        ],
+        "answerEn": "(a) $p$ is true and $q$ is true ($p=T, q=T$). (b) The equivalent statement is $\\neg s \\to r$.",
+        "checkEn": "Verify (a): substitute $p=T, q=T$ into $q \\to \\neg p$ to get $T \\to F = F$. 100% certain!",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Flipping the arrow on \"$p$ only if $q$\": it means $p \\to q$, not $q \\to p$! (Example: you pass only if you study $\\implies$ passing means you studied, not the reverse.)",
+      "Forgetting to switch \"and\" $\\leftrightarrow$ \"or\" when negating the sides of a contrapositive (De Morgan's law) — the most common MCQ mistake.",
+      "Assuming the converse ($q \\to p$) is equivalent to the original ($p \\to q$): the converse is only equivalent to the inverse.",
+      "Mixing up inequalities when negating: the negation of $a > 0$ is $a \\le 0$, not $a < 0$."
+    ]
+  },
+  "S1.3": {
+    "definitions": [
+      {
+        "bodyEn": "A compound proposition is a **tautology** if it is always $T$, a **contradiction** if it is always $F$, and a **contingency** if it is neither. We have $p \\equiv q$ if and only if $p \\leftrightarrow q$ is a tautology.",
+        "noteEn": "To prove a statement is a tautology without a truth table, simplify it via a chain of equivalences until you reach $\\mathbf{T}$. To prove it is a contradiction, reduce it to $\\mathbf{F}$.",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "These ten laws are the foundation of every equivalence proof without truth tables — memorize their English names so you can cite them next to each step.",
+        "noteEn": "Golden tip: practice the distributive law in both directions! Many students know how to expand parentheses but forget how to factor out a common term in reverse.",
+        "tableEn": {
+          "headers": [
+            "Law Name",
+            "Symbolic Form"
+          ],
+          "rows": [
+            [
+              "Identity laws",
+              "$p \\land \\mathbf{T} \\equiv p, \\quad p \\lor \\mathbf{F} \\equiv p$"
+            ],
+            [
+              "Domination laws",
+              "$p \\lor \\mathbf{T} \\equiv \\mathbf{T}, \\quad p \\land \\mathbf{F} \\equiv \\mathbf{F}$"
+            ],
+            [
+              "Idempotent laws",
+              "$p \\lor p \\equiv p, \\quad p \\land p \\equiv p$"
+            ],
+            [
+              "Double negation law",
+              "$\\neg(\\neg p) \\equiv p$"
+            ],
+            [
+              "Commutative laws",
+              "$p \\lor q \\equiv q \\lor p, \\quad p \\land q \\equiv q \\land p$"
+            ],
+            [
+              "Associative laws",
+              "$(p \\lor q) \\lor r \\equiv p \\lor (q \\lor r), \\quad (p \\land q) \\land r \\equiv p \\land (q \\land r)$"
+            ],
+            [
+              "Distributive laws",
+              "$p \\lor (q \\land r) \\equiv (p \\lor q) \\land (p \\lor r), \\quad p \\land (q \\lor r) \\equiv (p \\land q) \\lor (p \\land r)$"
+            ],
+            [
+              "De Morgan's laws",
+              "$\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q, \\quad \\neg(p \\lor q) \\equiv \\neg p \\land \\neg q$"
+            ],
+            [
+              "Absorption laws",
+              "$p \\lor (p \\land q) \\equiv p, \\quad p \\land (p \\lor q) \\equiv p$"
+            ],
+            [
+              "Negation / Complement laws",
+              "$p \\lor \\neg p \\equiv \\mathbf{T}, \\quad p \\land \\neg p \\equiv \\mathbf{F}$"
+            ]
+          ]
+        }
+      },
+      {
+        "bodyEn": "The first step in most problems is eliminating the arrow $\\to$ using the first law: $p \\to q \\equiv \\neg p \\lor q$.",
+        "noteEn": "",
+        "tableEn": {
+          "headers": [
+            "Equivalence",
+            "Practical Exam Use"
+          ],
+          "rows": [
+            [
+              "$p \\to q \\equiv \\neg p \\lor q$",
+              "Most important law: eliminate the arrow"
+            ],
+            [
+              "$p \\to q \\equiv \\neg q \\to \\neg p$",
+              "Contrapositive"
+            ],
+            [
+              "$p \\lor q \\equiv \\neg p \\to q$",
+              "Convert disjunction to conditional"
+            ],
+            [
+              "$p \\land q \\equiv \\neg(p \\to \\neg q)$",
+              "Convert conjunction to negated conditional"
+            ],
+            [
+              "$\\neg(p \\to q) \\equiv p \\land \\neg q$",
+              "Negation of a conditional (crucial for contradiction & quantifiers!)"
+            ],
+            [
+              "$(p \\to q) \\land (p \\to r) \\equiv p \\to (q \\land r)$",
+              "Combine identical hypotheses"
+            ],
+            [
+              "$(p \\to r) \\land (q \\to r) \\equiv (p \\lor q) \\to r$",
+              "Combine identical conclusions (proof by cases!)"
+            ],
+            [
+              "$(p \\to q) \\lor (p \\to r) \\equiv p \\to (q \\lor r)$",
+              "Distribute arrow over $\\lor$"
+            ],
+            [
+              "$(p \\to r) \\lor (q \\to r) \\equiv (p \\land q) \\to r$",
+              "Convert disjunction of conditionals"
+            ]
+          ]
+        }
+      },
+      {
+        "bodyEn": "Use the third form $(p\\land q)\\lor(\\neg p\\land\\neg q)$ when proving $p\\leftrightarrow q \\equiv \\neg p\\leftrightarrow\\neg q$ or simplifying directly.",
+        "noteEn": "",
+        "tableEn": {
+          "headers": [
+            "Equivalence",
+            "Use"
+          ],
+          "rows": [
+            [
+              "$p \\leftrightarrow q \\equiv (p \\to q) \\land (q \\to p)$",
+              "Split biconditional into two directions"
+            ],
+            [
+              "$p \\leftrightarrow q \\equiv \\neg p \\leftrightarrow \\neg q$",
+              "Negating both sides preserves equivalence"
+            ],
+            [
+              "$p \\leftrightarrow q \\equiv (p \\land q) \\lor (\\neg p \\land \\neg q)$",
+              "When do both sides match? Both $T$ or both $F$"
+            ],
+            [
+              "$\\neg(p \\leftrightarrow q) \\equiv p \\leftrightarrow \\neg q$",
+              "Negation of biconditional (equivalent to $p \\oplus q$)"
+            ]
+          ]
+        }
+      }
+    ],
+    "playbookEn": [
+      "Step 1 (Eliminate arrows): Replace every $\\to$ with $\\neg A \\lor B$ and every $\\leftrightarrow$ with $(A \\to B)\\land(B \\to A)$ or $(A\\land B)\\lor(\\neg A\\land\\neg B)$.",
+      "Step 2 (Push negations inward): Apply De Morgan's laws and double negation until every $\\neg$ sits directly in front of a single variable.",
+      "Step 3 (Regroup and cancel): Use commutativity, associativity, and distributivity to create pairs like $p \\lor \\neg p \\equiv \\mathbf{T}$ or $p \\land \\neg p \\equiv \\mathbf{F}$, or apply absorption.",
+      "Step 4 (Final simplification): Apply identity, domination, or idempotent laws until you reach the target side, $\\mathbf{T}$, or $\\mathbf{F}$ — and write the law name next to every line!"
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Proving the Negation of a Conditional Without a Truth Table",
+        "sourceTagEn": "KSU Slides (Ex.2.5) / Rosen 1.3 Ex.5",
+        "problemEn": "Without using truth tables, show that $\\neg(p \\to q) \\equiv p \\land \\neg q$.",
+        "ideaEn": "This rule is one of the most heavily used in Chapter 1 (quantifiers) and Chapter 2 (proof by contradiction). Start from the left side, eliminate the arrow first, then push the negation in via De Morgan's law.",
+        "stepsEn": [
+          "$\\neg(p \\to q) \\equiv \\neg(\\neg p \\lor q)$ (Conditional law: $p \\to q \\equiv \\neg p \\lor q$).",
+          "$\\equiv \\neg(\\neg p) \\land \\neg q$ (De Morgan's law).",
+          "$\\equiv p \\land \\neg q$ (Double negation law)."
+        ],
+        "answerEn": "Proven: $\\neg(p \\to q) \\equiv p \\land \\neg q$ in three algebraic steps.",
+        "checkEn": "Quick intuition: the promise \"if you study, you will pass\" is broken (false) only if you study ($p$) and do not pass ($\\neg q$).",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Applying De Morgan's Law Twice and Distributing",
+        "sourceTagEn": "KSU Slides (Ex.2.6) / Rosen 1.3 Ex.6",
+        "problemEn": "Without using truth tables, show that $\\neg(p \\lor (\\neg p \\land q)) \\equiv \\neg p \\land \\neg q$.",
+        "ideaEn": "Push the outer negation inward step by step using De Morgan's laws, then distribute $\\neg p$ over the parentheses so the contradiction $\\neg p \\land p \\equiv \\mathbf{F}$ appears.",
+        "stepsEn": [
+          "$\\neg(p \\lor (\\neg p \\land q)) \\equiv \\neg p \\land \\neg(\\neg p \\land q)$ (De Morgan's law).",
+          "$\\equiv \\neg p \\land [\\neg(\\neg p) \\lor \\neg q]$ (De Morgan's law).",
+          "$\\equiv \\neg p \\land (p \\lor \\neg q)$ (Double negation law).",
+          "$\\equiv (\\neg p \\land p) \\lor (\\neg p \\land \\neg q)$ (Distributive law).",
+          "$\\equiv \\mathbf{F} \\lor (\\neg p \\land \\neg q)$ (Negation law: $\\neg p \\land p \\equiv \\mathbf{F}$).",
+          "$\\equiv (\\neg p \\land \\neg q) \\lor \\mathbf{F}$ (Commutative law).",
+          "$\\equiv \\neg p \\land \\neg q$ (Identity law)."
+        ],
+        "answerEn": "$\\neg(p \\lor (\\neg p \\land q)) \\equiv \\neg p \\land \\neg q$.",
+        "checkEn": "",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Proving a Tautology Algebraically",
+        "sourceTagEn": "KSU Slides (Ex.2.7) / Rosen 1.3 Ex.7",
+        "problemEn": "Without using truth tables, show that $(p \\land q) \\to (p \\lor q)$ is a tautology.",
+        "ideaEn": "Replace the arrow, push the negation in via De Morgan's law, then group each variable with its negation using commutativity and associativity to reach $\\mathbf{T} \\lor \\mathbf{T} \\equiv \\mathbf{T}$.",
+        "stepsEn": [
+          "$(p \\land q) \\to (p \\lor q) \\equiv \\neg(p \\land q) \\lor (p \\lor q)$ (Conditional law).",
+          "$\\equiv (\\neg p \\lor \\neg q) \\lor (p \\lor q)$ (De Morgan's law).",
+          "$\\equiv (\\neg p \\lor p) \\lor (\\neg q \\lor q)$ (Commutative & Associative laws).",
+          "$\\equiv \\mathbf{T} \\lor \\mathbf{T}$ (Negation law).",
+          "$\\equiv \\mathbf{T}$ (Domination / Idempotent law)."
+        ],
+        "answerEn": "The statement is equivalent to $\\mathbf{T}$, so it is a tautology.",
+        "checkEn": "Try the same method on Dr. Malek's Exam 2: $[(p\\to q)\\land p]\\to q \\equiv \\mathbf{T}$ (Modus Ponens).",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Factoring Out a Common Term (Reverse Distribution) — Dr. Malek Exam Pattern",
+        "sourceTagEn": "Dr. Malek Slides (Exam 1 p.37 & Exam 5 p.39)",
+        "problemEn": "Without using truth tables, show that $(p \\lor q) \\land (p \\lor \\neg q) \\land (\\neg p \\lor q) \\equiv p \\land q$.",
+        "ideaEn": "Look at the first two parentheses: $(p \\lor q) \\land (p \\lor \\neg q)$. Both start with $(p \\lor \\dots)$! That is a clear cue to factor out $p \\lor$ (Distributive law in reverse), eliminating $q \\land \\neg q$ immediately!",
+        "stepsEn": [
+          "$[(p \\lor q) \\land (p \\lor \\neg q)] \\land (\\neg p \\lor q) \\equiv [p \\lor (q \\land \\neg q)] \\land (\\neg p \\lor q)$ (Distributive law).",
+          "$\\equiv [p \\lor \\mathbf{F}] \\land (\\neg p \\lor q)$ (Negation / Complement law).",
+          "$\\equiv p \\land (\\neg p \\lor q)$ (Identity law).",
+          "$\\equiv (p \\land \\neg p) \\lor (p \\land q)$ (Distributive law).",
+          "$\\equiv \\mathbf{F} \\lor (p \\land q)$ (Negation / Complement law).",
+          "$\\equiv p \\land q$ (Identity law)."
+        ],
+        "answerEn": "Proven that the expression is equivalent to $p \\land q$ without using a truth table.",
+        "checkEn": "The same trick solves Dr. Malek's Exam 4: $(p\\land q)\\lor(\\neg p\\land q)\\lor(p\\land\\neg q) \\equiv p\\lor q$.",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Confusing Identity and Domination: $p \\land \\mathbf{T} \\equiv p$ (Identity) whereas $p \\lor \\mathbf{T} \\equiv \\mathbf{T}$ (Domination).",
+      "Distributing $\\land$ over $\\land$ or $\\lor$ over $\\lor$: distribution applies only when the two connectives differ (inner differs from outer).",
+      "Leaving the arrow $\\to$ unexpanded, or forgetting to write the law name next to each step on written exams (loses points).",
+      "Error when combining two conditionals: $(p\\to q)\\land(p\\to r) \\equiv p\\to(q\\land r)$, but $(p\\to r)\\land(q\\to r) \\equiv (p\\lor q)\\to r$ (watch $\\land$ changing to $\\lor$!)."
+    ]
+  },
+  "S1.4": {
+    "definitions": [
+      {
+        "bodyEn": "A statement involving variables $x_1, \\dots, x_n$ such as $P(x)$ or $Q(x,y)$ is called a predicate. It becomes a proposition with a truth value ($T$ or $F$) in one of two ways: (1) substituting specific values for the variables, such as $P(4)$ or $Q(3,0)$; (2) binding it with a quantifier ($\\forall$ or $\\exists$) over a specified **domain (universe of discourse)** — changing the domain can completely flip the truth value!",
+        "noteEn": "These expansions apply directly when the domain is finite, such as $\\{1, 2, 3, 4\\}$ (an important example in Dr. Malek's slides: Ex.3, Ex.7, and Q8).",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "Memorize this dual summary: to disprove $\\forall x$, **one** counterexample suffices; to prove $\\exists x$, **one** witness suffices!",
+        "noteEn": "Most important compound negation law on exams: $\\neg\\forall x\\,(P(x) \\to Q(x)) \\equiv \\exists x\\,(P(x) \\land \\neg Q(x))$.",
+        "tableEn": {
+          "headers": [
+            "Statement",
+            "When Is It True ($T$)?",
+            "When Is It False ($F$)?",
+            "Equivalent Negation"
+          ],
+          "rows": [
+            [
+              "$\\forall x\\, P(x)$",
+              "$P(x)$ is true for every $x$ in the domain",
+              "There is at least one $x$ making $P(x)$ false (counterexample)",
+              "$\\exists x\\, \\neg P(x)$"
+            ],
+            [
+              "$\\exists x\\, P(x)$",
+              "There is at least one $x$ making $P(x)$ true",
+              "$P(x)$ is false for every $x$ in the domain",
+              "$\\forall x\\, \\neg P(x)$"
+            ]
+          ]
+        }
+      }
+    ],
+    "playbookEn": [
+      "Read the **domain** first before doing any calculation ($\\mathbb{R}$, $\\mathbb{Z}$, $\\mathbb{Q}$, or a finite set?).",
+      "To evaluate $\\forall x\\, P(x)$: first try to find a **counterexample** ($x_0$ in the domain making $P(x_0)$ false) — test $0, 1, -1, \\frac{1}{2}$! If none exists, prove it algebraically for all $x$.",
+      "To evaluate $\\exists x\\, P(x)$: search for a **witness** ($x_0$ in the domain making $P(x_0)$ true). If impossible, prove it is false for all $x$.",
+      "To negate any quantified statement: (a) flip $\\forall \\leftrightarrow \\exists$, (b) push $\\neg$ inside the predicate, (c) apply De Morgan's law or $\\neg(A\\to B)\\equiv A\\land\\neg B$, while **keeping the domain unchanged**."
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "How Truth Value Changes with the Domain",
+        "sourceTagEn": "Dr. Malek Slides (Ex.4) + KSU Slides (Ex.3.8)",
+        "problemEn": "Determine the truth value of $\\forall x\\,(x^2 \\ge x)$ when the domain is: (a) all real numbers $\\mathbb{R}$, (b) all integers $\\mathbb{Z}$.",
+        "ideaEn": "Always solve the inequality algebraically to see where it fails! All values that make it false immediately reveal whether any lie in $\\mathbb{R}$ or in $\\mathbb{Z}$.",
+        "stepsEn": [
+          "Rearrange the inequality: $x^2 \\ge x \\iff x^2 - x \\ge 0 \\iff x(x - 1) \\ge 0$.",
+          "The roots are $x = 0$ and $x = 1$, so the inequality holds when $x \\le 0$ or $x \\ge 1$, and fails completely on the open interval $(0, 1)$.",
+          "(a) When the domain is $\\mathbb{R}$: choose the counterexample $x = \\frac{1}{2} \\in \\mathbb{R}$. Check: $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\not\\ge \\frac{1}{2}$. Hence the statement is false ($F$).",
+          "(b) When the domain is $\\mathbb{Z}$: there is no integer in the open interval $(0, 1)$, so every integer satisfies either $x \\le 0$ or $x \\ge 1$. Hence the statement is true ($T$)."
+        ],
+        "answerEn": "On $\\mathbb{R}$: false ($F$) (counterexample $x = \\frac{1}{2}$). On $\\mathbb{Z}$: true ($T$).",
+        "checkEn": "Remember to test the fraction $\\frac{1}{2}$ whenever comparing powers like $x^2$ vs. $x$ or $x^4$ vs. $x^2$ over $\\mathbb{R}$!",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Finite Domain: Expanding Quantifiers into Conjunction or Disjunction",
+        "sourceTagEn": "Dr. Malek Slides (Ex.3, Ex.7 & Q8)",
+        "problemEn": "Let the domain be $\\{1, 2, 3, 4\\}$. (a) Find the truth value of $\\forall x\\,(x^2 < 10)$ and $\\exists x\\,(x^2 > 10)$. (b) Rewrite $\\neg \\exists x\\, P(x)$ without quantifiers.",
+        "ideaEn": "Because the domain $\\{1,2,3,4\\}$ is small and finite, $\\forall$ becomes a conjunction ($\\land$) over all elements, and $\\exists$ becomes a disjunction ($\\lor$) over all elements.",
+        "stepsEn": [
+          "(a) $\\forall x\\,(x^2 < 10)$ is equivalent to $P(1)\\land P(2)\\land P(3)\\land P(4)$. Check $x=4$: $4^2 = 16 \\not< 10$, so $P(4)$ is false; thus the entire conjunction is false ($F$).",
+          "$\\exists x\\,(x^2 > 10)$ is equivalent to $Q(1)\\lor Q(2)\\lor Q(3)\\lor Q(4)$. Check $x=4$: $4^2 = 16 > 10$ is true; thus the entire disjunction is true ($T$).",
+          "(b) By De Morgan's law for quantifiers: $\\neg \\exists x\\, P(x) \\equiv \\forall x\\, \\neg P(x)$.",
+          "Expanding the universal quantifier over $\\{1,2,3,4\\}$ gives: $\\neg P(1) \\land \\neg P(2) \\land \\neg P(3) \\land \\neg P(4)$."
+        ],
+        "answerEn": "(a) $\\forall x\\,(x^2 < 10)$ is false ($F$), and $\\exists x\\,(x^2 > 10)$ is true ($T$). (b) $\\neg P(1) \\land \\neg P(2) \\land \\neg P(3) \\land \\neg P(4)$.",
+        "checkEn": "",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Negating a Quantified Conditional (Core Exam Question!)",
+        "sourceTagEn": "KSU Slides (Ex.3.10) + Dr. Malek Slides (Ex.15)",
+        "problemEn": "Show that $\\neg \\forall x\\,(P(x) \\to Q(x))$ is logically equivalent to $\\exists x\\,(P(x) \\land \\neg Q(x))$.",
+        "ideaEn": "This problem combines two Chapter 1 laws: De Morgan's law for quantifiers first, then the negation of a conditional $\\neg(A \\to B) \\equiv A \\land \\neg B$!",
+        "stepsEn": [
+          "Start with $\\neg \\forall x\\,(P(x) \\to Q(x))$.",
+          "By De Morgan's law for the universal quantifier: $\\equiv \\exists x\\, \\neg(P(x) \\to Q(x))$.",
+          "By the conditional equivalence (Table 7): $\\equiv \\exists x\\, \\neg(\\neg P(x) \\lor Q(x))$.",
+          "By De Morgan's law and double negation (or directly from Table 7: $\\neg(p\\to q)\\equiv p\\land\\neg q$): $\\equiv \\exists x\\,(P(x) \\land \\neg Q(x))$."
+        ],
+        "answerEn": "$\\neg \\forall x\\,(P(x) \\to Q(x)) \\equiv \\exists x\\,(P(x) \\land \\neg Q(x))$.",
+        "checkEn": "Common exam error: writing $\\exists x\\,(\\neg P(x) \\to \\neg Q(x))$ — that is completely wrong! The negation of \"every student who studied passed\" is \"there is a student who studied and did not pass.\"",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Evaluating Quantified Statements on ℝ, ℤ, and ℚ with Counterexamples",
+        "sourceTagEn": "Dr. Malek Slides (Ex.10, Ex.13, Ex.14 & Q1)",
+        "problemEn": "Determine the truth value and justify: (a) $\\forall x \\in \\mathbb{R},\\; x^2 - 5x + 6 \\ge 0$; (b) $\\forall x \\in \\mathbb{R},\\; x^2 - 6x + 9 \\ge 0$; (c) $\\exists x \\in \\mathbb{R},\\; x^4 < x^2$; (d) $\\exists x \\in \\mathbb{Q},\\; x^2 = 7$.",
+        "ideaEn": "Always factor polynomials! A perfect square like $(x-3)^2$ is always non-negative, whereas two distinct roots create a negative interval between them.",
+        "stepsEn": [
+          "(a) Factor: $x^2 - 5x + 6 = (x - 2)(x - 3)$. It is negative for all $x \\in (2, 3)$. Take $x = \\frac{5}{2} \\in \\mathbb{R}$: $(2.5)^2 - 5(2.5) + 6 = -0.25 < 0$. Hence false ($F$).",
+          "(b) Factor: $x^2 - 6x + 9 = (x - 3)^2 \\ge 0$ for all $x \\in \\mathbb{R}$ (the square of any real number is non-negative). Hence true ($T$).",
+          "(c) Choose the witness $x = \\frac{1}{2} \\in \\mathbb{R}$: $x^4 = \\frac{1}{16} < \\frac{1}{4} = x^2$. Hence true ($T$).",
+          "(d) The solutions to $x^2 = 7$ are $x = \\pm\\sqrt{7}$, both of which are irrational ($\\pm\\sqrt{7} \\notin \\mathbb{Q}$). Hence false ($F$)."
+        ],
+        "answerEn": "(a) False, (b) True, (c) True, (d) False.",
+        "checkEn": "If the domain in (d) changed from $\\mathbb{Q}$ to $\\mathbb{R}$, the answer would flip to True immediately!",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Ignoring the domain: $\\exists x\\,(x^2 = 2)$ is true in $\\mathbb{R}$ and false in $\\mathbb{Z}$ and $\\mathbb{Q}$!",
+      "Negating $\\forall x\\,(P(x) \\to Q(x))$ as $\\exists x\\,(P(x) \\to \\neg Q(x))$ instead of the correct $\\exists x\\,(P(x) \\land \\neg Q(x))$.",
+      "Changing the domain when negating: if the statement is over $\\mathbb{R}$, its negation stays over $\\mathbb{R}$ (do not negate the membership symbol $\\in$!).",
+      "Forgetting to test $x = 0$, $x = 1$, or $x = \\frac{1}{2}$ when hunting for a counterexample (e.g., $\\forall x \\in \\mathbb{Z},\\; x^2 > 0$ fails at $x = 0$)."
+    ]
+  },
+  "S2.1": {
+    "definitions": [
+      {
+        "bodyEn": "Every proof in Section 1.7 begins by translating the problem wording into one of these exact algebraic definitions:",
+        "noteEn": "Every integer is either even or odd, never both. Also, \"same parity\" means both are even or both are odd.",
+        "tableEn": {
+          "headers": [
+            "Term",
+            "Mathematical Definition",
+            "Essential Condition"
+          ],
+          "rows": [
+            [
+              "Even integer",
+              "$n = 2k$",
+              "$k \\in \\mathbb{Z}$"
+            ],
+            [
+              "Odd integer",
+              "$n = 2k + 1$",
+              "$k \\in \\mathbb{Z}$"
+            ],
+            [
+              "Perfect square",
+              "$a = b^2$",
+              "$b \\in \\mathbb{Z}$"
+            ],
+            [
+              "Rational number",
+              "$r = \\dfrac{p}{q}$",
+              "$p, q \\in \\mathbb{Z},\\; q \\neq 0$"
+            ],
+            [
+              "Divisibility ($a \\mid b$)",
+              "$b = ac$",
+              "$a, b, c \\in \\mathbb{Z},\\; a \\neq 0$"
+            ],
+            [
+              "Congruence $a \\equiv b \\pmod{n}$",
+              "$n \\mid (a - b)$, i.e., $a - b = kn$",
+              "$n \\in \\mathbb{Z}^+,\\; k \\in \\mathbb{Z}$"
+            ]
+          ]
+        }
+      },
+      {
+        "bodyEn": "Use a direct proof whenever the algebraic definition of the hypothesis $p$ leads directly toward the conclusion $q$ without messy roots or awkward inversions:",
+        "noteEn": "When should you stop trying a direct proof and switch to contraposition? Whenever $p$ gives you a complicated form like \"$3n+2$ is odd\" or \"$n^2$ is odd\" and asks you to deduce a property of $n$!",
+        "tableEn": null
+      }
+    ],
+    "playbookEn": [
+      "Identify the hypothesis $p$ and conclusion $q$ from \"If $p$, then $q$\".",
+      "Write: \"Assume $p$\", then immediately translate $p$ using its mathematical definition, explicitly stating that every parameter is in $\\mathbb{Z}$ (and that denominators are $\\neq 0$ in fractions).",
+      "If the hypothesis involves two variables (e.g., $m$ and $n$ are both odd), use two distinct letters ($k$ and $h$) — never reuse the same parameter!",
+      "Substitute into the expression in $q$ and simplify algebraically to expose the target form (such as $2(\\dots)+1$, $a(\\dots)$, or $(\\dots)^2$).",
+      "Explicitly name the new intermediate integer such as $M = \\dots \\in \\mathbb{Z}$ (justifying closure of $\\mathbb{Z}$ under addition and multiplication), then conclude with $\\therefore\\; q$."
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "If n Is Odd, Then n² Is Odd",
+        "sourceTagEn": "Dr. Malek Slides (3.1A Ex.1) + KSU Slides (Ex.1.1)",
+        "problemEn": "Give a direct proof of the theorem: 'If $n$ is an odd integer, then $n^2$ is odd.'",
+        "ideaEn": "The hypothesis gives a direct formula for $n$: $2k+1$. Square both sides, then factor $2$ out of the even terms to obtain the form $2h + 1$.",
+        "stepsEn": [
+          "Assume $n$ is an odd integer. By definition of odd, there exists $k \\in \\mathbb{Z}$ such that $n = 2k + 1$.",
+          "Square both sides: $n^2 = (2k + 1)^2 = 4k^2 + 4k + 1$.",
+          "Factor out $2$ from the first two terms: $n^2 = 2(2k^2 + 2k) + 1$.",
+          "Let $h = 2k^2 + 2k$. Since $k \\in \\mathbb{Z}$, we have $h \\in \\mathbb{Z}$ (closure of $\\mathbb{Z}$ under addition and multiplication).",
+          "Thus $n^2 = 2h + 1$ with $h \\in \\mathbb{Z}$, so by definition of odd, $n^2$ is odd."
+        ],
+        "answerEn": "$\\therefore\\; n^2$ is an odd integer.",
+        "checkEn": "",
+        "tableEn": null
+      },
+      {
+        "titleEn": "The Product of Two Perfect Squares Is a Perfect Square",
+        "sourceTagEn": "Dr. Malek Slides (3.1A Ex.2) + KSU Slides (Ex.1.2)",
+        "problemEn": "Give a direct proof that if $m$ and $n$ are both perfect squares, then $mn$ is also a perfect square.",
+        "ideaEn": "Use two different letters $s$ and $t$ so you don't accidentally assume $m = n$! Then combine the exponents using associativity and commutativity of multiplication in $\\mathbb{Z}$.",
+        "stepsEn": [
+          "Assume $m$ and $n$ are both perfect squares.",
+          "By definition of a perfect square, there exist integers $s, t \\in \\mathbb{Z}$ such that $m = s^2$ and $n = t^2$.",
+          "Multiply the two equations: $mn = s^2 t^2 = (ss)(tt) = (st)(st) = (st)^2$ (by commutativity and associativity).",
+          "Let $h = st$. Since $s, t \\in \\mathbb{Z}$, we have $h \\in \\mathbb{Z}$, and therefore $mn = h^2$.",
+          "Thus, by definition, $mn$ is a perfect square."
+        ],
+        "answerEn": "$\\therefore\\; mn$ is a perfect square.",
+        "checkEn": "If you wrote $m = k^2$ and $n = k^2$, you would only prove the special case $m = n$ and lose credit!",
+        "tableEn": null
+      },
+      {
+        "titleEn": "The Sum of Two Rational Numbers Is Rational",
+        "sourceTagEn": "Dr. Malek Slides (3.1A Ex.3) / Rosen 1.7 Ex.4",
+        "problemEn": "Prove that the sum of two rational numbers is rational.",
+        "ideaEn": "Put the fractions over a common denominator and make sure to verify both conditions at the end: the numerator is an integer, and the denominator is a **nonzero** integer.",
+        "stepsEn": [
+          "Let $r$ and $s$ be two rational numbers.",
+          "By definition of rational, there exist $p, q, t, u \\in \\mathbb{Z}$ such that $r = \\dfrac{p}{q}$ with $q \\neq 0$, and $s = \\dfrac{t}{u}$ with $u \\neq 0$.",
+          "Add over a common denominator: $r + s = \\dfrac{p}{q} + \\dfrac{t}{u} = \\dfrac{pu + qt}{qu}$.",
+          "Since $p, q, t, u \\in \\mathbb{Z}$, the numerator $pu + qt \\in \\mathbb{Z}$ and the denominator $qu \\in \\mathbb{Z}$.",
+          "And since $q \\neq 0$ and $u \\neq 0$, we have $qu \\neq 0$. Therefore $r + s$ is rational by definition."
+        ],
+        "answerEn": "$\\therefore\\; r + s$ is rational.",
+        "checkEn": "Do not forget to write $qu \\neq 0$ explicitly — many graders assign half a point to it!",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Direct Proof in Divisibility",
+        "sourceTagEn": "Dr. Malek Slides (3.1A Ex.8)",
+        "problemEn": "Suppose $a, b, c \\in \\mathbb{Z}$ ($a \\neq 0$). Use a direct proof to show that if $a \\mid (b - 1)$ and $a \\mid (c - 1)$, then $a \\mid (bc - 1)$.",
+        "ideaEn": "Express $b$ and $c$ in terms of $a$ (using the definition of divisibility), then substitute them into $bc - 1$ so the constant $1$ cancels out, leaving an explicit multiple of $a$!",
+        "stepsEn": [
+          "From $a \\mid (b - 1)$, there exists $h \\in \\mathbb{Z}$ such that $b - 1 = ah \\implies b = ah + 1$.",
+          "From $a \\mid (c - 1)$, there exists $k \\in \\mathbb{Z}$ such that $c - 1 = ak \\implies c = ak + 1$.",
+          "Substitute into the target expression: $bc - 1 = (ah + 1)(ak + 1) - 1 = a^2hk + ah + ak + 1 - 1$.",
+          "Cancel $+1-1$ and factor out $a$: $bc - 1 = a(ahk + h + k)$.",
+          "Let $M = ahk + h + k$. Since $a, h, k \\in \\mathbb{Z}$, we have $M \\in \\mathbb{Z}$, so $bc - 1 = aM$ and hence $a \\mid (bc - 1)$."
+        ],
+        "answerEn": "$\\therefore\\; a \\mid (bc - 1)$.",
+        "checkEn": "Notice that in modular arithmetic this says: if $b \\equiv 1 \\pmod a$ and $c \\equiv 1 \\pmod a$, then $bc \\equiv 1 \\pmod a$.",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Reusing the same parameter $k$ for two different numbers (e.g., setting $x=2k+1$ and $y=2k+1$, which implicitly assumes $x=y$!). Use $k$ and $h$.",
+      "Forgetting the condition $q \\neq 0$ in the definition of rational, or $a \\neq 0$ in divisibility.",
+      "Forgetting to state that the final intermediate variable (such as $h$ or $M$) belongs to $\\mathbb{Z}$ — a required part of the definition.",
+      "Confusing the direction of the divisibility bar: $a \\mid b$ means $b = ac$ ($a$ divides $b$), not the fraction $a/b$!"
+    ]
+  },
+  "S2.2": {
+    "definitions": [
+      {
+        "bodyEn": "Because a conditional statement is logically equivalent to its contrapositive in every case, proving $\\neg q \\to \\neg p$ completely proves $p \\to q$.",
+        "noteEn": "Exam warning: never say \"Assume $p$ and $\\neg q$\" in a proof by contraposition! That is proof by contradiction. In contraposition, you assume **only $\\neg q$** and derive $\\neg p$.",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "Quick selection rule for Math 151 exams:",
+        "noteEn": "",
+        "tableEn": {
+          "headers": [
+            "Criterion",
+            "Direct Proof",
+            "Proof by Contraposition"
+          ],
+          "rows": [
+            [
+              "Starting assumption",
+              "Assume $p$",
+              "Assume $\\neg q$"
+            ],
+            [
+              "Goal",
+              "Prove $q$",
+              "Prove $\\neg p$"
+            ],
+            [
+              "Best used when",
+              "$p$ is simple (e.g., $n$ is odd) and $q$ is complex ($n^2+5$)",
+              "$q$ is simple ($n$ is odd) and $p$ is complex ($3n+2$ is odd / $n^2$ is odd)"
+            ],
+            [
+              "With \"or\" in $q$",
+              "Usually difficult",
+              "Ideal! $\\neg q$ becomes \"and\", giving two assumptions"
+            ],
+            [
+              "With \"$\\nmid$\" or \"irrational\"",
+              "Very difficult",
+              "Ideal! Its negation gives an equation ($a\\mid b$ or rational)"
+            ]
+          ]
+        }
+      }
+    ],
+    "playbookEn": [
+      "Clearly identify $p$ and $q$, then state explicitly: \"We prove the contrapositive: if $\\neg q$, then $\\neg p$.\"",
+      "Write the exact negation $\\neg q$ (watch De Morgan's law: $A \\lor B$ becomes $\\neg A \\land \\neg B$; inequalities flip; and \"not odd\" for integers means \"even\").",
+      "Translate $\\neg q$ using its mathematical definition, then substitute into the expression inside $p$.",
+      "Deduce $\\neg p$ clearly, then conclude: \"Since $\\neg q \\to \\neg p$, by contraposition $p \\to q$ is true.\""
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "If 3n+2 Is Odd, Then n Is Odd",
+        "sourceTagEn": "Dr. Malek Slides (3.1B Ex.1) + KSU Slides (Ex.1.3)",
+        "problemEn": "Prove by contraposition that if $n$ is an integer and $3n + 2$ is odd, then $n$ is odd.",
+        "ideaEn": "A direct proof stalls at $3n + 2 = 2k + 1$ because we have no easy algebraic way to isolate $n$ as an integer. Contraposition is far easier: assume $n$ is even and substitute $n=2k$ directly!",
+        "stepsEn": [
+          "Identify: $p$: $3n+2$ is odd, and $q$: $n$ is odd.",
+          "Contrapositive: Assume $\\neg q$, i.e., $n$ is not odd (so $n$ is even).",
+          "By definition of even, there exists $k \\in \\mathbb{Z}$ such that $n = 2k$.",
+          "Substitute into $3n + 2$: $3n + 2 = 3(2k) + 2 = 6k + 2 = 2(3k + 1)$.",
+          "Let $h = 3k + 1 \\in \\mathbb{Z}$. Then $3n + 2 = 2h$, so it is even, i.e., not odd ($\\neg p$).",
+          "Since $\\neg q \\to \\neg p$, $p \\to q$ is true by contraposition."
+        ],
+        "answerEn": "$\\therefore$ If $3n + 2$ is odd, then $n$ is odd.",
+        "checkEn": "",
+        "tableEn": null
+      },
+      {
+        "titleEn": "If n = ab, Then a ≤ √n or b ≤ √n",
+        "sourceTagEn": "Dr. Malek Slides (3.1B Ex.2) + KSU Slides (Ex.1.4)",
+        "problemEn": "Prove that if $n = ab$, where $a$ and $b$ are positive integers, then $a \\le \\sqrt{n}$ or $b \\le \\sqrt{n}$.",
+        "ideaEn": "The conclusion $q$ contains **or**! Taking $\\neg q$ via De Morgan's law turns it into **and**, giving two positive inequalities we can multiply together immediately.",
+        "stepsEn": [
+          "Identify: $p$: $n = ab$, and $q$: $(a \\le \\sqrt{n}) \\lor (b \\le \\sqrt{n})$.",
+          "Assume $\\neg q$: by De Morgan's law, assume $a > \\sqrt{n}$ **and** $b > \\sqrt{n}$.",
+          "Since $a, b > 0$, we have $\\sqrt{n} > 0$ (as $n = ab > 0$). Multiplying two positive inequalities ($0 < s < t,\\; 0 < u < v \\implies su < tv$):",
+          "$ab > \\sqrt{n} \\cdot \\sqrt{n} = n$.",
+          "Thus $ab > n$, meaning $ab \\neq n$, which is $\\neg p$.",
+          "Since $\\neg q \\to \\neg p$, the original statement $p \\to q$ is true by contraposition."
+        ],
+        "answerEn": "$\\therefore\\; a \\le \\sqrt{n}$ or $b \\le \\sqrt{n}$.",
+        "checkEn": "This theorem is the reason you only need to test prime divisors $\\le \\sqrt{n}$ when checking whether $n$ is prime!",
+        "tableEn": null
+      },
+      {
+        "titleEn": "If n² Is Odd, Then n Is Odd",
+        "sourceTagEn": "Dr. Malek Slides (3.1B Ex.3) + KSU Slides (Ex.1.5)",
+        "problemEn": "Prove that if $n$ is an integer and $n^2$ is odd, then $n$ is odd.",
+        "ideaEn": "A direct proof traps us with the radical $n = \\pm\\sqrt{2k+1}$, which is unhelpful. Contraposition lets us assume $n$ is even ($n=2k$) and square easily!",
+        "stepsEn": [
+          "Identify: $p$: $n^2$ is odd, and $q$: $n$ is odd.",
+          "Assume $\\neg q$: $n$ is even. Then there exists $k \\in \\mathbb{Z}$ such that $n = 2k$.",
+          "Square both sides: $n^2 = (2k)^2 = 4k^2 = 2(2k^2)$.",
+          "Let $t = 2k^2 \\in \\mathbb{Z}$. Then $n^2 = 2t$, so $n^2$ is even ($\\neg p$).",
+          "Since $\\neg q \\to \\neg p$, $p \\to q$ is true."
+        ],
+        "answerEn": "$\\therefore$ If $n^2$ is odd, then $n$ is odd.",
+        "checkEn": "Combined with Example S2.1 #1 ($n$ odd $\\implies n^2$ odd), this proves the biconditional: $n$ odd $\\iff n^2$ odd (KSU Slides Ex.1.9)!",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Contraposition with Real-Number Inequalities",
+        "sourceTagEn": "Dr. Malek Slides (3.1B Ex.4)",
+        "problemEn": "Let $a, b, c \\in \\mathbb{R}$. Use contraposition to show that if $2a - c > 7$, then $a - b > 1$ or $c - 2b < -5$.",
+        "ideaEn": "Having **or** in the conclusion makes contraposition ideal: we get two inequalities that we combine after scaling $a$ and $c$ so that $b$ cancels out completely!",
+        "stepsEn": [
+          "Identify: $p$: $2a - c > 7$, and $q$: $(a - b > 1) \\lor (c - 2b < -5)$.",
+          "Assume $\\neg q$ (by De Morgan's law): $a - b \\le 1$ **and** $c - 2b \\ge -5$.",
+          "Multiply the first inequality by $2$ (positive, sign unchanged): $2a - 2b \\le 2$.",
+          "Multiply the second inequality by $-1$ (negative, **flip** the sign): $-c + 2b \\le 5$.",
+          "Add the two inequalities: $(2a - 2b) + (-c + 2b) \\le 2 + 5 \\implies 2a - c \\le 7$, which is $\\neg p$!",
+          "Since $\\neg q \\to \\neg p$, the original statement is true by contraposition."
+        ],
+        "answerEn": "$\\therefore\\; 2a - c > 7 \\implies (a - b > 1 \\lor c - 2b < -5)$.",
+        "checkEn": "Clever check: the cancellation of $b$ ($-2b + 2b = 0$) confirms that the multipliers $(+2, -1)$ were chosen perfectly.",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Proving the converse ($q \\to p$) or inverse ($\\neg p \\to \\neg q$) instead of the contrapositive ($\\neg q \\to \\neg p$) — that proves nothing and earns zero points!",
+      "Forgetting to apply De Morgan's law when negating a conclusion $q$ containing \"or\" (or \"and\"), or forgetting to flip the inequality sign when multiplying by $-1$.",
+      "Confusing contraposition with contradiction: in contraposition you never assume $p$; you start from $\\neg q$ and deduce $\\neg p$.",
+      "Forgetting that in $\\mathbb{Z}$, the negation of \"$\\nmid$\" is \"$\\mid$\" and the negation of \"$a$ is odd\" is \"$a$ is even\" (important for written justification)."
+    ]
+  },
+  "S2.3": {
+    "definitions": [
+      {
+        "bodyEn": "Because a contradiction $r \\land \\neg r$ is always false ($\\mathbf{F}$), if we prove $\\neg p \\to (r \\land \\neg r)$ is true, then $\\neg p$ cannot possibly be true (otherwise we would get $T \\to F = F$). Thus $\\neg p$ is false, so $p$ must be true!",
+        "noteEn": "On exams, name the contradiction explicitly on the second-to-last line! For example: \"This contradicts $\\gcd(a,b)=1$\" or \"Contradiction, because $4 \\nmid 2$.\"",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "Every rational number $r \\in \\mathbb{Q}$ can be written as a reduced fraction in lowest terms $r = \\dfrac{a}{b}$, where $a, b \\in \\mathbb{Z}$, $b \\neq 0$, and $a$ and $b$ share no common factor greater than $1$, i.e., $\\gcd(a, b) = 1$.",
+        "noteEn": "The condition $\\gcd(a,b)=1$ is the exact key that generates the contradiction in irrationality proofs for $\\sqrt{2}, \\sqrt{3}, \\sqrt{5}$!",
+        "tableEn": null
+      }
+    ],
+    "playbookEn": [
+      "Write clearly: \"Assume for contradiction that...\" and carefully negate the target ($\\neg p$ for a simple statement, or $p \\land \\neg q$ for a conditional $p \\to q$).",
+      "If assuming a radical is rational, write it in lowest terms $\\dfrac{a}{b}$ with $b \\neq 0$ and **$\\gcd(a,b) = 1$**.",
+      "Derive algebraic equations from the assumption until you hit one of three contradictions: (a) the negation of one of your assumptions, (b) a conflict with $\\gcd(a,b)=1$, or (c) an arithmetic impossibility such as $4 \\mid 2$ or $7 \\mid 500$.",
+      "Declare \"Contradiction!\" and state its reason, then conclude with \"Therefore, the original statement is true.\""
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Proving √2 Is Irrational (The Most Famous Proof in the Course)",
+        "sourceTagEn": "Dr. Malek Slides (3.1C Ex.1) + KSU Slides (Ex.1.7)",
+        "problemEn": "Prove that $\\sqrt{2}$ is irrational by giving a proof by contradiction.",
+        "ideaEn": "Because \"irrational\" is a negative property with no algebraic equation, assume its opposite (rational in lowest terms, $\\gcd(a,b)=1$), then show that both $a$ and $b$ are even — violating lowest terms!",
+        "stepsEn": [
+          "Assume for contradiction that $\\sqrt{2}$ is rational.",
+          "Then there exist $a, b \\in \\mathbb{Z}$ such that $\\sqrt{2} = \\dfrac{a}{b}$, with $b \\neq 0$ and $\\gcd(a, b) = 1$ (in lowest terms).",
+          "Square both sides: $2 = \\dfrac{a^2}{b^2} \\implies a^2 = 2b^2$ … $(1)$.",
+          "Thus $a^2$ is even ($2 \\mid a^2$). By the known result (if $a^2$ is even, then $a$ is even), we find that $a$ is even ($2 \\mid a$).",
+          "Hence there exists $k \\in \\mathbb{Z}$ such that $a = 2k$. Substitute into $(1)$: $(2k)^2 = 2b^2 \\implies 4k^2 = 2b^2 \\implies b^2 = 2k^2$.",
+          "Thus $b^2$ is even, and consequently $b$ is also even ($2 \\mid b$).",
+          "We found that both $2 \\mid a$ and $2 \\mid b$, which **contradicts** our assumption that $\\gcd(a, b) = 1$! Therefore $\\sqrt{2}$ is irrational."
+        ],
+        "answerEn": "$\\therefore\\; \\sqrt{2}$ is irrational.",
+        "checkEn": "The exact same template works verbatim for $\\sqrt{3}$ and $\\sqrt{5}$ by replacing $2$ with the prime (using: if $p$ is prime and $p \\mid a^2$, then $p \\mid a$).",
+        "tableEn": null
+      },
+      {
+        "titleEn": "If 3n+2 Is Odd, Then n Is Odd (by Contradiction)",
+        "sourceTagEn": "Dr. Malek Slides (3.1C Ex.2) + KSU Slides (Ex.1.8)",
+        "problemEn": "Give a proof by contradiction of the theorem: 'If $3n + 2$ is odd, then $n$ is odd.'",
+        "ideaEn": "Assume the negation of the conditional: $p$ is true ($3n+2$ is odd) **and** $\\neg q$ is true ($n$ is even). Compute $3n+2$ from the assumption on $n$ to show it is even — a direct contradiction with $p$!",
+        "stepsEn": [
+          "Assume for contradiction that $p \\land \\neg q$: $3n + 2$ is odd **and** $n$ is not odd (so $n$ is even).",
+          "Since $n$ is even, there exists $k \\in \\mathbb{Z}$ such that $n = 2k$.",
+          "Substitute: $3n + 2 = 3(2k) + 2 = 6k + 2 = 2(3k + 1) = 2h$, where $h = 3k + 1 \\in \\mathbb{Z}$.",
+          "Thus $3n + 2$ is even ($\\neg p$).",
+          "This **contradicts** our assumption that $3n + 2$ is odd ($p \\land \\neg p$). Hence the original statement is true."
+        ],
+        "answerEn": "$\\therefore$ If $3n + 2$ is odd, then $n$ is odd.",
+        "checkEn": "Compare S2.2 #1 and S2.3 #2: in contraposition you do NOT assume $p$, whereas in contradiction you assume both $p \\land \\neg q$.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Proving Non-Divisibility by Contradiction: 4 ∤ (n² − 3)",
+        "sourceTagEn": "Dr. Malek Slides (3.1C Ex.3)",
+        "problemEn": "If $n$ is an odd integer, prove by contradiction that $4 \\nmid (n^2 - 3)$.",
+        "ideaEn": "The symbol $\\nmid$ gives no equation, so assume its opposite ($4 \\mid (n^2 - 3)$) alongside $n$ being odd, yielding the simple arithmetic impossibility $4 \\mid 2$!",
+        "stepsEn": [
+          "Assume $p$: $n$ is odd, so $n = 2k + 1$ for some $k \\in \\mathbb{Z}$.",
+          "Assume for contradiction $\\neg q$: $4 \\mid (n^2 - 3)$, so there exists $h \\in \\mathbb{Z}$ such that $n^2 - 3 = 4h$.",
+          "Substitute $n = 2k + 1$: $(2k + 1)^2 - 3 = 4h \\implies 4k^2 + 4k + 1 - 3 = 4h \\implies 4k^2 + 4k - 2 = 4h$.",
+          "Move the multiples of $4$ to one side: $4k^2 + 4k - 4h = 2 \\implies 4(k^2 + k - h) = 2$.",
+          "Let $M = k^2 + k - h \\in \\mathbb{Z}$; then $4M = 2 \\implies 4 \\mid 2$.",
+          "This is a **contradiction** because $4 \\nmid 2$. Thus the original statement $4 \\nmid (n^2 - 3)$ is true."
+        ],
+        "answerEn": "$\\therefore\\; 4 \\nmid (n^2 - 3)$ for every odd integer $n$.",
+        "checkEn": "",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Divisibility with \"or\" in the Conclusion: 4 | (a² + 5b²)",
+        "sourceTagEn": "Dr. Malek Slides (3.1C Ex.4 & Ex.25)",
+        "problemEn": "Let $a, b \\in \\mathbb{Z}$ such that $4 \\mid (a^2 + 5b^2)$. Use a proof by contradiction to show that $a$ is even or $b$ is even.",
+        "ideaEn": "Negating \"$a$ is even or $b$ is even\" via De Morgan's law gives \"both are odd\"! Use two distinct parameters ($k, h$) to reveal a remainder of $2$ upon division by $4$.",
+        "stepsEn": [
+          "Assume $p$: $4 \\mid (a^2 + 5b^2)$, and assume for contradiction $\\neg q$: $a$ is odd **and** $b$ is odd.",
+          "By definition of odd, there exist $k, h \\in \\mathbb{Z}$ such that $a = 2k + 1$ and $b = 2h + 1$.",
+          "Substitute: $a^2 + 5b^2 = (2k + 1)^2 + 5(2h + 1)^2 = (4k^2 + 4k + 1) + 5(4h^2 + 4h + 1)$.",
+          "Simplify: $= 4k^2 + 4k + 20h^2 + 20h + 6 = 4(k^2 + k + 5h^2 + 5h + 1) + 2$.",
+          "Let $M = k^2 + k + 5h^2 + 5h + 1 \\in \\mathbb{Z}$; then $a^2 + 5b^2 = 4M + 2$.",
+          "This means $4 \\nmid (a^2 + 5b^2)$ (remainder $2 \\neq 0$), **contradicting** the assumption $4 \\mid (a^2 + 5b^2)$. Therefore $a$ is even or $b$ is even."
+        ],
+        "answerEn": "$\\therefore\\; a$ is even or $b$ is even.",
+        "checkEn": "You can also write the contradiction as $4(h - M) = 2 \\implies 4 \\mid 2$; both forms are completely valid.",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Forgetting to require $\\gcd(a, b) = 1$ (lowest terms) when proving $\\sqrt{2}$ is irrational — without it, no contradiction arises!",
+      "Rushing in the $\\sqrt{2}$ proof by jumping from \"$a^2$ is even\" to \"$a$ is even\" without stating why (by contraposition: if $a$ were odd, $a^2$ would be odd).",
+      "Common mistake negating $p \\to q$: assuming $\\neg p \\land \\neg q$ instead of $p \\land \\neg q$.",
+      "Failing to connect $4M + 2$ to divisibility: explicitly note that $4M + 2$ is not divisible by $4$ because the remainder $2$ is not a multiple of $4$."
+    ]
+  },
+  "S2.4": {
+    "definitions": [
+      {
+        "bodyEn": "To prove $(p_1 \\lor p_2 \\lor \\cdots \\lor p_n) \\to q$, it suffices to prove each individual case $p_i \\to q$. An **exhaustive proof** is the special case where each $p_i$ checks a single specific numerical instance.",
+        "noteEn": "Syllabus notice per `Math 151-New Syllabus-461.pdf`: **Section 1.8 (S2.4) is excluded from the Final Exam**, and is kept here for completeness only!",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "The cases must cover **all** possible outcomes with no gaps (e.g., for integers: $n = 0$, $n \\ge 1$, or $n \\le -1$; or even/odd). Use WLOG when two cases are completely symmetric so that proving one allows you to invoke the same argument by swapping the two variables.",
+        "noteEn": "Only use WLOG when there is genuine 100% symmetry between the variables in both the hypothesis and the conclusion!",
+        "tableEn": null
+      }
+    ],
+    "playbookEn": [
+      "Check whether the set of elements is small and finite (in which case use Exhaustive Proof by testing every single value).",
+      "If the domain is infinite, partition it into natural exhaustive cases (such as zero/positive/negative, even/odd, or the signs of $x, y$).",
+      "Prove that the conclusion $q$ holds in **every** case independently.",
+      "Double-check at the end: is any value left uncovered by your cases? (e.g., forgetting $n=0$!)."
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Exhaustive Proof: (n+1)³ ≥ 3ⁿ for 1 ≤ n ≤ 4",
+        "sourceTagEn": "KSU Slides (Ex.2.1 — Section 1.8 reference)",
+        "problemEn": "Prove by exhaustion that $(n + 1)^3 \\ge 3^n$ if $n$ is a positive integer with $n \\le 4$.",
+        "ideaEn": "Since $n$ is a positive integer $\\le 4$, there are only 4 values ($1, 2, 3, 4$). Verify each value explicitly by direct computation.",
+        "stepsEn": [
+          "Case $n = 1$: $(1 + 1)^3 = 2^3 = 8$ and $3^1 = 3$. Since $8 \\ge 3$, the inequality holds.",
+          "Case $n = 2$: $(2 + 1)^3 = 3^3 = 27$ and $3^2 = 9$. Since $27 \\ge 9$, the inequality holds.",
+          "Case $n = 3$: $(3 + 1)^3 = 4^3 = 64$ and $3^3 = 27$. Since $64 \\ge 27$, the inequality holds.",
+          "Case $n = 4$: $(4 + 1)^3 = 5^3 = 125$ and $3^4 = 81$. Since $125 \\ge 81$, the inequality holds.",
+          "Since the inequality holds in all four possible cases, the proof by exhaustion is complete."
+        ],
+        "answerEn": "$\\therefore\\; (n+1)^3 \\ge 3^n$ for all $n \\in \\{1, 2, 3, 4\\}$.",
+        "checkEn": "Notice why the problem stops at $n = 4$: at $n = 5$, $(5+1)^3 = 216 < 243 = 3^5$!",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Proof by Cases: n² ≥ n for All Integers",
+        "sourceTagEn": "KSU Slides (Ex.2.3 — Section 1.8 reference)",
+        "problemEn": "Prove that if $n$ is an integer, then $n^2 \\ge n$.",
+        "ideaEn": "Multiplying by a positive number preserves inequality direction while a negative reverses it! So the natural partition of $\\mathbb{Z}$ is three cases: $n = 0$, $n \\ge 1$, and $n \\le -1$.",
+        "stepsEn": [
+          "Case (i) $n = 0$: we get $0^2 = 0 \\ge 0$, so the inequality holds.",
+          "Case (ii) $n \\ge 1$: multiply both sides of $n \\ge 1$ by the positive integer $n$ to obtain $n \\cdot n \\ge n \\cdot 1 \\implies n^2 \\ge n$.",
+          "Case (iii) $n \\le -1$: we know $n^2 \\ge 0$ for every integer, and since $n < 0 \\le n^2$, we have $n^2 \\ge n$.",
+          "The three cases cover all of $\\mathbb{Z}$ (no integer is left out), so the result holds for all $n \\in \\mathbb{Z}$."
+        ],
+        "answerEn": "$\\therefore\\; n^2 \\ge n$ for every integer $n$.",
+        "checkEn": "",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Contraposition + WLOG + Cases (Combined Example)",
+        "sourceTagEn": "KSU Slides (Ex.2.5 — Section 1.8 reference)",
+        "problemEn": "Show that if $x$ and $y$ are integers and both $xy$ and $x + y$ are even, then both $x$ and $y$ are even.",
+        "ideaEn": "Take the contrapositive: not both even $\\implies$ at least one is odd. By symmetry of $x$ and $y$ in both $xy$ and $x+y$, assume WLOG that $x$ is odd, then examine both cases for $y$ (even or odd).",
+        "stepsEn": [
+          "Assume $\\neg q$: $x$ and $y$ are not both even, i.e., $x$ is odd or $y$ is odd.",
+          "Without loss of generality (WLOG), assume $x$ is odd. Thus $x = 2m + 1$ for some $m \\in \\mathbb{Z}$.",
+          "Goal ($\\neg p$): show that $x + y$ is odd **or** $xy$ is odd.",
+          "Case (i) $y$ is even: $y = 2n$ ($n\\in\\mathbb{Z}$) $\\implies x + y = (2m+1) + 2n = 2(m+n)+1$, which is odd.",
+          "Case (ii) $y$ is odd: $y = 2n+1$ ($n\\in\\mathbb{Z}$) $\\implies xy = (2m+1)(2n+1) = 2(2mn+m+n)+1$, which is odd.",
+          "In both cases $\\neg p$ holds (at least one is odd), and since swapping $x$ and $y$ gives the exact same proof, the proof by contraposition is complete."
+        ],
+        "answerEn": "$\\therefore$ Both $x$ and $y$ are even.",
+        "checkEn": "",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "First reminder: **Section 1.8 (S2.4) is excluded from the Final Exam** per `Math 151-New Syllabus-461.pdf` — do not spend final review time here at the expense of induction!",
+      "Omitting a boundary case like $n = 0$ when splitting numbers into positive and negative.",
+      "Using WLOG on non-symmetric expressions (like $x - y$ or $x^2 + y$, where swapping $x$ and $y$ changes the problem)."
+    ]
+  },
+  "S2.5": {
+    "definitions": [
+      {
+        "bodyEn": "To prove that a predicate $P(n)$ is true for every integer $n \\ge b$ (where $b = 1$, $0$, or a starting value like $3$ or $4$), complete two mandatory steps:",
+        "noteEn": "The basis is not always $n = 1$! Watch the wording: \"nonnegative integers\" $\\implies P(0)$; \"for all $n \\ge 3$\" $\\implies P(3)$; \"positive integers\" $\\implies P(1)$.",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "Every induction question in Math 151 belongs to one of these four archetypes — each has a fixed opening move:",
+        "noteEn": "",
+        "tableEn": {
+          "headers": [
+            "Archetype",
+            "Typical Form",
+            "Opening Move in the $k+1$ Step"
+          ],
+          "rows": [
+            [
+              "1. Sum from $n=1$",
+              "$1+2+\\cdots+n = f(n)$",
+              "Add the $(k+1)$-th term to both sides of $(*)$, then combine fractions/factor out a common term"
+            ],
+            [
+              "2. Geometric sum from $n=0$",
+              "$1+r+\\cdots+r^n = \\dfrac{r^{n+1}-1}{r-1}$",
+              "Start at $P(0)$, then add $r^{k+1}$ to both sides of $(*)$ and simplify exponents"
+            ],
+            [
+              "3. Divisibility",
+              "$d \\mid E(n)$",
+              "Write $E(k)=dc$, isolate any exponential term, and substitute into $E(k+1)$ to factor out $d(\\dots)$"
+            ],
+            [
+              "4. Inequality",
+              "$A(n) < B(n)$ for $n \\ge b$",
+              "Start from $A(k+1)$, apply $(*)$, then use a helper inequality justified by $k \\ge b$"
+            ]
+          ]
+        }
+      }
+    ],
+    "playbookEn": [
+      "**1. State $P(n)$:** Write $P(n)$: \"the complete statement\" clearly.",
+      "**2. Basis Step:** Plug in the first allowed value $n = b$. For sums, compute $\\text{LHS}$ and $\\text{RHS}$ separately and compare them. For divisibility, show $d \\mid E(b)$.",
+      "**3. Inductive Hypothesis `(*)`:** Write: \"Let $k \\in \\mathbb{Z},\\; k \\ge b$, and assume $P(k)$ is true: [write the $k$ formula] `(*)`.\"",
+      "**4. `Our Goal:`:** Explicitly write out $P(k+1)$ (replacing every $n$ with $k+1$) so you know your exact target.",
+      "**5. Proof of `P(k+1)`:** Start from the LHS of $P(k+1)$, apply `(*)` (cite it explicitly), simplify until it matches `Our Goal` verbatim, then conclude: \"So by Mathematical Induction, $P(n)$ is true for all $n \\ge b$.\""
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Type 1: Series Sum Starting at n = 1",
+        "sourceTagEn": "Dr. Malek Slides (3.2 Ex.1) + KSU Slides (Ex.3.1)",
+        "problemEn": "Use mathematical induction to show that $1 + 2 + \\cdots + n = \\dfrac{n(n+1)}{2}$ for all integers $n \\ge 1$.",
+        "ideaEn": "The $(k+1)$-th term is $(k+1)$. Add it to both sides of the inductive hypothesis `(*)`, put over the common denominator $2$, and factor out $(k+1)$.",
+        "stepsEn": [
+          "Let $P(n)$: '$1 + 2 + \\cdots + n = \\dfrac{n(n+1)}{2}$'.",
+          "**Basis Step:** At $n = 1$: $\\text{LHS} = 1$, and $\\text{RHS} = \\dfrac{1(1+1)}{2} = 1$. Since $\\text{LHS} = \\text{RHS}$, $P(1)$ is true.",
+          "**Inductive Step:** Let $k \\ge 1$, and assume $P(k)$ is true: $1 + 2 + \\cdots + k = \\dfrac{k(k+1)}{2}$ … `(*)`.",
+          "**Our Goal:** Prove $P(k+1)$: $1 + 2 + \\cdots + k + (k+1) = \\dfrac{(k+1)(k+2)}{2}$.",
+          "Add $(k+1)$ to both sides of `(*)` (or substitute `(*)` for the first $k$ terms): $1 + 2 + \\cdots + k + (k+1) \\stackrel{(*)}{=} \\dfrac{k(k+1)}{2} + (k+1) = \\dfrac{k(k+1) + 2(k+1)}{2} = \\dfrac{(k+1)(k+2)}{2}$.",
+          "`Our Goal` is achieved, so $P(k+1)$ is true. By mathematical induction, $P(n)$ is true for all $n \\ge 1$."
+        ],
+        "answerEn": "$\\therefore\\; 1 + 2 + \\cdots + n = \\dfrac{n(n+1)}{2}$ for all $n \\ge 1$.",
+        "checkEn": "",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Type 2: Geometric Sum Starting at n = 0",
+        "sourceTagEn": "Dr. Malek Slides (3.2 Ex.7) + KSU Slides (Ex.3.3)",
+        "problemEn": "Use mathematical induction to show that $1 + 2 + 2^2 + \\cdots + 2^n = 2^{n+1} - 1$ for all nonnegative integers $n$ ($n \\ge 0$).",
+        "ideaEn": "Watch the phrase **nonnegative integers**! The first value is $n = 0$, not $1$. In the inductive step, remember that $2^{k+1} + 2^{k+1} = 2 \\cdot 2^{k+1} = 2^{k+2}$.",
+        "stepsEn": [
+          "Let $P(n)$: '$1 + 2 + 2^2 + \\cdots + 2^n = 2^{n+1} - 1$'.",
+          "**Basis Step:** At $n = 0$: $\\text{LHS} = 2^0 = 1$, and $\\text{RHS} = 2^{0+1} - 1 = 2 - 1 = 1$. Hence $P(0)$ is true.",
+          "**Inductive Step:** Let $k \\ge 0$, and assume $P(k)$ is true: $1 + 2 + 2^2 + \\cdots + 2^k = 2^{k+1} - 1$ … `(*)`.",
+          "**Our Goal:** Prove $P(k+1)$: $1 + 2 + 2^2 + \\cdots + 2^k + 2^{k+1} = 2^{(k+1)+1} - 1 = 2^{k+2} - 1$.",
+          "Add the $(k+1)$-th term $2^{k+1}$ to both sides of `(*)`: $1 + 2 + \\cdots + 2^k + 2^{k+1} \\stackrel{(*)}{=} (2^{k+1} - 1) + 2^{k+1} = 2 \\cdot 2^{k+1} - 1 = 2^{k+2} - 1$.",
+          "Hence $P(k+1)$ is true, and by mathematical induction $P(n)$ is true for all $n \\ge 0$."
+        ],
+        "answerEn": "$\\therefore\\; 1 + 2 + 2^2 + \\cdots + 2^n = 2^{n+1} - 1$ for all $n \\ge 0$.",
+        "checkEn": "",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Type 3: Divisibility — 3 | (n³ − n)",
+        "sourceTagEn": "Dr. Malek Slides (3.2 Ex.43) / Rosen 5.1",
+        "problemEn": "Use mathematical induction to prove that $3 \\mid (n^3 - n)$ for every positive integer $n \\ge 1$.",
+        "ideaEn": "Never leave the divisibility bar $\\mid$ untouched! Translate $P(k)$ into the equation $k^3 - k = 3c$, then expand $(k+1)^3 - (k+1)$ and regroup $k^3 - k$ together so you can replace it with $3c$.",
+        "stepsEn": [
+          "Let $P(n)$: '$3 \\mid (n^3 - n)$'.",
+          "**Basis Step:** At $n = 1$: $1^3 - 1 = 0 = 3(0)$, and since $0 \\in \\mathbb{Z}$, $3 \\mid 0$. Hence $P(1)$ is true.",
+          "**Inductive Step:** Let $k \\ge 1$, and assume $P(k)$ is true, i.e., $3 \\mid (k^3 - k) \\implies k^3 - k = 3c$ for some $c \\in \\mathbb{Z}$ … `(*)`.",
+          "**Our Goal:** Prove $3 \\mid [(k+1)^3 - (k+1)]$, i.e., $(k+1)^3 - (k+1) = 3h$ for some integer $h$.",
+          "Expand the expression: $(k+1)^3 - (k+1) = (k^3 + 3k^2 + 3k + 1) - k - 1 = (k^3 - k) + 3k^2 + 3k$.",
+          "Substitute from `(*)`: $= 3c + 3k^2 + 3k = 3(c + k^2 + k) = 3h$, where $h = c + k^2 + k \\in \\mathbb{Z}$.",
+          "Thus $3 \\mid [(k+1)^3 - (k+1)]$, so $P(k+1)$ is true. By mathematical induction, $3 \\mid (n^3 - n)$ for all $n \\ge 1$."
+        ],
+        "answerEn": "$\\therefore\\; 3 \\mid (n^3 - n)$ for all $n \\ge 1$.",
+        "checkEn": "",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Type 4: Inequality Starting at n = 3",
+        "sourceTagEn": "Syllabus 461 (Rosen 5.1 Ex.6)",
+        "problemEn": "Use mathematical induction to prove that $2n + 1 < 2^n$ for every integer $n \\ge 3$.",
+        "ideaEn": "This inequality is false at $n=1$ ($3 \\not< 2$) and $n=2$ ($5 \\not< 4$), and first holds at $n = 3$! In the inductive step, start from $2(k+1)+1 = (2k+1)+2$, apply `(*)`, then replace $2$ with $2^k$ since $2 < 2^k$ for all $k \\ge 3$.",
+        "stepsEn": [
+          "Let $P(n)$: '$2n + 1 < 2^n$'.",
+          "**Basis Step:** At $n = 3$: $\\text{LHS} = 2(3) + 1 = 7$, and $\\text{RHS} = 2^3 = 8$. Since $7 < 8$, $P(3)$ is true.",
+          "**Inductive Step:** Let $k \\ge 3$, and assume $P(k)$ is true: $2k + 1 < 2^k$ … `(*)`.",
+          "**Our Goal:** Prove $P(k+1)$: $2(k+1) + 1 < 2^{k+1}$ (i.e., $2k + 3 < 2^{k+1}$).",
+          "Start from the LHS: $2(k+1) + 1 = (2k + 1) + 2$.",
+          "Apply the inductive hypothesis `(*)`: $(2k + 1) + 2 < 2^k + 2$.",
+          "Since $k \\ge 3$, we have $2^k \\ge 8 > 2$, so: $2^k + 2 < 2^k + 2^k = 2 \\cdot 2^k = 2^{k+1}$.",
+          "Combining: $2(k+1) + 1 < 2^{k+1}$, so $P(k+1)$ is true. By mathematical induction, $P(n)$ is true for all $n \\ge 3$."
+        ],
+        "answerEn": "$\\therefore\\; 2n + 1 < 2^n$ for all integers $n \\ge 3$.",
+        "checkEn": "Try the same method on Dr. Malek's Ex.25: $n < 2^n$ for all $n \\ge 1$ ($k+1 < 2^k+1 \\le 2^k+2^k = 2^{k+1}$).",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Always starting with $P(1)$ even when the problem says \"nonnegative integers\" ($n \\ge 0$) or \"for all $n \\ge 3$\"!",
+      "Writing \"Assume $P(n)$ is true for all $n$\" — that is circular reasoning; you must assume $P(k)$ for a single arbitrary fixed $k$!",
+      "Starting an equality step by writing the full `Our Goal` equation with $=$ between both sides and simplifying both (proper method: start with LHS and transform it into RHS).",
+      "Forgetting to justify the crucial step in inequalities (such as stating why $2 < 2^k$ since $k \\ge 3$, or in divisibility stating $h \\in \\mathbb{Z}$)."
+    ]
+  },
+  "S2.6": {
+    "definitions": [
+      {
+        "bodyEn": "Let $b$ be a fixed integer and $j$ be a nonnegative integer. To prove that $P(n)$ is true for all $n \\ge b$:",
+        "noteEn": "If the recurrence uses two previous terms ($a_k$ and $a_{k-1}$), take $j = 1$, i.e., two basis cases $P(b)$ and $P(b+1)$, and start the inductive step at $k \\ge b + 1$!",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "Spot immediately when a question forces you to use strong induction and two basis cases:",
+        "noteEn": "Why isn't one basis case enough for the Fibonacci sequence? Because proving $P(3)$ uses $a_3 = a_2 + a_1$, so you need both $P(2)$ and $P(1)$ in the basis!",
+        "tableEn": {
+          "headers": [
+            "Comparison",
+            "Weak / Ordinary Induction (5.1)",
+            "Strong Induction (5.2)"
+          ],
+          "rows": [
+            [
+              "Inductive hypothesis (IH)",
+              "$P(k)$ **alone**",
+              "**All** prior values: $P(b), P(b+1), \\dots, P(k)$"
+            ],
+            [
+              "Number of basis cases",
+              "Usually one: $P(b)$",
+              "One (prime factorization) or **two** $P(b), P(b+1)$ (order-2 recurrence)"
+            ],
+            [
+              "When is it necessary?",
+              "Sums, divisibility in $n$, simple inequalities",
+              "Recurrences like $a_n = c_1 a_{n-1} + c_2 a_{n-2}$, and factoring $k+1 = ab$"
+            ],
+            [
+              "Condition on starting $k$",
+              "$k \\ge b$",
+              "If $P(k+1)$ needs $P(k-1)$, start at $k \\ge b+1$ so $k-1 \\ge b$!"
+            ]
+          ]
+        }
+      }
+    ],
+    "playbookEn": [
+      "**1. Determine the number of basis cases:** Look at the farthest prior term in the recurrence. If $a_{k+1}$ depends on $a_k$ and $a_{k-1}$, you need **two basis cases** ($P(b)$ and $P(b+1)$) — prove both!",
+      "**2. State the strong inductive hypothesis:** \"Let $k \\ge b + j$, and assume $P(m)$ holds for **all** integers $b \\le m \\le k$ `(*)`.\"",
+      "**3. Prove $P(k+1)$:** Substitute the recurrence relation (or factor $k+1 = ab$ for primes), then apply `(*)` to each prior term after verifying it lies in $[b, k]$.",
+      "**4. Algebraic trick for exponential inequalities:** Factor out the smallest power $r^{k-1}$, then compare the remaining coefficient with $r^2$ (e.g., in Q1 compare $6$ with $(5/2)^2 = 25/4$; in Q2 use the identity $\\varphi + 1 = \\varphi^2$!)."
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Syllabus 461 — Q.1: Exponential Inequality for a Recurrence Sequence",
+        "sourceTagEn": "Official Syllabus 461 (Math 151-New Syllabus-461, Q.1)",
+        "problemEn": "Let $\\{a_n\\}$ be defined inductively as $a_1 = 1$, $a_2 = 2$, and $a_{n+1} = 2a_n + a_{n-1}$ for all $n \\ge 2$. Prove that $a_n \\le \\left(\\dfrac{5}{2}\\right)^n$ for all $n \\ge 2$.",
+        "ideaEn": "Because $a_{k+1}$ requires both $a_k$ and $a_{k-1}$, verify **two basis cases** $P(1)$ and $P(2)$ (checking $P(1)$ is essential so we can invoke it at $k=2$ to prove $P(3)$!). In the inductive step, factor out $\\left(\\frac{5}{2}\\right)^{k-1}$ to get the coefficient $6$, which is smaller than $\\left(\\frac{5}{2}\\right)^2 = \\frac{25}{4} = 6.25$!",
+        "stepsEn": [
+          "Let $P(n)$: '$a_n \\le \\left(\\dfrac{5}{2}\\right)^n$'.",
+          "**Basis Step (two cases!):** $P(1)$: $a_1 = 1 \\le \\dfrac{5}{2} = 2.5$ (true). $P(2)$: $a_2 = 2 \\le \\left(\\dfrac{5}{2}\\right)^2 = \\dfrac{25}{4} = 6.25$ (true).",
+          "**Inductive Hypothesis `(*)`:** Let $k \\ge 2$, and assume $P(j)$ holds for all $1 \\le j \\le k$, i.e., $a_j \\le \\left(\\dfrac{5}{2}\\right)^j$ for all $1 \\le j \\le k$.",
+          "**Our Goal:** Prove $P(k+1)$: $a_{k+1} \\le \\left(\\dfrac{5}{2}\\right)^{k+1}$.",
+          "From the recurrence (and since $k \\ge 2$, both $k-1 \\ge 1$ and $k \\ge 1$, so `(*)` applies to both): $a_{k+1} = 2a_k + a_{k-1} \\stackrel{(*)}{\\le} 2\\left(\\dfrac{5}{2}\\right)^k + \\left(\\dfrac{5}{2}\\right)^{k-1}$.",
+          "Factor out $\\left(\\dfrac{5}{2}\\right)^{k-1}$: $= \\left(\\dfrac{5}{2}\\right)^{k-1} \\left(2 \\cdot \\dfrac{5}{2} + 1\\right) = \\left(\\dfrac{5}{2}\\right)^{k-1}(5 + 1) = 6\\left(\\dfrac{5}{2}\\right)^{k-1}$.",
+          "Since $6 = \\dfrac{24}{4} < \\dfrac{25}{4} = \\left(\\dfrac{5}{2}\\right)^2$, we get: $a_{k+1} \\le \\left(\\dfrac{5}{2}\\right)^2 \\left(\\dfrac{5}{2}\\right)^{k-1} = \\left(\\dfrac{5}{2}\\right)^{k+1}$."
+        ],
+        "answerEn": "$\\therefore\\; P(n)$ is true for all $n \\ge 1$, and in particular $a_n \\le \\left(\\dfrac{5}{2}\\right)^n$ for all $n \\ge 2$.",
+        "checkEn": "Check at $n=3$: $a_3 = 2(2)+1 = 5$, while $(5/2)^3 = 125/8 = 15.625$. Indeed $5 \\le 15.625$!",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Syllabus 461 — Q.2: Upper Bound for the Fibonacci Sequence",
+        "sourceTagEn": "Official Syllabus 461 (Math 151-New Syllabus-461, Q.2)",
+        "problemEn": "Let $\\{a_n\\}$ be the Fibonacci sequence defined by $a_1 = 1$, $a_2 = 1$, and $a_n = a_{n-1} + a_{n-2}$ for all $n \\ge 3$. Prove that $a_n \\le \\left(\\dfrac{1+\\sqrt{5}}{2}\\right)^n$ for all $n \\ge 1$.",
+        "ideaEn": "Denote the golden ratio by $\\varphi = \\dfrac{1+\\sqrt{5}}{2}$ to keep notation clean! Compute $\\varphi^2$ before starting: you will discover the golden identity $\\varphi^2 = \\varphi + 1$! This identity finishes the proof in a single line.",
+        "stepsEn": [
+          "Set $\\varphi = \\dfrac{1+\\sqrt{5}}{2}$. Note the key identity: $\\varphi^2 = \\dfrac{1 + 2\\sqrt{5} + 5}{4} = \\dfrac{6 + 2\\sqrt{5}}{4} = \\dfrac{3 + \\sqrt{5}}{2} = \\dfrac{1+\\sqrt{5}}{2} + 1 = \\varphi + 1$.",
+          "Let $P(n)$: '$a_n \\le \\varphi^n$'.",
+          "**Basis Step (two cases!):** $P(1)$: $a_1 = 1 \\le \\dfrac{1+\\sqrt{5}}{2} = \\varphi$ (true since $\\sqrt{5} > 1 \\implies \\varphi > 1$). $P(2)$: $a_2 = 1 \\le \\varphi^2 = \\dfrac{3+\\sqrt{5}}{2}$ (true since $\\varphi > 1 \\implies \\varphi^2 > 1$).",
+          "**Inductive Hypothesis `(*)`:** Let $k \\ge 2$, and assume $a_j \\le \\varphi^j$ for all $1 \\le j \\le k$.",
+          "**Our Goal:** Prove $P(k+1)$: $a_{k+1} \\le \\varphi^{k+1}$.",
+          "Since $k + 1 \\ge 3$, the recurrence applies; and since $1 \\le k - 1 < k$, apply `(*)` to $a_k$ and $a_{k-1}$: $a_{k+1} = a_k + a_{k-1} \\stackrel{(*)}{\\le} \\varphi^k + \\varphi^{k-1} = \\varphi^{k-1}(\\varphi + 1) = \\varphi^{k-1} \\cdot \\varphi^2 = \\varphi^{k+1}$."
+        ],
+        "answerEn": "$\\therefore\\; a_n \\le \\left(\\dfrac{1+\\sqrt{5}}{2}\\right)^n$ for all integers $n \\ge 1$.",
+        "checkEn": "Neat fact: the same identity $\\varphi^2 = \\varphi + 1$ says the golden ratio is a root of $x^2 - x - 1 = 0$!",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Syllabus 461 — Q.3: Proving All Terms of a Recurrence Are Odd",
+        "sourceTagEn": "Official Syllabus 461 (Q.3) + KSU Slides (Ex.3.5 p.56)",
+        "problemEn": "Let $\\{a_n\\}$ be defined inductively as $a_0 = 1$, $a_1 = 1$, and $a_n = 2a_{n-1} + a_{n-2}$ for all $n \\ge 2$. Prove that $a_n$ is odd for all $n \\ge 0$.",
+        "ideaEn": "Look at the recurrence: $2a_k$ is always even (since it is multiplied by $2$, regardless of the parity of $a_k$!), while $a_{k-1}$ is odd by the strong inductive hypothesis! So even + odd = odd.",
+        "stepsEn": [
+          "Let $P(n)$: '$a_n$ is an odd integer'.",
+          "**Basis Step (two cases!):** $P(0)$: $a_0 = 1$ (odd, true). $P(1)$: $a_1 = 1$ (odd, true).",
+          "**Inductive Hypothesis `(*)`:** Let $k \\ge 1$, and assume $a_j$ is odd for all integers $0 \\le j \\le k$.",
+          "**Our Goal:** Prove $P(k+1)$: $a_{k+1}$ is odd.",
+          "Since $k + 1 \\ge 2$, apply the recurrence: $a_{k+1} = 2a_k + a_{k-1}$.",
+          "Since $0 \\le k - 1 \\le k$, the strong hypothesis `(*)` gives that $a_{k-1}$ is odd, i.e., $a_{k-1} = 2m + 1$ for some $m \\in \\mathbb{Z}$.",
+          "Substitute: $a_{k+1} = 2a_k + (2m + 1) = 2(a_k + m) + 1$. Since $a_k, m \\in \\mathbb{Z}$, we have $a_k + m \\in \\mathbb{Z}$, so $a_{k+1}$ is odd."
+        ],
+        "answerEn": "$\\therefore\\; a_n$ is odd for all integers $n \\ge 0$.",
+        "checkEn": "First terms of the sequence: $a_0=1,\\; a_1=1,\\; a_2=3,\\; a_3=7,\\; a_4=17,\\; a_5=41$ — all odd!",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Rosen 5.2 Ex.2: Every Integer n ≥ 2 Is a Product of Primes",
+        "sourceTagEn": "Syllabus 461 (Rosen 5.2 Ex.2) + KSU Slides (Ex.3.4)",
+        "problemEn": "Show that if $n$ is an integer greater than $1$, then $n$ can be written as the product of primes.",
+        "ideaEn": "Here we need strong induction even though there is only **one basis case** ($P(2)$)! Because a composite number $k+1 = ab$ splits into two factors $a, b$ that may never equal $k$, but instead lie anywhere inside $[2, k]$!",
+        "stepsEn": [
+          "Let $P(n)$: '$n$ can be written as the product of primes' (either a single prime itself, or a product of two or more primes).",
+          "**Basis Step:** At $n = 2$: $2$ is prime, so it is a product of a single prime (itself). Hence $P(2)$ is true.",
+          "**Inductive Hypothesis `(*)`:** Let $k \\ge 2$, and assume $P(j)$ is true for **all** integers $j$ such that $2 \\le j \\le k$.",
+          "**Our Goal:** Prove $P(k+1)$: $k+1$ can be written as the product of primes.",
+          "Consider two cases for $k+1$:",
+          "• **Case 1:** If $k+1$ is prime, it is a product of a single prime (itself), so $P(k+1)$ is immediately true.",
+          "• **Case 2:** If $k+1$ is composite, then $k+1 = ab$ for integers $a, b$ with $2 \\le a \\le b < k+1$ (i.e., $2 \\le a \\le k$ and $2 \\le b \\le k$).",
+          "By the strong inductive hypothesis `(*)`, both $a$ and $b$ can be written as products of primes. Hence $k+1 = ab$ can be written as the product of all those primes."
+        ],
+        "answerEn": "$\\therefore$ Every integer $n \\ge 2$ can be written as the product of primes.",
+        "checkEn": "",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Proving only one basis case when $a_{n-2}$ appears in the recurrence! (In Q1, Q2, and Q3 you must prove **two basis cases**.)",
+      "In Q1 (`461`): forgetting to verify $P(1)$ because the problem asks for \"$n \\ge 2$\"! Without it, you cannot apply the inductive hypothesis to $a_1$ to prove $P(3)$.",
+      "Applying the strong hypothesis `(*)` without verifying that the index $k-1$ (or factors $a, b$) actually falls inside the covered interval $[b, k]$.",
+      "In the prime factorization proof: forgetting Case 1 ($k+1$ is itself prime) and jumping straight to factoring it as $ab$!"
+    ]
+  }
+}

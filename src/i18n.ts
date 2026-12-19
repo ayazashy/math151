@@ -531,7 +531,7 @@ export const UI_TEXT = {
         law: 'Law',
         table: 'Reference Table',
       },
-      arabicProseTag: 'AR notes',
+      arabicProseTag: '',
     },
     plan: {
       title: 'Daily Skill Plan',
@@ -694,10 +694,11 @@ export function pickBi(lang: Lang, ar?: string, en?: string): string {
 }
 
 export function pickSecondary(lang: Lang, ar?: string, en?: string): string {
-  const sec = lang === 'en' ? ar : en;
-  const pri = lang === 'en' ? en : ar;
-  if (!sec || sec === pri) return '';
-  return sec;
+  // In English mode show pure English with NO Arabic subtitle clutter.
+  // In Arabic mode show the English technical term/title underneath.
+  if (lang === 'en') return '';
+  if (!en || en === ar) return '';
+  return en;
 }
 
 export function fmtPoints(lang: Lang, pts: number): string {
@@ -728,9 +729,9 @@ const EXCLUDED_SECTIONS_EN: Record<string, string> = {
 };
 
 export function fmtExcludedSections(lang: Lang, ch: ChapterInfo): string {
-  if (!ch.excludedSectionsAr) return '';
-  if (lang === 'en') return EXCLUDED_SECTIONS_EN[ch.id] ?? ch.excludedSectionsAr;
-  return ch.excludedSectionsAr;
+  if (!ch.excludedSectionsAr && !ch.excludedSectionsEn) return '';
+  if (lang === 'en') return ch.excludedSectionsEn ?? EXCLUDED_SECTIONS_EN[ch.id] ?? ch.excludedSectionsAr ?? '';
+  return ch.excludedSectionsAr ?? '';
 }
 
 export function fmtCompletenessNote(lang: Lang, ex: ExamInfo): string {

@@ -1,0 +1,1201 @@
+{
+  "mid2_48_1_q1_a": {
+    "hintEn": "Test each property separately: to disprove, a counterexample with positive natural numbers ($\\geq 1$) suffices; to prove, give a general proof (and remember that antisymmetry can hold vacuously).",
+    "methodLabelEn": "Relation Properties Testing",
+    "stepsEn": [
+      "- **Reflexive:** **No.** Counterexample: take $m = 1 \\in \\mathbb{N}$; we get $1^2 - 1^2 = 0 < 5$, so $(1, 1) \\notin R$. (In fact, it is always irreflexive since $m^2 - m^2 = 0 < 5$.)",
+      "- **Symmetric:** **No.** Counterexample: take $m = 3, n = 1 \\in \\mathbb{N}$; we have $3^2 - 1^2 = 8 \\geq 5$, so $3R1$, but $1^2 - 3^2 = -8 < 5$, so $(1, 3) \\notin R$.",
+      "- **Antisymmetric:** **Yes.** Suppose $mRn$ and $nRm$ for some $m, n \\in \\mathbb{N}$. Then $m^2 - n^2 \\geq 5$ and $n^2 - m^2 \\geq 5$. Adding the two inequalities gives $0 \\geq 10$, which is impossible! Hence the premise $(mRn \\wedge nRm)$ can never hold, so the conditional $(mRn \\wedge nRm) \\implies m = n$ is vacuously true.",
+      "- **Transitive:** **Yes.** Let $m, n, p \\in \\mathbb{N}$ such that $mRn$ and $nRp$. Then $m^2 - n^2 \\geq 5$ and $n^2 - p^2 \\geq 5$. Adding the two inequalities gives: $$m^2 - p^2 \\geq 10 \\geq 5,$$ and therefore $mRp$."
+    ],
+    "rubricEn": [
+      "Reflexive: No with a valid counterexample (1 mark).",
+      "Symmetric: No with a valid counterexample (1 mark).",
+      "Antisymmetric: Yes by proving $mRn$ and $nRm$ cannot both hold (1 mark).",
+      "Transitive: Yes by adding the two inequalities to conclude $m^2 - p^2 \\geq 10 \\geq 5$ (1 mark)."
+    ],
+    "finalEn": "$R$: not reflexive, not symmetric, but **antisymmetric** and **transitive**.",
+    "trapEn": "The most common trap is claiming the relation is not antisymmetric because it is not obvious; remember that if $(m,n)$ and $(n,m)$ can never both exist, antisymmetry holds automatically (vacuously)! Also, using positive examples ($m, n \\geq 1$) guarantees your solution works whether $0 \\in \\mathbb{N}$ is included or not."
+  },
+  "mid2_48_1_q1_b": {
+    "hintEn": "This is the equivalence relation for fractions $\\frac{a}{b} = \\frac{c}{d}$! When proving transitivity, use the fact that $d \\neq 0$ (since $A = \\mathbb{Z} - \\{0\\}$) when dividing by it.",
+    "methodLabelEn": "Equivalence Relation on Ordered Pairs",
+    "stepsEn": [
+      "**(i) Show that $E$ is an equivalence relation on $A \\times A$:**",
+      "- **Reflexive:** For all $(a, b) \\in A \\times A$, we have $ab = ba$ (commutativity of multiplication), so $(a, b)E(a, b)$.",
+      "- **Symmetric:** If $(a, b)E(c, d)$, then $ad = bc$, i.e. $cb = da$, and hence $(c, d)E(a, b)$.",
+      "- **Transitive:** If $(a, b)E(c, d)$ and $(c, d)E(e, f)$, then $ad = bc$ and $cf = de$. Multiply the first equation by $f$ and the second by $b$: $$adf = bcf = bde \\implies d(af - be) = 0.$$ Since $d \\in A = \\mathbb{Z} - \\{0\\}$, we have $d \\neq 0$, so dividing by $d$ gives $af = be$, i.e. $(a, b)E(e, f)$.",
+      "**(ii) Show $[(x, y)] = [(-x, -y)]$:** For all $(x, y) \\in A \\times A$, test $(x, y)E(-x, -y)$: $$x(-y) = -xy = y(-x).$$ Thus $(x, y)E(-x, -y)$, and since $E$ is an equivalence relation, $[(x, y)] = [(-x, -y)]$.",
+      "**(iii) Find the two equivalence classes:**",
+      "- $[(1, 1)] = \\{(a, b) \\in A \\times A : (a, b)E(1, 1)\\} = \\{(a, b) \\in A \\times A : a \\cdot 1 = b \\cdot 1\\} = \\{(a, a) : a \\in \\mathbb{Z} - \\{0\\}\\}$.",
+      "- $[(-1, 1)] = \\{(a, b) \\in A \\times A : (a, b)E(-1, 1)\\} = \\{(a, b) \\in A \\times A : a \\cdot 1 = b(-1)\\} = \\{(a, -a) : a \\in \\mathbb{Z} - \\{0\\}\\}$."
+    ],
+    "rubricEn": [
+      "(i) Prove reflexivity (1 mark), symmetry (1 mark), and transitivity with explicit justification that $d \\neq 0$ (1 mark).",
+      "(ii) Verify $x(-y) = y(-x)$ and conclude equality of the equivalence classes (1 mark).",
+      "(iii) Write $[(1,1)] = \\{(a,a) : a \\in \\mathbb{Z} - \\{0\\}\\}$ (1 mark) and $[(-1,1)] = \\{(a,-a) : a \\in \\mathbb{Z} - \\{0\\}\\}$ (1 mark)."
+    ],
+    "finalEn": "(i) $E$ is an equivalence relation. (ii) $[(x,y)] = [(-x,-y)]$.\n(iii) $[(1,1)] = \\{(a,a) : a \\in \\mathbb{Z}-\\{0\\}\\}$, and $[(-1,1)] = \\{(a,-a) : a \\in \\mathbb{Z}-\\{0\\}\\}$.",
+    "trapEn": "Do not divide by $d$ in the transitivity step without stating why division is valid, namely $d \\in A = \\mathbb{Z} - \\{0\\} \\implies d \\neq 0$! Also, do not forget to exclude $(0, 0)$ when writing the two classes in (iii)."
+  },
+  "mid2_48_1_q1_c": {
+    "hintEn": "Note: On the printed exam paper, the first ordered pair was hand-corrected from $(a, d)$ to $(a, a)$ so that $P$ is a partial order. When drawing the Hasse diagram, omit all self-loops and the transitive edges $(c, a)$ and $(c, b)$.",
+    "methodLabelEn": "Partial Order Verification & Hasse Diagram",
+    "stepsEn": [
+      "**(i) Directed Graph (Digraph):** Draw vertices $a, b, c, d$ with:",
+      "- **Self-loops (4):** at all vertices $a, b, c, d$.",
+      "- **Directed arrows (5):** $c \\to d$, $d \\to a$, $d \\to b$, $c \\to a$, $c \\to b$.",
+      "**(ii) Show that $P$ is a partial order:**",
+      "- **Reflexive:** All diagonal pairs $(a,a), (b,b), (c,c), (d,d)$ belong to $P$.",
+      "- **Antisymmetric:** The off-diagonal pairs are $(c,a), (c,b), (c,d), (d,a), (d,b)$, and none of their reverses $(a,c), (b,c), (d,c), (a,d), (b,d)$ is in $P$. Hence $P$ is antisymmetric.",
+      "- **Transitive:** Check all nontrivial chained pairs $(x,y), (y,z)$ with $x \\neq y$ and $y \\neq z$: the only two cases are:",
+      "1) $(c, d), (d, a) \\in P$, and we have $(c, a) \\in P$.",
+      "2) $(c, d), (d, b) \\in P$, and we have $(c, b) \\in P$.",
+      "(There are no non-loop outgoing edges from $a$ or $b$.) Thus $P$ is transitive.",
+      "From the three conditions, $P$ is a **partial order** on $B$.",
+      "**(iii) Is $P$ a total order?** **No**, because $a$ and $b$ are incomparable: $(a, b) \\notin P$ and $(b, a) \\notin P$.",
+      "**(iv) Hasse Diagram:** Remove all self-loops, and remove the edges $(c, a)$ and $(c, b)$ because they follow by transitivity through $d$ ($c < d < a$ and $c < d < b$). The result is a **Y**-shaped diagram: $c$ at the bottom, connected by an upward edge to $d$ in the middle, branching into two upward edges from $d$ to $a$ and $b$ at the top."
+    ],
+    "rubricEn": [
+      "(i) Draw the four vertices with all 4 self-loops and 5 directed arrows (1 mark).",
+      "(ii) Prove reflexivity (1 mark), antisymmetry (1 mark), and transitivity by checking both cases (1 mark).",
+      "(iii) Answer \"No\" and justify that $a, b$ are incomparable (1 mark).",
+      "(iv) Draw the Y-shaped Hasse diagram ($c$ bottom, $d$ middle, $a, b$ top) without loops, arrows, or transitive edges (1 mark)."
+    ],
+    "finalEn": "(ii) $P$ is a partial order. (iii) No, it is not a total order because $a, b$ are incomparable. (iv) Hasse diagram: $c < d$, $d < a$, and $d < b$.",
+    "trapEn": "Typo correction on the exam paper: the first pair was ambiguously printed as `(a, d)` and hand-corrected to `(a, a)`. If it were `(a, d)`, it would violate both reflexivity and antisymmetry alongside `(d, a)`. In the Hasse diagram, be sure to remove the shortcut edges `(c,a)` and `(c,b)` and draw no arrows."
+  },
+  "mid2_48_1_q2_a": {
+    "hintEn": "In a simple graph with $n$ vertices, what is the maximum possible degree of any vertex? Compare that with $a + 3$ when $a \\geq 1$.",
+    "methodLabelEn": "Simple Graph Maximum Degree Bound",
+    "stepsEn": [
+      "The number of vertices in the given degree sequence is $|V| = 4$.",
+      "In any **simple graph** there are no loops and no parallel edges, so the maximum possible degree of any vertex is $|V| - 1 = 4 - 1 = 3$.",
+      "Since $a$ is a positive integer ($a \\geq 1$), the largest degree in the sequence is: $$a + 3 \\geq 1 + 3 = 4 > 3.$$",
+      "Therefore, **there is no** simple graph realizing this degree sequence."
+    ],
+    "rubricEn": [
+      "State that in a simple graph on $4$ vertices the maximum degree is $3$ (1 mark).",
+      "Show that $a + 3 \\geq 4 > 3$ since $a \\geq 1$ and conclude \"No\" (1 mark)."
+    ],
+    "finalEn": "No, because $a \\geq 1 \\implies a + 3 \\geq 4 > 3 = |V| - 1$.",
+    "trapEn": "Classic trap! If you only check the parity of the degree sum, you get $a+(a+1)+(a+2)+(a+3) = 4a+6 = 2(2a+3)$, which is **even**! However, an even sum is only necessary, not sufficient, for a simple graph."
+  },
+  "mid2_48_1_q2_b": {
+    "hintEn": "Write the formulas for $|V|$ and $|E|$ of the complete bipartite graph $K_{m,n}$, set them equal, and solve for $m \\in \\mathbb{Z}^+$.",
+    "methodLabelEn": "Complete Bipartite Graph Counts",
+    "stepsEn": [
+      "For the complete bipartite graph $K_{m, m+2}$ (where $m$ is a positive integer):",
+      "- Number of vertices: $|V| = m + (m + 2) = 2m + 2$.",
+      "- Number of edges: $|E| = m(m + 2) = m^2 + 2m$.",
+      "Setting the number of vertices equal to the number of edges: $$m^2 + 2m = 2m + 2 \\implies m^2 = 2 \\implies m = \\sqrt{2}.$$",
+      "Since $\\sqrt{2}$ is not a positive integer (it is irrational), **no such graph exists**."
+    ],
+    "rubricEn": [
+      "Write $|V| = 2m + 2$ and $|E| = m(m+2)$ (1 mark).",
+      "Solve to obtain $m^2 = 2$ (i.e. $m = \\sqrt{2} \\notin \\mathbb{Z}^+$) and conclude \"No\" (1 mark)."
+    ],
+    "finalEn": "No, because $|V| = |E|$ yields $m^2 = 2$, which has no integer solution $m$.",
+    "trapEn": "Remember that $m$ in $K_{m, m+2}$ represents a vertex count, so it must be a positive integer; thus the real solution $m = \\sqrt{2}$ means no such graph exists."
+  },
+  "mid2_48_1_q2_c": {
+    "hintEn": "Notice that rows $a, d$ are identical and rows $b, c, e$ are identical! Try partitioning the vertices based on this.",
+    "methodLabelEn": "Bipartition from Adjacency Matrix",
+    "stepsEn": [
+      "Extract the six edges from the matrix $M$: $$E(G) = \\{\\{a,b\\},\\; \\{a,c\\},\\; \\{a,e\\},\\; \\{d,b\\},\\; \\{d,c\\},\\; \\{d,e\\}\\}.$$",
+      "Partition the vertices into two nonempty disjoint sets: $$V_1 = \\{a, d\\}, \\qquad V_2 = \\{b, c, e\\}.$$",
+      "Verify that there are no edges within either set:",
+      "- Inside $V_1$: $M_{a,d} = 0$ (no edge between $a$ and $d$).",
+      "- Inside $V_2$: $M_{b,c} = M_{b,e} = M_{c,e} = 0$ (no edges among $b, c, e$).",
+      "Every one of the six edges connects a vertex in $V_1$ to a vertex in $V_2$. Hence **$G$ is bipartite**; in fact, it is the complete bipartite graph $K_{2,3}$."
+    ],
+    "rubricEn": [
+      "Identify the correct bipartition $V_1 = \\{a, d\\}$ and $V_2 = \\{b, c, e\\}$ (1 mark).",
+      "Verify there are no edges within $V_1$ or within $V_2$ and conclude $G$ is bipartite ($K_{2,3}$) (1 mark)."
+    ],
+    "finalEn": "Yes, $G$ is bipartite with bipartition $V_1 = \\{a, d\\}$ and $V_2 = \\{b, c, e\\}$ (in fact, $G \\cong K_{2,3}$).",
+    "trapEn": "It is a great shortcut to notice that identical rows in an adjacency matrix (with $0$ on their intersection) indicate vertices with the exact same neighbors, so they can be placed in the same part of the bipartition!"
+  },
+  "mid2_48_1_q2_d": {
+    "hintEn": "Start with a $5$-cycle $C_5$ and add one chord to obtain an example of $H$. Then use $|E(\\overline{H})| = |E(K_5)| - |E(H)|$.",
+    "methodLabelEn": "Graph Construction, Complement & Isomorphism",
+    "stepsEn": [
+      "**1) Example of a graph $H$ with degree sequence $2, 2, 2, 3, 3$:**",
+      "Take $5$ vertices $V = \\{v_1, v_2, v_3, v_4, v_5\\}$ and start with the $5$-cycle $v_1 - v_2 - v_3 - v_4 - v_5 - v_1$ (all degrees $2$), then add the chord $\\{v_1, v_3\\}$. The six edges are: $$E(H) = \\{\\{v_1,v_2\\},\\; \\{v_2,v_3\\},\\; \\{v_3,v_4\\},\\; \\{v_4,v_5\\},\\; \\{v_5,v_1\\},\\; \\{v_1,v_3\\}\\}.$$ The degrees are $\\deg(v_1)=3, \\deg(v_3)=3, \\deg(v_2)=\\deg(v_4)=\\deg(v_5)=2$. (Another classic example: $K_{2,3}$.)",
+      "**2) Number of edges of the complement $\\overline{H}$:**",
+      "By the Handshaking Theorem: $|E(H)| = \\frac{2+2+2+3+3}{2} = \\frac{12}{2} = 6$. The number of edges of $K_5$ is $\\frac{5 \\cdot 4}{2} = 10$. Thus: $$|E(\\overline{H})| = |E(K_5)| - |E(H)| = 10 - 6 = 4.$$",
+      "**3) Is $H \\cong \\overline{H}$?** **No**, because the edge counts differ: $|E(H)| = 6 \\neq 4 = |E(\\overline{H})|$. (Also, the degree sequence of $\\overline{H}$ is $1, 1, 2, 2, 2$, which differs from $2, 2, 2, 3, 3$.)"
+    ],
+    "rubricEn": [
+      "Give a valid example of a simple graph $H$ with degree sequence $2,2,2,3,3$ (1 mark).",
+      "Compute $|E(H)| = 6$ and then $|E(\\overline{H})| = 10 - 6 = 4$ (1 mark).",
+      "Answer \"No\" justifying with $|E(H)| \\neq |E(\\overline{H})|$ or differing degree sequences (1 mark)."
+    ],
+    "finalEn": "Example $H$: cycle $C_5$ with one chord (or $K_{2,3}$).\n$|E(\\overline{H})| = 4$.\n$H \\not\\cong \\overline{H}$ since $|E(H)| = 6 \\neq 4 = |E(\\overline{H})|$.",
+    "trapEn": "A necessary condition for a graph to be self-complementary is $|E(H)| = \\frac{n(n-1)}{4}$; here $\\frac{5 \\cdot 4}{4} = 5$, whereas $|E(H)| = 6$."
+  },
+  "ex_ch5_trees_q1": {
+    "hintEn": "Start with `Makkah` as the root, and compare the first, second, then third letter of each city during sequential insertion.",
+    "methodLabelEn": "Binary Search Tree Construction (BST)",
+    "stepsEn": [
+      "1. **Makkah**: root.",
+      "2. **Madinah** $< \\text{Makkah}$ (`Mad` < `Mak`): left of `Makkah`.",
+      "3. **Riyadh** $> \\text{Makkah}$: right of `Makkah`.",
+      "4. **Jeddah** $< \\text{Makkah}, < \\text{Madinah}$: left of `Madinah`.",
+      "5. **Qassim** $> \\text{Makkah}, < \\text{Riyadh}$: left of `Riyadh`.",
+      "6. **AL-Khobar** $< \\text{Makkah}, < \\text{Madinah}, < \\text{Jeddah}$: left of `Jeddah`.",
+      "7. **Dammam** $< \\dots < \\text{Jeddah}, > \\text{AL-Khobar}$: right of `AL-Khobar`.",
+      "8. **Najran** $> \\text{Makkah}, < \\text{Riyadh}, < \\text{Qassim}$: left of `Qassim`.",
+      "9. **Tabouk** $> \\text{Makkah}, > \\text{Riyadh}$: right of `Riyadh`.",
+      "10. **Jazan** $< \\dots < \\text{Jeddah}$ (`Ja` < `Je`), $> \\text{AL-Khobar}, > \\text{Dammam}$: right of `Dammam`.",
+      "11. **Neom** $> \\text{Makkah}, < \\text{Riyadh}, < \\text{Qassim}, > \\text{Najran}$ (`Ne` > `Na`): right of `Najran`."
+    ],
+    "rubricEn": [
+      "Place `Makkah` as the root and construct the left subtree (`Madinah → Jeddah → AL-Khobar → Dammam → Jazan`) (1 mark).",
+      "Construct the right subtree (`Riyadh → Qassim → Najran → Neom` and `Tabouk`) accurately (1 mark)."
+    ],
+    "finalEn": "The BST matches the attached diagram, and its inorder traversal lists all 11 cities in complete alphabetical order.",
+    "trapEn": "Watch out for cities sharing the same first letter: `Madinah < Makkah`, `Jazan < Jeddah`, and `Najran < Neom`!"
+  },
+  "ex_ch6_boolean_q1": {
+    "hintEn": "Duality swaps $+$ with $\\cdot$ and $0$ with $1$ **without** complementing variables or negated parentheses.",
+    "methodLabelEn": "Principle of Duality",
+    "stepsEn": [
+      "Original statement: $E = \\overline{(xy)} + \\bar{x} + y = 1$.",
+      "Replace every $+$ with $\\cdot$ and every $1$ with $0$, keeping all variables and negation bars unchanged:",
+      "- $\\overline{(xy)} \\longmapsto \\overline{(x + y)}$",
+      "- $+ \\bar{x} + y \\longmapsto \\cdot \\bar{x} \\cdot y$",
+      "- $= 1 \\longmapsto = 0$",
+      "Thus the dual is: $$E^d = \\overline{(x + y)} \\cdot \\bar{x} \\cdot y = 0$$",
+      "*(Extra check: by De Morgan's law, $\\overline{x+y}\\cdot\\bar{x}\\cdot y = \\bar{x}\\bar{y}\\bar{x}y = \\bar{x}\\cdot 0 = 0$ ✓.)*"
+    ],
+    "rubricEn": [
+      "Correctly swap sum and product inside and outside the negated parenthesis to get $\\overline{(x+y)}\\cdot \\bar{x}\\cdot y$ (1.5 marks).",
+      "Replace the constant $1$ with $0$ (0.5 marks)."
+    ],
+    "finalEn": "$E^d = \\overline{(x + y)} \\cdot \\bar{x} \\cdot y = 0$.",
+    "trapEn": "Important note: the worksheet text wrote `(E^d or \\bar{E} is the Duality of E)` — do not confuse the dual notation $E^d$ with the complement of the expression! Duality does **not** flip $\\bar{x}$ to $x$ or $y$ to $\\bar{y}$."
+  },
+  "ex_ch6_boolean_q2": {
+    "hintEn": "Use the identity laws ($x\\cdot 1 = x$, $x+0=x$), complement laws ($a+\\bar{a}=1$, $a\\bar{a}=0$), distributive laws, and idempotent law.",
+    "methodLabelEn": "Boolean Algebra Laws",
+    "stepsEn": [
+      "**(i) Show $x + y = xy + x\\bar{y} + \\bar{x}y$:**",
+      "$$x + y = x\\cdot 1 + 1\\cdot y = x(y + \\bar{y}) + (x + \\bar{x})y = xy + x\\bar{y} + xy + \\bar{x}y = xy + x\\bar{y} + \\bar{x}y$$",
+      "(using identity, complement, distributive laws, then $xy + xy = xy$).",
+      "**(ii) Show $(x+y)(x+\\bar{y})(\\bar{x}+y) = xy$:**",
+      "$$[(x+y)(x+\\bar{y})](\\bar{x}+y) = (x + y\\bar{y})(\\bar{x}+y) = (x + 0)(\\bar{x}+y) = x(\\bar{x}+y) = x\\bar{x} + xy = 0 + xy = xy$$",
+      "**(iii) Show $x\\bar{y} = x \\iff xy = 0$:**",
+      "- $(\\Rightarrow)$ Assume $x\\bar{y} = x$. Multiply both sides by $y$: $x\\bar{y}y = xy \\implies x\\cdot 0 = xy \\implies xy = 0$.",
+      "- $(\\Leftarrow)$ Assume $xy = 0$. Then $x = x\\cdot 1 = x(y + \\bar{y}) = xy + x\\bar{y} = 0 + x\\bar{y} = x\\bar{y}$."
+    ],
+    "rubricEn": [
+      "Prove part (i) by expanding and applying $xy+xy=xy$ (1 mark).",
+      "Prove part (ii) using reverse distribution followed by $y\\bar{y}=0$ and $x\\bar{x}=0$ (1 mark).",
+      "Prove both directions of part (iii) separately and clearly (1 mark)."
+    ],
+    "finalEn": "All three identities are proved using only Boolean algebra axioms.",
+    "trapEn": "For the biconditional $(\\iff)$ in part (iii), you must prove both directions $(\\Rightarrow)$ and $(\\Leftarrow)$ to receive full credit."
+  },
+  "ex_ch6_boolean_q3": {
+    "hintEn": "Minterms and maxterms can be read easily from a $3$-variable Karnaugh map; remember that $CPS(f) = \\overline{CSP(\\bar{f})}$.",
+    "methodLabelEn": "Canonical Forms: CSP & CPS",
+    "stepsEn": [
+      "First distribute to simplify: $f(x,y,z) = xy + x\\bar{z} + \\bar{y}$.",
+      "Build the K-map (values of $f$ for rows $x, \\bar{x}$ and columns $yz, y\\bar{z}, \\bar{y}\\bar{z}, \\bar{y}z$):",
+      "$$\\begin{array}{c|cccc} & yz & y\\bar{z} & \\bar{y}\\bar{z} & \\bar{y}z \\\\ \\hline x & 1 & 1 & 1 & 1 \\\\ \\bar{x} & 0 & 0 & 1 & 1 \\end{array}$$",
+      "**Canonical sum-of-products $CSP(f)$** (sum of cells with value $1$):",
+      "$$CSP(f) = xyz + xy\\bar{z} + x\\bar{y}\\bar{z} + x\\bar{y}z + \\bar{x}\\bar{y}\\bar{z} + \\bar{x}\\bar{y}z$$",
+      "**Canonical product-of-sums $CPS(f)$** (from cells with value $0$):",
+      "First, $CSP(\\bar{f}) = \\bar{x}yz + \\bar{x}y\\bar{z}$.",
+      "Then take the complement using De Morgan's law (**Note:** the handwritten solution accidentally dropped the complement bar over $[CSP(\\bar{f})]$!):",
+      "$$CPS(f) = \\overline{CSP(\\bar{f})} = \\overline{\\bar{x}yz + \\bar{x}y\\bar{z}} = (x + \\bar{y} + \\bar{z})(x + \\bar{y} + z)$$"
+    ],
+    "rubricEn": [
+      "Find all 6 correct minterms for $CSP(f)$ (1.5 marks).",
+      "Find $CSP(\\bar{f})$ and apply De Morgan's complement to obtain $CPS(f)$ (1.5 marks)."
+    ],
+    "finalEn": "$CSP(f) = xyz + xy\\bar{z} + x\\bar{y}\\bar{z} + x\\bar{y}z + \\bar{x}\\bar{y}\\bar{z} + \\bar{x}\\bar{y}z$, and $CPS(f) = (x+\\bar{y}+\\bar{z})(x+\\bar{y}+z)$.",
+    "trapEn": "Notation fix from the handwritten solution: you must include the complement bar: $CPS(f) = \\overline{CSP(\\bar{f})}$, not $[CSP(\\bar{f})]$!"
+  },
+  "ex_ch6_boolean_q6": {
+    "hintEn": "Construct the $8$-row truth table. The function $f=1$ holds in only two rows: $(1,1,0)$ and $(0,0,1)$.",
+    "methodLabelEn": "Truth Table to CSP & CPS",
+    "stepsEn": [
+      "Complete truth table for $f(x,y,z)$:",
+      "$$\\begin{array}{ccc|c|c|c} x & y & z & f & \\text{Minterm} & \\text{Maxterm} \\\\ \\hline 1 & 1 & 1 & 0 & - & \\bar{x}+\\bar{y}+\\bar{z} \\\\ 1 & 1 & 0 & 1 & xy\\bar{z} & - \\\\ 1 & 0 & 1 & 0 & - & \\bar{x}+y+\\bar{z} \\\\ 1 & 0 & 0 & 0 & - & \\bar{x}+y+z \\\\ 0 & 1 & 1 & 0 & - & x+\\bar{y}+\\bar{z} \\\\ 0 & 1 & 0 & 0 & - & x+\\bar{y}+z \\\\ 0 & 0 & 1 & 1 & \\bar{x}\\bar{y}z & - \\\\ 0 & 0 & 0 & 0 & - & x+y+z \\end{array}$$",
+      "**$CSP(f)$** (sum of minterms for rows with $f=1$):",
+      "$$CSP(f) = xy\\bar{z} + \\bar{x}\\bar{y}z$$",
+      "**$CPS(f)$** (product of maxterms for rows with $f=0$):",
+      "$$CPS(f) = (\\bar{x}+\\bar{y}+\\bar{z})(\\bar{x}+y+\\bar{z})(\\bar{x}+y+z)(x+\\bar{y}+\\bar{z})(x+\\bar{y}+z)(x+y+z)$$"
+    ],
+    "rubricEn": [
+      "Build the truth table and accurately identify the 2 rows with $f=1$ and 6 rows with $f=0$ (1 mark).",
+      "Write the correct $CSP(f)$ (1 mark).",
+      "Write the correct $CPS(f)$ with all 6 factors (1 mark)."
+    ],
+    "finalEn": "$CSP(f) = xy\\bar{z} + \\bar{x}\\bar{y}z$, and $CPS(f)$ is the product of the 6 maxterms shown above.",
+    "trapEn": "Remember the opposite convention: in a minterm, $1 \\mapsto x$ and $0 \\mapsto \\bar{x}$; in a maxterm, $1 \\mapsto \\bar{x}$ and $0 \\mapsto x$!"
+  },
+  "ex_ch6_boolean_q7": {
+    "hintEn": "Expand $f$ first to clear parentheses, then draw the K-map to determine $CSP$, $CPS$, $MSP$, and $MPS$.",
+    "methodLabelEn": "Canonical & Minimal Forms via K-Map",
+    "stepsEn": [
+      "Distributing: $f = x\\bar{x} + xy\\bar{z} + \\bar{x}y + yy\\bar{z} = xy\\bar{z} + \\bar{x}y + y\\bar{z}$.",
+      "K-map for $f(x,y,z)$:",
+      "$$\\begin{array}{c|cccc} & yz & y\\bar{z} & \\bar{y}\\bar{z} & \\bar{y}z \\\\ \\hline x & 0 & 1 & 0 & 0 \\\\ \\bar{x} & 1 & 1 & 0 & 0 \\end{array}$$",
+      "**(i) Canonical forms:**",
+      "$$CSP(f) = xy\\bar{z} + \\bar{x}yz + \\bar{x}y\\bar{z}$$",
+      "$$CPS(f) = (\\bar{x}+\\bar{y}+\\bar{z})(\\bar{x}+y+z)(\\bar{x}+y+\\bar{z})(x+y+z)(x+y+\\bar{z})$$",
+      "**(ii) Minimal forms ($MSP$ and $MPS$):**",
+      "By grouping zeros on the K-map or simplifying directly:",
+      "- **Two groups of 1s:** $(xy\\bar{z}, \\bar{x}y\\bar{z}) \\to y\\bar{z}$ and $(\\bar{x}yz, \\bar{x}y\\bar{z}) \\to \\bar{x}y$. Thus: $$MSP(f) = \\bar{x}y + y\\bar{z}$$",
+      "- **Finding $MPS(f)$** (note that $MPS$ was crossed out on the sheet, included here in full): factoring out $y$ or grouping zeros gives $f = y(\\bar{x} + \\bar{z})$. Thus: $$MPS(f) = y(\\bar{x} + \\bar{z})$$"
+    ],
+    "rubricEn": [
+      "Find the correct $CSP(f)$ (3 terms) (1 mark).",
+      "Find the correct $CPS(f)$ (5 factors) (1 mark).",
+      "Find $MSP(f) = \\bar{x}y + y\\bar{z}$ (1 mark) and $MPS(f) = y(\\bar{x}+\\bar{z})$ (1 mark)."
+    ],
+    "finalEn": "$CSP(f) = xy\\bar{z}+\\bar{x}yz+\\bar{x}y\\bar{z}$, $MSP(f) = \\bar{x}y + y\\bar{z}$, $MPS(f) = y(\\bar{x}+\\bar{z})$.",
+    "trapEn": "Factoring out the common $y$ from $MSP(f) = y(\\bar{x}+\\bar{z})$ immediately gives $MPS(f)$ with just 3 literals! (Note: the sheet assigned `(i)` as H.W and crossed out $MPS$, but we include it in full for completeness.)"
+  },
+  "ex_ch6_boolean_q14": {
+    "hintEn": "Group the 1s into the largest rectangles (powers of $2$) to get $MSP(f)$, and group the 0s then complement to get $MPS(f)$.",
+    "methodLabelEn": "4-Variable K-Map (MSP & MPS)",
+    "stepsEn": [
+      "Transcribe the given K-map into a table (rows: $xy, x\\bar{y}, \\bar{x}\\bar{y}, \\bar{x}y$; columns: $zw, z\\bar{w}, \\bar{z}\\bar{w}, \\bar{z}w$):",
+      "$$\\begin{array}{c|cccc} & zw & z\\bar{w} & \\bar{z}\\bar{w} & \\bar{z}w \\\\ \\hline xy & 0 & 1 & 0 & 1 \\\\ x\\bar{y} & 1 & 1 & 1 & 1 \\\\ \\bar{x}\\bar{y} & 1 & 0 & 1 & 0 \\\\ \\bar{x}y & 0 & 0 & 0 & 0 \\end{array}$$",
+      "**Finding $MSP(f)$** (four essential pairs of 1s):",
+      "- Column $z\\bar{w}$ (rows $xy, x\\bar{y}$) $\\to xz\\bar{w}$.",
+      "- Column $\\bar{z}w$ (rows $xy, x\\bar{y}$) $\\to x\\bar{z}w$.",
+      "- Column $zw$ (rows $x\\bar{y}, \\bar{x}\\bar{y}$) $\\to \\bar{y}zw$.",
+      "- Column $\\bar{z}\\bar{w}$ (rows $x\\bar{y}, \\bar{x}\\bar{y}$) $\\to \\bar{y}\\bar{z}\\bar{w}$.",
+      "Thus: $$MSP(f) = xz\\bar{w} + x\\bar{z}w + \\bar{y}zw + \\bar{y}\\bar{z}\\bar{w}$$",
+      "**Finding $MPS(f)$** (grouping 0s — just 4 pairs cover every 0, including the entire row $\\bar{x}y$!):",
+      "- Column $zw$ (rows $xy, \\bar{x}y$ via top-bottom wrap-around) $\\to yzw \\xrightarrow{\\text{De Morgan}} (\\bar{y}+\\bar{z}+\\bar{w})$.",
+      "- Column $\\bar{z}\\bar{w}$ (rows $xy, \\bar{x}y$ wrap-around) $\\to y\\bar{z}\\bar{w} \\to (\\bar{y}+z+w)$.",
+      "- Column $z\\bar{w}$ (rows $\\bar{x}\\bar{y}, \\bar{x}y$) $\\to \\bar{x}z\\bar{w} \\to (x+\\bar{z}+w)$.",
+      "- Column $\\bar{z}w$ (rows $\\bar{x}\\bar{y}, \\bar{x}y$) $\\to \\bar{x}\\bar{z}w \\to (x+z+\\bar{w})$.",
+      "Thus: $$MPS(f) = (\\bar{y}+z+w)(\\bar{y}+\\bar{z}+\\bar{w})(x+z+\\bar{w})(x+\\bar{z}+w)$$"
+    ],
+    "rubricEn": [
+      "Find all 4 correct groups of 1s and write $MSP(f)$ (2 marks).",
+      "Cover all 0s using wrap-around correctly and write $MPS(f)$ with four factors and no redundant term (2 marks)."
+    ],
+    "finalEn": "$MSP(f) = xz\\bar{w}+x\\bar{z}w+\\bar{y}zw+\\bar{y}\\bar{z}\\bar{w}$, and $MPS(f) = (\\bar{y}+z+w)(\\bar{y}+\\bar{z}+\\bar{w})(x+z+\\bar{w})(x+\\bar{z}+w)$.",
+    "trapEn": "Watch out when finding $MPS(f)$: the quad row of zeros $(x+\\bar{y})$ is **redundant** because every zero in it is already covered by the four vertical pairs!"
+  },
+  "ex_ch6_boolean_q15": {
+    "hintEn": "First look for the largest possible group (8 cells = 1 literal), then a quad (2 literals), then a pair (3 literals).",
+    "methodLabelEn": "4-Variable K-Map (MSP & MPS)",
+    "stepsEn": [
+      "Transcribe the given K-map:",
+      "$$\\begin{array}{c|cccc} & zw & z\\bar{w} & \\bar{z}\\bar{w} & \\bar{z}w \\\\ \\hline xy & 0 & 1 & 1 & 0 \\\\ x\\bar{y} & 1 & 1 & 1 & 0 \\\\ \\bar{x}\\bar{y} & 0 & 1 & 1 & 0 \\\\ \\bar{x}y & 1 & 1 & 1 & 1 \\end{array}$$",
+      "**Finding $MSP(f)$ (3 groups):**",
+      "- Octet (8 cells): the two middle columns $z\\bar{w}$ and $\\bar{z}\\bar{w}$ across all rows $\\to \\bar{w}$.",
+      "- Quad (4 cells): the entire row $\\bar{x}y$ $\\to \\bar{x}y$.",
+      "- Pair (2 cells): row $x\\bar{y}$, columns $zw, z\\bar{w}$ $\\to x\\bar{y}z$.",
+      "Thus: $$MSP(f) = \\bar{w} + \\bar{x}y + x\\bar{y}z$$",
+      "**Finding $MPS(f)$ (covering the five 0s, all in $w=1$):**",
+      "The zeros are: $(1,1,1,1), (1,1,0,1), (1,0,0,1), (0,0,1,1), (0,0,0,1)$.",
+      "We cover them with 3 pairs (each pair eliminates one variable):",
+      "- $(xyzw, xy\\bar{z}w) \\to xyw \\implies (\\bar{x}+\\bar{y}+\\bar{w})$.",
+      "- $(x\\bar{y}\\bar{z}w, \\bar{x}\\bar{y}\\bar{z}w) \\to \\bar{y}\\bar{z}w \\implies (y+z+\\bar{w})$.",
+      "- $(\\bar{x}\\bar{y}zw, \\bar{x}\\bar{y}\\bar{z}w) \\to \\bar{x}\\bar{y}w \\implies (x+y+\\bar{w})$.",
+      "Thus: $$MPS(f) = (\\bar{x}+\\bar{y}+\\bar{w})(y+z+\\bar{w})(x+y+\\bar{w})$$"
+    ],
+    "rubricEn": [
+      "Find $MSP(f) = \\bar{w} + \\bar{x}y + x\\bar{y}z$ clearly (2 marks).",
+      "Cover all 5 zeros using wrap-around between columns $zw$ and $\\bar{z}w$ to write $MPS(f)$ (2 marks)."
+    ],
+    "finalEn": "$MSP(f) = \\bar{w} + \\bar{x}y + x\\bar{y}z$, and $MPS(f) = (\\bar{x}+\\bar{y}+\\bar{w})(y+z+\\bar{w})(x+y+\\bar{w})$.",
+    "trapEn": "The sheet crossed out $MPS(f)$, but we include it in full for practice. Remember that the first column $zw$ and last column $\\bar{z}w$ are **adjacent** by K-map wrap-around!"
+  },
+  "hw_1448_hw_ex_3": {
+    "hintEn": "Since $m + 3$ is even, write $m + 3 = 2k$, solve for $m = 2k - 3$, substitute into the expression, and factor out $4$.",
+    "methodLabelEn": "Direct Proof",
+    "stepsEn": [
+      "Assume $m \\in \\mathbb{Z}$ and $m + 3$ is even.",
+      "By definition of an even integer, there exists $k \\in \\mathbb{Z}$ such that: $$m + 3 = 2k \\implies m = 2k - 3.$$",
+      "Substitute $m = 2k - 3$ into $m^2 - 2m + 5$: $$m^2 - 2m + 5 = (2k - 3)^2 - 2(2k - 3) + 5$$ $$= (4k^2 - 12k + 9) - (4k - 6) + 5$$ $$= 4k^2 - 16k + 20 = 4(k^2 - 4k + 5).$$",
+      "Since $t = k^2 - 4k + 5 \\in \\mathbb{Z}$, we have $m^2 - 2m + 5 = 4t$, so $4 \\mid (m^2 - 2m + 5)$."
+    ],
+    "rubricEn": [
+      "Write the hypothesis $m + 3 = 2k$ and deduce $m = 2k - 3$ for $k \\in \\mathbb{Z}$.",
+      "Substitute correctly and simplify to $4(k^2 - 4k + 5)$.",
+      "State that $k^2 - 4k + 5 \\in \\mathbb{Z}$ and conclude divisibility by $4$."
+    ],
+    "finalEn": "$m^2 - 2m + 5 = 4(k^2 - 4k + 5)$, and since $k^2 - 4k + 5 \\in \\mathbb{Z}$, $m^2 - 2m + 5$ is divisible by $4$.",
+    "trapEn": "Watch the sign when distributing: $-2(2k - 3) = -4k + 6$, not $-4k - 6$! (Numerical check: take $m = 1$, so $m+3=4$ is even and $1-2+5 = 4$ is divisible by $4$.)"
+  },
+  "hw_1448_hw_ex_4": {
+    "hintEn": "From $3 \\mid (n - 1)$, write $n = 3k + 1$, then substitute into $n^2 + n + 16$ and factor out $9$.",
+    "methodLabelEn": "Direct Proof",
+    "stepsEn": [
+      "Assume $n \\in \\mathbb{Z}$ and $3 \\mid (n - 1)$.",
+      "By definition of divisibility, there exists $k \\in \\mathbb{Z}$ such that: $$n - 1 = 3k \\implies n = 3k + 1.$$",
+      "Substitute $n = 3k + 1$ into $n^2 + n + 16$: $$n^2 + n + 16 = (3k + 1)^2 + (3k + 1) + 16$$ $$= (9k^2 + 6k + 1) + (3k + 1) + 16$$ $$= 9k^2 + 9k + 18 = 9(k^2 + k + 2).$$",
+      "Since $t = k^2 + k + 2 \\in \\mathbb{Z}$, we have $n^2 + n + 16 = 9t$, and hence $9 \\mid (n^2 + n + 16)$."
+    ],
+    "rubricEn": [
+      "Write $n - 1 = 3k$ and deduce $n = 3k + 1$ for $k \\in \\mathbb{Z}$.",
+      "Substitute correctly and simplify to $9(k^2 + k + 2)$.",
+      "State that $k^2 + k + 2 \\in \\mathbb{Z}$ and conclude $9 \\mid (n^2 + n + 16)$."
+    ],
+    "finalEn": "$n^2 + n + 16 = 9(k^2 + k + 2)$ where $k^2 + k + 2 \\in \\mathbb{Z}$, so $9 \\mid (n^2 + n + 16)$.",
+    "trapEn": "Do not forget the middle term when squaring: $(3k+1)^2 = 9k^2 + 6k + 1$, not $9k^2 + 1$. (Check: at $n=4$, $16+4+16 = 36 = 9 \\times 4$.)"
+  },
+  "hw_1448_hw_ex_8": {
+    "hintEn": "There are $3$ variables ($p, q, r$), so the truth table has $2^3 = 8$ rows. Build the intermediate columns in order: $\\neg q$, $p \\wedge \\neg q$, $\\neg(p \\wedge \\neg q)$, $\\neg p$, $\\neg p \\vee r$, then the final implication.",
+    "methodLabelEn": "Truth Table Construction",
+    "stepsEn": [
+      "Construct the $8$-row truth table covering all combinations of $(p, q, r)$:",
+      "$$\\begin{array}{ccc|c|c|c|c|c|c} p & q & r & \\neg q & p \\wedge \\neg q & \\neg(p \\wedge \\neg q) & \\neg p & \\neg p \\vee r & \\neg(p \\wedge \\neg q) \\to (\\neg p \\vee r) \\\\ \\hline \\mathbf{T} & \\mathbf{T} & \\mathbf{T} & \\mathbf{F} & \\mathbf{F} & \\mathbf{T} & \\mathbf{F} & \\mathbf{T} & \\mathbf{T} \\\\ \\mathbf{T} & \\mathbf{T} & \\mathbf{F} & \\mathbf{F} & \\mathbf{F} & \\mathbf{T} & \\mathbf{F} & \\mathbf{F} & \\mathbf{F} \\\\ \\mathbf{T} & \\mathbf{F} & \\mathbf{T} & \\mathbf{T} & \\mathbf{T} & \\mathbf{F} & \\mathbf{F} & \\mathbf{T} & \\mathbf{T} \\\\ \\mathbf{T} & \\mathbf{F} & \\mathbf{F} & \\mathbf{T} & \\mathbf{T} & \\mathbf{F} & \\mathbf{F} & \\mathbf{F} & \\mathbf{T} \\\\ \\mathbf{F} & \\mathbf{T} & \\mathbf{T} & \\mathbf{F} & \\mathbf{F} & \\mathbf{T} & \\mathbf{T} & \\mathbf{T} & \\mathbf{T} \\\\ \\mathbf{F} & \\mathbf{T} & \\mathbf{F} & \\mathbf{F} & \\mathbf{F} & \\mathbf{T} & \\mathbf{T} & \\mathbf{T} & \\mathbf{T} \\\\ \\mathbf{F} & \\mathbf{F} & \\mathbf{T} & \\mathbf{T} & \\mathbf{F} & \\mathbf{T} & \\mathbf{T} & \\mathbf{T} & \\mathbf{T} \\\\ \\mathbf{F} & \\mathbf{F} & \\mathbf{F} & \\mathbf{T} & \\mathbf{F} & \\mathbf{T} & \\mathbf{T} & \\mathbf{T} & \\mathbf{T} \\end{array}$$",
+      "**Quick algebraic check:** $\\neg(p \\wedge \\neg q) \\to (\\neg p \\vee r) \\equiv (p \\wedge \\neg q) \\vee (\\neg p \\vee r) \\equiv \\neg p \\vee \\neg q \\vee r$, which is false only when $p = \\mathbf{T},\\; q = \\mathbf{T},\\; r = \\mathbf{F}$ (row 2), and true in the other seven rows."
+    ],
+    "rubricEn": [
+      "List all 8 rows for variables $p, q, r$ without duplicates or omissions.",
+      "Compute intermediate columns $\\neg q, p \\wedge \\neg q, \\neg(p \\wedge \\neg q), \\neg p, \\neg p \\vee r$ accurately.",
+      "Find the correct final column (false only in row 2: $\\mathbf{T},\\mathbf{T},\\mathbf{F}$)."
+    ],
+    "finalEn": "The proposition $\\neg(p \\wedge \\neg q) \\to (\\neg p \\vee r)$ is **false ($\\mathbf{F}$)** in only one case, $(p,q,r) = (\\mathbf{T},\\mathbf{T},\\mathbf{F})$, and **true ($\\mathbf{T}$)** in the remaining seven cases (so it is a Contingency).",
+    "trapEn": "The common mistake is ignoring the outer negation in front of $(p \\wedge \\neg q)$, or forgetting that the implication $\\mathbf{F} \\to \\mathbf{F}$ evaluates to $\\mathbf{T}$ (row 4), not $\\mathbf{F}$."
+  },
+  "lect_1448_ch1_ex_1_1": {
+    "hintEn": "Create the truth table for two variables ($2^2 = 4$ rows), then compute the intermediate columns $\\neg p$, $p \\wedge q$, and $\\neg p \\to q$ before the final column.",
+    "methodLabelEn": "Truth Table Classification",
+    "stepsEn": [
+      "The number of variables is $n = 2$, so the truth table has $2^2 = 4$ rows.",
+      "We compute the intermediate columns and the final column as follows:",
+      "$$\\begin{array}{c|c|c|c|c|c} p & q & \\neg p & p \\wedge q & \\neg p \\to q & (p \\wedge q) \\to (\\neg p \\to q) \\\\ \\hline T & T & F & T & T & T \\\\ T & F & F & F & T & T \\\\ F & T & T & F & T & T \\\\ F & F & T & F & F & T \\end{array}$$",
+      "We observe that all entries in the final column are true ($T$) across all four rows.",
+      "Therefore, the compound proposition is a Tautology."
+    ],
+    "rubricEn": [
+      "Set up the base columns $(p, q)$ with all four combinations (0.5 marks).",
+      "Correctly compute the intermediate columns $\\neg p$, $p \\wedge q$, and $\\neg p \\to q$ (1 mark).",
+      "Compute the final column and conclude it is a Tautology (0.5 marks)."
+    ],
+    "finalEn": "All entries in the final column are $T$, so $(p \\wedge q) \\to (\\neg p \\to q)$ is a Tautology.",
+    "trapEn": "The conditional $F \\to F$ is true ($T$), not false; pay attention to the last row where $\\neg p \\to q$ is $F$ while the antecedent $p \\wedge q$ is also $F$."
+  },
+  "lect_1448_ch1_ex_1_2": {
+    "hintEn": "Remember that a conditional statement is false only when the hypothesis is $T$ and the conclusion is $F$. Check each of the four rows.",
+    "methodLabelEn": "Truth Table Classification",
+    "stepsEn": [
+      "Since we have two variables ($p, q$), we build a truth table with $2^2 = 4$ rows.",
+      "We compute the columns $\\neg q$, then $p \\vee \\neg q$, then $p \\wedge q$, and finally the conditional:",
+      "$$\\begin{array}{c|c|c|c|c|c} p & q & \\neg q & p \\vee \\neg q & p \\wedge q & (p \\vee \\neg q) \\to (p \\wedge q) \\\\ \\hline T & T & F & T & T & T \\\\ T & F & T & T & F & F \\\\ F & T & F & F & F & T \\\\ F & F & T & T & F & F \\end{array}$$",
+      "Since the final column contains two true ($T$) values and two false ($F$) values, the proposition is neither a tautology nor a contradiction.",
+      "Therefore, the proposition is a Contingency."
+    ],
+    "rubricEn": [
+      "Construct the four rows and intermediate columns correctly (1 mark).",
+      "Complete the final column: $T, F, T, F$ (0.5 marks).",
+      "Correctly classify as a Contingency (0.5 marks)."
+    ],
+    "finalEn": "The final column values are $(T, F, T, F)$, so $(p \\vee \\neg q) \\to (p \\wedge q)$ is a Contingency.",
+    "trapEn": "Do not rush to classify from the first two rows; you must check all four rows to distinguish among Tautology, Contradiction, and Contingency."
+  },
+  "lect_1448_ch1_ex_1_3": {
+    "hintEn": "With 3 variables ($p, q, r$), we need $2^3 = 8$ rows. Evaluate inside the brackets first, negate it, and then combine it with $p$ using $\\wedge$.",
+    "methodLabelEn": "3-Variable Truth Table",
+    "stepsEn": [
+      "Since the number of variables is $n = 3$, the number of rows is $2^3 = 8$.",
+      "Compute the columns in order: $p \\vee r$, then $q \\to (p \\vee r)$, then $\\neg[q \\to (p \\vee r)]$, and finally $p \\wedge \\neg[q \\to (p \\vee r)]$:",
+      "$$\\begin{array}{c|c|c|c|c|c|c} p & q & r & p \\vee r & q \\to (p \\vee r) & \\neg[q \\to (p \\vee r)] & p \\wedge \\neg[q \\to (p \\vee r)] \\\\ \\hline T & T & T & T & T & F & F \\\\ T & T & F & T & T & F & F \\\\ T & F & T & T & T & F & F \\\\ T & F & F & T & T & F & F \\\\ F & T & T & T & T & F & F \\\\ F & T & F & F & F & T & F \\\\ F & F & T & T & T & F & F \\\\ F & F & F & F & T & F & F \\end{array}$$",
+      "Notice that the final column equals $F$ in all eight rows.",
+      "Therefore, the compound proposition is a Contradiction."
+    ],
+    "rubricEn": [
+      "List all eight valid combinations for $p, q, r$ (0.5 marks).",
+      "Compute $p \\vee r$ and $q \\to (p \\vee r)$ accurately (1 mark).",
+      "Compute the negation $\\neg[q \\to (p \\vee r)]$ and the final conjunction (1 mark).",
+      "Identify the proposition as a Contradiction (0.5 marks)."
+    ],
+    "finalEn": "The final column is $F$ for all eight rows, so the proposition is a Contradiction.",
+    "trapEn": "In row 6 ($F, T, F$), $\\neg[q \\to (p \\vee r)] = T$, but because $p = F$, the conjunction $p \\wedge T = F$. Watch the order of parentheses!"
+  },
+  "lect_1448_ch1_ex_1_4": {
+    "hintEn": "Identify the hypothesis $p$ and conclusion $q$, then compute the negation of each using De Morgan's law to turn \"and\" into \"or\".",
+    "methodLabelEn": "Conditional Forms",
+    "stepsEn": [
+      "Identify the two simple statements: $p$: $x \\ge 3 \\text{ and } y < 3$, and $q$: $x - y > 0$.",
+      "Find the negation of each (applying De Morgan's law to $p$):",
+      "$$\\neg p: x < 3 \\text{ or } y \\ge 3, \\qquad \\neg q: x - y \\le 0$$",
+      "Converse ($q \\to p$): \"If $x - y > 0$, then $x \\ge 3$ and $y < 3$.\"",
+      "Inverse ($\\neg p \\to \\neg q$): \"If $x < 3$ or $y \\ge 3$, then $x - y \\le 0$.\"",
+      "Contrapositive ($\\neg q \\to \\neg p$): \"If $x - y \\le 0$, then $x < 3$ or $y \\ge 3$.\""
+    ],
+    "rubricEn": [
+      "Write $\\neg p$ correctly using De Morgan's law (change and to or and flip inequalities) (0.5 marks).",
+      "Write the Converse correctly (0.5 marks).",
+      "Write the Inverse correctly (0.5 marks).",
+      "Write the Contrapositive correctly (0.5 marks)."
+    ],
+    "finalEn": "Converse: If $x-y>0$, then $x\\ge 3$ and $y<3$. Inverse: If $x<3$ or $y\\ge 3$, then $x-y\\le 0$. Contrapositive: If $x-y\\le 0$, then $x<3$ or $y\\ge 3$.",
+    "trapEn": "The negation of $x \\ge 3$ is $x < 3$ (not $x \\le 3$), the negation of $y < 3$ is $y \\ge 3$ (not $y > 3$), and the connective and flips to or."
+  },
+  "lect_1448_ch1_ex_1_5": {
+    "hintEn": "When negating the conclusion $q$ containing \"or\", remember to apply De Morgan's law to change it to \"and\" while negating each inequality.",
+    "methodLabelEn": "Conditional Forms",
+    "stepsEn": [
+      "Define: $p$: $x + y < 10$, and $q$: $x < 5 \\text{ or } y < 5$.",
+      "Find the correct negation of both $p$ and $q$:",
+      "$$\\neg p: x + y \\ge 10, \\qquad \\neg q: x \\ge 5 \\text{ and } y \\ge 5$$",
+      "Converse ($q \\to p$): \"If $x < 5$ or $y < 5$, then $x + y < 10$.\"",
+      "Inverse ($\\neg p \\to \\neg q$): \"If $x + y \\ge 10$, then $x \\ge 5$ and $y \\ge 5$.\"",
+      "Contrapositive ($\\neg q \\to \\neg p$): \"If $x \\ge 5$ and $y \\ge 5$, then $x + y \\ge 10$.\""
+    ],
+    "rubricEn": [
+      "Identify $\\neg p$ and $\\neg q$ correctly, turning or into and (0.5 marks).",
+      "Formulate the Converse correctly (0.5 marks).",
+      "Formulate the Inverse correctly (0.5 marks).",
+      "Formulate the Contrapositive correctly (0.5 marks)."
+    ],
+    "finalEn": "Converse: If $x<5$ or $y<5$, then $x+y<10$. Inverse: If $x+y\\ge 10$, then $x\\ge 5$ and $y\\ge 5$. Contrapositive: If $x\\ge 5$ and $y\\ge 5$, then $x+y\\ge 10$.",
+    "trapEn": "The most common mistake is keeping the word or when negating the conclusion. Correctly, the negation of \"$x<5$ or $y<5$\" is \"$x\\ge 5$ and $y\\ge 5$\"."
+  },
+  "lect_1448_ch1_ex_1_6": {
+    "hintEn": "The form \"$q$ whenever $p$\" logically means \"If $p$, then $q$\", i.e. $p \\to q$; rewrite it as \"If ..., then ...\" first before deriving the three forms.",
+    "methodLabelEn": "Translating 'whenever' + Conditional Forms",
+    "stepsEn": [
+      "Rewrite the original statement because \"$q$ whenever $p$\" means \"If $p$, then $q$\":",
+      "\"If I stay up late the night before, then I sleep until noon.\"",
+      "Identify: $p$: I stay up late the night before, and $q$: I sleep until noon.",
+      "Negations: $\\neg p$: I do not stay up late the night before, and $\\neg q$: I do not sleep until noon.",
+      "Converse ($q \\to p$): \"If I sleep until noon, then I stay up late the night before.\"",
+      "Inverse ($\\neg p \\to \\neg q$): \"If I do not stay up late the night before, then I do not sleep until noon.\"",
+      "Contrapositive ($\\neg q \\to \\neg p$): \"If I do not sleep until noon, then I do not stay up late the night before.\"",
+      "The only one logically equivalent to the original statement is the Contrapositive."
+    ],
+    "rubricEn": [
+      "Convert the whenever form to If $p$, then $q$ in the right order (0.5 marks).",
+      "Write Converse, Inverse, and Contrapositive correctly (1 mark).",
+      "State that only the Contrapositive is logically equivalent to the original (0.5 marks)."
+    ],
+    "finalEn": "Hypothesis $p$: staying up late; conclusion $q$: sleeping until noon. Only the Contrapositive ($\\neg q \\to \\neg p$) is logically equivalent to the original proposition.",
+    "trapEn": "Watch the statement order! The word whenever is followed by the hypothesis $p$, not the conclusion $q$, so do not reverse the arrow."
+  },
+  "lect_1448_ch1_ex_1_7": {
+    "hintEn": "To prove a universal statement $\\forall x$, give a general justification; to disprove it, one counterexample suffices. To prove an existential statement $\\exists x$, one valid witness suffices; to disprove it, show it is impossible in the given domain.",
+    "methodLabelEn": "Evaluating Quantified Statements",
+    "stepsEn": [
+      "(i) $\\forall x \\in \\mathbb{R},\\; x^2 - 4x + 4 \\ge 0$: Factor the left-hand side to get $x^2 - 4x + 4 = (x - 2)^2$. Since the square of any real number is always nonnegative, i.e. $(x - 2)^2 \\ge 0$ for all $x \\in \\mathbb{R}$, the statement is **True**.",
+      "(ii) $\\exists x \\in \\mathbb{Z},\\; x^2 + 3x + 2 = 0$: Factoring gives $(x + 1)(x + 2) = 0$, so $x = -1 \\in \\mathbb{Z}$ (and also $x = -2 \\in \\mathbb{Z}$). Substituting $x = -1$: $(-1)^2 + 3(-1) + 2 = 1 - 3 + 2 = 0$. Hence the statement is **True**.",
+      "(iii) $\\exists x \\in \\mathbb{Q},\\; x^2 = 7$: The two real solutions are $x = \\pm\\sqrt{7}$. Since $7$ is prime (not a perfect square), $\\sqrt{7}$ is irrational ($\\pm\\sqrt{7} \\notin \\mathbb{Q}$). Thus no rational number squares to $7$, so the statement is **False**."
+    ],
+    "rubricEn": [
+      "Part (i): show $(x-2)^2 \\ge 0$ and conclude True (1 mark).",
+      "Part (ii): provide a valid witness such as $x=-1$ or $x=-2$ and conclude True (1 mark).",
+      "Part (iii): state that $\\pm\\sqrt{7} \\notin \\mathbb{Q}$ and conclude False (1 mark)."
+    ],
+    "finalEn": "(i) True, (ii) True, (iii) False.",
+    "trapEn": "Always pay attention to the Domain! The statement $\\exists x,\\; x^2 = 7$ is true over $\\mathbb{R}$ but false over $\\mathbb{Q}$."
+  },
+  "lect_1448_ch1_ex_1_8": {
+    "hintEn": "Simplify the inequality $x + 1 > 2x$ to $x < 1$ to easily evaluate the quantified statements, and substitute directly for individual values.",
+    "methodLabelEn": "Propositional Functions & Quantifiers",
+    "stepsEn": [
+      "(a) $Q(0)$: substitute $x = 0$ to get $0 + 1 > 2(0) \\iff 1 > 0$, which is **True**.",
+      "(b) $Q(-1)$: substitute $x = -1$ to get $-1 + 1 > 2(-1) \\iff 0 > -2$, which is **True**.",
+      "(c) $Q(1)$: substitute $x = 1$ to get $1 + 1 > 2(1) \\iff 2 > 2$, which is **False**.",
+      "(d) $\\exists x\\, Q(x)$: since $Q(0)$ is true ($0 \\in \\mathbb{Z}$), this is **True**.",
+      "(e) $\\forall x\\, Q(x)$: since $Q(1)$ is false ($x = 1$ is a counterexample), this is **False**.",
+      "(f) $\\exists x\\, \\neg Q(x)$: equivalent to $\\neg \\forall x\\, Q(x)$, and holds at $x = 1$ since $\\neg Q(1)$ is true, so this is **True**.",
+      "(g) $\\forall x\\, \\neg Q(x)$: equivalent to $\\neg \\exists x\\, Q(x)$, and is false since $Q(0)$ is true ($x = 0$ is a counterexample to $\\neg Q(x)$), so this is **False**."
+    ],
+    "rubricEn": [
+      "Direct substitution values (a), (b), (c): True, True, False (1 mark).",
+      "Values of (d) and (e) with justification (1 mark).",
+      "Values of (f) and (g) using De Morgan's law or counterexample (1 mark)."
+    ],
+    "finalEn": "(a) T, (b) T, (c) F, (d) T, (e) F, (f) T, (g) F.",
+    "trapEn": "Statements (f) and (g) are not the direct opposites of (d) and (e); rather, (f) is the negation of (e), and (g) is the negation of (d) by De Morgan's laws for quantifiers."
+  },
+  "lect_1448_ch1_ex_1_9": {
+    "hintEn": "Watch out for real fractions between $0$ and $1$ (such as $x = \\tfrac{1}{2}$), the number $0$, and negative numbers when looking for a witness or counterexample in $\\mathbb{R}$.",
+    "methodLabelEn": "Quantifiers over $\\mathbb{R}$",
+    "stepsEn": [
+      "(a) $\\exists x\\, (x^3 = -1)$: choosing the witness $x = -1 \\in \\mathbb{R}$ gives $(-1)^3 = -1$, so the statement is **True**.",
+      "(b) $\\exists x\\, (x^4 < x^2)$: choosing the witness $x = \\tfrac{1}{2} \\in \\mathbb{R}$ gives $x^4 = \\tfrac{1}{16} < \\tfrac{1}{4} = x^2$, so the statement is **True**.",
+      "(c) $\\forall x\\, ((-x)^2 = x^2)$: for every real number $x$, $(-x)^2 = (-1)^2 x^2 = 1 \\cdot x^2 = x^2$, so the statement is **True**.",
+      "(d) $\\forall x\\, (2x > x)$: taking the counterexample $x = 0 \\in \\mathbb{R}$ (or any $x \\le 0$) gives $2(0) = 0 \\not> 0$, so the statement is **False**."
+    ],
+    "rubricEn": [
+      "Part (a): witness $x = -1$ and conclude True (0.5 marks).",
+      "Part (b): witness in $(0,1)$ or $(-1,0)$ such as $x = \\tfrac{1}{2}$ and conclude True (0.5 marks).",
+      "Part (c): general justification and conclude True (0.5 marks).",
+      "Part (d): counterexample $x \\le 0$ such as $x = 0$ and conclude False (0.5 marks)."
+    ],
+    "finalEn": "(a) True, (b) True, (c) True, (d) False.",
+    "trapEn": "Part (b) would be false if the domain were $\\mathbb{Z}$, but it is true over $\\mathbb{R}$ because of fractions like $\\tfrac{1}{2}$! Part (d) holds only for positive numbers $x > 0$."
+  },
+  "lect_1448_ch1_ex_1_10": {
+    "hintEn": "Use De Morgan's laws for quantifiers ($\\neg \\exists x\\, P(x) \\equiv \\forall x\\, \\neg P(x)$), and to negate a conditional remember $\\neg(p \\to q) \\equiv p \\wedge \\neg q$.",
+    "methodLabelEn": "Negating Quantifiers & Conditionals",
+    "stepsEn": [
+      "(i) \"Some students did not listen to the instructions.\" Symbolically this is $\\exists x\\, \\neg L(x)$, where $L(x)$ means \"student $x$ listened to the instructions.\"",
+      "Its negation by De Morgan's law is $\\forall x\\, L(x)$, i.e.: \"All students listened to the instructions.\"",
+      "(ii) $\\exists x \\in D,\\; x^2 > 3$: flip the existential quantifier $\\exists$ to universal $\\forall$ and negate the inequality $x^2 > 3$ to $x^2 \\le 3$:",
+      "$$\\neg(\\exists x \\in D,\\; x^2 > 3) \\equiv \\forall x \\in D,\\; x^2 \\le 3$$",
+      "(iii) \"If you collect enough points, you will win the game.\" This is a conditional $p \\to q$.",
+      "Its negation is $p \\wedge \\neg q$, i.e.: \"You collect enough points and you will not win the game.\""
+    ],
+    "rubricEn": [
+      "Part (i): change Some ... did not to All ... did (1 mark).",
+      "Part (ii): write $\\forall x \\in D,\\; x^2 \\le 3$ (1 mark).",
+      "Part (iii): write the negation in $p \\wedge \\neg q$ form without \"if ... then\" (1 mark)."
+    ],
+    "finalEn": "(i) All students listened to the instructions. (ii) $\\forall x \\in D,\\; x^2 \\le 3$. (iii) You collect enough points and you will not win the game.",
+    "trapEn": "The negation of a conditional is never a conditional! Do not say \"If you collect enough points, you will not win.\" Also, the negation of $>$ is $\\le$, not $<$."
+  },
+  "lect_1448_ch2_ex_2_1": {
+    "hintEn": "Assume for contradiction that $\\sqrt{2} = a/b$ in lowest terms ($\\gcd(a, b) = 1$), then square both sides to show both $a$ and $b$ are even, contradicting lowest terms.",
+    "methodLabelEn": "Proof by Contradiction",
+    "stepsEn": [
+      "Assume for the sake of contradiction that $\\sqrt{2}$ is rational ($\\sqrt{2} \\in \\mathbb{Q}$).",
+      "Then there exist integers $a, b \\in \\mathbb{Z}$ with $b \\neq 0$ and $\\gcd(a, b) = 1$ (lowest terms) such that:",
+      "$$\\sqrt{2} = \\frac{a}{b}$$",
+      "Squaring both sides gives $2 = \\frac{a^2}{b^2}$, so $a^2 = 2b^2 \\quad \\text{--- (1)}$.",
+      "This means $a^2$ is even ($2 \\mid a^2$). Since the square of an odd integer is odd, $a$ must be even ($2 \\mid a$).",
+      "Thus there exists $k \\in \\mathbb{Z}$ such that $a = 2k$. Substituting into equation (1):",
+      "$$(2k)^2 = 2b^2 \\implies 4k^2 = 2b^2 \\implies b^2 = 2k^2$$",
+      "Hence $b^2$ is even ($2 \\mid b^2$), so $b$ is also even ($2 \\mid b$).",
+      "We conclude that $2 \\mid a$ and $2 \\mid b$, contradicting our assumption that $\\gcd(a, b) = 1$.",
+      "Therefore, the assumption is false, and $\\sqrt{2}$ is irrational."
+    ],
+    "rubricEn": [
+      "State the contradiction assumption $\\sqrt{2} = a/b$ with $b \\neq 0$ and $\\gcd(a,b)=1$ (0.5 marks).",
+      "Deduce $a^2 = 2b^2$ and show $a$ is even ($a=2k$) (1 mark).",
+      "Substitute and show $b$ is also even (1 mark).",
+      "Explicitly note the contradiction with $\\gcd(a,b)=1$ and conclude the proof (0.5 marks)."
+    ],
+    "finalEn": "We reached that $2$ divides both $a$ and $b$, contradicting $\\gcd(a, b) = 1$; therefore $\\sqrt{2}$ is irrational.",
+    "trapEn": "Do not forget the lowest-terms condition $\\gcd(a, b) = 1$ at the start of the proof; without it, you will not get a contradiction at the end!"
+  },
+  "lect_1448_ch2_ex_2_2": {
+    "hintEn": "Assume there exist $a, b \\in \\mathbb{Z}^+$ satisfying both conditions, then use the definition of greatest common divisor: $a = 7k$ and $b = 7h$.",
+    "methodLabelEn": "Proof by Contradiction",
+    "stepsEn": [
+      "Assume for the sake of contradiction that there exist $a, b \\in \\mathbb{Z}^+$ such that:",
+      "$$a + b = 500 \\quad \\text{and} \\quad \\gcd(a, b) = 7$$",
+      "Since $\\gcd(a, b) = 7$, we have $7 \\mid a$ and $7 \\mid b$; so there exist positive integers $k, h \\in \\mathbb{Z}^+$ such that $a = 7k$ and $b = 7h$.",
+      "Substituting into $a + b = 500$:",
+      "$$7k + 7h = 500 \\implies 7(k + h) = 500$$",
+      "Since $c = k + h \\in \\mathbb{Z}^+$, we have $500 = 7c$, which means $7 \\mid 500$.",
+      "However, $500 = 7 \\times 71 + 3$ (remainder $3 \\neq 0$), so $7 \\nmid 500$. This is a contradiction!",
+      "Therefore, there do not exist positive integers $a, b$ satisfying $a + b = 500$ and $\\gcd(a, b) = 7$."
+    ],
+    "rubricEn": [
+      "Assume $a, b \\in \\mathbb{Z}^+$ exist and write $a=7k, b=7h$ (0.5 marks).",
+      "Substitute and factor out $7$ to get $7(k+h)=500$ (1 mark).",
+      "Show the contradiction ($7 \\nmid 500$) and conclude the result (0.5 marks)."
+    ],
+    "finalEn": "Reaching $7 \\mid 500$ is a contradiction since $500 = 7(71) + 3$, so $\\nexists a, b \\in \\mathbb{Z}^+$ satisfying both conditions.",
+    "trapEn": "Explicitly state that $k + h \\in \\mathbb{Z}^+$ so that concluding $7 \\mid 500$ is justified by the definition of divisibility."
+  },
+  "lect_1448_ch2_ex_2_3": {
+    "hintEn": "The domain is very small ($n \\in \\{1, 2, 3, 4\\}$), so check both sides of the inequality in each of the four cases separately.",
+    "methodLabelEn": "Exhaustive Proof",
+    "stepsEn": [
+      "The positive integers satisfying $n \\le 4$ are only $n = 1, 2, 3, 4$. We test $(n+1)^3 \\ge 3^n$ for each value:",
+      "Case $n = 1$: LHS $= (1 + 1)^3 = 2^3 = 8$, RHS $= 3^1 = 3$. Since $8 \\ge 3$, the inequality holds.",
+      "Case $n = 2$: LHS $= (2 + 1)^3 = 3^3 = 27$, RHS $= 3^2 = 9$. Since $27 \\ge 9$, the inequality holds.",
+      "Case $n = 3$: LHS $= (3 + 1)^3 = 4^3 = 64$, RHS $= 3^3 = 27$. Since $64 \\ge 27$, the inequality holds.",
+      "Case $n = 4$: LHS $= (4 + 1)^3 = 5^3 = 125$, RHS $= 3^4 = 81$. Since $125 \\ge 81$, the inequality holds.",
+      "Since the inequality holds for all possible values ($1, 2, 3, 4$), the statement is proved by exhaustion."
+    ],
+    "rubricEn": [
+      "Identify all four cases $n = 1, 2, 3, 4$ (0.5 marks).",
+      "Compute the values and compare correctly in each case (1 mark).",
+      "Conclude that all possibilities have been checked (0.5 marks)."
+    ],
+    "finalEn": "The inequality holds for all four cases: $8\\ge 3$, $27\\ge 9$, $64\\ge 27$, $125\\ge 81$.",
+    "trapEn": "Be sure to include $n = 4$ (since the condition is $n \\le 4$, not $n < 4$), and do not test $n = 0$ because the problem specifies \"positive integer\"."
+  },
+  "lect_1448_ch2_ex_2_4": {
+    "hintEn": "Partition the integers $\\mathbb{Z}$ into three exhaustive, mutually exclusive cases: $n = 0$, $n \\ge 1$, and $n \\le -1$.",
+    "methodLabelEn": "Proof by Cases",
+    "stepsEn": [
+      "We cover all integers $n \\in \\mathbb{Z}$ by splitting into three cases:",
+      "Case (1): $n = 0$. Then $n^2 = 0^2 = 0 = n$, so $n^2 \\ge n$ holds.",
+      "Case (2): $n \\ge 1$. Since $n > 0$, we multiply both sides of $n \\ge 1$ by $n$ (preserving the direction of the inequality) to get $n \\cdot n \\ge n \\cdot 1$, i.e. $n^2 \\ge n$.",
+      "Case (3): $n \\le -1$. We know $n^2 \\ge 0$ for every integer (in fact $n^2 \\ge 1 > 0$), while $n < 0$. Hence $n^2 \\ge 0 > n$, so $n^2 \\ge n$.",
+      "Since the three cases exhaust all integers $\\mathbb{Z}$ and the inequality holds in every case, $n^2 \\ge n$ for all $n \\in \\mathbb{Z}$."
+    ],
+    "rubricEn": [
+      "Partition $\\mathbb{Z}$ into cases covering all values (0.5 marks).",
+      "Prove cases $n=0$ and $n\\ge 1$ with justification of multiplying by a positive number (1 mark).",
+      "Prove case $n\\le -1$ and conclude the proof (0.5 marks)."
+    ],
+    "finalEn": "The inequality $n^2 \\ge n$ holds in all three cases ($n=0$, $n\\ge 1$, $n\\le -1$), hence for all $n \\in \\mathbb{Z}$.",
+    "trapEn": "In Case (2), you must state that $n$ is positive before multiplying both sides of the inequality; multiplying by a negative number reverses the inequality."
+  },
+  "lect_1448_ch2_ex_2_5": {
+    "hintEn": "Because of $|x|$ and $|y|$, split the possibilities by the signs of $x$ and $y$ into four exhaustive cases: $(+,+)$, $(+,-)$, $(-,+)$, and $(-,-)$.",
+    "methodLabelEn": "Proof by Cases",
+    "stepsEn": [
+      "We need to cover four cases exhausting all pairs $(x, y) \\in \\mathbb{R}^2$:",
+      "Case (1): $x \\ge 0$ and $y \\ge 0$. Then $xy \\ge 0$, so $|xy| = xy$, and also $|x| = x$ and $|y| = y$; hence $|xy| = xy = |x|\\,|y|$.",
+      "Case (2): $x \\ge 0$ and $y < 0$. Then $xy \\le 0$, so $|xy| = -xy = x(-y) = |x|\\,|y|$ (since $|x| = x$ and $|y| = -y$).",
+      "Case (3): $x < 0$ and $y \\ge 0$. By the same argument as Case (2) with $x$ and $y$ swapped: $xy \\le 0$, so $|xy| = -xy = (-x)y = |x|\\,|y|$.",
+      "Case (4): $x < 0$ and $y < 0$. Then $xy > 0$, so $|xy| = xy = (-x)(-y) = |x|\\,|y|$ (since $|x| = -x$ and $|y| = -y$).",
+      "Since the four cases cover all possibilities for $x, y \\in \\mathbb{R}$, $|xy| = |x|\\,|y|$ holds always."
+    ],
+    "rubricEn": [
+      "Identify the four cases exhausting all of $\\mathbb{R}^2$ (0.5 marks).",
+      "Prove Cases (1) and (4) (1 mark).",
+      "Prove Cases (2) and (3) (or valid symmetry) and conclude the proof (1.5 marks)."
+    ],
+    "finalEn": "The equality $|xy| = |x|\\,|y|$ holds in all four cases, hence for all $x, y \\in \\mathbb{R}$.",
+    "trapEn": "Watch out for zero! When $x = 0$ and $y < 0$, we have $xy = 0 \\le 0$, and $-xy = -0 = 0 = xy$, so write $xy \\le 0$ rather than $xy < 0$ in Cases (2) and (3)."
+  },
+  "lect_1448_ch3_ex_3_1": {
+    "hintEn": "To find $S \\circ R$, start with each pair $(a, b) \\in R$, find every pair $(b, c) \\in S$ starting with the same intermediate element $b$, and add $(a, c)$.",
+    "methodLabelEn": "Composition of Relations",
+    "stepsEn": [
+      "Check each ordered pair $(a, b) \\in R$ and match $b$ with the first coordinate in $S$:",
+      "From $(1, 1) \\in R$: the pair in $S$ starting with $1$ is $(1, 0) \\implies$ gives $(1, 0)$.",
+      "From $(1, 4) \\in R$: the pair in $S$ starting with $4$ is $(4, 1) \\implies$ gives $(1, 1)$.",
+      "From $(2, 3) \\in R$: the pairs in $S$ starting with $3$ are $(3, 1), (3, 2) \\implies$ give $(2, 1), (2, 2)$.",
+      "From $(3, 1) \\in R$: the pair in $S$ starting with $1$ is $(1, 0) \\implies$ gives $(3, 0)$.",
+      "From $(3, 4) \\in R$: the pair in $S$ starting with $4$ is $(4, 1) \\implies$ gives $(3, 1)$.",
+      "Collect all resulting pairs without duplicates:"
+    ],
+    "rubricEn": [
+      "Apply the definition of $S \\circ R$ in the correct order ($R$ first, then $S$) (0.5 marks).",
+      "Find all six correct pairs with no omissions or errors (1.5 marks)."
+    ],
+    "finalEn": "$S \\circ R = \\{(1, 0), (1, 1), (2, 1), (2, 2), (3, 0), (3, 1)\\}$.",
+    "trapEn": "In $S \\circ R$, $R$ is applied first and then $S$ (right to left)! The pair $(2, 0) \\in S$ is not used because no pair in $R$ ends with $2$."
+  },
+  "lect_1448_ch3_ex_3_2": {
+    "hintEn": "The inverse is the transpose $M_{R^{-1}} = M_R^T$, the complement flips $0 \\leftrightarrow 1$, and the square $R^2$ is the Boolean product $M_R \\odot M_R$ (where addition is replaced by $\\vee$).",
+    "methodLabelEn": "Boolean Matrix Operations",
+    "stepsEn": [
+      "(a) The matrix of the inverse relation $R^{-1}$ is the transpose of $M_R$ (note that $M_R$ is symmetric):",
+      "$$M_{R^{-1}} = M_R^T = \\begin{bmatrix} 0 & 1 & 1 \\\\ 1 & 1 & 0 \\\\ 1 & 0 & 1 \\end{bmatrix}$$",
+      "(b) The matrix of the complement relation $\\overline{R}$ is obtained by flipping every entry ($0 \\to 1$ and $1 \\to 0$):",
+      "$$M_{\\overline{R}} = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & 1 & 0 \\end{bmatrix}$$",
+      "(c) The matrix of $R^2 = R \\circ R$ is the Boolean product $M_R^{[2]} = M_R \\odot M_R$:",
+      "$$M_{R^2} = \\begin{bmatrix} 0 & 1 & 1 \\\\ 1 & 1 & 0 \\\\ 1 & 0 & 1 \\end{bmatrix} \\odot \\begin{bmatrix} 0 & 1 & 1 \\\\ 1 & 1 & 0 \\\\ 1 & 0 & 1 \\end{bmatrix}$$",
+      "Check entries: Row 1: $(0\\vee 1\\vee 1,\\; 0\\vee 1\\vee 0,\\; 0\\vee 0\\vee 1)=(1,1,1)$; Row 2: $(0\\vee 1\\vee 0,\\; 1\\vee 1\\vee 0,\\; 1\\vee 0\\vee 0)=(1,1,1)$; Row 3: $(0\\vee 0\\vee 1,\\; 1\\vee 0\\vee 0,\\; 1\\vee 0\\vee 1)=(1,1,1)$.",
+      "$$M_{R^2} = \\begin{bmatrix} 1 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix}$$"
+    ],
+    "rubricEn": [
+      "Find $M_{R^{-1}} = M_R^T$ correctly (0.75 marks).",
+      "Find $M_{\\overline{R}}$ correctly (0.75 marks).",
+      "Compute the Boolean product $M_{R^2} = M_R \\odot M_R$ correctly (1.5 marks)."
+    ],
+    "finalEn": "$M_{R^{-1}} = \\begin{bmatrix} 0 & 1 & 1 \\\\ 1 & 1 & 0 \\\\ 1 & 0 & 1 \\end{bmatrix}$, $M_{\\overline{R}} = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & 1 & 0 \\end{bmatrix}$, $M_{R^2} = \\begin{bmatrix} 1 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix}$.",
+    "trapEn": "The Boolean product is not ordinary matrix multiplication! In Boolean multiplication, $1 + 1$ equals $1$ (OR), not $2$."
+  },
+  "lect_1448_ch3_ex_3_3": {
+    "hintEn": "For union use elementwise OR ($\\vee$), and for intersection use elementwise AND ($\\wedge$). For composition, watch the reversed order in Boolean matrix multiplication: $M_{S \\circ R} = M_R \\odot M_S$.",
+    "methodLabelEn": "Boolean Join, Meet & Product",
+    "stepsEn": [
+      "(a) Union matrix $M_{R_1 \\cup R_2} = M_{R_1} \\vee M_{R_2}$ (entry is 1 if it is 1 in either):",
+      "$$M_{R_1 \\cup R_2} = \\begin{bmatrix} 0 & 1 & 0 \\\\ 1 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix}$$",
+      "(b) Intersection matrix $M_{R_1 \\cap R_2} = M_{R_1} \\wedge M_{R_2}$ (entry is 1 if it is 1 in both):",
+      "$$M_{R_1 \\cap R_2} = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 1 & 1 \\\\ 1 & 0 & 0 \\end{bmatrix}$$",
+      "(c) The matrix of $R_1 \\circ R_2$ is $M_{R_2} \\odot M_{R_1}$ ($R_2$ applied first, then $R_1$):",
+      "$$M_{R_1 \\circ R_2} = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix} \\odot \\begin{bmatrix} 0 & 1 & 0 \\\\ 1 & 1 & 1 \\\\ 1 & 0 & 0 \\end{bmatrix} = \\begin{bmatrix} 1 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix}$$",
+      "(d) The matrix of $R_2 \\circ R_1$ is $M_{R_1} \\odot M_{R_2}$ ($R_1$ applied first, then $R_2$):",
+      "$$M_{R_2 \\circ R_1} = \\begin{bmatrix} 0 & 1 & 0 \\\\ 1 & 1 & 1 \\\\ 1 & 0 & 0 \\end{bmatrix} \\odot \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix} = \\begin{bmatrix} 0 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ 0 & 1 & 0 \\end{bmatrix}$$"
+    ],
+    "rubricEn": [
+      "Find $M_{R_1 \\cup R_2}$ and $M_{R_1 \\cap R_2}$ correctly (1 mark).",
+      "Follow the reversed order in $M_{R_1 \\circ R_2} = M_{R_2} \\odot M_{R_1}$ and compute correctly (1 mark).",
+      "Compute $M_{R_2 \\circ R_1} = M_{R_1} \\odot M_{R_2}$ correctly (1 mark)."
+    ],
+    "finalEn": "$M_{R_1 \\cup R_2} = \\begin{bmatrix} 0 & 1 & 0 \\\\ 1 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix}$, $M_{R_1 \\cap R_2} = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 1 & 1 \\\\ 1 & 0 & 0 \\end{bmatrix}$, $M_{R_1 \\circ R_2} = \\begin{bmatrix} 1 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix}$, $M_{R_2 \\circ R_1} = \\begin{bmatrix} 0 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ 0 & 1 & 0 \\end{bmatrix}$.",
+    "trapEn": "The most common mistake on MATH 151 exams is confusing $M_{R_1 \\circ R_2} = M_{R_2} \\odot M_{R_1}$ with $M_{R_1} \\odot M_{R_2}$! Remember that Boolean multiplication is not commutative, and the order is reversed for matrices."
+  },
+  "lect_1448_ch5_ex_5_1": {
+    "hintEn": "In Prefix notation, scan from **right to left**; whenever you find an operator followed by two numbers on its right, perform the operation (leftmost number is the first operand) and replace them with the result.",
+    "methodLabelEn": "Prefix Expression Evaluation",
+    "stepsEn": [
+      "Original expression: $+ \\; - \\; \\uparrow \\; 3 \\; 2 \\; \\uparrow \\; 2 \\; 3 \\; / \\; 6 \\; - \\; 4 \\; 2$",
+      "Step 1: evaluate the rightmost operation $(- \\; 4 \\; 2) = 4 - 2 = 2$:",
+      "$$+ \\; - \\; \\uparrow \\; 3 \\; 2 \\; \\uparrow \\; 2 \\; 3 \\; / \\; 6 \\; 2$$",
+      "Step 2: evaluate $(/ \\; 6 \\; 2) = 6 / 2 = 3$:",
+      "$$+ \\; - \\; \\uparrow \\; 3 \\; 2 \\; \\uparrow \\; 2 \\; 3 \\; 3$$",
+      "Step 3: evaluate $(\\uparrow \\; 2 \\; 3) = 2^3 = 8$:",
+      "$$+ \\; - \\; \\uparrow \\; 3 \\; 2 \\; 8 \\; 3$$",
+      "Step 4: evaluate $(\\uparrow \\; 3 \\; 2) = 3^2 = 9$:",
+      "$$+ \\; - \\; 9 \\; 8 \\; 3$$",
+      "Step 5: evaluate $(- \\; 9 \\; 8) = 9 - 8 = 1$:",
+      "$$+ \\; 1 \\; 3$$",
+      "Step 6: evaluate $(+ \\; 1 \\; 3) = 1 + 3 = 4$."
+    ],
+    "rubricEn": [
+      "Scan properly from right to left (0.5 marks).",
+      "Evaluate intermediate operations ($2, 3, 8, 9, 1$) in the correct order (1 mark).",
+      "Arrive at the final value $4$ (0.5 marks)."
+    ],
+    "finalEn": "The value of the prefix expression is $4$ (equivalent to infix $(3^2 - 2^3) + \\frac{6}{4-2} = 1 + 3 = 4$).",
+    "trapEn": "For non-commutative operations like subtraction, division, and exponentiation, make sure the number immediately to the right of the operator is the left operand: e.g. $\\uparrow 2 \\; 3 = 2^3 = 8$, not $3^2 = 9$."
+  },
+  "lect_1448_ch5_ex_5_2": {
+    "hintEn": "In Postfix notation, scan from **left to right** (or use a Stack): whenever you find an operator after two numbers, perform the operation (left number first, then right).",
+    "methodLabelEn": "Postfix Expression Evaluation",
+    "stepsEn": [
+      "Original expression: $3 \\; 2 \\; * \\; 2 \\; \\uparrow \\; 5 \\; 3 \\; - \\; 8 \\; 4 \\; / \\; * \\; -$",
+      "Step 1: evaluate the leftmost operation $(3 \\; 2 \\; *) = 3 \\times 2 = 6$:",
+      "$$6 \\; 2 \\; \\uparrow \\; 5 \\; 3 \\; - \\; 8 \\; 4 \\; / \\; * \\; -$$",
+      "Step 2: evaluate $(6 \\; 2 \\; \\uparrow) = 6^2 = 36$:",
+      "$$36 \\; 5 \\; 3 \\; - \\; 8 \\; 4 \\; / \\; * \\; -$$",
+      "Step 3: evaluate $(5 \\; 3 \\; -) = 5 - 3 = 2$:",
+      "$$36 \\; 2 \\; 8 \\; 4 \\; / \\; * \\; -$$",
+      "Step 4: evaluate $(8 \\; 4 \\; /) = 8 / 4 = 2$:",
+      "$$36 \\; 2 \\; 2 \\; * \\; -$$",
+      "Step 5: evaluate $(2 \\; 2 \\; *) = 2 \\times 2 = 4$:",
+      "$$36 \\; 4 \\; -$$",
+      "Step 6: evaluate $(36 \\; 4 \\; -) = 36 - 4 = 32$."
+    ],
+    "rubricEn": [
+      "Scan properly from left to right (0.5 marks).",
+      "Evaluate intermediate operations ($6, 36, 2, 2, 4$) correctly (1 mark).",
+      "Arrive at the final value $32$ (0.5 marks)."
+    ],
+    "finalEn": "The value of the postfix expression is $32$ (equivalent to infix $(3 \\times 2)^2 - (5 - 3)(8 / 4) = 36 - 4 = 32$).",
+    "trapEn": "When using a stack for subtraction, division, or exponentiation, the first value popped (`pop`) is the **right** operand and the second is the **left** operand!"
+  },
+  "lect_1448_ch6_ex_6_1": {
+    "hintEn": "Define three Boolean variables $x, y, z \\in \\{0, 1\\}$, write the truth table (output $1$ when the sum of votes is $\\ge 2$), and simplify the sum of products to $xy + xz + yz$.",
+    "methodLabelEn": "Combinational Circuit Design",
+    "stepsEn": [
+      "Define the variables: $x = 1$ if the first member votes yes and $0$ if no, and similarly for $y$ and $z$.",
+      "The proposal passes ($F = 1$) if two or more variables equal $1$:",
+      "$$\\begin{array}{ccc|c} x & y & z & F(x,y,z) \\\\ \\hline 1 & 1 & 1 & 1 \\\\ 1 & 1 & 0 & 1 \\\\ 1 & 0 & 1 & 1 \\\\ 1 & 0 & 0 & 0 \\\\ 0 & 1 & 1 & 1 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 0 \\end{array}$$",
+      "The full sum of products is: $F(x,y,z) = xyz + xyz' + xy'z + x'yz$.",
+      "Simplifying (duplicating $xyz$ three times by the idempotent law):",
+      "$$F(x,y,z) = (xyz + xyz') + (xyz + xy'z) + (xyz + x'yz) = xy + xz + yz$$",
+      "Gate-level specification: use **three 2-input AND gates** to compute $(x \\cdot y)$, $(x \\cdot z)$, and $(y \\cdot z)$, then feed their three outputs into a **3-input OR gate** (or two 2-input OR gates in cascade) to produce $F(x, y, z)$."
+    ],
+    "rubricEn": [
+      "Define variables and write the correct truth table (0.5 marks).",
+      "Derive the simplified Boolean function $xy + xz + yz$ (0.75 marks).",
+      "Describe the correct circuit gates (3 AND gates + 3-input OR gate) (0.75 marks)."
+    ],
+    "finalEn": "The function is $F(x, y, z) = xy + xz + yz$, implemented using 3 two-input AND gates followed by a 3-input OR gate.",
+    "trapEn": "Do not forget the unanimous vote case $(1,1,1)$; \"at least two\" means 2 **or** 3 yes votes, not exactly 2."
+  },
+  "lect_1448_ch6_ex_6_2": {
+    "hintEn": "Group the 1s into the largest rectangles of power-of-2 size to find $\\mathrm{MSP}(f)$, and group the 0s to find $\\mathrm{MSP}(f')$ then apply De Morgan's law to get $\\mathrm{MPS}(f)$. Next convert AND–OR to NAND–NAND, and OR–AND to NOR–NOR.",
+    "methodLabelEn": "K-map Minimization & Universal Gates",
+    "stepsEn": [
+      "(1) To find $\\mathrm{MSP}(f)$, group the $1$ cells (noting that columns $zw'$ and $z'w$ are not adjacent):",
+      "• The entire row $xy'$ (4 cells) yields: $xy'$.",
+      "• In column $zw$: cells $(xy', zw)$ and $(x'y', zw)$ yield $y'zw$.",
+      "• In column $z'w'$: cells $(xy', z'w')$ and $(x'y', z'w')$ yield $y'z'w'$.",
+      "• In column $zw'$: cells $(xy, zw')$ and $(xy', zw')$ yield $xzw'$.",
+      "• In column $z'w$: cells $(xy, z'w)$ and $(xy', z'w)$ yield $xz'w$.",
+      "All five terms are essential, so:",
+      "$$\\mathrm{MSP}(f) = xy' + y'zw + y'z'w' + xzw' + xz'w$$",
+      "To find $\\mathrm{MPS}(f)$, group the $0$ cells (noting that the top row $xy$ and bottom row $x'y$ are adjacent via wrap-around):",
+      "• Row $x'y$ (4 cells) $\\to x'y$; column $zw$ wrap-around $(xy, x'y) \\to yzw$; column $z'w'$ wrap-around $(xy, x'y) \\to yz'w'$; column $zw'$ rows $(x'y', x'y) \\to x'zw'$; column $z'w$ rows $(x'y', x'y) \\to x'z'w$.",
+      "Thus $\\mathrm{MSP}(f') = x'y + yzw + yz'w' + x'zw' + x'z'w$, and complementing (De Morgan):",
+      "$$\\mathrm{MPS}(f) = (x + y')(y' + z' + w')(y' + z + w)(x + z' + w)(x + z + w')$$",
+      "(2) Minimal AND–OR circuit (from $\\mathrm{MSP}(f)$): we need NOT gates (inverters) for $y', z', w'$, then 5 AND gates (one 2-input for $xy'$ and four 3-input for the remaining four terms), whose outputs feed a 5-input OR gate producing $f$.",
+      "(3) NAND-only circuit: applying double negation and De Morgan's law to $\\mathrm{MSP}(f)$:",
+      "$$f = \\overline{\\;\\overline{xy'} \\cdot \\overline{y'zw} \\cdot \\overline{y'z'w'} \\cdot \\overline{xzw'} \\cdot \\overline{xz'w}\\;}$$",
+      "Generate complements $y'=\\overline{y\\cdot y},\\; z'=\\overline{z\\cdot z},\\; w'=\\overline{w\\cdot w}$ using NAND gates, pass each term through a NAND gate (one 2-input + four 3-input), and combine the five outputs in a 5-input NAND gate.",
+      "(4) NOR-only circuit: applying double negation and De Morgan's law to $\\mathrm{MPS}(f)$:",
+      "$$f = \\overline{\\;\\overline{x+y'} + \\overline{y'+z'+w'} + \\overline{y'+z+w} + \\overline{x+z'+w} + \\overline{x+z+w'}\\;}$$",
+      "Generate $y'=\\overline{y+y},\\; z'=\\overline{z+z},\\; w'=\\overline{w+w}$ using NOR gates, pass each sum factor through a NOR gate (one 2-input + four 3-input), and combine the five outputs in a 5-input NOR gate."
+    ],
+    "rubricEn": [
+      "Find the correct five-term $\\mathrm{MSP}(f)$ (1 mark).",
+      "Find the correct $\\mathrm{MPS}(f)$ using wrap-around on zeros and De Morgan's law (1 mark).",
+      "Describe the minimal AND–OR circuit correctly (0.5 marks).",
+      "Convert correctly to NAND-only form from $\\mathrm{MSP}(f)$ (0.75 marks).",
+      "Convert correctly to NOR-only form from $\\mathrm{MPS}(f)$ (0.75 marks)."
+    ],
+    "finalEn": "$\\mathrm{MSP}(f) = xy' + y'zw + y'z'w' + xzw' + xz'w$, and $\\mathrm{MPS}(f) = (x+y')(y'+z'+w')(y'+z+w)(x+z'+w)(x+z+w')$, with both NAND–NAND and NOR–NOR implementations.",
+    "trapEn": "A frequent mistake is assuming column $zw'$ is adjacent to column $z'w$! They differ in two variables ($z$ and $w$) and cannot be grouped, whereas top row $xy$ and bottom row $x'y$ are adjacent via wrap-around."
+  },
+  "lect_1448_ch6_ex_6_3": {
+    "hintEn": "Notice the two middle columns ($zw'$ and $z'w'$) are filled with 1s (an 8-cell block giving $w'$). For the 0s, watch wrap-around between the first and fourth columns, and drop any redundant term!",
+    "methodLabelEn": "K-map Minimization & Universal Gates",
+    "stepsEn": [
+      "(1) To find $\\mathrm{MSP}(f)$, group the $1$ cells:",
+      "• Columns $zw'$ and $z'w'$ across all rows (8 cells) $\\to w'$.",
+      "• Entire row $x'y$ (4 cells) $\\to x'y$.",
+      "• Remaining cell $(xy', zw)$ grouped with its neighbor $(xy', zw')$ (2 cells) $\\to xy'z$.",
+      "Thus: $\\mathrm{MSP}(f) = w' + x'y + xy'z$.",
+      "To find $\\mathrm{MPS}(f)$, group the five $0$ cells located in columns $zw$ and $z'w$:",
+      "• Row $xy$: wrap-around $(xy, zw)$ and $(xy, z'w)$ $\\to xyw$.",
+      "• Row $x'y'$: wrap-around $(x'y', zw)$ and $(x'y', z'w)$ $\\to x'y'w$.",
+      "• Column $z'w$: cells $(xy, z'w)$ and $(xy', z'w)$ $\\to xz'w$.",
+      "(The term $y'z'w$ is redundant since its cells are covered by $x'y'w$ and $xz'w$.)",
+      "Thus $\\mathrm{MSP}(f') = xyw + x'y'w + xz'w$, and complementing (De Morgan):",
+      "$$\\mathrm{MPS}(f) = (x' + y' + w')(x + y + w')(x' + z + w')$$",
+      "(2) Minimal AND–OR circuit (from $\\mathrm{MSP}(f)$): inverters for $x', y', w'$, a 2-input AND gate for $x'y$, a 3-input AND gate for $xy'z$, then a 3-input OR gate combining $w'$ with both AND outputs to produce $f$.",
+      "(3) NAND-only circuit: applying De Morgan's law to $\\mathrm{MSP}(f)$ (note that $\\overline{w'} = w$ directly, saving a gate!):",
+      "$$f = \\overline{\\;w \\cdot \\overline{x'y} \\cdot \\overline{xy'z}\\;}$$",
+      "Generate $x' = \\overline{x\\cdot x}$ and $y' = \\overline{y\\cdot y}$ with NAND gates, compute $\\overline{x'y}$ (2-input NAND) and $\\overline{xy'z}$ (3-input NAND), and finally feed $(w,\\; \\overline{x'y},\\; \\overline{xy'z})$ into a 3-input NAND gate.",
+      "(4) NOR-only circuit: applying De Morgan's law to $\\mathrm{MPS}(f)$:",
+      "$$f = \\overline{\\;\\overline{x'+y'+w'} + \\overline{x+y+w'} + \\overline{x'+z+w'}\\;}$$",
+      "Generate $x'=\\overline{x+x},\\; y'=\\overline{y+y},\\; w'=\\overline{w+w}$ with NOR gates, use three 3-input NOR gates for the three sum factors, and feed their outputs into a final 3-input NOR gate to produce $f$."
+    ],
+    "rubricEn": [
+      "Find $\\mathrm{MSP}(f) = w' + x'y + xy'z$ (1 mark).",
+      "Find $\\mathrm{MPS}(f) = (x'+y'+w')(x+y+w')(x'+z+w')$ with no redundant factors (1 mark).",
+      "Describe the minimal AND–OR circuit (0.5 marks).",
+      "Write and describe the NAND-only circuit using $\\overline{w'}=w$ (0.75 marks).",
+      "Write and describe the NOR-only circuit from $\\mathrm{MPS}(f)$ (0.75 marks)."
+    ],
+    "finalEn": "$\\mathrm{MSP}(f) = w' + x'y + xy'z$, $\\mathrm{MPS}(f) = (x'+y'+w')(x+y+w')(x'+z+w')$, NAND form: $f = \\overline{w \\cdot \\overline{x'y} \\cdot \\overline{xy'z}}$, NOR form: $f = \\overline{\\overline{x'+y'+w'} + \\overline{x+y+w'} + \\overline{x'+z+w'}}$.",
+    "trapEn": "In the zero map there is a fourth wrap-around rectangle $y'z'w$, but it is redundant because both of its cells are already covered by the essential terms $x'y'w$ and $xz'w$!"
+  },
+  "syllabus_461_5_2_q1": {
+    "hintEn": "The recurrence depends on two previous terms ($a_k$ and $a_{k-1}$), so use strong induction. Verify base cases $n=1$ and $n=2$ (you may also verify $n=3$), then substitute the inductive hypothesis and show $6 < \\frac{25}{4}$.",
+    "methodLabelEn": "Strong Induction — Recurrence Inequality",
+    "stepsEn": [
+      "Define the statement $P(n)$: $a_n \\le \\left(\\frac{5}{2}\\right)^n$. We prove $P(n)$ for all integers $n \\ge 1$ using strong mathematical induction (which immediately implies it holds for all $n \\ge 2$).",
+      "**Basis Step:** Check $P(1)$ and $P(2)$ (since the recurrence at $k=2$ needs both $a_1$ and $a_2$):",
+      "$$n = 1: \\quad a_1 = 1 \\le \\left(\\frac{5}{2}\\right)^1 = \\frac{5}{2} = 2.5 \\quad \\checkmark$$",
+      "$$n = 2: \\quad a_2 = 2 \\le \\left(\\frac{5}{2}\\right)^2 = \\frac{25}{4} = 6.25 \\quad \\checkmark$$",
+      "(Optional extra check for $n=3$ if starting at $n=2$: $a_3 = 2a_2 + a_1 = 2(2)+1 = 5 \\le \\left(\\frac{5}{2}\\right)^3 = \\frac{125}{8} = 15.625$ ✓.)",
+      "**Inductive Hypothesis:** Let $k \\ge 2$ be an integer, and assume $P(j)$ holds for all integers $j$ with $1 \\le j \\le k$, i.e.:",
+      "$$a_j \\le \\left(\\frac{5}{2}\\right)^j \\qquad \\forall j \\in \\{1, 2, \\dots, k\\}$$",
+      "**Inductive Step:** We must show $P(k+1)$, i.e. $a_{k+1} \\le \\left(\\frac{5}{2}\\right)^{k+1}$. Since $k \\ge 2$, both $k$ and $k-1$ belong to $\\{1, 2, \\dots, k\\}$. Applying the recurrence and then the inductive hypothesis:",
+      "$$a_{k+1} = 2a_k + a_{k-1} \\le 2\\left(\\frac{5}{2}\\right)^k + \\left(\\frac{5}{2}\\right)^{k-1}$$",
+      "Factor out $\\left(\\frac{5}{2}\\right)^{k-1}$ and compare the constant $6$ with $\\left(\\frac{5}{2}\\right)^2 = \\frac{25}{4}$:",
+      "$$= \\left(\\frac{5}{2}\\right)^{k-1}\\left(2 \\cdot \\frac{5}{2} + 1\\right) = 6\\left(\\frac{5}{2}\\right)^{k-1} < \\frac{25}{4}\\left(\\frac{5}{2}\\right)^{k-1} = \\left(\\frac{5}{2}\\right)^2\\left(\\frac{5}{2}\\right)^{k-1} = \\left(\\frac{5}{2}\\right)^{k+1}$$",
+      "The strict inequality holds because $6 = \\frac{24}{4} < \\frac{25}{4}$. Thus $P(k+1)$ is true.",
+      "**Conclusion:** By the principle of strong mathematical induction, $a_n \\le \\left(\\frac{5}{2}\\right)^n$ for all integers $n \\ge 1$, and hence for all $n \\ge 2$."
+    ],
+    "rubricEn": [
+      "Define $P(n)$ and verify both base cases $n=1, 2$ (or $n=2, 3$) correctly (1 mark).",
+      "State the strong inductive hypothesis accurately for all $1 \\le j \\le k$ with $k \\ge 2$ (0.75 marks).",
+      "Apply the recurrence and inductive hypothesis and factor out $\\left(\\frac{5}{2}\\right)^{k-1}$ (1.25 marks).",
+      "Show $6 = \\frac{24}{4} < \\frac{25}{4} = \\left(\\frac{5}{2}\\right)^2$ to reach $\\left(\\frac{5}{2}\\right)^{k+1}$ and conclude (1 mark)."
+    ],
+    "finalEn": "Proved by strong induction: $a_n \\le \\left(\\frac{5}{2}\\right)^n$ for all $n \\ge 2$ (in fact, for all $n \\ge 1$).",
+    "trapEn": "Do not stop at a single base case ($n=2$); proving $a_3 = 2a_2 + a_1$ at $k=2$ uses $a_1$, so you must verify two consecutive base cases (either $n=1,2$ or $n=2,3$)."
+  },
+  "syllabus_461_5_2_q2": {
+    "hintEn": "Let $\\alpha = \\frac{1+\\sqrt{5}}{2}$ (the golden ratio), and first verify the identity $\\alpha^2 = \\alpha + 1$. Then apply strong induction with base cases $n=1$ and $n=2$.",
+    "methodLabelEn": "Strong Induction — Fibonacci Upper Bound",
+    "stepsEn": [
+      "Denote the golden ratio by $\\alpha = \\frac{1+\\sqrt{5}}{2}$, and first verify the key algebraic identity:",
+      "$$\\alpha^2 = \\left(\\frac{1+\\sqrt{5}}{2}\\right)^2 = \\frac{1 + 2\\sqrt{5} + 5}{4} = \\frac{6 + 2\\sqrt{5}}{4} = \\frac{3 + \\sqrt{5}}{2} = \\frac{1+\\sqrt{5}}{2} + 1 = \\alpha + 1$$",
+      "Define the statement $P(n)$: $a_n \\le \\alpha^n$ for all integers $n \\ge 1$.",
+      "**Basis Step:** Check $P(1)$ and $P(2)$ (since $a_n = a_{n-1}+a_{n-2}$ starts at $n=3$):",
+      "$$n = 1: \\quad a_1 = 1 < \\frac{1+\\sqrt{5}}{2} = \\alpha \\quad (\\text{since } \\sqrt{5} > 2 \\implies \\alpha > 1.5 > 1) \\quad \\checkmark$$",
+      "$$n = 2: \\quad a_2 = 1 < \\alpha^2 = \\alpha + 1 = \\frac{3+\\sqrt{5}}{2} \\quad \\checkmark$$",
+      "**Inductive Hypothesis:** Let $k \\ge 2$ be an integer, and assume $P(j)$ holds for all integers $j$ with $1 \\le j \\le k$, i.e. $a_j \\le \\alpha^j$ for all $1 \\le j \\le k$.",
+      "**Inductive Step:** We prove $P(k+1)$, i.e. $a_{k+1} \\le \\alpha^{k+1}$. Since $k+1 \\ge 3$ and both $k$ and $k-1$ lie in $\\{1, 2, \\dots, k\\}$:",
+      "$$a_{k+1} = a_k + a_{k-1} \\le \\alpha^k + \\alpha^{k-1} = \\alpha^{k-1}(\\alpha + 1) = \\alpha^{k-1} \\cdot \\alpha^2 = \\alpha^{k+1}$$",
+      "where we substituted $(\\alpha + 1) = \\alpha^2$ in the penultimate step. Thus $P(k+1)$ holds.",
+      "**Conclusion:** By the principle of strong mathematical induction, $a_n \\le \\left(\\frac{1+\\sqrt{5}}{2}\\right)^n$ for all $n \\ge 1$."
+    ],
+    "rubricEn": [
+      "Explicitly prove the golden identity $\\alpha^2 = \\alpha + 1$ (1 mark).",
+      "Verify both base cases $n=1$ and $n=2$ (1 mark).",
+      "State the strong inductive hypothesis for $1 \\le j \\le k$ with $k \\ge 2$ (0.5 marks).",
+      "Complete the inductive step $a_{k+1} \\le \\alpha^{k-1}(\\alpha+1) = \\alpha^{k+1}$ and conclude (1.5 marks)."
+    ],
+    "finalEn": "Proved by strong induction using $\\alpha^2 = \\alpha + 1$: $a_n \\le \\left(\\frac{1+\\sqrt{5}}{2}\\right)^n$ for all $n \\ge 1$.",
+    "trapEn": "The most common mistake is forgetting to prove $\\alpha^2 = \\alpha + 1$ before using it, or checking only $P(1)$ even though $a_3$ requires both $a_1$ and $a_2$."
+  },
+  "syllabus_461_5_2_q3": {
+    "hintEn": "Start with base cases $n=0$ and $n=1$. In the inductive step, observe that $2a_k$ is always even while $a_{k-1}$ is odd by the inductive hypothesis, so their sum is odd.",
+    "methodLabelEn": "Strong Induction — Parity Proof",
+    "stepsEn": [
+      "Define $P(n)$: \"$a_n$ is an odd integer\" for all nonnegative integers $n \\ge 0$. (Note from the recurrence that every term of the sequence is an integer.)",
+      "**Basis Step:** Check the initial two cases $n = 0$ and $n = 1$:",
+      "$$n = 0: \\quad a_0 = 1 = 2(0) + 1 \\text{ (odd)} \\quad \\checkmark$$",
+      "$$n = 1: \\quad a_1 = 1 = 2(0) + 1 \\text{ (odd)} \\quad \\checkmark$$",
+      "**Inductive Hypothesis:** Let $k \\ge 1$ be an integer, and assume $P(j)$ holds for all integers $j$ with $0 \\le j \\le k$, i.e. $a_j$ is an odd integer for every $j \\in \\{0, 1, \\dots, k\\}$.",
+      "**Inductive Step:** We show $P(k+1)$, i.e. $a_{k+1}$ is an odd integer. Since $k \\ge 1$, we have $k+1 \\ge 2$ and both $k$ and $k-1$ belong to $\\{0, 1, \\dots, k\\}$.",
+      "By the strong inductive hypothesis, $a_{k-1}$ is odd, so there exists $m \\in \\mathbb{Z}$ with $a_{k-1} = 2m + 1$. Substituting into the recurrence:",
+      "$$a_{k+1} = 2a_k + a_{k-1} = 2a_k + (2m + 1) = 2(a_k + m) + 1$$",
+      "Since $a_k \\in \\mathbb{Z}$ and $m \\in \\mathbb{Z}$, we have $a_k + m \\in \\mathbb{Z}$; hence $a_{k+1}$ is an odd integer, so $P(k+1)$ is true.",
+      "**Conclusion:** By the principle of strong mathematical induction, $a_n$ is odd for all integers $n \\ge 0$."
+    ],
+    "rubricEn": [
+      "Verify both base cases $a_0 = 1$ and $a_1 = 1$ as odd integers (0.75 marks).",
+      "State the strong inductive hypothesis for $0 \\le j \\le k$ with $k \\ge 1$ (0.5 marks).",
+      "Write $a_{k-1} = 2m+1$ and substitute to show $a_{k+1} = 2(a_k + m) + 1$ with $a_k + m \\in \\mathbb{Z}$ (1.25 marks).",
+      "Correct final conclusion for all $n \\ge 0$ (0.5 marks)."
+    ],
+    "finalEn": "Proved by strong induction: $a_n$ is odd for all integers $n \\ge 0$.",
+    "trapEn": "Do not confuse indices: if you verify base cases $n=0,1$, then the inductive step assumes $k \\ge 1$ and proves $P(k+1)$ using $a_k$ and $a_{k-1}$. (If you write it for $a_k$ instead, you must require $k \\ge 2$.)"
+  },
+  "syllabus_461_5_2_ex_2": {
+    "hintEn": "This is the classic strong induction example (Rosen 5.2 Ex.2 / Chapter 2 slides pp. 54–55). Split the inductive step into two cases: either $k+1$ is prime, or it is composite and factors as $ab$ with $2 \\le a \\le b \\le k$.",
+    "methodLabelEn": "Strong Induction — Fundamental Factorization Case Split",
+    "stepsEn": [
+      "Define $P(n)$: \"The integer $n$ can be written as a product of primes\" (counting a prime itself as a product of one prime factor).",
+      "**Basis Step:** Check $P(2)$ (since the first required case is $n = 2$): $2$ is prime, so it can be written as the product of one prime, itself. Hence $P(2)$ is true.",
+      "**Inductive Hypothesis:** Let $k \\ge 2$ be an integer, and assume $P(j)$ holds for all integers $j$ with $2 \\le j \\le k$, i.e. every integer $j$ between $2$ and $k$ inclusive can be written as a product of primes.",
+      "**Inductive Step:** We must prove $P(k+1)$, i.e. that $k+1$ can be written as a product of primes. There are two cases:",
+      "**Case 1:** $k+1$ is prime. Then it is already a product of one prime (itself), so $P(k+1)$ holds immediately.",
+      "**Case 2:** $k+1$ is composite. By definition, it can be written as a product of two positive integers $a$ and $b$ such that $k+1 = ab$ and $2 \\le a \\le b < k+1$ (i.e. $2 \\le a \\le b \\le k$).",
+      "Since both $a$ and $b$ lie in $[2, k]$, by the strong inductive hypothesis each of $a$ and $b$ can be written as a product of primes. Therefore $k+1 = ab$ is a product of primes (the prime factors of $a$ times the prime factors of $b$). Thus $P(k+1)$ is true.",
+      "**Conclusion:** By the principle of strong mathematical induction, every integer $n \\ge 2$ can be written as a product of primes."
+    ],
+    "rubricEn": [
+      "Define $P(n)$ and prove the base case $P(2)$ clearly (0.75 marks).",
+      "State the strong inductive hypothesis for all $j$ with $2 \\le j \\le k$ (0.75 marks).",
+      "Handle Case 1 ($k+1$ prime) correctly (0.5 marks).",
+      "Handle Case 2 ($k+1 = ab$ composite), justify $2 \\le a \\le b \\le k$, and apply strong IH to both factors (1.5 marks).",
+      "Correct conclusion (0.5 marks)."
+    ],
+    "finalEn": "Proved by strong induction: every integer $n > 1$ can be written as a prime or a product of primes.",
+    "trapEn": "Weak (ordinary) induction cannot be used here because the factors $a$ and $b$ of a composite number are less than $k+1$, not necessarily equal to $k$, so you must assume $P(j)$ holds for all $2 \\le j \\le k$."
+  },
+  "syllabus_461_ex_9_5": {
+    "hintEn": "Notice the neat simplification $6a - b = 5a + (a - b)$, so $5 \\mid (6a-b) \\iff 5 \\mid (a-b)$. You can prove all three properties directly from $5 \\mid (6a-b)$ to earn full credit under any grading rubric.",
+    "methodLabelEn": "Equivalence Relation & Modular Classes",
+    "stepsEn": [
+      "**Helpful verification note:** $6a - b = 5a + (a - b)$. Since $5 \\mid 5a$ always, $5 \\mid (6a - b) \\iff 5 \\mid (a - b) \\iff a \\equiv b \\pmod{5}$. We prove all three properties directly from the definition:",
+      "**(i) Show that $R$ is an equivalence relation:**",
+      "• **Reflexive:** For all $a \\in \\mathbb{Z}$, we have $6a - a = 5a$. Since $a \\in \\mathbb{Z}$, $5 \\mid (6a - a)$, so $a R a$.",
+      "• **Symmetric:** Assume $a R b$, so $5 \\mid (6a - b)$, meaning there exists $k \\in \\mathbb{Z}$ with $6a - b = 5k$, hence $b = 6a - 5k$. Compute $6b - a$:",
+      "$$6b - a = 6(6a - 5k) - a = 36a - 30k - a = 35a - 30k = 5(7a - 6k)$$",
+      "Since $7a - 6k \\in \\mathbb{Z}$, we have $5 \\mid (6b - a)$, so $b R a$.",
+      "• **Transitive:** Assume $a R b$ and $b R c$. Then there exist $k, m \\in \\mathbb{Z}$ such that $6a - b = 5k$ and $6b - c = 5m$. Add them and subtract $5b$:",
+      "$$6a - c = (6a - b) + (6b - c) - 5b = 5k + 5m - 5b = 5(k + m - b)$$",
+      "Since $k + m - b \\in \\mathbb{Z}$, we have $5 \\mid (6a - c)$, so $a R c$.",
+      "Since $R$ is reflexive, symmetric, and transitive, $R$ is an equivalence relation on $\\mathbb{Z}$.",
+      "**(ii) Find the equivalence class $[0]$:**",
+      "$$[0] = \\{x \\in \\mathbb{Z} : x R 0\\} = \\{x \\in \\mathbb{Z} : 5 \\mid (6x - 0)\\} = \\{x \\in \\mathbb{Z} : 5 \\mid 6x\\}$$",
+      "Since $\\gcd(5, 6) = 1$ (or because $x R 0 \\iff 0 R x \\iff 5 \\mid (-x) \\iff 5 \\mid x$), we have $5 \\mid 6x \\iff 5 \\mid x$. Therefore:",
+      "$$[0] = \\{x \\in \\mathbb{Z} : 5 \\mid x\\} = \\{5k : k \\in \\mathbb{Z}\\} = 5\\mathbb{Z} = \\{\\dots, -10, -5, 0, 5, 10, \\dots\\}$$",
+      "**(iii) Is $9 \\in [4]$?** Check whether $9 R 4$:",
+      "$$6(9) - 4 = 54 - 4 = 50 = 5 \\cdot 10 \\implies 5 \\mid (6(9) - 4)$$",
+      "(Also $6(4) - 9 = 15 = 5 \\cdot 3$.) Thus $9 R 4$, so **yes, $9 \\in [4]$**."
+    ],
+    "rubricEn": [
+      "Prove reflexivity $6a - a = 5a$ (1 mark).",
+      "Prove symmetry $6b - a = 5(7a - 6k)$ (1 mark).",
+      "Prove transitivity $6a - c = 5(k + m - b)$ (1 mark).",
+      "Find the equivalence class $[0] = 5\\mathbb{Z}$ (1 mark).",
+      "Verify $6(9) - 4 = 50$ and conclude $9 \\in [4]$ (1 mark)."
+    ],
+    "finalEn": "(i) $R$ is an equivalence relation on $\\mathbb{Z}$. (ii) $[0] = 5\\mathbb{Z} = \\{5k : k \\in \\mathbb{Z}\\}$. (iii) Yes, $9 \\in [4]$ because $6(9)-4 = 50$ is divisible by $5$.",
+    "trapEn": "In proving symmetry, do not merely negate $6a - b$ to get $b - 6a$; the definition of $b R a$ requires $5 \\mid (6b - a)$, not $5 \\mid (b - 6a)$. (Also, for $[0]$ write $5\\mathbb{Z}$, not multiples of $6$.)"
+  },
+  "syllabus_461_ex_10_3": {
+    "hintEn": "The quick invariants ($|V|, |E|$, and degree sequence) match between both graphs; immediately check **bipartiteness** and **simple cycles of length 3 (triangles $C_3$)**.",
+    "methodLabelEn": "Graph Invariant Disproof — Bipartiteness & Odd Cycle",
+    "stepsEn": [
+      "Start by comparing the basic invariants of $G$ and $H$:",
+      "• Number of vertices: $|V(G)| = 6$ and $|V(H)| = 6$.",
+      "• Number of edges: $|E(G)| = 9$ and $|E(H)| = 9$.",
+      "• Degree sequence: every vertex in both $G$ and $H$ has degree $3$, i.e. both are $3$-regular: $(3, 3, 3, 3, 3, 3)$.",
+      "Since the basic numerical invariants match, check **bipartiteness** and **simple cycles**:",
+      "**Checking graph $G$:** The edges of $G$ are $\\{p,q\\}, \\{p,s\\}, \\{p,u\\}, \\{r,q\\}, \\{r,s\\}, \\{r,u\\}, \\{t,q\\}, \\{t,s\\}, \\{t,u\\}$. Partition the vertex set into two disjoint subsets:",
+      "$$V_1 = \\{p, r, t\\}, \\qquad V_2 = \\{q, s, u\\}$$",
+      "Every edge in $G$ connects a vertex in $V_1$ to a vertex in $V_2$ (no edges inside $V_1$ or inside $V_2$). Thus **$G$ is bipartite** (in fact $G \\cong K_{3,3}$). Since a bipartite graph contains no odd-length cycle, $G$ **contains no triangle ($C_3$)**.",
+      "**Checking graph $H$:** We observe a simple cycle of length $3$ (a triangle): $1 - 2 - 3 - 1$ (and also $4 - 5 - 6 - 4$). Because it contains an odd-length cycle, **$H$ is not bipartite**.",
+      "**Conclusion:** Since bipartiteness (and containing a $3$-cycle) is preserved under isomorphism, **$G$ and $H$ are not isomorphic ($G \\not\\cong H$)**."
+    ],
+    "rubricEn": [
+      "Verify $|V|=6$, $|E|=9$, and degree sequence $(3,3,3,3,3,3)$ match (0.75 marks).",
+      "Identify the bipartition of $G$: $V_1=\\{p,r,t\\}, V_2=\\{q,s,u\\}$ and conclude it is bipartite with no $C_3$ (1.25 marks).",
+      "Name a $3$-cycle in $H$ such as $1-2-3-1$, conclude it is not bipartite, and state $G \\not\\cong H$ (1 mark)."
+    ],
+    "finalEn": "Graphs $G$ and $H$ are **not isomorphic** ($G \\not\\cong H$) because $G$ is bipartite ($K_{3,3}$) with no triangle $C_3$, whereas $H$ contains the triangle $1 - 2 - 3 - 1$ and is not bipartite.",
+    "trapEn": "Do not jump to concluding isomorphism just because $|V|$, $|E|$, and $3$-regularity match; always check bipartiteness or shortest cycle length (girth) when degree sequences tie!"
+  },
+  "syllabus_461_ex_11_4": {
+    "hintEn": "Order neighbors alphabetically at each vertex, and remember that the graph has $6$ vertices and $7$ edges, so every spanning tree has $6 - 1 = 5$ edges (remove $2$ edges). In BFS visit all neighbors first via a queue; in DFS go deep into the first unvisited neighbor.",
+    "methodLabelEn": "BFS & DFS Spanning Trees",
+    "stepsEn": [
+      "Read the vertex and edge sets from the graph: $V = \\{a, b, c, d, g, h\\}$ ($|V|=6$), and $E = \\{\\{a,b\\}, \\{b,c\\}, \\{b,h\\}, \\{c,d\\}, \\{c,g\\}, \\{d,g\\}, \\{g,h\\}\\}$ ($|E|=7$). Thus any spanning tree has $|V|-1 = 5$ edges (delete two edges without disconnecting the graph).",
+      "Adjacency lists sorted alphabetically:",
+      "$$a:[b],\\quad b:[a,c,h],\\quad c:[b,d,g],\\quad d:[c,g],\\quad g:[c,d,h],\\quad h:[b,g]$$",
+      "**1) Breadth-First Search (BFS) spanning tree rooted at $g$ (alphabetical order):**",
+      "• Level $0$: start at root $g$ (queue: $[g]$).",
+      "• Process $g$: all neighbors are unvisited ($c, d, h$). Add edges $\\{g,c\\}, \\{g,d\\}, \\{g,h\\}$. Queue: $[c, d, h]$.",
+      "• Process $c$: only unvisited neighbor is $b$ ($d, g$ already visited). Add edge $\\{c,b\\}$. Queue: $[d, h, b]$.",
+      "• Process $d$: all neighbors ($c, g$) visited. Process $h$: all neighbors ($b, g$) visited. Queue: $[b]$.",
+      "• Process $b$: only unvisited neighbor is $a$. Add edge $\\{b,a\\}$. Queue: $[a]$. Process $a$ and terminate.",
+      "• **BFS tree edges (5 edges):** $\\{\\{g,c\\}, \\{g,d\\}, \\{g,h\\}, \\{c,b\\}, \\{b,a\\}\\}$ (removed edges: $\\{c,d\\}, \\{b,h\\}$).",
+      "**2) Depth-First Search (DFS) spanning tree rooted at $g$ (alphabetical order):**",
+      "• Start at $g$ → first alphabetical neighbor is $c$: add $\\{g,c\\}$.",
+      "• From $c$ → first unvisited neighbor is $b$: add $\\{c,b\\}$.",
+      "• From $b$ → first unvisited neighbor is $a$: add $\\{b,a\\}$. ($a$ has no unvisited neighbors → backtrack to $b$.)",
+      "• From $b$ → remaining unvisited neighbor is $h$: add $\\{b,h\\}$. ($h$ has no unvisited neighbors → backtrack to $b$, then $c$.)",
+      "• From $c$ → remaining unvisited neighbor is $d$: add $\\{c,d\\}$. ($d$ has no unvisited neighbors → backtrack to $c$, then $g$, and terminate.)",
+      "• **DFS tree edges (5 edges):** $\\{\\{g,c\\}, \\{c,b\\}, \\{b,a\\}, \\{b,h\\}, \\{c,d\\}\\}$ (main path $g-c-b-a$ with branches $b-h$ and $c-d$; removed edges: $\\{g,d\\}, \\{g,h\\}$)."
+    ],
+    "rubricEn": [
+      "Extract all 7 edges correctly and note that a spanning tree has 5 edges (0.5 marks).",
+      "Trace BFS from root $g$ and obtain edges $\\{\\{g,c\\}, \\{g,d\\}, \\{g,h\\}, \\{c,b\\}, \\{b,a\\}\\}$ (1.75 marks).",
+      "Trace DFS from root $g$ and obtain edges $\\{\\{g,c\\}, \\{c,b\\}, \\{b,a\\}, \\{b,h\\}, \\{c,d\\}\\}$ (1.75 marks)."
+    ],
+    "finalEn": "BFS tree (rooted at $g$): $\\{\\{g,c\\}, \\{g,d\\}, \\{g,h\\}, \\{c,b\\}, \\{b,a\\}\\}$. DFS tree (rooted at $g$): $\\{\\{g,c\\}, \\{c,b\\}, \\{b,a\\}, \\{b,h\\}, \\{c,d\\}\\}$. (Other valid trees exist if neighbor ordering changes.)",
+    "trapEn": "In BFS, do not add $\\{c,d\\}$ or $\\{b,h\\}$ because $d$ and $h$ were already visited at level 1 from $g$. Also, the tree must include all 6 vertices with exactly 5 edges and no cycles."
+  },
+  "syllabus_461_ex_12_2": {
+    "hintEn": "From the truth table: $\\operatorname{CSP}(f)$ is the sum of minterms at rows where $f=1$, and $\\operatorname{CPS}(f)$ is the product of maxterms at rows where $f=0$. Using Boolean identities, apply $y+\\bar{y}=1$ and $x+\\bar{x}=1$ for CSP, and the duality formula for CPS.",
+    "methodLabelEn": "Canonical Forms: Table & Duality Formula",
+    "stepsEn": [
+      "**(i) Using a Truth Table:**",
+      "$$\\begin{array}{c|c|c|c} x & y & \\bar{x} & f(x, y) = \\bar{x} + y \\\\ \\hline 1 & 1 & 0 & 1 \\\\ 1 & 0 & 0 & 0 \\\\ 0 & 1 & 1 & 1 \\\\ 0 & 0 & 1 & 1 \\end{array}$$",
+      "• For $\\operatorname{CSP}(f)$, take the rows with $f = 1$ (a minterm uses the variable itself for $1$ and its complement for $0$):",
+      "$$\\operatorname{CSP}(f) = xy + \\bar{x}y + \\bar{x}\\bar{y}$$",
+      "• For $\\operatorname{CPS}(f)$, take the rows with $f = 0$ — here only one row $(x=1, y=0)$ (a maxterm uses the variable itself for $0$ and its complement for $1$):",
+      "$$\\operatorname{CPS}(f) = (\\bar{x} + y)$$",
+      "**(ii) Using Boolean Identities:**",
+      "• To find $\\operatorname{CSP}(f)$, complete each term with the missing variable by multiplying by $1 = y + \\bar{y}$ and $1 = x + \\bar{x}$, then simplify by the idempotent law ($\\bar{x}y + \\bar{x}y = \\bar{x}y$):",
+      "$$\\operatorname{CSP}(f) = \\bar{x}(y + \\bar{y}) + (x + \\bar{x})y = \\bar{x}y + \\bar{x}\\bar{y} + xy + \\bar{x}y = xy + \\bar{x}y + \\bar{x}\\bar{y}$$",
+      "• To find $\\operatorname{CPS}(f)$ via the duality formula, first compute the dual $f^d$ by swapping $+$ and $\\cdot$ (leaving complements on variables unchanged): $f^d(x, y) = \\bar{x}y$.",
+      "Since $\\bar{x}y$ is already a full minterm containing both variables, $\\operatorname{CSP}(f^d) = \\bar{x}y$. Now take the dual again:",
+      "$$\\operatorname{CPS}(f) = [\\operatorname{CSP}(f^d)]^d = [\\operatorname{CSP}(\\bar{x}y)]^d = [\\bar{x}y]^d = \\bar{x} + y$$"
+    ],
+    "rubricEn": [
+      "Build the correct truth table for all four cases (0.75 marks).",
+      "Extract $\\operatorname{CSP}(f) = xy + \\bar{x}y + \\bar{x}\\bar{y}$ and $\\operatorname{CPS}(f) = \\bar{x} + y$ from the table (1.25 marks).",
+      "Derive $\\operatorname{CSP}(f)$ via Boolean identities and eliminate duplicates (1 mark).",
+      "Compute $f^d = \\bar{x}y$ and apply $\\operatorname{CPS}(f) = [\\operatorname{CSP}(f^d)]^d = \\bar{x} + y$ (1 mark)."
+    ],
+    "finalEn": "$\\operatorname{CSP}(f) = xy + \\bar{x}y + \\bar{x}\\bar{y}$, and $\\operatorname{CPS}(f) = \\bar{x} + y$.",
+    "trapEn": "When taking the dual $f^d$, do not complement the variables (that is for the negation $\\bar{f}$, not the dual!); only swap $+$ with $\\cdot$ and $0$ with $1$, leaving $\\bar{x}$ unchanged: $(\\bar{x} + y)^d = \\bar{x}y$."
+  },
+  "mid2_46_2_q1_a": {
+    "hintEn": "Test each of the four properties by searching for a simple counterexample in $\\mathbb{Z}$, remembering that negative integers become positive when squared.",
+    "methodLabelEn": "Properties of Relations (Counterexamples)",
+    "stepsEn": [
+      "Reflexive: Not reflexive. Take $m = 0 \\in \\mathbb{Z}$; we get $0^2 = 0 \\not> 0$, so $(0, 0) \\notin R$ (another example: $m = 1$, since $1^2 = 1 \\not> 1$).",
+      "Symmetric: Not symmetric. Take $(2, 1)$; we have $2^2 = 4 > 1$, so $2R1$, but $1^2 = 1 \\not> 2$, so $1 \\not R 2$.",
+      "Antisymmetric: Not antisymmetric. Take $(2, 3)$ and $(3, 2)$; we have $2^2 = 4 > 3$ so $2R3$, and $3^2 = 9 > 2$ so $3R2$, even though $2 \\neq 3$.",
+      "Transitive: Not transitive. Take $m = 2, n = 3, p = 5$; we have $2^2 = 4 > 3$ so $2R3$, and $3^2 = 9 > 5$ so $3R5$, but $2^2 = 4 \\not> 5$ so $2 \\not R 5$."
+    ],
+    "rubricEn": [
+      "Disprove reflexivity with a valid counterexample (1 mark).",
+      "Disprove symmetry with a valid counterexample (1 mark).",
+      "Disprove antisymmetry with a valid counterexample (1 mark).",
+      "Disprove transitivity with a valid counterexample (1 mark)."
+    ],
+    "finalEn": "The relation $R$ is not reflexive, not symmetric, not antisymmetric, and not transitive (it satisfies none of the four properties).",
+    "trapEn": "Do not assume that failing symmetry implies antisymmetry! A relation can fail both properties simultaneously; here $(2,3)$ and $(3,2)$ disprove antisymmetry while $(2,1)$ disproves symmetry."
+  },
+  "mid2_46_2_q1_b": {
+    "hintEn": "To prove $E$ is an equivalence relation, use $0 \\in \\mathbb{Z}$ and closure of $\\mathbb{Z}$ under negation and addition. To show two equivalence classes are equal, simply prove $xE(-x)$.",
+    "methodLabelEn": "Equivalence Relation & Equivalence Classes",
+    "stepsEn": [
+      "(i) Reflexive: For any $x \\in \\mathbb{R}$, we have $x^2 - x^2 = 0 \\in \\mathbb{Z}$, so $xEx$; hence $E$ is reflexive.",
+      "(i) Symmetric: For any $x, y \\in \\mathbb{R}$, assume $xEy$, so $x^2 - y^2 = m \\in \\mathbb{Z}$. Multiplying by $-1$ gives $y^2 - x^2 = -m \\in \\mathbb{Z}$, so $yEx$; hence $E$ is symmetric.",
+      "(i) Transitive: For any $x, y, z \\in \\mathbb{R}$, assume $xEy$ and $yEz$, so $x^2 - y^2 = m_1 \\in \\mathbb{Z}$ and $y^2 - z^2 = m_2 \\in \\mathbb{Z}$. Adding the two equations gives $x^2 - z^2 = m_1 + m_2 \\in \\mathbb{Z}$, so $xEz$; hence $E$ is transitive. Therefore $E$ is an equivalence relation on $\\mathbb{R}$.",
+      "(ii) For any $x \\in \\mathbb{R}$, compute $x^2 - (-x)^2 = x^2 - x^2 = 0 \\in \\mathbb{Z}$, so $xE(-x)$. By properties of equivalence classes, $[x] = [-x]$.",
+      "(iii) Check whether $\\sqrt{5} E 5$: compute $(\\sqrt{5})^2 - 5^2 = 5 - 25 = -20 \\in \\mathbb{Z}$. Hence $\\sqrt{5} E 5$, so yes, $\\sqrt{5} \\in [5]$."
+    ],
+    "rubricEn": [
+      "(i) Prove reflexivity (1), symmetry (1), and transitivity (1).",
+      "(ii) Show $x^2 - (-x)^2 = 0 \\in \\mathbb{Z}$ and conclude $[x] = [-x]$ (1).",
+      "(iii) Compute $(\\sqrt{5})^2 - 5^2 = -20 \\in \\mathbb{Z}$ and state the right conclusion (1)."
+    ],
+    "finalEn": "(i) $E$ is an equivalence relation on $\\mathbb{R}$. (ii) $[x] = [-x]$ since $x^2 - (-x)^2 = 0 \\in \\mathbb{Z}$. (iii) Yes, $\\sqrt{5} \\in [5]$ since $(\\sqrt{5})^2 - 5^2 = -20 \\in \\mathbb{Z}$.",
+    "trapEn": "The handwritten solution on pages (p02, p05, and p16) is mathematically correct; just remember in (iii) not to drop the squares when testing the relation, because $\\sqrt{5} - 5 \\notin \\mathbb{Z}$, whereas the definition asks for the difference of squares."
+  },
+  "mid2_46_2_q1_c": {
+    "hintEn": "In a Hasse diagram, remove self-loops and transitive edges, and place $x$ below $y$ whenever $(x,y) \\in P$.",
+    "methodLabelEn": "Partial Order, Digraph & Hasse Diagram",
+    "stepsEn": [
+      "(i) Directed graph (Digraph): vertices $a, b, c, d, e$, with a self-loop at each of the five vertices, and three directed arrows: $c \\to a$, $d \\to a$, and $e \\to b$.",
+      "(ii) Reflexive: All diagonal pairs $(a,a), (b,b), (c,c), (d,d), (e,e)$ belong to $P$, so $P$ is reflexive.",
+      "(ii) Antisymmetric: The off-diagonal pairs in $P$ are $(c,a), (d,a), (e,b)$, and their reverses $(a,c), (a,d), (b,e)$ are not in $P$, so $P$ is antisymmetric.",
+      "(ii) Transitive: Checking all pairs $(x,y), (y,z) \\in P$ with $x \\neq y$ and $y \\neq z$, there are no chained off-diagonal pairs (since neither $a$ nor $b$ has an outgoing arrow to another vertex), so transitivity holds vacuously. Therefore $P$ is a partial order.",
+      "(iii) Is $P$ a total order? No, because $a$ and $b$ are incomparable: $(a,b) \\notin P$ and $(b,a) \\notin P$ (likewise $c$ and $d$ are incomparable).",
+      "(iv) Hasse Diagram: consists of two disconnected components: (1) $a$ at the top connected below to both $c$ and $d$ (edges: $c - a$ and $d - a$); (2) $b$ at the top connected below to $e$ (edge: $e - b$). No arrows and no self-loops."
+    ],
+    "rubricEn": [
+      "(i) Draw the digraph with all five vertices, all loops, and the three arrows (1).",
+      "(ii) Prove reflexivity (1), antisymmetry (1), and transitivity (1).",
+      "(iii) Deny total order and cite an incomparable pair (1).",
+      "(iv) Draw the correct two-component Hasse diagram without arrows or loops (1)."
+    ],
+    "finalEn": "$P$ is a partial order but not a total order (e.g. $a, b$ are incomparable). The Hasse diagram has two disconnected components: $c, d$ below $a$, and $e$ below $b$.",
+    "trapEn": "Watch the ordering direction in a Hasse diagram: $(c,a) \\in P$ means $c \\preceq a$, so $c$ is placed below $a$, not the reverse. Also, transitivity does not require nontrivial pairs; the absence of any chain $x \\to y \\to z$ means it holds vacuously."
+  },
+  "mid2_46_2_q2_a": {
+    "hintEn": "Assume for contradiction that the graph is $k$-regular (where $k$ is a nonnegative integer), then apply the Handshaking Theorem.",
+    "methodLabelEn": "Handshaking Theorem (Proof by Contradiction)",
+    "stepsEn": [
+      "Assume for contradiction that the graph $G$ is $k$-regular (i.e. $\\deg(v) = k$ for every $v \\in V$), where $k \\in \\mathbb{Z}_{\\ge 0}$.",
+      "By the Handshaking Theorem: $|V| \\cdot k = 2|E|$.",
+      "Substituting $|V| = 3n$ and $|E| = n$ gives: $3nk = 2n$.",
+      "Since $n > 0$, divide both sides by $n$ to obtain $3k = 2 \\implies k = \\frac{2}{3}$.",
+      "This is a contradiction because the vertex degree $k$ must be a nonnegative integer. Hence the graph cannot be regular."
+    ],
+    "rubricEn": [
+      "Assume $k$-regularity and write the Handshaking equation $3nk = 2n$ (1).",
+      "Divide by $n > 0$ to obtain $k = \\frac{2}{3} \\notin \\mathbb{Z}$ and conclude by contradiction (1)."
+    ],
+    "finalEn": "The graph cannot be regular because that forces $k = \\frac{2}{3}$, which is not an integer.",
+    "trapEn": "Be sure to state $n > 0$ before dividing by $n$; when $n = 0$ there are no vertices at all."
+  },
+  "mid2_46_2_q2_b": {
+    "hintEn": "Use the complete graph edge formula $|E(K_n)| = \\frac{n(n-1)}{2}$ with $|V| = n$.",
+    "methodLabelEn": "Complete Graph Edge Formula",
+    "stepsEn": [
+      "Let $n = |V|$ be the number of vertices of the complete graph $K_n$ (with $n \\ge 1$).",
+      "We know the number of edges of a complete graph is $|E| = \\frac{n(n-1)}{2}$.",
+      "From the given condition $|E| = 4|V| = 4n$, we get: $\\frac{n(n-1)}{2} = 4n$.",
+      "Multiply both sides by $2$ to get $n(n-1) = 8n$. Since $n > 0$, divide by $n$ to obtain $n - 1 = 8 \\implies n = 9$.",
+      "Check: $|V| = 9$ and $|E(K_9)| = \\frac{9 \\cdot 8}{2} = 36 = 4(9)$."
+    ],
+    "rubricEn": [
+      "Write the equation $\\frac{n(n-1)}{2} = 4n$ (1).",
+      "Solve to obtain $n = 9$ while rejecting $n = 0$ (1)."
+    ],
+    "finalEn": "The number of vertices of the complete graph is $n = 9$.",
+    "trapEn": "Do not forget that a complete graph is nonempty ($n \\ge 1$), so we reject the zero solution $n = 0$ and keep only $n = 9$."
+  },
+  "mid2_46_2_q2_c": {
+    "hintEn": "In $K_{m,n}$, we have $|V| = m + n = 6$ and $|E| = mn$, where $m, n$ are positive integers.",
+    "methodLabelEn": "Complete Bipartite Graph",
+    "stepsEn": [
+      "From the problem statement: $m + n = 6$ with $m, n \\in \\mathbb{Z}^+$ (positive integers).",
+      "List all possible unordered pairs (with $m \\le n$): $(1, 5)$, $(2, 4)$, and $(3, 3)$.",
+      "Compute the number of edges $|E| = m \\cdot n$ for each case: for $K_{1,5}$, $|E| = 1 \\times 5 = 5$; for $K_{2,4}$, $|E| = 2 \\times 4 = 8$; for $K_{3,3}$, $|E| = 3 \\times 3 = 9$."
+    ],
+    "rubricEn": [
+      "Find the three cases $(1,5), (2,4), (3,3)$ from $m+n=6$ (1).",
+      "Compute the possible edge counts: $5, 8, 9$ (1)."
+    ],
+    "finalEn": "The possible values for the number of edges are: $5, 8, 9$.",
+    "trapEn": "In the definition of a complete bipartite graph $K_{m,n}$, both parts must be nonempty ($m, n \\ge 1$), so do not count $(0, 6)$ giving $0$ edges."
+  },
+  "mid2_46_2_q2_d": {
+    "hintEn": "Use 2-coloring ($+$ and $-$) starting from vertex $a$, then verify that no edge connects two vertices in the same set.",
+    "methodLabelEn": "2-Coloring (Bipartiteness Test)",
+    "stepsEn": [
+      "List the edges of $G$ ($9$ edges): $\\{a,b\\}, \\{b,c\\}, \\{c,d\\}, \\{b,g\\}, \\{b,e\\}, \\{c,f\\}, \\{d,e\\}, \\{g,f\\}, \\{f,e\\}$.",
+      "Color the vertices: put $a \\in V_1 \\implies b \\in V_2$. The neighbors of $b$ are $a, c, e, g$, so put $c, e, g \\in V_1$. The neighbors of $c$ are $b, d, f$, so put $d, f \\in V_2$.",
+      "Check all nine edges between $V_1 = \\{a, c, e, g\\}$ and $V_2 = \\{b, d, f\\}$: every edge connects a vertex in $V_1$ to a vertex in $V_2$, with no internal edges.",
+      "Bipartite representation: place $V_1 = \\{a, c, e, g\\}$ in one row and $V_2 = \\{b, d, f\\}$ in the opposite row, and draw all nine edges: $a-b$; $c-b, c-d, c-f$; $e-b, e-d, e-f$; and $g-b, g-f$."
+    ],
+    "rubricEn": [
+      "Show $G$ is bipartite by identifying the valid bipartition $V_1 = \\{a,c,e,g\\}$ and $V_2 = \\{b,d,f\\}$ (1).",
+      "Draw the correct bipartite representation with all nine edges (1)."
+    ],
+    "finalEn": "Yes, $G$ is bipartite with bipartition $V_1 = \\{a, c, e, g\\}$ and $V_2 = \\{b, d, f\\}$.",
+    "trapEn": "Watch the diagonal edge $\\{b, e\\}$: its crossing with $\\{c, f\\}$ in the drawing is not a vertex! Do not mistakenly add an intersection vertex or assume the graph contains a triangle."
+  },
+  "mid2_46_2_q2_e": {
+    "hintEn": "Start with invariants (vertex count, edge count, degree sequence), then use the unique vertex of degree $1$ and its neighbor to pin down the bijection $f$.",
+    "methodLabelEn": "Graph Isomorphism (Explicit Bijection)",
+    "stepsEn": [
+      "Check invariants: $|V(H)| = |V(I)| = 5$, and $|E(H)| = |E(I)| = 6$.",
+      "Vertex degrees in $H$: $\\deg(1)=3, \\deg(2)=3, \\deg(3)=1, \\deg(4)=2, \\deg(5)=3$. Vertex degrees in $I$: $\\deg(v)=3, \\deg(w)=3, \\deg(x)=2, \\deg(y)=3, \\deg(z)=1$. The degree sequences match: $(3, 3, 3, 2, 1)$.",
+      "Build the bijection $f: V(H) \\to V(I)$: the unique degree-$1$ vertex maps to the other, $f(3)=z$; its neighbor maps to its neighbor, $f(2)=v$; the unique degree-$2$ vertex maps to the other, $f(4)=x$; assign the remaining two degree-$3$ vertices as $f(1)=w$ and $f(5)=y$ (swapping to $f(1)=y, f(5)=w$ also works).",
+      "Verify preservation of all six edges: $\\{1,2\\}\\mapsto\\{w,v\\}$, $\\{1,4\\}\\mapsto\\{w,x\\}$, $\\{1,5\\}\\mapsto\\{w,y\\}$, $\\{2,3\\}\\mapsto\\{v,z\\}$, $\\{2,5\\}\\mapsto\\{v,y\\}$, $\\{4,5\\}\\mapsto\\{x,y\\}$; all belong to $E(I)$."
+    ],
+    "rubricEn": [
+      "State equal vertex count, edge count, and degree sequence, and provide the correct bijection $f$ (1).",
+      "Verify preservation of all six edges (or matching adjacency matrices) (1)."
+    ],
+    "finalEn": "Yes, $H \\cong I$ via the bijection: $f(1)=w, \\; f(2)=v, \\; f(3)=z, \\; f(4)=x, \\; f(5)=y$.",
+    "trapEn": "Matching vertex counts, edge counts, and degree sequences alone does not prove isomorphism; you must explicitly write down the bijection $f$ and verify that every edge is preserved."
+  }
+}

@@ -475,6 +475,10 @@ def main():
             "foundation": cd.get("foundation"),
         })
 
+    # Apply English translation overlay (pipeline/en_overlay/*.json)
+    from apply_en_overlay import apply_en_overlay
+    apply_en_overlay(chapters_out, skills_out, all_questions, errors)
+
     # Collect ALL math spans for KaTeX strict verification
     math_spans = []
     for item in QUICK_REFERENCE:
@@ -487,9 +491,13 @@ def main():
             math_spans.append({"id": f"{ch['id']}:gloss:{g['nameEn']}", "expr": g["symbol"], "displayMode": False})
         cf = ch.get("foundation") or {}
         collect_math_spans(f"{ch['id']}:sum", cf.get("summaryAr", ""), math_spans)
+        collect_math_spans(f"{ch['id']}:sumEn", cf.get("summaryEn", ""), math_spans)
         for kp in cf.get("keyPointsAr", []):
             collect_math_spans(f"{ch['id']}:kp", kp, math_spans)
+        for kp in cf.get("keyPointsEn") or []:
+            collect_math_spans(f"{ch['id']}:kpEn", kp, math_spans)
         collect_math_spans(f"{ch['id']}:focus", cf.get("examFocusAr", ""), math_spans)
+        collect_math_spans(f"{ch['id']}:focusEn", cf.get("examFocusEn", ""), math_spans)
     for sk in skills_out:
         sf = sk.get("foundation") or {}
         collect_math_spans(f"{sk['id']}:concept", sf.get("conceptAr", ""), math_spans)
@@ -515,40 +523,60 @@ def main():
                 math_spans.append({"id": f"{sk['id']}:lesson:term:{t.get('en')}", "expr": t["symbol"], "displayMode": False})
         for d_idx, df in enumerate(ls.get("definitions") or [], start=1):
             collect_math_spans(f"{sk['id']}:lesson:def{d_idx}:body", df.get("bodyAr", ""), math_spans)
+            collect_math_spans(f"{sk['id']}:lesson:def{d_idx}:bodyEn", df.get("bodyEn", ""), math_spans)
             if df.get("tex"):
                 math_spans.append({"id": f"{sk['id']}:lesson:def{d_idx}:tex", "expr": df["tex"], "displayMode": True})
             collect_math_spans(f"{sk['id']}:lesson:def{d_idx}:note", df.get("noteAr", ""), math_spans)
-            tb = df.get("table") or {}
-            for h in tb.get("headers") or []:
-                collect_math_spans(f"{sk['id']}:lesson:def{d_idx}:th", h, math_spans)
-            for row in tb.get("rows") or []:
-                for cell in row:
-                    collect_math_spans(f"{sk['id']}:lesson:def{d_idx}:td", cell, math_spans)
+            collect_math_spans(f"{sk['id']}:lesson:def{d_idx}:noteEn", df.get("noteEn", ""), math_spans)
+            for tb_key in ("table", "tableEn"):
+                tb = df.get(tb_key) or {}
+                for h in tb.get("headers") or []:
+                    collect_math_spans(f"{sk['id']}:lesson:def{d_idx}:{tb_key}:th", h, math_spans)
+                for row in tb.get("rows") or []:
+                    for cell in row:
+                        collect_math_spans(f"{sk['id']}:lesson:def{d_idx}:{tb_key}:td", cell, math_spans)
         for st in ls.get("playbookAr") or []:
             collect_math_spans(f"{sk['id']}:lesson:play", st, math_spans)
+        for st in ls.get("playbookEn") or []:
+            collect_math_spans(f"{sk['id']}:lesson:playEn", st, math_spans)
         for e_idx, lex in enumerate(ls.get("workedExamples") or [], start=1):
             collect_math_spans(f"{sk['id']}:lesson:wex{e_idx}:prob", lex.get("problem", ""), math_spans)
+            collect_math_spans(f"{sk['id']}:lesson:wex{e_idx}:probEn", lex.get("problemEn", ""), math_spans)
             collect_math_spans(f"{sk['id']}:lesson:wex{e_idx}:idea", lex.get("ideaAr", ""), math_spans)
+            collect_math_spans(f"{sk['id']}:lesson:wex{e_idx}:ideaEn", lex.get("ideaEn", ""), math_spans)
             for st in lex.get("stepsAr") or []:
                 collect_math_spans(f"{sk['id']}:lesson:wex{e_idx}:step", st, math_spans)
+            for st in lex.get("stepsEn") or []:
+                collect_math_spans(f"{sk['id']}:lesson:wex{e_idx}:stepEn", st, math_spans)
             collect_math_spans(f"{sk['id']}:lesson:wex{e_idx}:ans", lex.get("answerAr", ""), math_spans)
+            collect_math_spans(f"{sk['id']}:lesson:wex{e_idx}:ansEn", lex.get("answerEn", ""), math_spans)
             collect_math_spans(f"{sk['id']}:lesson:wex{e_idx}:chk", lex.get("checkAr", ""), math_spans)
+            collect_math_spans(f"{sk['id']}:lesson:wex{e_idx}:chkEn", lex.get("checkEn", ""), math_spans)
         for pf in ls.get("pitfallsAr") or []:
             collect_math_spans(f"{sk['id']}:lesson:pitfall", pf, math_spans)
+        for pf in ls.get("pitfallsEn") or []:
+            collect_math_spans(f"{sk['id']}:lesson:pitfallEn", pf, math_spans)
     for q in all_questions:
         collect_math_spans(f"{q['id']}:stem", q["stem"], math_spans)
         for sp in q.get("subparts") or []:
             collect_math_spans(f"{q['id']}:sp:{sp.get('label')}", sp.get("text", ""), math_spans)
         sol = q["solution"]
         collect_math_spans(f"{q['id']}:hint", sol["hintAr"], math_spans)
+        collect_math_spans(f"{q['id']}:hintEn", sol.get("hintEn") or "", math_spans)
         if sol.get("formula"):
             math_spans.append({"id": f"{q['id']}:formula", "expr": sol["formula"], "displayMode": True})
         for s_idx, st in enumerate(sol["stepsAr"], start=1):
             collect_math_spans(f"{q['id']}:step{s_idx}", st, math_spans)
+        for s_idx, st in enumerate(sol.get("stepsEn") or [], start=1):
+            collect_math_spans(f"{q['id']}:stepEn{s_idx}", st, math_spans)
         for r_idx, rb in enumerate(sol.get("rubricAr") or [], start=1):
             collect_math_spans(f"{q['id']}:rubric{r_idx}", rb, math_spans)
+        for r_idx, rb in enumerate(sol.get("rubricEn") or [], start=1):
+            collect_math_spans(f"{q['id']}:rubricEn{r_idx}", rb, math_spans)
         collect_math_spans(f"{q['id']}:final", sol["finalAr"], math_spans)
+        collect_math_spans(f"{q['id']}:finalEn", sol.get("finalEn") or "", math_spans)
         collect_math_spans(f"{q['id']}:trap", sol.get("trapAr") or "", math_spans)
+        collect_math_spans(f"{q['id']}:trapEn", sol.get("trapEn") or "", math_spans)
 
     # Run Node KaTeX check
     print(f"Validating {len(math_spans)} KaTeX expressions via check_katex.mjs...")

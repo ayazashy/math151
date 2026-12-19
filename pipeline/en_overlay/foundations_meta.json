@@ -1,0 +1,596 @@
+{
+  "chapters": {
+    "ch1": {
+      "includedSectionsEn": "1.1, 1.3, 1.4",
+      "excludedSectionsEn": "Excluded from Final: 1.2, 1.5, 1.6",
+      "foundation": {
+        "summaryEn": "This chapter covers logical propositions and connectives ($\\neg, \\land, \\lor, \\to, \\leftrightarrow$), truth tables, laws of logical equivalence, and predicates with universal ($\\forall$) and existential ($\\exists$) quantifiers and their negations.",
+        "keyPointsEn": [
+          "A proposition is a declarative sentence that has exactly one truth value ($T$ or $F$).",
+          "The conditional statement $p \\to q$ is false in only one case: $p=T$ and $q=F$.",
+          "When proving equivalence without truth tables, apply the standard laws and state the name of each law step by step.",
+          "When negating quantifiers, swap $\\forall \\leftrightarrow \\exists$ and push the negation inside the predicate."
+        ],
+        "examFocusEn": "A frequent Final exam question asks: \"Without using truth tables, show that...\" to prove a logical equivalence or that a statement is a $Tautology$."
+      }
+    },
+    "ch2": {
+      "includedSectionsEn": "1.7, 5.1, 5.2",
+      "excludedSectionsEn": "Excluded from Final: 1.8 (Proof by Cases and Exhaustion — S2.4)",
+      "foundation": {
+        "summaryEn": "This chapter focuses on core mathematical proof techniques: direct proof, contraposition, contradiction, proof by cases, and mathematical induction (first principle) for sequences, divisibility, and inequalities.",
+        "keyPointsEn": [
+          "Definitions: even $n=2k$, odd $n=2k+1$, and divisibility $a\\mid b \\iff b=ka$ where $k\\in\\mathbb{Z}$.",
+          "In contraposition, prove $\\neg q \\to \\neg p$ instead of $p \\to q$.",
+          "In contradiction, assume $p \\land \\neg q$ until you reach an explicit contradiction.",
+          "Mathematical induction requires: (1) stating $P(n)$, (2) the base step, (3) assuming $P(k)$, and (4) proving $P(k+1)$ while indicating where the hypothesis is used."
+        ],
+        "examFocusEn": "Mathematical induction (4 marks) and a direct proof or proof by contradiction (2–3 marks) are among the most consistent Final exam questions in Math 151."
+      }
+    },
+    "ch3": {
+      "includedSectionsEn": "9.1, 9.3, 9.5, 9.6",
+      "excludedSectionsEn": "Excluded from Final: 9.2, 9.4",
+      "foundation": {
+        "summaryEn": "This chapter covers binary relations and their representations (ordered pairs, matrix, directed graph), operations on them ($R^{-1}, R\\circ S, R^2$), the four properties, equivalence relations, partial orders, and Hasse diagrams.",
+        "keyPointsEn": [
+          "Reflexive: every $(a,a)\\in R$. Symmetric: $(a,b)\\in R\\Rightarrow (b,a)\\in R$. Antisymmetric: $(a,b),(b,a)\\in R\\Rightarrow a=b$. Transitive: $(a,b),(b,c)\\in R\\Rightarrow (a,c)\\in R$.",
+          "Equivalence relation = reflexive + symmetric + transitive. Equivalence classes form a partition of the set.",
+          "Partial order = reflexive + antisymmetric + transitive. A total order requires every pair of elements to be comparable.",
+          "In a Hasse diagram, self-loops and transitive edges are removed and edges are directed upward."
+        ],
+        "examFocusEn": "On Midterm 2 and the Final: identifying the four properties, proving an equivalence relation and finding its classes, and drawing or reading Hasse diagrams."
+      }
+    },
+    "ch4": {
+      "includedSectionsEn": "10.1 (excl. Graph Models), 10.2, 10.3, 10.4",
+      "excludedSectionsEn": "Excluded from Final: Graph Models from 10.1, and sections 10.5–10.8",
+      "foundation": {
+        "summaryEn": "This chapter studies undirected graph theory: vertex degrees and the Handshaking Theorem, special graphs ($K_n, C_n, W_n, K_{m,n}$), graph complements, adjacency matrices, bipartiteness, and graph isomorphism ($G\\cong H$).",
+        "keyPointsEn": [
+          "The sum of degrees of all vertices equals $2|E|$, so the number of vertices of odd degree is always even.",
+          "A graph is bipartite if and only if it contains no cycle of odd length.",
+          "To prove non-isomorphism, it suffices to find a differing invariant: number of vertices, edges, degree sequence, cycle lengths, or connectivity.",
+          "To prove isomorphism, provide a bijection $f:V(G)\\to V(H)$ and verify that it preserves all edges (or match the adjacency matrices)."
+        ],
+        "examFocusEn": "Degree sequence problems, checking $K_{m,n}$ and bipartiteness, the complement $\\overline{G}$, and isomorphism comparisons appear on almost every exam."
+      }
+    },
+    "ch5": {
+      "includedSectionsEn": "11.1, 11.2 (Ex.1 only: BST), 11.4",
+      "excludedSectionsEn": "Excluded from Final: 11.3 (Tree Traversal and Expressions — S5.3) and 11.5",
+      "foundation": {
+        "summaryEn": "This chapter covers trees as connected acyclic graphs, vertex/edge formulas and full $m$-ary trees, Binary Search Trees (BST), the three traversal methods (Pre/In/Postorder), expression trees, and spanning trees (DFS and BFS).",
+        "keyPointsEn": [
+          "Every tree with $v$ vertices has $e = v - 1$ edges.",
+          "In a full $m$-ary tree: $n = mi + 1$ and $l = (m-1)i + 1$, where $i$ is the number of internal vertices and $l$ is the number of leaves.",
+          "Traversal order: Preorder (root–left–right), Inorder (left–root–right), Postorder (left–right–root).",
+          "In a BST, smaller items go to the left subtree and larger items go to the right subtree."
+        ],
+        "examFocusEn": "Always on the Final: building a BST for words, traversing a rooted tree, representing an arithmetic expression (Prefix/Infix/Postfix), and DFS/BFS search."
+      }
+    },
+    "ch6": {
+      "includedSectionsEn": "12.1, 12.2, 12.4 (up to p. 835)",
+      "excludedSectionsEn": "Excluded from Final: 12.3 (Gates and Circuits — S6.4), Quine-McCluskey, and Don't-Cares",
+      "foundation": {
+        "summaryEn": "This chapter focuses on Boolean algebra on $\\{0,1\\}$: proving Boolean identities and the duality principle, canonical forms CSP and CPS, simplifying functions with Karnaugh maps (MSP), and representing them with logic gates and circuits.",
+        "keyPointsEn": [
+          "Duality $E^d$: swap $+$ with $\\cdot$ and $0$ with $1$ **without** complementing variables.",
+          "CSP (Complete Sum-of-Products): each minterm contains every variable and equals $1$ at a specific row.",
+          "CPS (Complete Product-of-Sums): use the rows where the function is $0$ (or take the complement $\\text{CSP}(\\bar{f})$).",
+          "In a Karnaugh map: label in Gray Code order ($00, 01, 11, 10$) and group 1s into rectangles of power-of-$2$ sizes (including wrap-around across edges)."
+        ],
+        "examFocusEn": "On the Final: finding CSP and CPS (4 marks), extracting MSP from a Karnaugh map (2–3 marks), and proving a Boolean identity or finding a dual."
+      }
+    }
+  },
+  "skills": {
+    "S1.1": {
+      "malekRefEn": "2027 Math151 #1-Propositional Logic (pp. 1–28)",
+      "foundation": {
+        "conceptEn": "Build truth tables with $2^n$ rows respecting operator precedence: $\\neg$, $\\land$, $\\lor$, $\\to$, $\\leftrightarrow$.",
+        "stepsEn": [
+          "Count the distinct variables $n$ and create $2^n$ rows in standard order.",
+          "Compute negated inner expressions first, such as $\\neg p, \\neg q$.",
+          "Evaluate parenthesized expressions according to precedence until you reach the final column."
+        ],
+        "pitfallEn": "Operator precedence: negation $\\neg$ is evaluated before $\\land$ and $\\lor$, which are evaluated before $\\to$ and $\\leftrightarrow$.",
+        "example": {
+          "problemEn": "Construct the truth table of $\\neg p \\to q$.",
+          "stepsEn": [
+            "Since there are two variables ($p, q$), create $2^2 = 4$ rows: $(T,T),(T,F),(F,T),(F,F)$.",
+            "Compute the $\\neg p$ column: $(F, F, T, T)$.",
+            "Compute $\\neg p \\to q$: it is $F$ only when $\\neg p = T$ and $q = F$ (the last row), giving $(T, T, T, F)$."
+          ],
+          "answerEn": "Final column values: $T, T, T, F$ (equivalent to $p \\lor q$)."
+        }
+      }
+    },
+    "S1.2": {
+      "malekRefEn": "2027 Math151 #1-Propositional Logic (pp. 29–36)",
+      "foundation": {
+        "conceptEn": "Derive converse, inverse, and contrapositive of $p \\to q$ and identify equivalent pairs.",
+        "stepsEn": [
+          "Identify the hypothesis $p$ and conclusion $q$ carefully (watch for phrasings like $q$ whenever $p$ or $p$ only if $q$).",
+          "Converse: swap $p$ and $q$. Inverse: negate both. Contrapositive: swap and negate both."
+        ],
+        "pitfallEn": "\"$p$ only if $q$\" means $p \\to q$, not $q \\to p$; \"$q$ if $p$\" also means $p \\to q$.",
+        "example": {
+          "problemEn": "Find the contrapositive of: 'If $x^2$ is even, then $x$ is even.'",
+          "stepsEn": [
+            "$p$: $x^2$ is even, $q$: $x$ is even.",
+            "The contrapositive is $\\neg q \\to \\neg p$."
+          ],
+          "answerEn": "If $x$ is odd, then $x^2$ is odd."
+        }
+      }
+    },
+    "S1.3": {
+      "malekRefEn": "2027 Math151 #1-Propositional Logic (pp. 37–42) + logic_1.pdf",
+      "foundation": {
+        "conceptEn": "Prove logical equivalences and tautologies algebraically using standard laws.",
+        "stepsEn": [
+          "Eliminate $\\to$ and $\\leftrightarrow$ arrows using $p\\to q \\equiv \\neg p\\lor q$.",
+          "Push negations inward using De Morgan's laws and double negation.",
+          "Apply distributive, absorption, negation, identity, and domination laws until reaching the other side or $\\mathbf{T}/\\mathbf{F}$."
+        ],
+        "pitfallEn": "Do not leave any step unjustified, and keep parentheses intact when applying the distributive law.",
+        "example": {
+          "problemEn": "Show without truth tables that $(p\\land q)\\to p \\equiv \\mathbf{T}$.",
+          "stepsEn": [
+            "$(p\\land q)\\to p \\equiv \\neg(p\\land q)\\lor p$ (Conditional law).",
+            "$\\equiv (\\neg p\\lor \\neg q)\\lor p$ (De Morgan's law).",
+            "$\\equiv (p\\lor\\neg p)\\lor \\neg q \\equiv \\mathbf{T}\\lor\\neg q \\equiv \\mathbf{T}$ (Associative, negation, and domination laws)."
+          ],
+          "answerEn": "The statement is a tautology ($\\mathbf{T}$)."
+        }
+      }
+    },
+    "S1.4": {
+      "malekRefEn": "2027 Math151 #(2) The Universal Quantifier",
+      "foundation": {
+        "conceptEn": "Evaluate quantified statements on a domain and apply negation rules.",
+        "stepsEn": [
+          "Check the domain ($\\mathbb{R}, \\mathbb{Z}, \\mathbb{N}$) first, because the truth value depends on it.",
+          "To disprove $\\forall x\\,P(x)$, a single counterexample suffices. To prove $\\exists x\\,P(x)$, a single example suffices.",
+          "When negating, flip each quantifier and negate the inner predicate."
+        ],
+        "pitfallEn": "In nested quantifiers, $\\forall x\\,\\exists y \\neq \\exists y\\,\\forall x$; order fundamentally changes the meaning.",
+        "example": {
+          "problemEn": "Negate $\\forall x \\in \\mathbb{Z}\\\\, (x^2 > x)$.",
+          "stepsEn": [
+            "Change $\\forall$ to $\\exists$.",
+            "Negate $x^2 > x$ to get $x^2 \\le x$."
+          ],
+          "answerEn": "$\\exists x \\in \\mathbb{Z}\\\\, (x^2 \\le x)$ (true, e.g., at $x=0$ or $x=1$)."
+        }
+      }
+    },
+    "S2.1": {
+      "malekRefEn": "2027 Math151 #(3,1) (A) Direct proof",
+      "foundation": {
+        "conceptEn": "Assume $p$ is true, expand definitions algebraically, and conclude $q$.",
+        "stepsEn": [
+          "State the starting assumptions explicitly along with variable types ($k\\in\\mathbb{Z}$).",
+          "Substitute the definition of even, odd, or divisibility.",
+          "Regroup into the required form of $q$ (e.g., $4m$ to prove divisibility by $4$) and confirm $m\\in\\mathbb{Z}$."
+        ],
+        "pitfallEn": "Use distinct symbols ($k$ and $h$) for independent givens; do not reuse the same letter $k$ for both.",
+        "example": {
+          "problemEn": "Prove directly that if $n$ is odd, then $n^2$ is odd.",
+          "stepsEn": [
+            "Assume $n=2k+1$ where $k\\in\\mathbb{Z}$.",
+            "$n^2=(2k+1)^2=4k^2+4k+1=2(2k^2+2k)+1$.",
+            "Setting $m=2k^2+2k\\in\\mathbb{Z}$ gives $n^2=2m+1$."
+          ],
+          "answerEn": "Therefore, $n^2$ is odd."
+        }
+      }
+    },
+    "S2.2": {
+      "malekRefEn": "2027 Math151 #(3,1) (B) Proof by contraposition",
+      "foundation": {
+        "conceptEn": "To prove $p \\to q$, assume $\\neg q$ and derive $\\neg p$ directly.",
+        "stepsEn": [
+          "State clearly that you are using contraposition: \"We prove the contrapositive: assume $\\neg q$...\".",
+          "Apply algebraic definitions to $\\neg q$.",
+          "Derive $\\neg p$ and conclude by linking back to the original statement."
+        ],
+        "pitfallEn": "Do not start by assuming $p$ in a proof by contraposition — always begin with $\\neg q$.",
+        "example": {
+          "problemEn": "Prove by contraposition: if $3n+2$ is odd, then $n$ is odd.",
+          "stepsEn": [
+            "Assume $\\neg q$: $n$ is even, i.e., $n=2k$ where $k\\in\\mathbb{Z}$.",
+            "$3n+2 = 6k+2 = 2(3k+1)$, which is even ($\\neg p$)."
+          ],
+          "answerEn": "The contrapositive is proved, so the original statement is true."
+        }
+      }
+    },
+    "S2.3": {
+      "malekRefEn": "2027 Math151 #(3.1) (C) Proof by Contradiction",
+      "foundation": {
+        "conceptEn": "Assume $p \\land \\neg q$ and derive a logical contradiction.",
+        "stepsEn": [
+          "State the opposite assumption explicitly: \"Suppose for contradiction that...\".",
+          "Derive algebraic consequences using definitions of integers or rationals.",
+          "Expose the contradiction clearly and conclude that the original statement holds."
+        ],
+        "pitfallEn": "When proving a square root is irrational (e.g., $\\sqrt{2}$), do not forget to assume $\\frac{a}{b}$ is in lowest terms ($\\gcd(a,b)=1$).",
+        "example": {
+          "problemEn": "Prove by contradiction that there is no smallest positive rational number.",
+          "stepsEn": [
+            "Suppose there is a smallest positive rational number $r$.",
+            "The number $r/2$ is rational and positive with $0 < r/2 < r$, contradicting that $r$ is the smallest."
+          ],
+          "answerEn": "Contradiction; hence there is no smallest positive rational number."
+        }
+      }
+    },
+    "S2.4": {
+      "malekRefEn": "proofs_1.pdf (pp. 23–37) — Excluded from Final",
+      "foundation": {
+        "conceptEn": "Partition the domain into exhaustive cases and verify the conclusion in every case.",
+        "stepsEn": [
+          "Choose a partition that covers all values with no exceptions.",
+          "Prove the statement separately in each case.",
+          "Combine the cases into a final conclusion."
+        ],
+        "pitfallEn": "Omitting $x=0$ or a remainder case invalidates the entire proof.",
+        "example": {
+          "problemEn": "Show that $n^2+n$ is always even for $n\\in\\mathbb{Z}$.",
+          "stepsEn": [
+            "Case 1 ($n$ even, $n=2k$): $n(n+1)=2k(2k+1)$ is even.",
+            "Case 2 ($n$ odd, $n=2k+1$): $n(n+1)=(2k+1)(2k+2)=2(k+1)(2k+1)$ is even."
+          ],
+          "answerEn": "$n^2+n$ is even in all cases."
+        }
+      }
+    },
+    "S2.5": {
+      "malekRefEn": "2027 Math151 # (3.2) Mathematical Induction 1st Principle",
+      "foundation": {
+        "conceptEn": "Prove $P(n_0)$ and prove $P(k) \\to P(k+1)$ for all $k \\ge n_0$.",
+        "stepsEn": [
+          "Define $P(n)$ clearly.",
+          "Base step: verify $P(n_0)$ by computing the LHS and RHS separately.",
+          "Inductive hypothesis: assume $P(k)$ holds for some $k\\ge n_0$ (label this equation $(*)$).",
+          "State the target $P(k+1)$, then add term number $k+1$ (for series) or substitute $(*)$ (for divisibility and inequalities) and simplify to the RHS."
+        ],
+        "pitfallEn": "Be careful not to start at $n=1$ when the problem states $n\\ge 0$ or $n\\ge 2$! Also, never claim $P(k+1)$ is true before proving it.",
+        "example": {
+          "problemEn": "Show by induction that $1+3+5+\\dots+(2n-1)=n^2$ for all $n\\ge 1$.",
+          "stepsEn": [
+            "Base case ($n=1$): LHS $=1$, RHS $=1^2=1$, so $P(1)$ holds.",
+            "Hypothesis: $1+3+\\dots+(2k-1)=k^2$.",
+            "Target ($k+1$): add $(2(k+1)-1)=2k+1$ to both sides: $k^2+2k+1=(k+1)^2$."
+          ],
+          "answerEn": "Hence $P(k+1)$ holds, so $P(n)$ is true for all $n\\ge 1$."
+        }
+      }
+    },
+    "S2.6": {
+      "malekRefEn": "proofs_1.pdf (pp. 52–56) + Math 151-New Syllabus-461 Q1–Q3",
+      "foundation": {
+        "conceptEn": "Assume $P(j)$ holds for all $n_0 \\le j \\le k$ to prove $P(k+1)$; typically verify 2 base cases.",
+        "stepsEn": [
+          "Verify two base cases ($P(n_0)$ and $P(n_0+1)$) when dealing with a second-order recurrence.",
+          "Assume $P(j)$ holds for all $n_0 \\le j \\le k$.",
+          "Apply the hypothesis to both $k$ and $k-1$ together to prove $P(k+1)$."
+        ],
+        "pitfallEn": "Failing to prove two base cases leaves $n=n_0+2$ unjustified when substituting $a_{n-1}$ and $a_{n-2}$!",
+        "example": {
+          "problemEn": "Let $a_0=1, a_1=1, a_n=2a_{n-1}+a_{n-2}$ ($n\\ge 2$). Prove $a_n$ is odd.",
+          "stepsEn": [
+            "Base cases: $a_0=1$ is odd and $a_1=1$ is odd.",
+            "Hypothesis: $a_j$ is odd for all $0\\le j\\le k$.",
+            "Since $a_{k-1}=2m+1$, we get $a_{k+1}=2a_k+2m+1=2(a_k+m)+1$, which is odd."
+          ],
+          "answerEn": "Hence $a_n$ is odd for all $n\\ge 0$."
+        }
+      }
+    },
+    "S3.1": {
+      "malekRefEn": "2027 Math151 #(4.1) Operations on Relations",
+      "foundation": {
+        "conceptEn": "Perform inverse, union, intersection, composition, matrix and digraph representations.",
+        "stepsEn": [
+          "For $R^{-1}$: reverse each pair $(a,b)\\to (b,a)$ (or take the matrix transpose $M_R^T$).",
+          "For $S\\circ R$: find pairs $(a,b)\\in R$ and $(b,c)\\in S$ and record $(a,c)$.",
+          "For $R^2=R\\circ R$: compose the relation with itself."
+        ],
+        "pitfallEn": "In the composition $S\\circ R$, apply from right to left: start with $R$, then follow with $S$.",
+        "example": {
+          "problemEn": "Let $R=\\{(1,2),(2,3)\\}$ on $\\{1,2,3\\}$. Find $R^{-1}$ and $R^2$.",
+          "stepsEn": [
+            "$R^{-1} = \\{(2,1),(3,2)\\}$.",
+            "$R^2 = R\\circ R$: since $(1,2)\\in R$ and $(2,3)\\in R$, we have $(1,3)\\in R^2$."
+          ],
+          "answerEn": "$R^{-1}=\\{(2,1),(3,2)\\}$, $R^2=\\{(1,3)\\}$."
+        }
+      }
+    },
+    "S3.2": {
+      "malekRefEn": "2027 Math151 #(4.4) Properties of Relations",
+      "foundation": {
+        "conceptEn": "Check reflexive, symmetric, antisymmetric, and transitive properties with counterexamples.",
+        "stepsEn": [
+          "Reflexive: is $(a,a)\\in R$ for every $a\\in A$?",
+          "Symmetric: for every $(a,b)\\in R$, is $(b,a)\\in R$?",
+          "Antisymmetric: is there no $a\\neq b$ with both $(a,b)\\in R$ and $(b,a)\\in R$?",
+          "Transitive: for every $(a,b),(b,c)\\in R$, is $(a,c)\\in R$? (Equivalently, $R^2\\subseteq R$.)"
+        ],
+        "pitfallEn": "\"Not symmetric\" does not mean \"antisymmetric\"; both can fail together or both can hold together (as in equality).",
+        "example": {
+          "problemEn": "On $\\{1,2,3\\}$, check $R=\\{(1,1),(1,2),(2,1),(2,2)\\}$.",
+          "stepsEn": [
+            "Not reflexive because $(3,3)\\notin R$.",
+            "Symmetric because $(1,2)$ is paired with $(2,1)$.",
+            "Not antisymmetric because $(1,2),(2,1)\\in R$ with $1\\neq 2$.",
+            "Transitive because $R^2=R\\subseteq R$."
+          ],
+          "answerEn": "Symmetric and transitive only."
+        }
+      }
+    },
+    "S3.3": {
+      "malekRefEn": "2027 Math151 #(4.2) Equivalence Relation",
+      "foundation": {
+        "conceptEn": "Prove equivalence relations, find equivalence classes, and verify class equality $[a]=[b]$.",
+        "stepsEn": [
+          "Prove reflexivity, symmetry, and transitivity in general for all elements.",
+          "To prove $[a]=[b]$, it suffices to show $(a,b)\\in R$.",
+          "Write the equivalence class as a simplified condition on $x$."
+        ],
+        "pitfallEn": "In transitivity, remember that $xEy$ and $yEz$ must imply $xEz$ (do not mix up the order).",
+        "example": {
+          "problemEn": "On $\\mathbb{Z}$, $mRn \\iff 3\\mid(m-n)$. Is $[4]=[1]$?",
+          "stepsEn": [
+            "$4-1=3$, which is divisible by $3$, so $(4,1)\\in R$."
+          ],
+          "answerEn": "Yes, $[4]=[1]=\\{\\dots,-2,1,4,7,\\dots\\}$."
+        }
+      }
+    },
+    "S3.4": {
+      "malekRefEn": "2027 Math151 #(4.3) Partial order Relation",
+      "foundation": {
+        "conceptEn": "Prove partial orders, test total orders, draw Hasse diagrams, and read pairs from them.",
+        "stepsEn": [
+          "Verify reflexivity, antisymmetry, and transitivity.",
+          "For a total order: look for two incomparable elements ($(a,b)\\notin P$ and $(b,a)\\notin P$).",
+          "To draw a Hasse diagram: place smaller elements below larger ones, and remove self-loops and transitive edges."
+        ],
+        "pitfallEn": "When reading pairs from a Hasse diagram, do not forget reflexive pairs $(a,a)$ or transitive pairs (e.g., $e\\le b\\le d \\Rightarrow (e,d)$).",
+        "example": {
+          "problemEn": "Draw the Hasse diagram of divides relation on $\\{1,2,4\\}$.",
+          "stepsEn": [
+            "$1\\mid 2$ and $2\\mid 4$; omit $1\\mid 4$ by transitivity, and omit self-loops."
+          ],
+          "answerEn": "A vertical chain: $1$ at bottom, $2$ in middle, $4$ at top (a total order)."
+        }
+      }
+    },
+    "S4.1": {
+      "malekRefEn": "2027 Math151 #5.1+5.2 Graph Terminology",
+      "foundation": {
+        "conceptEn": "Apply the Handshaking Theorem and degree-sequence validity rules.",
+        "stepsEn": [
+          "Sum the degrees and set equal to $2|E|$.",
+          "In a simple graph with $n$ vertices, every degree must be $\\le n-1$ and the sum must be even."
+        ],
+        "pitfallEn": "If the sum of a degree sequence is odd, no graph can represent it at all.",
+        "example": {
+          "problemEn": "Find $|E|$ for a simple graph with degree sequence $2,2,3,3$.",
+          "stepsEn": [
+            "$2|E| = 2+2+3+3 = 10 \\implies |E| = 5$."
+          ],
+          "answerEn": "$|E| = 5$ edges."
+        }
+      }
+    },
+    "S4.2": {
+      "malekRefEn": "2027 Math151 #5.1+5.2 Special Types of Graphs",
+      "foundation": {
+        "conceptEn": "Identify complete, regular, bipartite, and complement graphs and compute edges.",
+        "stepsEn": [
+          "To prove bipartiteness: 2-color the vertices so no two adjacent vertices share a color (or verify there is no odd cycle).",
+          "For the complement $\\overline{G}$: $|E(\\overline{G})| = \\binom{n}{2} - |E(G)|$."
+        ],
+        "pitfallEn": "$W_n$ has $n+1$ vertices (not $n$) and $2n$ edges.",
+        "example": {
+          "problemEn": "Find $m,n$ if $K_{m,n}$ has $6$ vertices and $9$ edges.",
+          "stepsEn": [
+            "$m+n=6$ and $mn=9 \\implies m=3, n=3$."
+          ],
+          "answerEn": "$K_{3,3}$."
+        }
+      }
+    },
+    "S4.3": {
+      "malekRefEn": "graph_1.pdf (pp. 34–65)",
+      "foundation": {
+        "conceptEn": "Read degrees, edges, paths, cycles, and bipartiteness from adjacency matrices.",
+        "stepsEn": [
+          "For a simple undirected graph, the matrix is symmetric with zeros on the diagonal.",
+          "The degree of vertex $i$ equals the sum of row $i$; the number of edges equals half the sum of all entries."
+        ],
+        "pitfallEn": "When checking connectivity or bipartiteness from a matrix, draw the graph first or color vertices carefully to avoid errors.",
+        "example": {
+          "problemEn": "In a simple graph, if a row of $A_G$ is $[0,1,1,0]$, what is $\\deg(v_1)$?",
+          "stepsEn": [
+            "Sum of the first row entries = $0+1+1+0 = 2$."
+          ],
+          "answerEn": "$\\deg(v_1) = 2$."
+        }
+      }
+    },
+    "S4.4": {
+      "malekRefEn": "2027 Math151 #(5.3) Isomorphic Graphs",
+      "foundation": {
+        "conceptEn": "Decide graph isomorphism via invariants or an explicit edge-preserving bijection.",
+        "stepsEn": [
+          "Compare invariants: $|V|$, $|E|$, and degree sequence.",
+          "If they match, check cycles (e.g., presence of $C_3$ or $C_4$) and the neighbors of vertices of equal degree.",
+          "To prove isomorphism, write out the bijection table $f$ and verify every edge."
+        ],
+        "pitfallEn": "Matching degree sequences is only a **necessary** condition, not sufficient for isomorphism!",
+        "example": {
+          "problemEn": "Can a graph with $2$ components be isomorphic to a connected graph?",
+          "stepsEn": [
+            "The number of connected components is an isomorphism invariant."
+          ],
+          "answerEn": "No, because they differ in connectivity."
+        }
+      }
+    },
+    "S5.1": {
+      "malekRefEn": "2027 Math151 #(5.5) Trees",
+      "foundation": {
+        "conceptEn": "Use tree edge formulas and full $m$-ary tree identities.",
+        "stepsEn": [
+          "Identify the tree type (general tree or full $m$-ary tree).",
+          "Use the three equations: $e=v-1$, $n=mi+1$, $n=i+l$."
+        ],
+        "pitfallEn": "Be careful with $l=(m-1)i+1$; it only applies to a **full** $m$-ary tree.",
+        "example": {
+          "problemEn": "How many leaves does a full binary tree with $5$ internal vertices have?",
+          "stepsEn": [
+            "$m=2, i=5 \\implies l = (2-1)(5)+1 = 6$."
+          ],
+          "answerEn": "$6$ leaves (and $11$ total vertices)."
+        }
+      }
+    },
+    "S5.2": {
+      "malekRefEn": "2027 Math151 #(5.5) Trees & Search Trees + Tree.pdf",
+      "foundation": {
+        "conceptEn": "Build Binary Search Trees (BST) in insertion order and classify full binary trees.",
+        "stepsEn": [
+          "Make the first item the root.",
+          "Insert each subsequent item by comparing from the root until finding an empty slot.",
+          "To check if it is a full binary tree: every vertex must have either 0 or 2 children."
+        ],
+        "pitfallEn": "Alphabetical order is case-insensitive ($A=a$) — check the first differing letter carefully.",
+        "example": {
+          "problemEn": "Insert $5, 3, 8, 1$ into a BST.",
+          "stepsEn": [
+            "Root $5$. $3<5$ goes left of $5$. $8>5$ goes right of $5$. $1<5$ then $1<3$ goes left of $3$."
+          ],
+          "answerEn": "Not full, because vertex $3$ has only one child ($1$)."
+        }
+      }
+    },
+    "S5.3": {
+      "malekRefEn": "2027 Math151 #(5.6) Traversal — Excluded from Final",
+      "foundation": {
+        "conceptEn": "Compute preorder, inorder, and postorder traversals and expression trees.",
+        "stepsEn": [
+          "Preorder: visit the root, then traverse each subtree from left to right.",
+          "Inorder: traverse the first subtree, visit the root, then traverse the remaining subtrees.",
+          "Postorder: traverse all subtrees first, then visit the root last."
+        ],
+        "pitfallEn": "In expression trees, operators occupy internal vertices and operands/numbers occupy leaves; precedence parentheses determine which operator is closest to the root (evaluated last).",
+        "example": {
+          "problemEn": "For $(x+y)*z$, write prefix and postfix.",
+          "stepsEn": [
+            "Root is $*$, left child is $+$ (with children $x,y$), right child is $z$."
+          ],
+          "answerEn": "Prefix: $*+xyz$, Postfix: $xy+z*$."
+        }
+      }
+    },
+    "S5.4": {
+      "malekRefEn": "Tree.pdf (pp. 66–71) + Syllabus-461 p.2",
+      "foundation": {
+        "conceptEn": "Construct spanning trees using Depth-First Search (DFS) and Breadth-First Search (BFS).",
+        "stepsEn": [
+          "DFS: start at the root, choose the first unvisited neighbor and go deep; backtrack at dead ends.",
+          "BFS: start at the root, enqueue all unvisited neighbors (typically in alphabetical order), then process them in order."
+        ],
+        "pitfallEn": "Verify that the result covers all vertices of the original graph with no cycles ($e=v-1$).",
+        "example": {
+          "problemEn": "How many edges must be removed from a connected graph with $6$ vertices and $9$ edges to form a spanning tree?",
+          "stepsEn": [
+            "A spanning tree has $6-1=5$ edges, so remove $9-5=4$ edges."
+          ],
+          "answerEn": "$4$ edges."
+        }
+      }
+    },
+    "S6.1": {
+      "malekRefEn": "(6) BOOLEAN ALGEBRAS 2023 + boolean algebra_0.pdf",
+      "foundation": {
+        "conceptEn": "Simplify Boolean expressions, prove identities, and compute duals $E^d$.",
+        "stepsEn": [
+          "To prove an identity: simplify the more complex side, or expand variables by multiplying by $(x+\\bar{x})=1$ or adding $(x\\bar{x})=0$.",
+          "To find the dual $E^d$: swap $+$ with $\\cdot$ and $0$ with $1$, keeping complements on variables unchanged."
+        ],
+        "pitfallEn": "Very common mistake in duals: do not change $\\bar{x}$ to $x$! Duality only swaps operators and constants.",
+        "example": {
+          "problemEn": "Find the dual of $x + \\bar{y}\\cdot 0 = x$.",
+          "stepsEn": [
+            "Swap $+$ with $\\cdot$, $\\cdot$ with $+$, and $0$ with $1$."
+          ],
+          "answerEn": "$x \\cdot (\\bar{y} + 1) = x$."
+        }
+      }
+    },
+    "S6.2": {
+      "malekRefEn": "Syllabus-461 p.3 + boolean algebra_0.pdf",
+      "foundation": {
+        "conceptEn": "Find Complete Sum-of-Products (CSP) and Complete Product-of-Sums (CPS) expansions.",
+        "stepsEn": [
+          "For CSP: expand each term by multiplying by $(v+\\bar{v})$ for each missing variable, then remove duplicates.",
+          "For CPS: build a truth table or K-map and take the zero rows (each $1$ becomes $\\bar{v}$ and each $0$ becomes $v$)."
+        ],
+        "pitfallEn": "Make sure every term in CSP and CPS contains **all** variables of the function with none missing!",
+        "example": {
+          "problemEn": "Find CSP of $f(x,y)=x$.",
+          "stepsEn": [
+            "$x = x(y+\\bar{y}) = xy + x\\bar{y}$."
+          ],
+          "answerEn": "$\\text{CSP}(f) = xy + x\\bar{y}$."
+        }
+      }
+    },
+    "S6.3": {
+      "malekRefEn": "boolean algebra_0.pdf (pp. 38–51) + Syllabus-461",
+      "foundation": {
+        "conceptEn": "Minimize Boolean functions into Minimal Sum-of-Products (MSP) using K-maps.",
+        "stepsEn": [
+          "Place the 1s in their cells using Gray Code order ($00,01,11,10$).",
+          "Form the largest possible rectangular groups (sizes powers of 2), allowing wrap-around across edges.",
+          "From each group, keep only the variables that stay constant and drop those that change between $0$ and $1$."
+        ],
+        "pitfallEn": "Do not forget that the first row is adjacent to the last row and the first column is adjacent to the last column (wrap-around).",
+        "example": {
+          "problemEn": "Simplify $f(x,y)=xy+x\\bar{y}+\\bar{x}y$.",
+          "stepsEn": [
+            "Two pairs: $(xy, x\\bar{y})\\to x$ and $(xy, \\bar{x}y)\\to y$."
+          ],
+          "answerEn": "$\\text{MSP}(f) = x + y$."
+        }
+      }
+    },
+    "S6.4": {
+      "malekRefEn": "boolean algebra_0.pdf (pp. 31–37) — Excluded from Final",
+      "foundation": {
+        "conceptEn": "Translate between Boolean expressions and combinational logic gate circuits.",
+        "stepsEn": [
+          "Trace inputs from left to right and compute the output of each gate in order.",
+          "Simplify the Boolean function first when designing a circuit with the fewest gates."
+        ],
+        "pitfallEn": "Watch for the small negation bubble at the output of NAND/NOR gates or at a gate input.",
+        "example": {
+          "problemEn": "What is the output of an AND gate fed by $x$ and $\\bar{y}$?",
+          "stepsEn": [
+            "First input is $x$, second input is $\\bar{y}$, and the AND gate multiplies them."
+          ],
+          "answerEn": "$x\\bar{y}$."
+        }
+      }
+    }
+  }
+}

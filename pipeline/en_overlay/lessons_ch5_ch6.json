@@ -1,0 +1,1303 @@
+{
+  "S5.1": {
+    "definitions": [
+      {
+        "bodyEn": "Let $G = (V, E)$ be a simple undirected graph ($Simple\\ undirected\\ graph$): $G$ is called a **forest ($Forest$)** if it contains no simple circuits/cycles ($Simple\\ circuits/cycles$). $G$ is called a **tree ($Tree$)** if it is **connected ($Connected$)** and contains no simple cycles. Thus a forest is a disjoint union of trees, and the number of edges in a forest with $n$ vertices and $k$ connected components is $n - k$.",
+        "noteEn": "If the graph is not connected, even when it has no cycles, it is a forest rather than a tree; if it contains a simple cycle, a self-loop ($Loop$), or parallel edges, it is not a tree.",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "From Dr. Malek's notes (5.5), to verify or prove that a simple graph $T = (V, E)$ with $|V| = n \\ge 1$ is a tree, we use any of the following characterizations:",
+        "noteEn": "Classic trap (True/False question in Dr. Malek's notes Q10-E): having $|V| = n$ and $|E| = n - 1$ alone is **not sufficient** for a graph to be a tree! An extra condition is required: either connected (Th. 3) or acyclic (Th. 4).",
+        "tableEn": {
+          "headers": [
+            "Theorem",
+            "Equivalent Condition / Result",
+            "When to Use It on the Exam?"
+          ],
+          "rows": [
+            [
+              "Th. 1",
+              "If $|V| > 1$, there exist at least two vertices of degree $1$ (two leaves).",
+              "Proving leaves exist or ruling out a degree sequence."
+            ],
+            [
+              "Th. 2",
+              "Every tree with $n$ vertices has exactly $n - 1$ edges.",
+              "Directly computing the number of edges or vertices."
+            ],
+            [
+              "Th. 3",
+              "If $T$ is connected, then $T$ is a tree $\\iff |E| = n - 1$.",
+              "Quick check when connectivity and edge count are known."
+            ],
+            [
+              "Th. 4",
+              "If $T$ is acyclic, then $T$ is a tree $\\iff |E| = n - 1$.",
+              "Checking when the graph is known to have no cycles."
+            ],
+            [
+              "Th. 5",
+              "If $T$ is connected, then $T$ is a tree $\\iff$ every edge in it is a bridge ($Bridge$).",
+              "Testing whether deleting any edge disconnects the graph."
+            ],
+            [
+              "Th. 6",
+              "$T$ is a tree $\\iff$ there is a unique simple path between every pair of distinct vertices $x, y \\in V$.",
+              "Defining a rooted tree and directing edges away from the root."
+            ],
+            [
+              "Th. 7",
+              "$T$ is a tree $\\iff$ it has no cycles, and adding any new edge creates exactly one cycle.",
+              "Understanding spanning trees and edge insertion."
+            ]
+          ]
+        }
+      },
+      {
+        "bodyEn": "When a specific vertex $r$ is chosen as the **root ($Root$)** and every edge is directed away from the root (along the unique path from $r$ to each vertex), we obtain a **rooted tree**. The table below summarizes the core terminology:",
+        "noteEn": "",
+        "tableEn": {
+          "headers": [
+            "Concept",
+            "Term (EN)",
+            "Exact Definition"
+          ],
+          "rows": [
+            [
+              "Root",
+              "Root",
+              "The distinguished vertex $r$ that has no parent; its level is $0$."
+            ],
+            [
+              "Parent",
+              "Parent",
+              "For any vertex $v \\neq r$: the unique vertex $u$ with a directed edge $u \\to v$."
+            ],
+            [
+              "Child",
+              "Child",
+              "If $u$ is the parent of $v$, then $v$ is called a child of $u$."
+            ],
+            [
+              "Siblings",
+              "Siblings",
+              "Vertices that share the same parent."
+            ],
+            [
+              "Ancestors",
+              "Ancestors",
+              "All vertices on the path from the root $r$ to $v$ (including the root and excluding $v$ itself)."
+            ],
+            [
+              "Descendants",
+              "Descendants",
+              "All vertices for which $v$ is an ancestor (all vertices in the subtree under $v$ except $v$)."
+            ],
+            [
+              "Leaf",
+              "Leaf",
+              "A vertex with no children (out-degree $= 0$)."
+            ],
+            [
+              "Internal Vertex",
+              "Internal Vertex",
+              "A vertex with at least one child (note: the root is internal if the tree has more than one vertex)."
+            ],
+            [
+              "Level",
+              "Level",
+              "Length of the unique path (number of edges) from the root $r$ to vertex $v$; $\\operatorname{level}(r) = 0$."
+            ],
+            [
+              "Height",
+              "Height",
+              "Maximum level among all vertices in the tree: $h = \\max_v \\operatorname{level}(v)$."
+            ],
+            [
+              "Subtree",
+              "Subtree at $a$",
+              "The subgraph consisting of vertex $a$, all its descendants, and all edges incident to them."
+            ]
+          ]
+        }
+      },
+      {
+        "bodyEn": "A rooted tree is called **$m$-ary ($m\\text{-}ary$)** if every internal vertex has **at most** $m$ children, and **full ($Full$)** if every internal vertex has **exactly** $m$ children. In any full $m$-ary tree with $n$ total vertices, $i$ internal vertices, $l$ leaves, and $n = i + l$:",
+        "noteEn": "Quick way to recall the formulas without blind memorization: every vertex except the root has one internal parent, and each internal parent has exactly $m$ children, so $n - 1 = mi \\implies n = mi + 1$. Since $n = i + l$, this immediately yields $l = (m - 1)i + 1$!",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "A rooted $m$-ary tree of height $h$ is **balanced ($Balanced$)** if all its leaves ($Leaves$) lie only at levels $h$ or $h - 1$.",
+        "noteEn": "",
+        "tableEn": null
+      }
+    ],
+    "playbookEn": [
+      "To prove whether a given graph is a tree: check (1) Is it simple? (2) Is it connected? (3) Does it have a cycle? Or compute $e$ and compare it to $v - 1$ alongside connectivity or acyclicity.",
+      "In tree degree-sequence problems: combine the handshaking lemma with $e = n - 1$, giving $\\sum_{v \\in V} \\deg(v) = 2(n - 1)$, and verify there is no degree zero (unless $n = 1$) and at least two leaves of degree $1$.",
+      "In full $m$-ary tree problems: identify $m$ and whichever single value is given among ($n, i, l$), then apply $n = mi + 1$ and $n = i + l$ to find the other two.",
+      "When determining vertex levels in a rooted tree: count **edges** from the root (not vertices!), and always remember the root's level is $= 0$."
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Extracting Rooted Tree Terminology from a Graph",
+        "sourceTagEn": "KSU Beamer — Ex. 1.2 (Rosen 11.1)",
+        "problemEn": "In the rooted tree $T$ with root $a$ where the parent $\\to$ children relations are: $a \\to \\{b, f, g\\}$, $b \\to \\{c\\}$, $c \\to \\{d, e\\}$, $g \\to \\{h, i, j\\}$, $h \\to \\{k\\}$, $j \\to \\{l, m\\}$; find: the parent of $c$, children of $g$, siblings of $h$, ancestors of $e$, descendants of $b$, all internal vertices, and all leaves, then compute the height of the tree.",
+        "ideaEn": "Start from the root $a$ at level $0$ and follow the unique path from $a$ to each vertex to determine relationships and levels, then distinguish vertices with children (internal) from those without children (leaves).",
+        "stepsEn": [
+          "Parent of $c$: the unique vertex with a directed edge into $c$ is $b$.",
+          "Children of $g$: the vertices directed immediately from $g$ are $h, i, j$.",
+          "Siblings of $h$: the other children of the same parent ($g$), namely $i$ and $j$.",
+          "Ancestors of $e$: trace the path from root $a$ to $e$, which is $a \\to b \\to c \\to e$, and exclude $e$ itself: the ancestors are $\\{a, b, c\\}$.",
+          "Descendants of $b$: all vertices that have $b$ on their path from the root (excluding $b$ itself), namely $\\{c, d, e\\}$.",
+          "Internal vertices (at least one child): $\\{a, b, c, g, h, j\\}$ (count $i = 6$).",
+          "Leaves (no children): $\\{d, e, f, i, k, l, m\\}$ (count $l = 7$).",
+          "Levels: $a:(0)$, $\\{b,f,g\\}:(1)$, $\\{c,h,i,j\\}:(2)$, $\\{d,e,k,l,m\\}:(3)$. Thus the height is $h = 3$."
+        ],
+        "answerEn": "Parent of $c$ is $b$; children of $g$ are $h,i,j$; siblings of $h$ are $i,j$; ancestors of $e$ are $\\{a,b,c\\}$; descendants of $b$ are $\\{c,d,e\\}$; internal vertices $\\{a,b,c,g,h,j\\}$; leaves $\\{d,e,f,i,k,l,m\\}$; height $h = 3$.",
+        "checkEn": "Verify vertex and edge counts: $n = i + l = 6 + 7 = 13$, matching the listed vertices $\\{a,\\dots,m\\}$ of count $13$, and number of edges $= 3+1+2+3+1+2 = 12 = n - 1$ ✓. Also check balance: leaf $f$ is at level $1$, $i$ is at level $2$, and the remaining leaves are at level $3$, so it is not balanced.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Chain Letter Problem (Full 4-ary Tree)",
+        "sourceTagEn": "KSU Beamer — Ex. 1.8 (Rosen 11.1)",
+        "problemEn": "A person starts a chain letter ($Chain\\ letter$). Each person who decides to forward the letter sends it to $4$ distinct new people, and some do not forward it to anyone. If the chain ends after $100$ people have read the letter without forwarding it, how many people saw the letter (including the first)? And how many people sent it?",
+        "ideaEn": "Model the chain as a full $4$-ary tree: everyone who sent the letter is an internal vertex (exactly $4$ children), and everyone who did not send it is a leaf ($0$ children).",
+        "stepsEn": [
+          "Identify the given values: $m = 4$ (full $4$-ary tree), and number of leaves $l = 100$.",
+          "Compute total vertices (people who saw the letter) using the leaf formula: $$n = \\frac{ml - 1}{m - 1} = \\frac{4(100) - 1}{4 - 1} = \\frac{399}{3} = 133.$$",
+          "Compute internal vertices (people who sent the letter): $$i = n - l = 133 - 100 = 33.$$"
+        ],
+        "answerEn": "The number of people who saw the letter is $n = 133$, and the number who sent it is $i = 33$.",
+        "checkEn": "Verify with the inverse formulas: $n = mi + 1 = 4(33) + 1 = 133$, and $l = (m - 1)i + 1 = 3(33) + 1 = 100$ ✓.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Tree Degree Sequence and Solving for an Unknown",
+        "sourceTagEn": "Dr. Malek 1448H — Ex. 5.5 (Q9 & Q16)",
+        "problemEn": "(a) Does there exist a tree with degree sequence $1, 1, 1, 1, 3, 3$? Justify your answer. (b) If $T$ is a tree containing exactly $20$ vertices of degree $2$ and $x$ vertices of degree $1$ (and no other vertices), find the value of $x$.",
+        "ideaEn": "Combine the handshaking lemma $\\sum \\deg(v) = 2|E|$ with the tree edge theorem $|E| = n - 1$ to obtain the golden identity $\\sum \\deg(v) = 2(n - 1)$.",
+        "stepsEn": [
+          "Part (a): The number of vertices is $n = 6$, so the sum of degrees must equal $2(n - 1) = 2(5) = 10$.",
+          "Compute the given degree sum: $1 + 1 + 1 + 1 + 3 + 3 = 10$, and all degrees are positive, so **yes, a tree exists** (connect the two degree-$3$ vertices to each other and attach two leaves to each).",
+          "Part (b): Total vertices $n = 20 + x$, and degree sum is $20(2) + x(1) = 40 + x$.",
+          "Apply the tree equation: $$40 + x = 2(20 + x - 1) = 2(19 + x) = 38 + 2x.$$",
+          "Solve the equation: $40 - 38 = 2x - x \\implies x = 2$."
+        ],
+        "answerEn": "(a) Yes, a tree exists (example: two adjacent degree-$3$ vertices, each with two leaves). (b) $x = 2$.",
+        "checkEn": "In (b) with $x = 2$: $n = 22$, $e = 21$, and $\\sum \\deg = 20(2) + 2(1) = 42 = 2(21)$, which is in fact a path graph ($Path\\ graph\\ P_{22}$) with two endpoints (leaves) and $20$ internal vertices ✓.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Finding Vertex Count Given One High-Degree Vertex",
+        "sourceTagEn": "Dr. Malek 1448H — Ex. 5.5 (Q14 & Q10)",
+        "problemEn": "(a) A tree has exactly one vertex of degree $31$ and all remaining vertices have degree $1$. Find its number of vertices. (b) True or False with justification: \"Every graph $G=(V,E)$ with $|V|=n$ and $|E|=n-1$ is a tree.\"",
+        "ideaEn": "In (a), write the handshaking equation in terms of $n$; in (b), look for a counterexample containing a cycle and a disconnected component.",
+        "stepsEn": [
+          "Part (a): Let the total number of vertices be $n$. There is one vertex of degree $31$ and $(n - 1)$ vertices of degree $1$.",
+          "By $\\sum \\deg(v) = 2(n - 1)$: $$31 + 1 \\cdot (n - 1) = 2(n - 1) \\implies 31 = n - 1 \\implies n = 32.$$",
+          "Part (b): The statement is **False**; because $K_3$ with an isolated vertex ($K_3 \\cup K_1$) has $n = 4$ vertices and $e = 3 = n - 1$ edges, yet it is not a tree since it is disconnected and contains a triangle cycle."
+        ],
+        "answerEn": "(a) The tree has $n = 32$ vertices (it is the star tree $K_{1,31}$). (b) False; counterexample: $K_3 \\cup K_1$.",
+        "checkEn": "Check for (a): $K_{1,31}$ has $32$ vertices, $31$ edges, and degree sum $31 + 31(1) = 62 = 2(31)$ ✓.",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Confusing the root's level $0$ with the number of vertices on a path: the height of a single-root tree is $0$ (not $1$), and the height of the path $a \\to b \\to c \\to d$ is $3$ (not $4$).",
+      "Claiming $|E| = |V| - 1$ alone guarantees a tree; you must also require connectivity or acyclicity (counterexample: $K_3 \\cup K_1$).",
+      "Applying $n = mi + 1$ to a **non-full** $m$-ary tree; the formula holds only when every internal vertex has **exactly** $m$ children.",
+      "Including vertex $v$ itself among its ancestors or descendants; ancestors and descendants always exclude $v$ itself (unlike the subtree rooted at $v$, which includes it).",
+      "In formula questions: remember that $n = i + l$ counts the root among internal vertices (when the tree has more than one vertex)."
+    ]
+  },
+  "S5.2": {
+    "definitions": [
+      {
+        "bodyEn": "An ordered **binary tree ($Binary\\ Tree$)** is an ordered rooted tree in which every internal vertex has **at most two children**: a left child ($Left\\ child$) and a right child ($Right\\ child$). It is called a **full binary tree ($Full\\ Binary\\ Tree$)** if every internal vertex has **exactly two children** (i.e., no vertex has only one child).",
+        "noteEn": "Useful quick exam shortcut: any full binary tree must have an **odd** total number of vertices $n$! If $n$ is even, it is immediately not a full binary tree.",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "It is an ordered binary tree in which each vertex carries a **key ($Key$)** from a totally ordered set (such as alphabetically ordered words or real numbers), such that **every vertex $v$** satisfies both conditions:",
+        "noteEn": "The property must hold across the entire left and right **subtrees**, not just with the immediate child! (For instance, every word in the left subtree is smaller than the root even if it is the right child of a vertex on the left.)",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "To insert a new key $x$ in the order the elements appear in the list: if the tree is empty, $x$ becomes the root. Otherwise start at the root $v$: if $x < k(v)$ move to the left child, and if $x > k(v)$ move to the right child; repeat until reaching an empty spot and place $x$ there as a new leaf. To search for a key $x$, follow the same comparisons until finding it or reaching an empty spot.",
+        "noteEn": "",
+        "tableEn": null
+      }
+    ],
+    "playbookEn": [
+      "When building a BST from a list of words or numbers: the **first** element is always the root — do NOT pre-sort the list!",
+      "When comparing words alphabetically: compare letter by letter from left to right ($a < b < \\dots < z$); watch out for shared prefixes like `geography` before `geology` because the first differing letter is the fourth (`g < l`).",
+      "To check whether the resulting BST is **full binary ($Full\\ binary$)**: inspect every internal vertex; a single vertex with only one child (left only or right only) suffices to answer **No** and justify by naming that vertex!",
+      "To verify your tree is correct: read the keys in (Left — Root — Right / $Inorder$) order; if they come out strictly sorted alphabetically or ascending, your construction is $100\\%$ correct!"
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Constructing a Word BST (the Only Official 11.2 Syllabus Example)",
+        "sourceTagEn": "Syllabus-461 / KSU Beamer — 11.2 Ex. 1",
+        "problemEn": "Form a binary search tree ($BST$) for the following words in alphabetical order: mathematics, physics, geography, zoology, meteorology, geology, psychology, chemistry. Then determine: Is the tree full binary ($Full\\ binary$)? What is its height?",
+        "ideaEn": "Insert each word in the exact given order; start with root mathematics and compare each new word downward from the root until reaching an empty spot.",
+        "stepsEn": [
+          "1. The first word `mathematics` becomes the **root** (level $0$).",
+          "2. `physics` > `mathematics` (since `p > m`) -> **right** child of `mathematics`.",
+          "3. `geography` < `mathematics` (since `g < m`) -> **left** child of `mathematics`.",
+          "4. `zoology` > `mathematics` then `zoology` > `physics` (`z > p`) -> **right** child of `physics`.",
+          "5. `meteorology` > `mathematics` (`me > ma`) then `meteorology` < `physics` (`m < p`) -> **left** child of `physics`.",
+          "6. `geology` < `mathematics` (`g < m`) then `geology` > `geography` (at the fourth letter `l > g`) -> **right** child of `geography`.",
+          "7. `psychology` > `mathematics` -> right, > `physics` -> right, < `zoology` (`p < z`) -> **left** child of `zoology`.",
+          "8. `chemistry` < `mathematics` -> left, < `geography` (`c < g`) -> **left** child of `geography`.",
+          "Fullness check: vertex `zoology` has only one child (its left child `psychology`), and $n = 8$ is even, so the tree is **not full binary**."
+        ],
+        "answerEn": "Final tree (parent: [left, right]): `mathematics`: [`geography`, `physics`], `geography`: [`chemistry`, `geology`], `physics`: [`meteorology`, `zoology`], `zoology`: [`psychology`, none]; leaves are `chemistry, geology, meteorology, psychology`. Height $h = 3$, and it is not full binary.",
+        "checkEn": "Verify via $Inorder$ traversal (left-root-right): chemistry, geography, geology, mathematics, meteorology, physics, psychology, zoology — completely sorted alphabetically ✓!",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Constructing a Numeric BST and Reading It in Ascending Order",
+        "sourceTagEn": "Standard BST Application (Numeric)",
+        "problemEn": "Build the binary search tree for the numbers inserted in order: $50, 30, 70, 20, 40, 60, 80, 35, 65$. Find the height, number of leaves, and check whether it is full binary.",
+        "ideaEn": "Same algorithm as words, using standard numeric comparison ($<$ left, $>$ right) starting from root $50$.",
+        "stepsEn": [
+          "Root: $50$.",
+          "$30 < 50 \\to$ left of $50$; $70 > 50 \\to$ right of $50$.",
+          "$20 < 50, < 30 \\to$ left of $30$; $40 < 50, > 30 \\to$ right of $30$.",
+          "$60 > 50, < 70 \\to$ left of $70$; $80 > 50, > 70 \\to$ right of $70$.",
+          "$35 < 50, > 30, < 40 \\to$ left of $40$.",
+          "$65 > 50, < 70, > 60 \\to$ right of $60$.",
+          "Leaves are $\\{20, 35, 65, 80\\}$ ($l = 4$); vertices by level: $0:(50)$, $1:(30,70)$, $2:(20,40,60,80)$, $3:(35,65)$, so $h = 3$.",
+          "Is it full binary? **No**, because vertex $40$ has only one child ($35$) and vertex $60$ has only one child ($65$)."
+        ],
+        "answerEn": "Height $h = 3$, leaves $\\{20, 35, 65, 80\\}$, and it is not full binary. (Note that it IS **balanced** since all leaves are at levels $2$ and $3$.)",
+        "checkEn": "$Inorder$ reading: $20, 30, 35, 40, 50, 60, 65, 70, 80$ — strictly ascending, with $9$ vertices and $8$ edges ✓.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Fruit Words BST and Checking Fullness",
+        "sourceTagEn": "Dr. Malek 1448H — Ex. 5.6 (Q12)",
+        "problemEn": "Form a binary search tree for the following words in alphabetical order: banana, peach, apple, pear, coconut, mango, papaya. Is the tree full binary? Justify your answer.",
+        "ideaEn": "Insert the words one by one starting with `banana` as the root, and watch for any internal vertex that ends up with a single child.",
+        "stepsEn": [
+          "1. `banana` -> root.",
+          "2. `peach` > `banana` -> right of `banana`.",
+          "3. `apple` < `banana` -> left of `banana`.",
+          "4. `pear` > `banana`, `pear` > `peach` (`r > c`) -> right of `peach`.",
+          "5. `coconut` > `banana`, `coconut` < `peach` (`c < p`) -> left of `peach`.",
+          "6. `mango` > `banana`, < `peach`, > `coconut` (`m > c`) -> right of `coconut`.",
+          "7. `papaya` > `banana`, < `peach` (`pa < pe`), > `coconut`, > `mango` (`p > m`) -> right of `mango`.",
+          "Vertices `coconut` and `mango` each have only one child (right child), so the tree is **not full binary**, even though its vertex count $n = 7$ is odd!"
+        ],
+        "answerEn": "`banana`: [`apple`, `peach`], `peach`: [`coconut`, `pear`], `coconut`: [none, `mango`], `mango`: [none, `papaya`]. Height $h = 4$, and **not full binary**.",
+        "checkEn": "Careful: having odd $n = 7$ is necessary for fullness, but **not sufficient**! $Inorder$ reading: apple, banana, coconut, mango, papaya, peach, pear ✓.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Counting Search Comparisons for Present and Missing Keys",
+        "sourceTagEn": "BST Search Complexity (Rosen 11.2)",
+        "problemEn": "Using the BST built in the first example (root `mathematics`), how many comparisons are needed to search for: (a) the word `psychology` (present)? (b) the word `botany` (absent)?",
+        "ideaEn": "Each vertex visited on the path from the root costs one comparison; stop when the key is found or when reaching an empty spot ($null$).",
+        "stepsEn": [
+          "Part (a) — Searching for `psychology`:",
+          "• Comparison 1 with `mathematics`: `psychology` > `mathematics` -> go right.",
+          "• Comparison 2 with `physics`: `psychology` > `physics` -> go right.",
+          "• Comparison 3 with `zoology`: `psychology` < `zoology` -> go left.",
+          "• Comparison 4 with `psychology`: match! -> **Found** after $4$ comparisons (note: $\\operatorname{level}+1 = 3+1 = 4$).",
+          "Part (b) — Searching for `botany`:",
+          "• Comparison 1 with `mathematics`: `botany` < `mathematics` -> left.",
+          "• Comparison 2 with `geography`: `botany` < `geography` -> left.",
+          "• Comparison 3 with `chemistry`: `botany` < `chemistry` -> left, and the spot is **empty**! So the word is absent after $3$ comparisons."
+        ],
+        "answerEn": "(a) `psychology`: $4$ comparisons (found). (b) `botany`: $3$ comparisons (not found).",
+        "checkEn": "The maximum comparisons for any search in this tree is $h + 1 = 4$, versus $8$ comparisons in the worst case for linear search in an unsorted list ✓.",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Sorting the list alphabetically before building the BST! If you sort it first, the tree degenerates into a completely skewed chain (linear list) of height $n - 1$.",
+      "Comparing the new word only against the immediate parent instead of tracing comparisons downward from the root.",
+      "Assuming an odd vertex count $n$ guarantees a full binary tree (in Example 3, $n = 7$, yet it is not full because `coconut` has only one child).",
+      "Alphabetical ordering errors on words with shared prefixes: e.g., `meteorology` before `physics` and `geography` before `geology` (carefully compare the first differing letter: $g < l$)."
+    ]
+  },
+  "S5.3": {
+    "definitions": [
+      {
+        "bodyEn": "To traverse all vertices of an ordered rooted tree with root $r$ and subtrees from left to right $T_1, T_2, \\dots, T_n$, we distinguish three recursive methods:",
+        "noteEn": "Reminder: **Section 11.3 (S5.3) is excluded from the Final Exam per Syllabus 461**, though it helps understand reading a BST in ascending order via $Inorder$.",
+        "tableEn": {
+          "headers": [
+            "Method",
+            "Order (Binary)",
+            "General Order ($T_1,\\dots,T_n$)",
+            "Corresponding Notation"
+          ],
+          "rows": [
+            [
+              "Preorder",
+              "Root, Left, Right",
+              "$r$, then $T_1$, then $T_2, \\dots$, then $T_n$",
+              "Prefix"
+            ],
+            [
+              "Inorder",
+              "Left, Root, Right",
+              "$T_1$, then $r$, then $T_2, \\dots$, then $T_n$",
+              "Infix (requires parentheses)"
+            ],
+            [
+              "Postorder",
+              "Left, Right, Root",
+              "$T_1$, then $T_2, \\dots$, then $T_n$, then $r$",
+              "Postfix"
+            ]
+          ]
+        }
+      },
+      {
+        "bodyEn": "In an arithmetic expression tree, **internal vertices** represent operators ($+, -, *, /, \\uparrow$) and **leaves** represent variables or numbers. To evaluate **Prefix**, scan from **right to left** (at each operator, apply it to the two operands immediately to its right). To evaluate **Postfix**, scan from **left to right** (at each operator, apply it to the two operands immediately to its left).",
+        "noteEn": "",
+        "tableEn": null
+      }
+    ],
+    "playbookEn": [
+      "In Preorder the root appears **first**; in Postorder the root appears **last** — always use this as a fast sanity check.",
+      "When converting an expression tree to Infix, always place **parentheses** around each operation to avoid precedence ambiguity.",
+      "When evaluating Prefix / Postfix with non-commutative operators ($-, /, \\uparrow$), pay close attention to operand order: in both notations the first operand ($A$) is the one **closer to the left** and the second ($B$) is the one **closer to the right**."
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Finding the Three Traversals of an Ordered Binary Tree",
+        "sourceTagEn": "Dr. Malek 1448H — Ex. 5.6 (Exercise 1)",
+        "problemEn": "Let the ordered binary tree with root $A$ be given by (parent: [left, right]): $A:[B,C]$, $B:[D,E]$, $C:[R,S]$, $D:[F,G]$, $E:[L, \\text{—}]$, and all others are leaves. Find: (i) Preorder, (ii) Inorder, (iii) Postorder.",
+        "ideaEn": "Apply the recursive definition step by step: split the tree into root $A$, left subtree rooted at $B$, and right subtree rooted at $C$.",
+        "stepsEn": [
+          "First **Preorder** (root, left, right): start with $A$, then Pre($B$): $B$, Pre($D$)=$(D,F,G)$, Pre($E$)=$(E,L)$; then Pre($C$)=$(C,R,S)$.",
+          "Preorder result: $A, B, D, F, G, E, L, C, R, S$.",
+          "Second **Inorder** (left, root, right): In($B$): In($D$)=$(F,D,G)$, then $B$, then In($E$)=$(L,E)$; then root $A$; then In($C$)=$(R,C,S)$.",
+          "Inorder result: $F, D, G, B, L, E, A, R, C, S$.",
+          "Third **Postorder** (left, right, root): Post($B$): Post($D$)=$(F,G,D)$, Post($E$)=$(L,E)$, then $B$; then Post($C$)=$(R,S,C)$; and finally root $A$.",
+          "Postorder result: $F, G, D, L, E, B, R, S, C, A$."
+        ],
+        "answerEn": "Pre: $A,B,D,F,G,E,L,C,R,S$ | In: $F,D,G,B,L,E,A,R,C,S$ | Post: $F,G,D,L,E,B,R,S,C,A$.",
+        "checkEn": "Each list contains exactly $10$ distinct vertices; root $A$ is first in Pre and last in Post; and it matches Dr. Malek's solution verbatim on p. 3 of file `5.6` ✓.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Converting an Arithmetic Expression to Prefix and Postfix via Its Tree",
+        "sourceTagEn": "KSU Beamer — Ex. 3.4, 3.5 & 3.6",
+        "problemEn": "Write the prefix ($Prefix$) and postfix ($Postfix$) forms of the arithmetic expression: $((x + y) \\uparrow 2) + ((x - 4) / 3)$.",
+        "ideaEn": "Build the expression tree bottom-up so the last operator executed (here the middle $+$) is the root, then traverse it using Preorder and Postorder.",
+        "stepsEn": [
+          "The root is $+$; its left subtree represents $(x+y)\\uparrow 2$ with root $\\uparrow$ and children: left $(+: [x, y])$ and right $2$.",
+          "Its right subtree represents $(x-4)/3$ with root $/$ and children: left $(-: [x, 4])$ and right $3$.",
+          "Preorder (for Prefix): root $+$, then left $(\\uparrow\\,+\\,x\\,y\\,2)$, then right $(/\\,-\\,x\\,4\\,3)$.",
+          "Postorder (for Postfix): left $(x\\,y\\,+\\,2\\,\\uparrow)$, then right $(x\\,4\\,-\\,3\\,/)$, then root $+$."
+        ],
+        "answerEn": "Prefix: $+\\ \\uparrow\\ +\\ x\\ y\\ 2\\ /\\ -\\ x\\ 4\\ 3$ | Postfix: $x\\ y\\ +\\ 2\\ \\uparrow\\ x\\ 4\\ -\\ 3\\ /\\ +$.",
+        "checkEn": "Check at $x=7, y=3$: original $((7+3)^2)+((7-4)/3)=100+1=101$. From Postfix: $7\\ 3\\ +\\to 10$, $10\\ 2\\ \\uparrow\\to 100$, $7\\ 4\\ -\\to 3$, $3\\ 3\\ /\\to 1$, $100\\ 1\\ +\\to 101$ ✓.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Evaluating a Prefix and a Postfix Expression Numerically",
+        "sourceTagEn": "Dr. Malek 1448H — Ex. 5.6 Q1(a,b)",
+        "problemEn": "Compute the value of each expression: (a) Prefix: $+\\ -\\ \\hat{}\\ 3\\ 2\\ \\hat{}\\ 2\\ 3\\ /\\ 6\\ -\\ 4\\ 2$, and (b) Postfix: $3\\ 2\\ *\\ 2\\ \\hat{}\\ 5\\ 3\\ -\\ 8\\ 4\\ /\\ *\\ -$.",
+        "ideaEn": "For Prefix, scan right to left and replace each (operator + two operands to its right); for Postfix, scan left to right and replace each (two operands + operator to their right).",
+        "stepsEn": [
+          "Part (a) — Prefix (right to left):",
+          "• Find $-\\ 4\\ 2 = 2 \\implies +\\ -\\ \\hat{}\\ 3\\ 2\\ \\hat{}\\ 2\\ 3\\ /\\ 6\\ 2$.",
+          "• Find $/\\ 6\\ 2 = 3 \\implies +\\ -\\ \\hat{}\\ 3\\ 2\\ \\hat{}\\ 2\\ 3\\ 3$.",
+          "• Find $\\hat{}\\ 2\\ 3 = 2^3 = 8 \\implies +\\ -\\ \\hat{}\\ 3\\ 2\\ 8\\ 3$.",
+          "• Find $\\hat{}\\ 3\\ 2 = 3^2 = 9 \\implies +\\ -\\ 9\\ 8\\ 3$.",
+          "• Find $-\\ 9\\ 8 = 1 \\implies +\\ 1\\ 3 = 4$.",
+          "Part (b) — Postfix (left to right):",
+          "• $3\\ 2\\ * = 6 \\implies 6\\ 2\\ \\hat{}\\ 5\\ 3\\ -\\ 8\\ 4\\ /\\ *\\ -$.",
+          "• $6\\ 2\\ \\hat{} = 36 \\implies 36\\ 5\\ 3\\ -\\ 8\\ 4\\ /\\ *\\ -$.",
+          "• $5\\ 3\\ - = 2 \\implies 36\\ 2\\ 8\\ 4\\ /\\ *\\ -$.",
+          "• $8\\ 4\\ / = 2 \\implies 36\\ 2\\ 2\\ *\\ -$.",
+          "• $2\\ 2\\ * = 4 \\implies 36\\ 4\\ - = 32$."
+        ],
+        "answerEn": "(a) Value $= 4$. (b) Value $= 32$.",
+        "checkEn": "Translate to Infix: in (a) $(3^2 - 2^3) + \\frac{6}{4-2} = (9-8) + 3 = 4$; in (b) $(3\\cdot 2)^2 - (5-3)\\cdot(8/4) = 36 - 2\\cdot 2 = 32$ ✓.",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Forgetting that **Section 11.3 is excluded from the Final Exam in Syllabus 461** — do not spend final-review time on it before mastering 11.1, 11.2 (Ex. 1), and 11.4.",
+      "In Inorder for a non-binary tree ($3$ or more children): the root is visited **after only the first subtree** and before the second, not at the geometric middle.",
+      "Reversing the operands of subtraction, division, or exponentiation when using a stack ($Stack$) to evaluate Postfix (the first popped value is the **right** operand $B$, not the left operand $A$)."
+    ]
+  },
+  "S5.4": {
+    "definitions": [
+      {
+        "bodyEn": "Let $G = (V, E)$ be a simple graph. A **spanning tree ($Spanning\\ Tree$)** of $G$ is a subgraph $T$ of $G$ satisfying two conditions: (1) $T$ is a **tree** (connected and acyclic), and (2) it contains **all vertices of $G$** ($V(T) = V(G)$). Consequently, its edge count is always $|E(T)| = |V(G)| - 1$, meaning we remove exactly $|E(G)| - |V(G)| + 1$ edges.",
+        "noteEn": "A spanning tree is usually **not unique**; the same graph can have several different spanning trees depending on which edges are removed or on the search algorithm and root.",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "Choose a specific root $r$ and visit it. From the current vertex $u$, pick the **first unvisited neighbor** (typically **alphabetically** at KSU), add edge $\\{u, v\\}$ to the tree, and move directly to $v$ to deepen the path. If $u$ has no unvisited neighbor left, **backtrack ($Backtrack$)** to the parent of $u$ in the tree and look for an unvisited neighbor of it; repeat until all vertices are visited and we return to the root.",
+        "noteEn": "",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "Choose a specific root $r$ (level $0$) and place it in a queue ($Queue$). Dequeue the front vertex $u$ and visit **all of its unvisited neighbors together** (in alphabetical order), adding their edges to the tree and enqueuing them at the back of the queue. Repeat until the queue is empty and all vertices have been visited.",
+        "noteEn": "",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "This table summarizes the key practical differences between the two algorithms on the final exam:",
+        "noteEn": "",
+        "tableEn": {
+          "headers": [
+            "Criterion",
+            "Depth-First Search (DFS)",
+            "Breadth-First Search (BFS)"
+          ],
+          "rows": [
+            [
+              "Core idea",
+              "Go deep along one path to its end, then backtrack.",
+              "Visit all immediate neighbors, then move to the next level."
+            ],
+            [
+              "Data structure",
+              "Stack ($Stack$) / Recursion ($Recursion$).",
+              "Queue ($Queue$ — first-in, first-out)."
+            ],
+            [
+              "Shape of resulting tree",
+              "Often tall and narrow (larger height).",
+              "Often wide and short (smaller height)."
+            ],
+            [
+              "Shortest path from root?",
+              "Does not guarantee shortest path.",
+              "Yes, guarantees shortest path (fewest edges) from root to every vertex."
+            ],
+            [
+              "When does the result change?",
+              "When changing the root or neighbor-scan order (usually alphabetical).",
+              "When changing the root or enqueue order of neighbors."
+            ],
+            [
+              "Number of tree edges",
+              "Always $|V| - 1$ (if $G$ is connected).",
+              "Always $|V| - 1$ (if $G$ is connected)."
+            ]
+          ]
+        }
+      }
+    ],
+    "playbookEn": [
+      "Compute immediately before starting: the required number of spanning-tree edges is $= |V| - 1$. Stop as soon as you have written that many edges (and never add an edge that creates a cycle!).",
+      "State your neighbor-ordering rule explicitly at the start of your solution (at KSU, usually **ascending alphabetical order** $a < b < c < \\dots$).",
+      "In DFS: put a check ✓ next to each visited vertex, and at a dead end write explicitly: \"backtrack from $u$ to parent of $u$.\"",
+      "In BFS: write out the **queue ($Queue$) contents** at every step, or list vertices level by level ($L_0, L_1, L_2, \\dots$) so priorities across levels never mix.",
+      "Finally verify that all vertices of $G$ are included, there are no cycles, and the edge count equals $|V| - 1$ exactly."
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Official Syllabus-461 Example: DFS from Root g",
+        "sourceTagEn": "Syllabus-461 p.2 / Dr. Malek 5.5 Ex. 3(b)",
+        "problemEn": "For the graph $G$ shown with vertices $V = \\{a, b, c, d, g, h\\}$ and edges $\\{a,b\\}, \\{b,c\\}, \\{b,h\\}, \\{c,d\\}, \\{c,g\\}, \\{d,g\\}, \\{g,h\\}$, find a depth-first search spanning tree ($DFS\\ Spanning\\ Tree$) starting from root $g$ (choosing the alphabetically smallest neighbor on ties).",
+        "ideaEn": "Start at $g$ and always go deeper via the alphabetically smallest unvisited neighbor; on reaching a dead end, backtrack one step to the immediate parent.",
+        "stepsEn": [
+          "Since $|V| = 6$, we need exactly $6 - 1 = 5$ edges in the spanning tree.",
+          "Alphabetically sorted adjacency lists: $a:[b]$, $b:[a,c,h]$, $c:[b,d,g]$, $d:[c,g]$, $g:[c,d,h]$, $h:[b,g]$.",
+          "1. Start at $g$. Unvisited neighbors: $\\{c, d, h\\}$ -> pick smallest **`c`**, add edge $\\{g, c\\}$. (Visited: $\\{g, c\\}$.)",
+          "2. At $c$. Unvisited neighbors: $\\{b, d\\}$ -> pick **`b`**, add edge $\\{c, b\\}$. (Visited: $\\{g, c, b\\}$.)",
+          "3. At $b$. Unvisited neighbors: $\\{a, h\\}$ -> pick **`a`**, add edge $\\{b, a\\}$. (Visited: $\\{g, c, b, a\\}$.)",
+          "4. At $a$. No unvisited neighbor (its only neighbor $b$ is visited) -> **backtrack to $b$**.",
+          "5. At $b$. Only unvisited neighbor: **`h`** -> add edge $\\{b, h\\}$. (Visited: $\\{g, c, b, a, h\\}$.)",
+          "6. At $h$. Its neighbors $\\{b, g\\}$ are both visited -> **backtrack to $b$**, then (no neighbors left) **backtrack to $c$**.",
+          "7. At $c$. Only unvisited neighbor: **`d`** -> add edge $\\{c, d\\}$. (Visited: all $\\{g, c, b, a, h, d\\}$.)",
+          "Done with $5$ edges! (Remaining removed edges: $\\{d, g\\}$ and $\\{g, h\\}$.)"
+        ],
+        "answerEn": "DFS tree edges from root $g$: $\\{g, c\\},\\ \\{c, b\\},\\ \\{b, a\\},\\ \\{b, h\\},\\ \\{c, d\\}$. (Height $= 3$.)",
+        "checkEn": "All six vertices are present and connected, no cycles, and edge count $= 5 = |V| - 1$ ✓. Each edge goes from the current vertex to its exact smallest unvisited neighbor.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Official Syllabus-461 Example: BFS from Root g",
+        "sourceTagEn": "Syllabus-461 p.2 / Dr. Malek 5.5 Ex. 3(a)",
+        "problemEn": "For the same Syllabus-461 graph with vertices $\\{a, b, c, d, g, h\\}$ and edges $\\{a,b\\}, \\{b,c\\}, \\{b,h\\}, \\{c,d\\}, \\{c,g\\}, \\{d,g\\}, \\{g,h\\}$, find a breadth-first search spanning tree ($BFS\\ Spanning\\ Tree$) starting from root $g$ (with alphabetical neighbor ordering).",
+        "ideaEn": "Enqueue root $g$ in the queue ($Queue$), then visit all of its neighbors at once before advancing to their neighbors, in alphabetical order.",
+        "stepsEn": [
+          "Start (level $0$): visit $g$. Queue: $[g]$.",
+          "Dequeue **`g`**. Unvisited neighbors alphabetically: $c, d, h$. Add them all (level $1$): edges $\\{g, c\\},\\ \\{g, d\\},\\ \\{g, h\\}$. Queue is now: $[c, d, h]$.",
+          "Dequeue **`c`**. Neighbors: $\\{b, d, g\\}$; $d, g$ are already visited, so only **`b`** is available. Add edge $\\{c, b\\}$ (level $2$). Queue is now: $[d, h, b]$.",
+          "Dequeue **`d`**. Neighbors $\\{c, g\\}$ are both visited -> no new edges. Queue is now: $[h, b]$.",
+          "Dequeue **`h`**. Neighbors $\\{b, g\\}$ are both visited (note $b$ was already claimed via $c$!) -> no new edges. Queue is now: $[b]$.",
+          "Dequeue **`b`**. Neighbors: $\\{a, c, h\\}$; only **`a`** is available. Add edge $\\{b, a\\}$ (level $3$). Queue is now: $[a]$.",
+          "Dequeue $a$: all neighbors visited. The queue is empty and the algorithm stops!"
+        ],
+        "answerEn": "BFS tree edges from root $g$: $\\{g, c\\},\\ \\{g, d\\},\\ \\{g, h\\},\\ \\{c, b\\},\\ \\{b, a\\}$. (Height $= 3$; removed edges: $\\{b, h\\}$ and $\\{c, d\\}$.)",
+        "checkEn": "Compare DFS and BFS on the same graph: root $g$ in BFS has $3$ direct children ($c, d, h$) since they are its level-$1$ neighbors, whereas in DFS it has only one child ($c$)! Edge count $= 5$ ✓.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Finding a Spanning Tree by Removing Cycle Edges",
+        "sourceTagEn": "Dr. Malek 1448H — Ex. 5.5 Ex. (2) / Beamer Ex. 4.1",
+        "problemEn": "Using the simple-cycle edge removal method ($Cycle\\ Removal$), find a spanning tree for the graph $G$ with vertices $\\{a, b, c, d, g, h\\}$ and edges $\\{a,b\\}, \\{b,c\\}, \\{b,h\\}, \\{c,d\\}, \\{c,g\\}, \\{d,g\\}, \\{g,h\\}$.",
+        "ideaEn": "At each step identify a simple cycle in the current graph and delete one edge from it (keeping the graph connected) until all cycles disappear.",
+        "stepsEn": [
+          "We have $|V| = 6$ and $|E| = 7$, so we must delete exactly $7 - (6 - 1) = 2$ edges.",
+          "Spot the first simple cycle: $b - c - g - h - b$. Remove edge $\\{b, c\\}$; the graph remains connected with $6$ edges.",
+          "In the resulting graph, spot the remaining simple cycle: $c - d - g - c$. Remove edge $\\{c, d\\}$.",
+          "The final graph has $5$ edges: $\\{a,b\\}, \\{b,h\\}, \\{h,g\\}, \\{g,d\\}, \\{g,c\\}$, and it is connected and acyclic."
+        ],
+        "answerEn": "Spanning tree with edges: $\\{a,b\\},\\ \\{b,h\\},\\ \\{g,h\\},\\ \\{d,g\\},\\ \\{c,g\\}$ ($5$ edges remain).",
+        "checkEn": "This method matches Dr. Malek's solution on p. 12 of file `5.5` and yields a third spanning tree distinct from both DFS and BFS, confirming non-uniqueness ✓.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "DFS and BFS on a 7-Vertex Graph from Root a",
+        "sourceTagEn": "Exam-Style Practice (Rosen 11.4 Ex. 13 style)",
+        "problemEn": "Let $G$ have vertices $V = \\{a, b, c, d, e, f, g\\}$ and edges $\\{a,b\\}, \\{a,e\\}, \\{b,c\\}, \\{b,e\\}, \\{b,f\\}, \\{c,d\\}, \\{c,f\\}, \\{c,g\\}, \\{d,g\\}, \\{e,f\\}, \\{f,g\\}$. Find the DFS tree and BFS tree starting from root $a$ in alphabetical order.",
+        "ideaEn": "With $|V| = 7$ and $|E| = 11$, every spanning tree has exactly $6$ edges (and $5$ edges are removed). Carefully apply both rules on the sorted adjacency lists.",
+        "stepsEn": [
+          "Alphabetical adjacency lists: $a:[b,e]$, $b:[a,c,e,f]$, $c:[b,d,f,g]$, $d:[c,g]$, $e:[a,b,f]$, $f:[b,c,e,g]$, $g:[c,d,f]$.",
+          "**First: DFS from $a$**:",
+          "• $a \\to b \\to c \\to d \\to g \\to f \\to e$ (at every step, the smallest unvisited neighbor forms a single path visiting all seven vertices!).",
+          "• DFS edges: $\\{a,b\\}, \\{b,c\\}, \\{c,d\\}, \\{d,g\\}, \\{g,f\\}, \\{f,e\\}$ (a path tree of height $6$).",
+          "**Second: BFS from $a$**:",
+          "• Dequeue $a$ (queue $[a]$): add $b, e$ with edges $\\{a,b\\}, \\{a,e\\}$. Queue: $[b, e]$.",
+          "• Dequeue $b$: unvisited neighbors $c, f$ -> add $\\{b,c\\}, \\{b,f\\}$. Queue: $[e, c, f]$.",
+          "• Dequeue $e$: neighbors $\\{a, b, f\\}$ are all visited -> no additions. Queue: $[c, f]$.",
+          "• Dequeue $c$: unvisited neighbors $d, g$ -> add $\\{c,d\\}, \\{c,g\\}$. Queue: $[f, d, g]$.",
+          "• All seven vertices are visited with $6$ edges and height only $3$!"
+        ],
+        "answerEn": "DFS from $a$: $\\{a,b\\}, \\{b,c\\}, \\{c,d\\}, \\{d,g\\}, \\{g,f\\}, \\{f,e\\}$. BFS from $a$: $\\{a,b\\}, \\{a,e\\}, \\{b,c\\}, \\{b,f\\}, \\{c,d\\}, \\{c,g\\}$.",
+        "checkEn": "Each tree has all seven vertices and $6 = 7 - 1$ edges with no cycles; the BFS height ($3$) is half the DFS height ($6$) ✓.",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "In BFS: forgetting that a vertex is marked visited/claimed the moment it is **enqueued**, NOT when it is dequeued! (In the `461` graph, vertex `b` connects to `c`, not `h`, because `c` leaves the queue before `h`.)",
+      "In DFS: jumping to an unvisited neighbor before finishing the neighbors of the most recently reached vertex (mixing depth-first with breadth-first).",
+      "Adding an edge that closes a cycle (e.g., adding $\\{g, h\\}$ after reaching $h$ via $b$), exceeding $|V| - 1$ edges.",
+      "Failing to keep a consistent alphabetical tie-breaking order — producing a tree different from the official answer key."
+    ]
+  },
+  "S6.1": {
+    "definitions": [
+      {
+        "bodyEn": "Boolean algebra operates on $B = \\{0, 1\\}$ with three basic operations mirroring propositional logic ($0 \\leftrightarrow F,\\ 1 \\leftrightarrow T,\\ + \\leftrightarrow \\lor,\\ \\cdot \\leftrightarrow \\land,\\ \\bar{\\phantom{x}} \\leftrightarrow \\neg$): **complement**: $\\bar{0} = 1,\\ \\bar{1} = 0$; **Boolean sum**: $1+1=1,\\ 1+0=1,\\ 0+1=1,\\ 0+0=0$; **Boolean product**: $1\\cdot 1=1,\\ 1\\cdot 0=0,\\ 0\\cdot 1=0,\\ 0\\cdot 0=0$. Without parentheses, precedence from highest to lowest is: (1) complement ($\\bar{x}$), (2) product ($\\cdot$), (3) sum ($+$).",
+        "noteEn": "",
+        "tableEn": null
+      },
+      {
+        "bodyEn": "These are all the officially required identities in the KSU syllabus (Table 5). Notice that each row contains a **dual pair** (except double complement and the unit/zero pair, which map to themselves or each other):",
+        "noteEn": "Key difference from ordinary algebra: in Boolean algebra, **addition distributes over multiplication** ($x + yz = (x+y)(x+z)$), and $1 + 1 = 1$ (not $2$!).",
+        "tableEn": {
+          "headers": [
+            "Law Name (EN)",
+            "First Form",
+            "Dual ($E^d$)"
+          ],
+          "rows": [
+            [
+              "Double Complement",
+              "$\\overline{\\bar{x}} = x$",
+              "$\\overline{\\bar{x}} = x$"
+            ],
+            [
+              "Idempotent",
+              "$x + x = x$",
+              "$x \\cdot x = x$"
+            ],
+            [
+              "Identity",
+              "$x + 0 = x$",
+              "$x \\cdot 1 = x$"
+            ],
+            [
+              "Domination",
+              "$x + 1 = 1$",
+              "$x \\cdot 0 = 0$"
+            ],
+            [
+              "Commutative",
+              "$x + y = y + x$",
+              "$xy = yx$"
+            ],
+            [
+              "Associative",
+              "$x + (y + z) = (x + y) + z$",
+              "$x(yz) = (xy)z$"
+            ],
+            [
+              "Distributive",
+              "$x + yz = (x + y)(x + z)$",
+              "$x(y + z) = xy + xz$"
+            ],
+            [
+              "De Morgan",
+              "$\\overline{xy} = \\bar{x} + \\bar{y}$",
+              "$\\overline{x + y} = \\bar{x}\\bar{y}$"
+            ],
+            [
+              "Absorption",
+              "$x + xy = x$",
+              "$x(x + y) = x$"
+            ],
+            [
+              "Unit / Zero",
+              "$x + \\bar{x} = 1$",
+              "$x \\cdot \\bar{x} = 0$"
+            ]
+          ]
+        }
+      },
+      {
+        "bodyEn": "The **dual ($Dual$)** of a Boolean expression $E$ — denoted $E^d$ — is obtained by interchanging every sum and product ($+ \\leftrightarrow \\cdot$) and interchanging every $0$ and $1$ ($0 \\leftrightarrow 1$), **while preserving parentheses and complement bars without ever complementing or altering variables!**. If an identity $E_1 = E_2$ is valid, then its dual identity $E_1^d = E_2^d$ is automatically valid as well.",
+        "noteEn": "To take the dual of an expression, put explicit parentheses around implicit products first before swapping! For example, $x + yz = x + (y\\cdot z)$ has dual $x \\cdot (y + z)$. Likewise, the dual of $\\overline{y+z}$ is $\\overline{y\\cdot z}$, not $\\bar{y}\\bar{z}$ (even though the two are equal after applying De Morgan's law!).",
+        "tableEn": null
+      }
+    ],
+    "playbookEn": [
+      "When evaluating a numeric Boolean expression: compute inside parentheses and complements first, then Boolean products ($\\cdot$), and finally Boolean sums ($+$).",
+      "When finding the dual $E^d$: write **every** implicit product explicitly with a dot ($\\cdot$) and parentheses, then perform only the two swaps ($+ \\leftrightarrow \\cdot$ and $0 \\leftrightarrow 1$) — **never complement any variable**.",
+      "To prove a new Boolean law: either build a complete truth table of $2^n$ rows (showing the two columns match), or apply the laws of **Table 5** step by step, naming the law used at each step.",
+      "For a quick check on any dual $F^d$ you computed: test the identity $F^d(x_1,\\dots,x_n) = \\overline{F(\\bar{x}_1,\\dots,\\bar{x}_n)}$ on a couple of input tuples."
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Evaluating a Boolean Expression and Translating to Logic",
+        "sourceTagEn": "KSU Beamer — Ex. 1.1 & 1.2 / Dr. Malek Ex. 1",
+        "problemEn": "(a) Find the value of the Boolean expression $1 \\cdot 0 + \\overline{(0 + 1)}$. (b) Translate the resulting equality into a logical equivalence in propositional logic.",
+        "ideaEn": "Apply Boolean operator precedence strictly (parentheses and complement, then product, then sum), then replace each symbol with its logical counterpart.",
+        "stepsEn": [
+          "Part (a): evaluate inside the parentheses first: $0 + 1 = 1$.",
+          "Take the complement: $\\overline{(0 + 1)} = \\bar{1} = 0$.",
+          "Compute the Boolean product: $1 \\cdot 0 = 0$.",
+          "Add the two results: $0 + 0 = 0$. Thus $1 \\cdot 0 + \\overline{(0 + 1)} = 0$.",
+          "Part (b): substitute $1 \\to T$, $0 \\to F$, $\\cdot \\to \\land$, $+ \\to \\lor$, and complement $\\to \\neg$:",
+          "$$(T \\land F) \\lor \\neg(F \\lor T) \\equiv F.$$"
+        ],
+        "answerEn": "(a) Value equals $0$. (b) Logical equivalence: $(T \\land F) \\lor \\neg(F \\lor T) \\equiv F$.",
+        "checkEn": "Verify in logic: $T \\land F \\equiv F$, $F \\lor T \\equiv T$ whose negation is $F$, and $F \\lor F \\equiv F$ ✓.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Finding the Dual of Boolean Expressions (Duality with Complements)",
+        "sourceTagEn": "KSU Beamer — Ex. 1.9 / Dr. Malek Ex. 2",
+        "problemEn": "Find the dual ($Dual$) of each Boolean expression: (a) $x(y + 0)$, (b) $x \\cdot 1 + \\overline{(y + z)}$, (c) the identity $x(x + y) = x$.",
+        "ideaEn": "Make all dots and parentheses explicit first so operator precedence is never lost after swapping, then swap $+ \\leftrightarrow \\cdot$ and $0 \\leftrightarrow 1$ without touching any variable or complement.",
+        "stepsEn": [
+          "Part (a): write as $x \\cdot (y + 0)$. Swap $\\cdot \\leftrightarrow +$ and $0 \\to 1$: we get $x + (y \\cdot 1)$ (which simplifies to $x + y$, though the **direct dual** is $x + (y \\cdot 1)$).",
+          "Part (b): write as $(x \\cdot 1) + \\overline{(y + z)}$. Swap every $+$, $\\cdot$, and $1 \\to 0$ while keeping the overbar intact: $(x + 0) \\cdot \\overline{(y \\cdot z)} = (x + 0)\\overline{yz}$.",
+          "Part (c): take the dual of both sides of $x \\cdot (x + y) = x$: we obtain the second absorption identity $x + xy = x$."
+        ],
+        "answerEn": "(a) $x + (y \\cdot 1)$ | (b) $(x + 0)\\overline{yz}$ | (c) $x + xy = x$.",
+        "checkEn": "Verify (b) via $F^d(x,y,z) = \\overline{F(\\bar{x},\\bar{y},\\bar{z})}$ at $(x,y,z)=(1,1,0)$: $F(0,0,1) = 0 \\cdot 1 + \\overline{0+1} = 0+0 = 0 \\implies \\bar{F}=1$, and $F^d(1,1,0) = (1+0)\\overline{1\\cdot 0} = 1\\cdot 1 = 1$ ✓.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Proving the Absorption Law Using Table 5 Identities",
+        "sourceTagEn": "KSU Beamer — Ex. 1.8 (Rosen 12.1)",
+        "problemEn": "Prove the absorption law $x(x + y) = x$ using the other identities in Table 5 without a truth table, stating the name of each law used at every step.",
+        "ideaEn": "Rewrite $x$ as $(x + 0)$ so both factors match the pattern for applying the distributive law of addition over multiplication in reverse.",
+        "stepsEn": [
+          "$x(x + y) = (x + 0)(x + y)$ — Identity law for sum ($Identity\\ Law$).",
+          "$= x + (0 \\cdot y)$ — Distributive law of sum over product ($Distributive\\ Law$).",
+          "$= x + (y \\cdot 0)$ — Commutative law for product ($Commutative\\ Law$).",
+          "$= x + 0$ — Domination law for product ($Domination\\ Law$).",
+          "$= x$ — Identity law for sum ($Identity\\ Law$)."
+        ],
+        "answerEn": "Hence $x(x + y) = x$ for all $x, y \\in B$, and by duality $x + xy = x$ also holds.",
+        "checkEn": "Quick check on all four inputs $(x,y)\\in\\{0,1\\}^2$: if $x=0$, $0(0+y)=0=x$; if $x=1$, $1(1+y)=1\\cdot 1=1=x$ ✓.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Verifying the Distributive Law with a Full Truth Table",
+        "sourceTagEn": "KSU Beamer — Ex. 1.6 / Dr. Malek p.3",
+        "problemEn": "Verify the distributive law $x(y + z) = xy + xz$ using a complete truth table ($8$ rows).",
+        "ideaEn": "Evaluate the left-hand side $x(y+z)$ and right-hand side $xy + xz$ for all eight triples $(x,y,z) \\in \\{0,1\\}^3$ and verify the columns match identically.",
+        "stepsEn": [
+          "Construct the table for all $x, y, z \\in \\{0, 1\\}$ in the official descending order (from $1,1,1$ down to $0,0,0$).",
+          "Note that when $x = 0$, both sides are immediately zero; when $x = 1$, both sides reduce to $y + z$.",
+          "Since the columns $x(y+z)$ and $xy + xz$ agree on all eight rows, the identity is valid."
+        ],
+        "answerEn": "Both columns match identically: $(1, 1, 1, 0, 0, 0, 0, 0)$, so $x(y+z) = xy + xz$ is a valid identity.",
+        "checkEn": "Full check (ordered from $1,1,1$ to $0,0,0$): $(1,1,1)\\!\\to\\!1$, $(1,1,0)\\!\\to\\!1$, $(1,0,1)\\!\\to\\!1$, $(1,0,0)\\!\\to\\!0$, and all $x=0$ rows give $0$ on both sides ✓.",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Complementing variables when computing the dual $E^d$! This is the **most common mistake**: the dual of $x + \\bar{y}$ is $x \\cdot \\bar{y}$, NOT $\\bar{x} \\cdot y$! Duality only swaps operators ($+ \\leftrightarrow \\cdot$) and constants ($0 \\leftrightarrow 1$).",
+      "Forgetting parentheses when taking a dual: the dual of $x + yz$ is $x(y + z)$, NOT $x \\cdot y + z$!",
+      "Confusing product and sum precedence in Boolean algebra: $1 + 1 \\cdot 0 = 1 + 0 = 1$, NOT $(1+1)\\cdot 0 = 0$.",
+      "Writing $x + x = 2x$ or $x \\cdot x = x^2$! In Boolean algebra, $x + x = x$ and $x \\cdot x = x$ always (the idempotent law $Idempotent$)."
+    ]
+  },
+  "S6.2": {
+    "definitions": [
+      {
+        "bodyEn": "A **literal ($Literal$)** is a Boolean variable $x_i$ or its complement $\\bar{x}_i$. For $n$ variables:\n• **Minterm ($Minterm$)**: a product of $n$ literals (exactly one literal for each variable), equal to $1$ on **exactly one input combination** (write $x_i$ if its value is $1$, and $\\bar{x}_i$ if its value is $0$).\n• **Maxterm ($Maxterm$)**: a sum of $n$ literals (exactly one literal for each variable), equal to $0$ on **exactly one input combination** (write $x_i$ if its value is $0$, and $\\bar{x}_i$ if its value is $1$).",
+        "noteEn": "",
+        "tableEn": {
+          "headers": [
+            "Concept",
+            "Operation",
+            "Which Rows to Take?",
+            "Literal for Value $1$",
+            "Literal for Value $0$"
+          ],
+          "rows": [
+            [
+              "Minterm -> $\\operatorname{CSP}(f)$",
+              "Product (then sum them)",
+              "Rows with $f = 1$",
+              "$x_i$",
+              "$\\bar{x}_i$"
+            ],
+            [
+              "Maxterm -> $\\operatorname{CPS}(f)$",
+              "Sum (then multiply them)",
+              "Rows with $f = 0$",
+              "$\\bar{x}_i$ (careful: reversed!)",
+              "$x_i$ (careful: reversed!)"
+            ]
+          ]
+        }
+      },
+      {
+        "bodyEn": "To find **$\\operatorname{CSP}(f)$**, sum the minterms for rows with $f = 1$ (or expand algebraically by inserting $(x_i + \\bar{x}_i) = 1$ for every missing variable, distributing, and removing duplicates). To find **$\\operatorname{CPS}(f)$**, we have three completely equivalent methods:",
+        "noteEn": "On the KSU Final Exam (see `Syllabus-461 p.3`), **Method (2) via duality** $\\operatorname{CPS}(f) = [\\operatorname{CSP}(f^d)]^d$ is commonly requested when the prompt says \"Using Boolean identities.\" Always verify the result matches the truth-table method (1) term for term!",
+        "tableEn": null
+      }
+    ],
+    "playbookEn": [
+      "In the truth-table method for $\\operatorname{CSP}(f)$: highlight only the rows with $f = 1$, and write unbarred literals for $1$ and barred literals for $0$.",
+      "In the truth-table method for $\\operatorname{CPS}(f)$: highlight only the rows with $f = 0$, and flip the rule: write **barred** literals for $1$ and **unbarred** literals for $0$ inside sum parentheses, then multiply them together.",
+      "In the algebraic method for $\\operatorname{CSP}(f)$: expand parentheses by distribution, multiply every incomplete term by $(x_i + \\bar{x}_i) = 1$ for each missing variable, distribute, and drop contradictory ($x\\bar{x}=0$) and duplicate ($m+m=m$) terms.",
+      "In the duality method for $\\operatorname{CPS}(f)$: (a) find $f^d$ by swapping $+ \\leftrightarrow \\cdot$, (b) find $\\operatorname{CSP}(f^d)$ algebraically or by truth table, (c) take the dual of the final result by swapping sums and products — **do not complement any variable!**",
+      "Quick sanity check: $(\\text{number of terms in } \\operatorname{CSP}) + (\\text{number of terms in } \\operatorname{CPS}) = 2^n$ must always hold!"
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Official Syllabus-461 Example 1 (p. 3): f(x, y) = x̄ + y",
+        "sourceTagEn": "Syllabus-461 p.3 — Official Example (2 variables)",
+        "problemEn": "Find $\\operatorname{CSP}(f)$ and $\\operatorname{CPS}(f)$ for the Boolean function $f(x, y) = \\bar{x} + y$ using two methods: (1) complete truth table, (2) Boolean identities and duality.",
+        "ideaEn": "A 2-variable function ($2^2 = 4$ rows); verify that truth table, algebraic expansion, and duality all yield the exact same result.",
+        "stepsEn": [
+          "**Method (1): Complete truth table** (see table below):",
+          "• Rows with $f = 1$ are $(1,1),\\ (0,1),\\ (0,0) \\implies \\operatorname{CSP}(f) = xy + \\bar{x}y + \\bar{x}\\bar{y}$.",
+          "• The single row with $f = 0$ is $(1,0) \\implies \\operatorname{CPS}(f) = (\\bar{x} + y)$ (one factor only).",
+          "**Method (2): Boolean identities and duality**:",
+          "• For $\\operatorname{CSP}(f)$: insert $(y+\\bar{y})=1$ into the first term and $(x+\\bar{x})=1$ into the second: $$\\operatorname{CSP}(f) = \\bar{x}(y + \\bar{y}) + (x + \\bar{x})y = \\bar{x}y + \\bar{x}\\bar{y} + xy + \\bar{x}y = xy + \\bar{x}y + \\bar{x}\\bar{y}.$$",
+          "• For $\\operatorname{CPS}(f)$ via duality: $f^d(x,y) = (\\bar{x} + y)^d = \\bar{x}y$, which is already a single minterm! Thus: $$\\operatorname{CPS}(f) = \\bigl[\\operatorname{CSP}(f^d)\\bigr]^d = \\bigl[\\operatorname{CSP}(\\bar{x}y)\\bigr]^d = [\\bar{x}y]^d = \\bar{x} + y.$$",
+          "**Method (3) check (via complement)**: $\\bar{f} = \\overline{\\bar{x}+y} = x\\bar{y}$ (De Morgan), so $\\operatorname{CPS}(f) = \\overline{x\\bar{y}} = \\bar{x} + y$."
+        ],
+        "answerEn": "$\\operatorname{CSP}(f) = xy + \\bar{x}y + \\bar{x}\\bar{y}$, and $\\operatorname{CPS}(f) = (\\bar{x} + y)$.",
+        "checkEn": "Total term count $= 3 + 1 = 4 = 2^2$, and all three methods match Syllabus-461 p. 3 exactly ✓.",
+        "tableEn": {
+          "headers": [
+            "$x$",
+            "$y$",
+            "$\\bar{x}$",
+            "$f(x,y)=\\bar{x}+y$",
+            "Canonical Term"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "0",
+              "1",
+              "Minterm: $xy$"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0",
+              "Maxterm: $(\\bar{x} + y)$"
+            ],
+            [
+              "0",
+              "1",
+              "1",
+              "1",
+              "Minterm: $\\bar{x}y$"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "1",
+              "Minterm: $\\bar{x}\\bar{y}$"
+            ]
+          ]
+        }
+      },
+      {
+        "titleEn": "Official Syllabus-461 Example 2 (p. 3): Rosen Ex. 3 — f(x,y,z) = (x+y)z̄",
+        "sourceTagEn": "Syllabus-461 p.3 — Official Example 3 (f^d = xy + z̄)",
+        "problemEn": "Let $f(x, y, z) = (x + y)\\bar{z}$ (where $f^d(x, y, z) = xy + \\bar{z}$). Find $\\operatorname{CSP}(f)$ and $\\operatorname{CPS}(f)$ by all three methods: (1) truth table, (2) duality $\\operatorname{CPS}(f) = [\\operatorname{CSP}(f^d)]^d$, (3) complement $\\operatorname{CPS}(f) = \\overline{\\operatorname{CSP}(\\bar{f})}$.",
+        "ideaEn": "Expand $f$ algebraically to get $\\operatorname{CSP}(f)$ ($3$ minterms), then compute the $5$ maxterms using each of the three methods for complete verification.",
+        "stepsEn": [
+          "**Finding $\\operatorname{CSP}(f)$ algebraically**: $$f(x,y,z) = (x+y)\\bar{z} = x\\bar{z} + y\\bar{z} = x(y+\\bar{y})\\bar{z} + (x+\\bar{x})y\\bar{z} = xy\\bar{z} + x\\bar{y}\\bar{z} + \\bar{x}y\\bar{z}.$$",
+          "**(1) $\\operatorname{CPS}(f)$ from truth table** (the five $f = 0$ rows are $(1,1,1),\\ (1,0,1),\\ (0,1,1),\\ (0,0,1),\\ (0,0,0)$): $$\\operatorname{CPS}(f) = (\\bar{x}+\\bar{y}+\\bar{z})(\\bar{x}+y+\\bar{z})(x+\\bar{y}+\\bar{z})(x+y+\\bar{z})(x+y+z).$$",
+          "**(2) $\\operatorname{CPS}(f)$ via official duality** $\\operatorname{CPS}(f) = [\\operatorname{CSP}(f^d)]^d$:",
+          "• Take the dual: $f^d(x,y,z) = xy + \\bar{z}$.",
+          "• Expand $\\operatorname{CSP}(f^d)$: $$\\operatorname{CSP}(f^d) = xy(z+\\bar{z}) + (x+\\bar{x})(y+\\bar{y})\\bar{z} = xyz + xy\\bar{z} + x\\bar{y}\\bar{z} + \\bar{x}y\\bar{z} + \\bar{x}\\bar{y}\\bar{z}.$$",
+          "• Take the dual of the result (swap $+ \\leftrightarrow \\cdot$ only, never flipping any literal): $$\\bigl[\\operatorname{CSP}(f^d)\\bigr]^d = (x+y+z)(x+y+\\bar{z})(x+\\bar{y}+\\bar{z})(\\bar{x}+y+\\bar{z})(\\bar{x}+\\bar{y}+\\bar{z}).$$",
+          "**(3) $\\operatorname{CPS}(f)$ via complement**: $\\bar{f} = \\overline{(x+y)\\bar{z}} = \\bar{x}\\bar{y} + z$, so $\\operatorname{CSP}(\\bar{f}) = \\bar{x}\\bar{y}\\bar{z} + \\bar{x}\\bar{y}z + \\bar{x}yz + x\\bar{y}z + xyz$; taking its complement (by De Morgan) yields the exact same $5$ maxterms!"
+        ],
+        "answerEn": "$\\operatorname{CSP}(f) = xy\\bar{z} + x\\bar{y}\\bar{z} + \\bar{x}y\\bar{z}$, and $\\operatorname{CPS}(f) = (x+y+z)(x+y+\\bar{z})(x+\\bar{y}+\\bar{z})(\\bar{x}+y+\\bar{z})(\\bar{x}+\\bar{y}+\\bar{z})$.",
+        "checkEn": "Notice why both methods agree despite reversed order: minterm $m^d = xyz$ dualizes to $(x+y+z)$, which is precisely the maxterm of row $(0,0,0)$! And $3 + 5 = 8 = 2^3$ ✓.",
+        "tableEn": {
+          "headers": [
+            "$x$",
+            "$y$",
+            "$z$",
+            "$f=(x+y)\\bar{z}$",
+            "$f^d=xy+\\bar{z}$",
+            "Maxterm for $f=0$ / Minterm for $f^d=1$"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "1",
+              "0",
+              "1",
+              "$M: (\\bar{x}+\\bar{y}+\\bar{z})$ | $m^d: xyz$"
+            ],
+            [
+              "1",
+              "1",
+              "0",
+              "1",
+              "1",
+              "$m: xy\\bar{z}$ | $m^d: xy\\bar{z}$"
+            ],
+            [
+              "1",
+              "0",
+              "1",
+              "0",
+              "0",
+              "$M: (\\bar{x}+y+\\bar{z})$"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "1",
+              "1",
+              "$m: x\\bar{y}\\bar{z}$ | $m^d: x\\bar{y}\\bar{z}$"
+            ],
+            [
+              "0",
+              "1",
+              "1",
+              "0",
+              "0",
+              "$M: (x+\\bar{y}+\\bar{z})$"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "1",
+              "1",
+              "$m: \\bar{x}y\\bar{z}$ | $m^d: \\bar{x}y\\bar{z}$"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "$M: (x+y+\\bar{z})$"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "$M: (x+y+z)$ | $m^d: \\bar{x}\\bar{y}\\bar{z}$"
+            ]
+          ]
+        }
+      },
+      {
+        "titleEn": "Building CSP and CPS from a Conditional Description (Dr. Malek Question)",
+        "sourceTagEn": "Dr. Malek 1448H — Ch. 6 Q6",
+        "problemEn": "Let $f(x, y, z) = 1$ if and only if $x = y$ and $x \\neq z$ (and $0$ otherwise). Find $\\operatorname{CSP}(f)$ and $\\operatorname{CPS}(f)$.",
+        "ideaEn": "Directly extract all triples $(x,y,z)\\in\\{0,1\\}^3$ satisfying the condition: only two cases work ($x=y=1, z=0$ or $x=y=0, z=1$).",
+        "stepsEn": [
+          "Identify $f = 1$ rows: (1) $x=1, y=1, z=0 \\implies$ minterm $xy\\bar{z}$; (2) $x=0, y=0, z=1 \\implies$ minterm $\\bar{x}\\bar{y}z$.",
+          "Thus directly: $\\operatorname{CSP}(f) = xy\\bar{z} + \\bar{x}\\bar{y}z$.",
+          "Identify $f = 0$ rows: the remaining six triples are $(1,1,1),\\ (1,0,1),\\ (1,0,0),\\ (0,1,1),\\ (0,1,0),\\ (0,0,0)$.",
+          "Write the maxterm for each of those six rows (flipped sign: $1\\to\\bar{\\phantom{x}},\\ 0\\to$ unbarred)."
+        ],
+        "answerEn": "$\\operatorname{CSP}(f) = xy\\bar{z} + \\bar{x}\\bar{y}z$, and $\\operatorname{CPS}(f) = (\\bar{x}+\\bar{y}+\\bar{z})(\\bar{x}+y+\\bar{z})(\\bar{x}+y+z)(x+\\bar{y}+\\bar{z})(x+\\bar{y}+z)(x+y+z)$.",
+        "checkEn": "Number of minterms ($2$) + number of maxterms ($6$) $= 8 = 2^3$; testing $(1,1,0)$ gives $1$ in $\\operatorname{CSP}$ and makes no factor zero in $\\operatorname{CPS}$ ✓.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Direct Algebraic Conversion of a 3-Variable Function to CSP and CPS via Duality",
+        "sourceTagEn": "Exam-Style (Dr. Malek Q3–Q5 style)",
+        "problemEn": "Let $f(x, y, z) = (x + \\bar{y})(\\bar{x} + z)$. Find $\\operatorname{CSP}(f)$ and $\\operatorname{CPS}(f)$ using Boolean identities only.",
+        "ideaEn": "Expand $f$ by distribution and eliminate $x\\bar{x}=0$ to find $\\operatorname{CSP}(f)$, then apply $\\operatorname{CPS}(f) = [\\operatorname{CSP}(f^d)]^d$ to find $\\operatorname{CPS}(f)$.",
+        "stepsEn": [
+          "**$\\operatorname{CSP}(f)$**: distribute: $$f = x\\bar{x} + xz + \\bar{x}\\bar{y} + \\bar{y}z = 0 + xz + \\bar{x}\\bar{y} + \\bar{y}z.$$",
+          "Expand each term with its missing variable: $xz(y+\\bar{y}) = xyz + x\\bar{y}z$; $\\bar{x}\\bar{y}(z+\\bar{z}) = \\bar{x}\\bar{y}z + \\bar{x}\\bar{y}\\bar{z}$; $\\bar{y}z(x+\\bar{x}) = x\\bar{y}z + \\bar{x}\\bar{y}z$.",
+          "Drop duplicates ($m+m=m$): $$\\operatorname{CSP}(f) = xyz + x\\bar{y}z + \\bar{x}\\bar{y}z + \\bar{x}\\bar{y}\\bar{z}.$$",
+          "**$\\operatorname{CPS}(f)$ via duality**: first $f^d = x\\bar{y} + \\bar{x}z$.",
+          "Expand $\\operatorname{CSP}(f^d) = x\\bar{y}(z+\\bar{z}) + \\bar{x}(y+\\bar{y})z = x\\bar{y}z + x\\bar{y}\\bar{z} + \\bar{x}yz + \\bar{x}\\bar{y}z$.",
+          "Take the dual (swap $+ \\leftrightarrow \\cdot$ only): $$\\operatorname{CPS}(f) = (x+\\bar{y}+z)(x+\\bar{y}+\\bar{z})(\\bar{x}+y+z)(\\bar{x}+\\bar{y}+z).$$"
+        ],
+        "answerEn": "$\\operatorname{CSP}(f) = xyz + x\\bar{y}z + \\bar{x}\\bar{y}z + \\bar{x}\\bar{y}\\bar{z}$, and $\\operatorname{CPS}(f) = (x+\\bar{y}+z)(x+\\bar{y}+\\bar{z})(\\bar{x}+y+z)(\\bar{x}+\\bar{y}+z)$.",
+        "checkEn": "Check at $(x,y,z)=(1,1,0)$: $f=(1+0)(0+0)=0$; in $\\operatorname{CPS}$, factor $(\\bar{x}+\\bar{y}+z)=(0+0+0)=0$ ✓. Term counts $4+4=8=2^3$ ✓.",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Mixing up the minterm and maxterm rules! A minterm bars a variable **at $0$**, whereas a maxterm bars a variable **at $1$**.",
+      "Complementing variables in the final step of the duality method $[\\operatorname{CSP}(f^d)]^d$! Never flip any bar; only swap sums and products of terms.",
+      "Forgetting to remove duplicate terms after distributing (such as $\\bar{x}y + \\bar{x}y = \\bar{x}y$) or forgetting $x\\bar{x} = 0$ and $x + \\bar{x} = 1$.",
+      "Stopping with an incomplete term missing a variable (like leaving $x\\bar{z}$ in $\\operatorname{CSP}$ for a 3-variable function) — every term in $\\operatorname{CSP}$ and $\\operatorname{CPS}$ must contain **all** $n$ variables!"
+    ]
+  },
+  "S6.3": {
+    "definitions": [
+      {
+        "bodyEn": "In a Karnaugh map, each cell represents **one minterm**. We order rows and columns in **Gray code order (`00, 01, 11, 10`)** — or any cyclic shift such as the KSU slides order (`11, 10, 00, 01`) — so any two adjacent rows or columns differ in **only one variable**. The map also **wraps around ($Wrap\\text{-}around$)**: the first column is adjacent to the last column, the top row is adjacent to the bottom row, and the four corners are mutually adjacent as a group of size $4$!",
+        "noteEn": "3-variable template: under `00, 01, 11, 10`, the columns are ordered $\\bar{y}\\bar{z},\\ \\bar{y}z,\\ yz,\\ y\\bar{z}$. Remember: **Quine–McCluskey and Don't-Cares are excluded in Syllabus 461**.",
+        "tableEn": {
+          "headers": [
+            "Variables",
+            "Dimensions",
+            "Standard Labels (Gray Code)",
+            "Effect of Group Size ($2^k$)"
+          ],
+          "rows": [
+            [
+              "$n = 2$",
+              "$2 \\times 2$ ($4$ cells)",
+              "row: $x\\in\\{0,1\\}$, col: $y\\in\\{0,1\\}$",
+              "1 cell = 2 literals; 2 = 1 literal; 4 = constant $1$."
+            ],
+            [
+              "$n = 3$",
+              "$2 \\times 4$ ($8$ cells)",
+              "row: $\\bar{x}, x$; col: $yz = 00, 01, 11, 10$",
+              "1 = 3 literals; 2 = 2 literals; 4 = 1 literal; 8 = $1$."
+            ],
+            [
+              "$n = 4$",
+              "$4 \\times 4$ ($16$ cells)",
+              "row: $xy = 00, 01, 11, 10$; col: $zw = 00, 01, 11, 10$",
+              "1 = 4; 2 = 3; 4 = 2; 8 = 1; 16 = $1$."
+            ]
+          ]
+        }
+      },
+      {
+        "bodyEn": "To find **$\\operatorname{MSP}(f)$** (minimal sum-of-products) from a Karnaugh map:\n1. Group only cells containing **`1`** (never include a **`0`** cell).\n2. Each group must be a **rectangle** (including wrap-around between opposite edges or the four corners) whose size is a **power of $2$**: $1, 2, 4, 8,$ or $16$.\n3. Choose the **largest possible rectangles** (to minimize literals per term), allowing **overlap ($Overlap$)** whenever it enlarges a group.\n4. Pick the **fewest groups** to cover all `1`s: start with **essential prime implicants ($Essential\\ Prime\\ Implicants$)** that cover a `1` covered by nothing else, then discard any group already completely covered by others (like the redundant row in Slide 50!).\n5. To read each group's term: keep only the **variables whose value stays constant** across all cells in the group, and drop any variable that changes between $0$ and $1$.",
+        "noteEn": "",
+        "tableEn": null
+      }
+    ],
+    "playbookEn": [
+      "Before grouping, **double-check the `00, 01, 11, 10` ordering** (or write literal labels above each column and beside each row so you never swap columns 3 and 4).",
+      "Always look for the largest groups first in order: $8 \\to 4 \\to 2 \\to 1$, and explicitly check **left-right wrap-around**, **top-bottom wrap-around**, and the **four corners**.",
+      "Do NOT include a \"nice\" large group if **all** of its cells are already covered by essential groups (see Example 3 from Slide 50 below!).",
+      "Always check by substitution: pick two rows where $f=1$ and two rows where $f=0$ and verify $\\operatorname{MSP}(f)$ matches the map; also confirm there are $(n-k)$ literals for every group of size $2^k$."
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "2-Variable Karnaugh Maps (Three Cases from KSU Slides)",
+        "sourceTagEn": "KSU Beamer — Ex. 4.1 & 4.2 (Rosen 12.4)",
+        "problemEn": "Use Karnaugh maps to simplify each of: (a) $xy + \\bar{x}y$, (b) $xy + \\bar{x}\\bar{y}$, (c) $xy + x\\bar{y} + \\bar{x}y$.",
+        "ideaEn": "In a $2 \\times 2$ map, any two horizontally or vertically adjacent cells merge into a single literal, whereas diagonally opposite cells are never adjacent.",
+        "stepsEn": [
+          "Part (a) $xy + \\bar{x}y$: place `1` in the two $y=1$ cells (second column for both $x=0$ and $x=1$). One group of size $2$ forms; $x$ changes and $y=1$ stays constant -> $\\operatorname{MSP} = y$.",
+          "Part (b) $xy + \\bar{x}\\bar{y}$: the `1`s lie only on the main diagonal ($\\bar{x}\\bar{y}$ and $xy$), which are **not adjacent** (they differ in two variables!). Each cell stays alone -> $\\operatorname{MSP} = xy + \\bar{x}\\bar{y}$.",
+          "Part (c) $xy + x\\bar{y} + \\bar{x}y$: cover the $3$ ones with two overlapping groups of size $2$: row $x=1$ gives $x$, and column $y=1$ gives $y$ -> $\\operatorname{MSP} = x + y$."
+        ],
+        "answerEn": "(a) $y$ | (b) $xy + \\bar{x}\\bar{y}$ | (c) $x + y$.",
+        "checkEn": "Check (c) algebraically: $xy + x\\bar{y} + \\bar{x}y = x(y+\\bar{y}) + \\bar{x}y = x + \\bar{x}y = x + y$ ✓.",
+        "tableEn": {
+          "headers": [
+            "Case (c): $xy+x\\bar{y}+\\bar{x}y$",
+            "$\\bar{y}$ (0)",
+            "$y$ (1)"
+          ],
+          "rows": [
+            [
+              "$\\bar{x}$ (0)",
+              "0",
+              "**1**"
+            ],
+            [
+              "$x$ (1)",
+              "**1**",
+              "**1**"
+            ]
+          ]
+        }
+      },
+      {
+        "titleEn": "3-Variable Karnaugh Map with Horizontal Wrap-Around",
+        "sourceTagEn": "Standard KSU 3-var K-map (verified by QM)",
+        "problemEn": "Simplify the 3-variable function $f(x, y, z) = \\sum m(0, 2, 4, 5, 6)$ (where minterms in $xyz$ order are: $000, 010, 100, 101, 110$) using a Karnaugh map to find $\\operatorname{MSP}(f)$.",
+        "ideaEn": "Place the `1`s in the map with Gray code order `00, 01, 11, 10` for columns $yz$, then use the wrap-around adjacency between the first column `00` and the last column `10`.",
+        "stepsEn": [
+          "Draw a $2 \\times 4$ map with rows $\\bar{x}(0), x(1)$ and columns $yz = 00, 01, 11, 10$ (see table below).",
+          "**Group 1 (horizontal wrap-around of size $4$)**: column 1 ($\\bar{y}\\bar{z}$) with column 4 ($y\\bar{z}$) across both rows ($\\bar{x}$ and $x$). Both $x$ and $y$ vary, while **`z=0`** stays constant -> term **$\\bar{z}$**.",
+          "**Group 2 (size $2$)**: the only remaining uncovered cell $x\\bar{y}z$ (`101`) is horizontally adjacent to $x\\bar{y}\\bar{z}$ (`100`). Variable $z$ varies, while $x=1, y=0$ stay constant -> term **$x\\bar{y}$**.",
+          "All $5$ ones are covered by two essential groups (each covers a `1` unique to itself)."
+        ],
+        "answerEn": "$\\operatorname{MSP}(f) = \\bar{z} + x\\bar{y}$.",
+        "checkEn": "Truth-table check (8 rows): output is `1` when $z=0$ (four rows: $000,010,100,110$) or $x=1,y=0$ (additional row: $101$), matching $m(0,2,4,5,6)$ exactly! Confirmed minimal by Quine–McCluskey ✓.",
+        "tableEn": {
+          "headers": [
+            "$x \\setminus yz$",
+            "$\\bar{y}\\bar{z}$ (00)",
+            "$\\bar{y}z$ (01)",
+            "$yz$ (11)",
+            "$y\\bar{z}$ (10)"
+          ],
+          "rows": [
+            [
+              "$\\bar{x}$ (0)",
+              "**1**",
+              "0",
+              "0",
+              "**1**"
+            ],
+            [
+              "$x$ (1)",
+              "**1**",
+              "**1**",
+              "0",
+              "**1**"
+            ]
+          ]
+        }
+      },
+      {
+        "titleEn": "4-Variable K-map: Top–Bottom Wrap-Around + Redundant-Term Trap!",
+        "sourceTagEn": "KSU Beamer — Slide 50 Official Exercise (verified by QM)",
+        "problemEn": "Simplify the 4-variable function $f(x, y, z, w)$ given by the official KSU slides Karnaugh map (table below, using the slide order `11, 10, 00, 01`) to find $\\operatorname{MSP}(f)$.",
+        "ideaEn": "Watch out in this famous problem! There is a full row of four ones ($x\\bar{y}$), yet all of its cells get covered by essential size-2 groups (covering isolated ones in the rows above and below) — so the row $x\\bar{y}$ is **redundant and excluded** from the minimal solution!",
+        "stepsEn": [
+          "Remember that the order `11, 10, 00, 01` is also valid Gray code (adjacent pairs differ by one variable, and the first is adjacent to the last).",
+          "Identify the **essential prime implicants ($Essential$)** by finding each `1` that has only one neighbor:",
+          "1. Cell $(xy, z\\bar{w})$ is only adjacent to $(x\\bar{y}, z\\bar{w})$ -> essential group of size $2$: **$xz\\bar{w}$**.",
+          "2. Cell $(xy, \\bar{z}w)$ is only adjacent to $(x\\bar{y}, \\bar{z}w)$ -> essential group of size $2$: **$x\\bar{z}w$**.",
+          "3. Cell $(\\bar{x}\\bar{y}, zw)$ is only adjacent to $(x\\bar{y}, zw)$ -> essential group of size $2$: **$\\bar{y}zw$**.",
+          "4. Cell $(\\bar{x}\\bar{y}, \\bar{z}\\bar{w})$ is only adjacent to $(x\\bar{y}, \\bar{z}\\bar{w})$ -> essential group of size $2$: **$\\bar{y}\\bar{z}\\bar{w}$**.",
+          "**Crucial check**: the four essential groups above already cover **all** four cells of row $x\\bar{y}$! Therefore, the row group $x\\bar{y}$ (despite its size $4$!) is **redundant ($Redundant$)** and we drop it."
+        ],
+        "answerEn": "$\\operatorname{MSP}(f) = xz\\bar{w} + x\\bar{z}w + \\bar{y}zw + \\bar{y}\\bar{z}\\bar{w}$.",
+        "checkEn": "Confirmed by exhaustive Quine–McCluskey: the $5$ prime implicants are $\\{\\bar{y}\\bar{z}\\bar{w}, \\bar{y}zw, x\\bar{z}w, xz\\bar{w}, x\\bar{y}\\}$, and the unique minimal cover consists of only the first four (without $x\\bar{y}$!), covering all $8$ ones accurately ✓.",
+        "tableEn": {
+          "headers": [
+            "$xy \\setminus zw$",
+            "$zw$ (11)",
+            "$z\\bar{w}$ (10)",
+            "$\\bar{z}\\bar{w}$ (00)",
+            "$\\bar{z}w$ (01)"
+          ],
+          "rows": [
+            [
+              "$xy$ (11)",
+              "0",
+              "**1**",
+              "0",
+              "**1**"
+            ],
+            [
+              "$x\\bar{y}$ (10)",
+              "**1**",
+              "**1**",
+              "**1**",
+              "**1**"
+            ],
+            [
+              "$\\bar{x}\\bar{y}$ (00)",
+              "**1**",
+              "0",
+              "**1**",
+              "0"
+            ],
+            [
+              "$\\bar{x}y$ (01)",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      },
+      {
+        "titleEn": "From Algebraic Expression to Karnaugh Map to MSP(f)",
+        "sourceTagEn": "Exam-Style Practice (3-var algebraic → K-map)",
+        "problemEn": "Simplify $f(x, y, z) = \\bar{x}\\bar{y} + xz + yz + x\\bar{y}\\bar{z}$ by drawing a Karnaugh map and extracting $\\operatorname{MSP}(f)$.",
+        "ideaEn": "Place `1` in every cell covered by any term in the expression (terms do not need to be full minterms first!), then form the largest rectangles.",
+        "stepsEn": [
+          "Filling the map:",
+          "• $\\bar{x}\\bar{y}$ fills the two cells of row $\\bar{x}$ under $\\bar{y}\\bar{z}(00)$ and $\\bar{y}z(01)$.",
+          "• $xz$ fills the two cells of row $x$ under $\\bar{y}z(01)$ and $yz(11)$.",
+          "• $yz$ fills the entire column $yz(11)$ (cells $\\bar{x}yz$ and $xyz$).",
+          "• $x\\bar{y}\\bar{z}$ fills cell $(x, \\bar{y}\\bar{z}) = (100)$.",
+          "We obtain $6$ ones on the map (the only two zeros are $\\bar{x}y\\bar{z}(010)$ and $xy\\bar{z}(110)$).",
+          "**Group 1 (size $4$)**: column 1 ($\\bar{y}\\bar{z}$) with column 2 ($\\bar{y}z$) across both rows -> **`y=0`** stays constant -> **$\\bar{y}$**.",
+          "**Group 2 (size-$4$ square)**: column 2 ($\\bar{y}z$) with column 3 ($yz$) across both rows -> **`z=1`** stays constant -> **$z$**."
+        ],
+        "answerEn": "$\\operatorname{MSP}(f) = \\bar{y} + z$.",
+        "checkEn": "The zero cells in the table are $010$ and $110$, which is precisely when $y = 1$ and $z = 0$ ($\\overline{\\bar{y}+z} = y\\bar{z}$)! Confirmed by Quine–McCluskey as the unique minimal solution ✓.",
+        "tableEn": {
+          "headers": [
+            "$x \\setminus yz$",
+            "$\\bar{y}\\bar{z}$ (00)",
+            "$\\bar{y}z$ (01)",
+            "$yz$ (11)",
+            "$y\\bar{z}$ (10)"
+          ],
+          "rows": [
+            [
+              "$\\bar{x}$ (0)",
+              "**1**",
+              "**1**",
+              "**1**",
+              "0"
+            ],
+            [
+              "$x$ (1)",
+              "**1**",
+              "**1**",
+              "**1**",
+              "0"
+            ]
+          ]
+        }
+      }
+    ],
+    "pitfallsEn": [
+      "Ordering columns or rows in standard binary order `00, 01, 10, 11` instead of **Gray code `00, 01, 11, 10`**! That destroys adjacency and produces completely wrong terms.",
+      "Forming a group of size $3$ or $6$, or a diagonal group! Every K-map group must be rectangular and have size strictly in $1, 2, 4, 8, 16$.",
+      "Missing wrap-around adjacency between the first and last columns, between the top and bottom rows, or among the four corners of a $4 \\times 4$ map.",
+      "Keeping a redundant (non-essential) prime implicant after all its cells are covered by others — as in the Slide 50 example where row $x\\bar{y}$ is dropped!"
+    ]
+  },
+  "S6.4": {
+    "definitions": [
+      {
+        "bodyEn": "Each logic gate implements a single memoryless Boolean operation (the output depends only on the current inputs). The **$NAND$** and **$NOR$** gates are called **functionally complete ($Functionally\\ complete$)** because any Boolean function can be constructed using only one of them.",
+        "noteEn": "Reminder: **Section 12.3 (S6.4) is excluded from the Final Exam per Syllabus 461**.",
+        "tableEn": {
+          "headers": [
+            "Gate",
+            "Boolean Expression",
+            "When Is Output $= 1$?",
+            "Implementing NOT / AND / OR with It"
+          ],
+          "rows": [
+            [
+              "NOT (Inverter)",
+              "$\\bar{x}$",
+              "When $x = 0$",
+              "—"
+            ],
+            [
+              "AND",
+              "$xy$",
+              "Only when all inputs are $1$",
+              "—"
+            ],
+            [
+              "OR",
+              "$x + y$",
+              "When at least one input is $1$",
+              "—"
+            ],
+            [
+              "NAND",
+              "$\\overline{xy}$",
+              "In all cases except $(1,1)$",
+              "$\\bar{x}=x\\mid x$, $xy=(x\\mid y)\\mid(x\\mid y)$, $x+y=(x\\mid x)\\mid(y\\mid y)$"
+            ],
+            [
+              "NOR",
+              "$\\overline{x+y}$",
+              "Only when all inputs are $0$",
+              "$\\bar{x}=x\\downarrow x$, $x+y=(x\\downarrow y)\\downarrow(x\\downarrow y)$, $xy=(x\\downarrow x)\\downarrow(y\\downarrow y)$"
+            ]
+          ]
+        }
+      }
+    ],
+    "playbookEn": [
+      "To build a circuit from a Boolean expression: apply operator precedence from the inputs outward (inverters $NOT$ first -> $AND$ gates -> final $OR$ gate).",
+      "To convert an $AND\\text{-}OR$ circuit into $NAND$-only: apply double negation $\\overline{\\overline{E}}$ and use De Morgan's law to replace every $AND$ and $OR$ with $NAND$.",
+      "For minimum cost (fewest gates): always simplify the function first with a Karnaugh map ($\\operatorname{MSP}$) before drawing the circuit!"
+    ],
+    "workedExamples": [
+      {
+        "titleEn": "Majority Voting Circuit for a Three-Member Committee",
+        "sourceTagEn": "KSU Beamer — Ex. 3.2 (Rosen 12.3)",
+        "problemEn": "A committee consists of $3$ members ($x, y, z$), each voting yes ($1$) or no ($0$). A proposal passes if it receives at least two yes votes. Design the Boolean expression and logic circuit for this system.",
+        "ideaEn": "The output $F(x,y,z) = 1$ when two or three variables equal $1$; construct it from $\\operatorname{CSP}$ and then simplify to the minimal circuit.",
+        "stepsEn": [
+          "The four cases in which the proposal passes: $(1,1,1),\\ (1,1,0),\\ (1,0,1),\\ (0,1,1)$.",
+          "Complete sum-of-products: $F = xyz + xy\\bar{z} + x\\bar{y}z + \\bar{x}yz$ (requires $4$ AND gates, $3$ inverters, and an OR gate).",
+          "After simplifying by K-map (or replicating $xyz$ three times): $$F(x, y, z) = xy + xz + yz.$$",
+          "Simplified circuit design: $3$ two-input $AND$ gates for $(x,y)$, $(x,z)$, $(y,z)$, whose outputs feed a single three-input $OR$ gate (with zero inverters!)."
+        ],
+        "answerEn": "Simplified function: $F(x, y, z) = xy + xz + yz$ (implemented with just $3$ AND gates and one OR gate).",
+        "checkEn": "Test: $(1,0,0)\\to 0+0+0=0$ (only 1 vote, rejected); $(1,0,1)\\to 0+1+0=1$ (2 votes, accepted); $(1,1,1)\\to 1$ ✓.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Analyzing and Building Combinational Circuits from Boolean Expressions",
+        "sourceTagEn": "KSU Beamer — Ex. 3.1 (Rosen 12.3)",
+        "problemEn": "Describe the design of combinational circuits producing the following outputs using $NOT, AND, OR$ gates, and identify which simplifies to a constant: (a) $(x + y)\\bar{x}$, (b) $\\bar{x}(y + \\bar{z})$, (c) $(x + y + z)(\\bar{x}\\bar{y}\\bar{z})$.",
+        "ideaEn": "Break each expression into gate layers from the inside (inputs and inverters) to the outside (final gate), then check via algebraic simplification.",
+        "stepsEn": [
+          "Part (a) $(x + y)\\bar{x}$: an $OR$ gate for $(x, y)$, a $NOT$ inverter for $x$, then an $AND$ gate combining both outputs. (Simplified: $x\\bar{x} + \\bar{x}y = \\bar{x}y$.)",
+          "Part (b) $\\bar{x}(y + \\bar{z})$: an inverter for $x$ and an inverter for $z$, then an $OR$ gate for $(y, \\bar{z})$, then an $AND$ gate combining $\\bar{x}$ with the $OR$ output.",
+          "Part (c) $(x + y + z)(\\bar{x}\\bar{y}\\bar{z})$: a 3-input $OR$ gate for $(x,y,z)$, three inverters feeding a 3-input $AND$ gate for $(\\bar{x},\\bar{y},\\bar{z})$, then a final $AND$ gate. By De Morgan's law $\\bar{x}\\bar{y}\\bar{z} = \\overline{x+y+z}$, so the output is $A \\cdot \\bar{A} = 0$ always!"
+        ],
+        "answerEn": "(a) equivalent to $\\bar{x}y$ | (b) $\\bar{x}(y+\\bar{z})$ (already simplified) | (c) contradictory circuit whose output is always $0$.",
+        "checkEn": "Test (a) at $(0,1)$: $(0+1)\\cdot 1 = 1 = \\bar{0}\\cdot 1$; at $(1,1)$: $1\\cdot 0 = 0 = \\bar{1}\\cdot 1$. In (c), all eight input triples give $0$ ✓.",
+        "tableEn": null
+      },
+      {
+        "titleEn": "Building Functions Using Only NAND Gates or Only NOR Gates",
+        "sourceTagEn": "KSU Beamer — Slides 50–51 (Universality)",
+        "problemEn": "Show how to build $g(x, y, z) = xy + \\bar{z}$ using only $NAND$ gates, and $h(x, y, z) = (x + y)\\bar{z}$ using only $NOR$ gates.",
+        "ideaEn": "Apply the double complement law $E = \\overline{\\overline{E}}$ and then De Morgan's laws to turn every $+$ into $\\overline{(\\cdot)}$ for $NAND$, or every $\\cdot$ into $\\overline{(+)}$ for $NOR$.",
+        "stepsEn": [
+          "To build $g(x, y, z) = xy + \\bar{z}$ with **$NAND$ only**:",
+          "• Apply double complement: $g = \\overline{\\overline{xy + \\bar{z}}}$.",
+          "• Push the inner bar in via De Morgan: $g = \\overline{(\\overline{xy}) \\cdot (\\overline{\\bar{z}})} = \\overline{(\\overline{xy}) \\cdot z}$.",
+          "• Notice that $\\overline{xy} = x \\mid y$, and the outer operation becomes $(x \\mid y) \\mid z$! Just **two NAND gates** (not even an inverter for $z$!).",
+          "To build $h(x, y, z) = (x + y)\\bar{z}$ with **$NOR$ only**:",
+          "• Apply double complement: $h = \\overline{\\overline{(x + y)\\bar{z}}} = \\overline{\\overline{x + y} + z} = (x \\downarrow y) \\downarrow z$ (just two NOR gates!)."
+        ],
+        "answerEn": "$xy + \\bar{z} = (x \\mid y) \\mid z$ (two $NAND$ gates), and $(x + y)\\bar{z} = (x \\downarrow y) \\downarrow z$ (two $NOR$ gates).",
+        "checkEn": "Check: $(x \\mid y) \\mid z = \\overline{\\overline{xy}\\cdot z} = \\overline{\\overline{xy}} + \\bar{z} = xy + \\bar{z}$ ✓. And $(x \\downarrow y) \\downarrow z = \\overline{\\overline{x+y} + z} = (x+y)\\bar{z}$ ✓.",
+        "tableEn": null
+      }
+    ],
+    "pitfallsEn": [
+      "Forgetting that **Section 12.3 is excluded from the Final Exam in Syllabus 461** — focus final-review time on 12.1, 12.2, and 12.4.",
+      "Confusing $\\overline{xy}$ (a $NAND$ gate) with $\\bar{x}\\bar{y}$ (two inverters followed by $AND$, which is equivalent to $NOR$!).",
+      "Jumping straight from $\\operatorname{CSP}$ to drawing the circuit without simplifying, producing a huge number of unnecessary gates."
+    ]
+  }
+}

@@ -3,7 +3,7 @@
 - **Questions:** 170 (from 213 raw records, 29 repeated across sources)
 - **Exams / Sets:** 21 (11 complete papers, 10 partial/exercise collections)
 - **Figures:** 64 WebP crops
-- **KaTeX Expressions Checked:** 11098 (**0 errors**)
+- **KaTeX Expressions Checked:** 20517 (**0 errors**)
 - **Structural/Privacy Errors:** 0
 
 ## Skill Coverage (`S1.1`–`S6.4`)

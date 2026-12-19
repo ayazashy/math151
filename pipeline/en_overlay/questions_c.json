@@ -1,0 +1,1001 @@
+{
+  "final_44_2_q5_c": {
+    "hintEn": "Place 1 in the five cells corresponding to the terms of $g$, then identify the two essential prime implicants first before covering the remaining cell $\\bar{x}y\\bar{z}$.",
+    "methodLabelEn": "3-Variable Karnaugh Map (MSP)",
+    "stepsEn": [
+      "**(i) Karnaugh map for $g$:** Place $1$ in the five given cells ($xy\\bar{z}, x\\bar{y}\\bar{z}, \\bar{x}yz, \\bar{x}y\\bar{z}, \\bar{x}\\bar{y}z$) and $0$ in the three remaining cells ($xyz, x\\bar{y}z, \\bar{x}\\bar{y}\\bar{z}$) as shown in the table above.",
+      "**(ii) Finding the minimal cover (MSP):**",
+      "• The cell $x\\bar{y}\\bar{z}$ can only be grouped with $xy\\bar{z}$ -> essential group (size 2) giving the term $x\\bar{z}$.",
+      "• The cell $\\bar{x}\\bar{y}z$ can only be grouped with $\\bar{x}yz$ (horizontal wrap-around between the first and fourth columns!) -> essential group (size 2) giving the term $\\bar{x}z$.",
+      "• The cell $\\bar{x}y\\bar{z}$ remains uncovered, and can be grouped either vertically with $xy\\bar{z}$ to give $y\\bar{z}$, or horizontally with $\\bar{x}yz$ to give $\\bar{x}y$.",
+      "Therefore there are two equivalent minimal forms (each with 3 terms of 2 variables): $$\\text{MSP}_1(g) = x\\bar{z} + \\bar{x}z + y\\bar{z} \\qquad \\text{or} \\qquad \\text{MSP}_2(g) = x\\bar{z} + \\bar{x}z + \\bar{x}y$$"
+    ],
+    "rubricEn": [
+      "1 mark: Build the Karnaugh map placing the five $1$s in their correct positions.",
+      "1 mark: Identify the two essential groups $x\\bar{z}$ and $\\bar{x}z$ (noting the horizontal wrap-around).",
+      "1 mark: Cover the remaining cell $\\bar{x}y\\bar{z}$ with a 2-variable term ($y\\bar{z}$ or $\\bar{x}y$) and write the complete MSP."
+    ],
+    "finalEn": "$\\text{MSP}(g) = x\\bar{z} + \\bar{x}z + y\\bar{z}$ (or equally minimal equivalent: $x\\bar{z} + \\bar{x}z + \\bar{x}y$).",
+    "trapEn": "Do not forget that this function has **two equivalent simplest-form solutions**; both are correct and contain 3 terms of 2 variables each. And do not overlook the horizontal wrap-around between column $yz$ and column $\\bar{y}z$."
+  },
+  "final_44_2_q4_a": {
+    "hintEn": "Edges of graph $I$: $\\{uv, ux, uy, vw, vz, wx, wz, xy, yz\\}$. Order the neighbors alphabetically in both DFS and BFS to obtain a clean canonical tree.",
+    "methodLabelEn": "Spanning Trees (DFS & BFS)",
+    "stepsEn": [
+      "Adjacency list of graph $I$ (sorted alphabetically): $N(u)=\\{v,x,y\\}$, $N(v)=\\{u,w,z\\}$, $N(w)=\\{v,x,z\\}$, $N(x)=\\{u,w,y\\}$, $N(y)=\\{u,x,z\\}$, $N(z)=\\{v,w,y\\}$.",
+      "**(i) Depth-First Search (DFS) from root $v$ (alphabetical order):**",
+      "Starting from $v \\to u \\to x \\to w \\to z \\to y$.",
+      "DFS tree edges: $E(T_{\\text{DFS}}) = \\{\\{v,u\\}, \\{u,x\\}, \\{x,w\\}, \\{w,z\\}, \\{z,y\\}\\}$ (5 edges, no cycles, includes all vertices).",
+      "*(Note: The alternative path $v \\to u \\to x \\to y \\to z \\to w$ drawn in the handwritten solution is also a valid DFS tree if $y$ is chosen before $w$ at $x$.)*",
+      "**(ii) Breadth-First Search (BFS) from root $v$ (alphabetical order):**",
+      "Level 0: $v$. Level 1 (neighbors of $v$): $u, w, z$ via edges $\\{v,u\\}, \\{v,w\\}, \\{v,z\\}$.",
+      "Level 2 (from $u$ first): unvisited neighbors $x, y$ via $\\{u,x\\}, \\{u,y\\}$.",
+      "BFS tree edges: $E(T_{\\text{BFS}}) = \\{\\{v,u\\}, \\{v,w\\}, \\{v,z\\}, \\{u,x\\}, \\{u,y\\}\\}$.",
+      "*(Note on the handwritten solution: The sheet mistakenly wrote `(ii)` twice, and applied BFS in reverse alphabetical order $v \\to w,z,u$, obtaining a valid alternative BFS tree as well.)*"
+    ],
+    "rubricEn": [
+      "Find a valid DFS spanning tree with 5 edges starting from $v$ (1 mark).",
+      "Find a valid BFS spanning tree (level by level) with 5 edges starting from $v$ (1 mark)."
+    ],
+    "finalEn": "DFS (alphabetical): $\\{vu, ux, xw, wz, zy\\}$. BFS (alphabetical): $\\{vu, vw, vz, ux, uy\\}$.",
+    "trapEn": "A spanning tree of any connected graph with $n$ vertices must contain exactly $n-1$ edges and no cycles. The handwritten solution repeated `(ii)` for both parts instead of `(i)` and `(ii)`."
+  },
+  "final_44_2_q4_c": {
+    "hintEn": "When the first letter matches, compare the second letter (e.g., `Ju` vs `Ja`, or `Ma` vs `Ma`, then compare the third: `r` vs `y`).",
+    "methodLabelEn": "Binary Search Tree Construction (BST)",
+    "stepsEn": [
+      "1. **January**: Root.",
+      "2. **February** $< \\text{January}$: left of `January`.",
+      "3. **March** $> \\text{January}$: right of `January`.",
+      "4. **April** $< \\text{January}, < \\text{February}$: left of `February`.",
+      "5. **May** $> \\text{January}, > \\text{March}$ (`May` > `March` since `y` > `r`): right of `March`.",
+      "6. **June** $> \\text{January}$ (`Ju` > `Ja`), $< \\text{March}$: left of `March`.",
+      "7. **July** $> \\text{January}, < \\text{March}, < \\text{June}$ (`Jul` < `Jun`): left of `June`.",
+      "8. **August** $< \\text{January}, < \\text{February}, > \\text{April}$ (`Au` > `Ap`): right of `April`.",
+      "**Handwritten extension** (correcting the spelling *Nouvember* to *November*):",
+      "9. **September** $> \\text{January}, > \\text{March}, > \\text{May}$: right of `May`.",
+      "10. **October** $> \\text{January}, > \\text{March}, > \\text{May}, < \\text{September}$: left of `September`.",
+      "11. **November** $> \\text{January}, > \\text{March}, > \\text{May}, < \\text{September}, < \\text{October}$: left of `October`.",
+      "Note: The tree is not full because nodes `February, April, June, May, September, October` each have only one child."
+    ],
+    "rubricEn": [
+      "Insert all 8 printed words in their correct alphabetical positions (1.5 marks).",
+      "Accurate comparison when initial letters match, such as `January/June/July` and `March/May` (0.5 marks)."
+    ],
+    "finalEn": "The inorder traversal returns the months sorted alphabetically: April, August, February, January, July, June, March, May, (November, October, September).",
+    "trapEn": "Do not sort the months chronologically! The question asks for **alphabetical order**. Also note the spelling correction: `November`, not `Nouvember`."
+  },
+  "final_44_1_q1_a": {
+    "hintEn": "Notice that the first two parentheses share the variable $p$; use the distributive law to combine them first, then simplify.",
+    "methodLabelEn": "Logical Equivalence Laws",
+    "stepsEn": [
+      "Combine the first two parentheses using the distributive law (Distributive law): $$\\bigl[(p \\vee q) \\wedge (p \\vee \\neg q)\\bigr] \\wedge (\\neg p \\vee q) \\equiv \\bigl[p \\vee (q \\wedge \\neg q)\\bigr] \\wedge (\\neg p \\vee q).$$",
+      "Apply the negation law (Negation law) since $q \\wedge \\neg q \\equiv \\mathbf{F}$: $$\\equiv (p \\vee \\mathbf{F}) \\wedge (\\neg p \\vee q).$$",
+      "Apply the identity law (Identity law) since $p \\vee \\mathbf{F} \\equiv p$: $$\\equiv p \\wedge (\\neg p \\vee q).$$",
+      "Distribute $p$ over the second parenthesis: $$\\equiv (p \\wedge \\neg p) \\vee (p \\wedge q).$$",
+      "Apply the negation law $p \\wedge \\neg p \\equiv \\mathbf{F}$ and then the identity law $\\mathbf{F} \\vee (p \\wedge q) \\equiv p \\wedge q$ to reach the required result."
+    ],
+    "rubricEn": [
+      "Apply the distributive law to the first two parentheses to get $p \\vee (q \\wedge \\neg q)$ (1 mark).",
+      "Simplify $(q \\wedge \\neg q) \\equiv \\mathbf{F}$ and $(p \\vee \\mathbf{F}) \\equiv p$ to get $p \\wedge (\\neg p \\vee q)$ (1 mark).",
+      "Distribute $p$ and simplify using negation and identity laws to obtain $p \\wedge q$ (1 mark)."
+    ],
+    "finalEn": "$$(p \\vee q) \\wedge (p \\vee \\neg q) \\wedge (\\neg p \\vee q) \\equiv p \\wedge q$$",
+    "trapEn": "Do not use a truth table because the question explicitly states \"Without using truth tables\", and remember that $q \\wedge \\neg q \\equiv \\mathbf{F}$ and $p \\vee \\mathbf{F} \\equiv p$, not $\\mathbf{T}$."
+  },
+  "final_44_1_q1_b": {
+    "hintEn": "Start by defining the statement $P(n)$, verify the base case $n = 1$, and then add the $(k + 1)$-th term $6(k+1) - 4 = 6k + 2$ to both sides of the inductive hypothesis.",
+    "methodLabelEn": "Mathematical Induction",
+    "stepsEn": [
+      "Let $P(n)$ be the statement: $2 + 8 + 14 + \\cdots + (6n - 4) = n(3n - 1)$.",
+      "**Basis Step:** For $n = 1$: $\\text{LHS} = 6(1) - 4 = 2$, and $\\text{RHS} = 1(3(1) - 1) = 2$. Since $\\text{LHS} = \\text{RHS}$, $P(1)$ is true.",
+      "**Inductive Hypothesis:** Let $k \\in \\mathbb{Z}$ with $k \\geq 1$, and assume $P(k)$ holds: $$2 + 8 + 14 + \\cdots + (6k - 4) = k(3k - 1).$$",
+      "**Goal:** Prove $P(k+1)$, namely: $$2 + 8 + 14 + \\cdots + (6k - 4) + (6k + 2) = (k + 1)(3(k + 1) - 1) = (k + 1)(3k + 2).$$",
+      "**Proof:** Add the next term $6(k+1) - 4 = 6k + 2$ to both sides of the inductive hypothesis: $$2 + 8 + 14 + \\cdots + (6k - 4) + (6k + 2) = k(3k - 1) + (6k + 2)$$ $$= 3k^2 - k + 6k + 2 = 3k^2 + 5k + 2 = (k + 1)(3k + 2).$$",
+      "Therefore $P(k+1)$ is true, and by the principle of mathematical induction, $P(n)$ is true for all integers $n \\geq 1$."
+    ],
+    "rubricEn": [
+      "Define $P(n)$ and correctly verify the base case $n = 1$ (1 mark).",
+      "State the inductive hypothesis $P(k)$ and goal $P(k+1)$ clearly (1 mark).",
+      "Add $(6k + 2)$ to both sides, simplify, and factor into $(k+1)(3k+2)$ (1.5 marks).",
+      "Write the final conclusion by mathematical induction for all $n \\geq 1$ (0.5 marks)."
+    ],
+    "finalEn": "By mathematical induction, the identity $2 + 8 + 14 + \\cdots + (6n - 4) = n(3n - 1)$ holds for all $n \\geq 1$.",
+    "trapEn": "Do not forget that the $(k + 1)$-th term is $6(k+1) - 4 = 6k + 2$, not $6k - 3$, and verify the expansion $(k+1)(3k+2) = 3k^2 + 5k + 2$."
+  },
+  "final_44_1_q1_c": {
+    "hintEn": "To prove $p \\to q$ by contradiction, assume both the hypothesis $p$ and the negation of the conclusion $\\neg q$ hold, then derive a contradiction with $p$.",
+    "methodLabelEn": "Proof by Contradiction",
+    "stepsEn": [
+      "Assume for the sake of contradiction that there exists $m \\in \\mathbb{Z}$ such that $m^2 - 3m + 5$ is even ($p$ is true) **and** $m$ is odd ($\\neg q$ is true).",
+      "Since $m$ is odd, there exists an integer $k \\in \\mathbb{Z}$ such that $m = 2k + 1$.",
+      "Substitute into $m^2 - 3m + 5$: $$m^2 - 3m + 5 = (2k + 1)^2 - 3(2k + 1) + 5$$ $$= 4k^2 + 4k + 1 - 6k - 3 + 5 = 4k^2 - 2k + 3$$ $$= 2(2k^2 - k + 1) + 1.$$",
+      "Since $h = 2k^2 - k + 1 \\in \\mathbb{Z}$, it follows that $m^2 - 3m + 5 = 2h + 1$ is **odd**.",
+      "This contradicts our assumption that $m^2 - 3m + 5$ is even. Thus the assumption is false, and $m$ must be even."
+    ],
+    "rubricEn": [
+      "State the correct contradiction assumption: $m^2 - 3m + 5$ is even and $m = 2k + 1$ is odd (0.5 marks).",
+      "Substitute correctly and simplify to $2(2k^2 - k + 1) + 1$ (1 mark).",
+      "Note that $h \\in \\mathbb{Z}$, identify the contradiction, and conclude the result (0.5 marks)."
+    ],
+    "finalEn": "We reach a contradiction (the expression is odd despite assuming it is even), so the statement is true: if $m^2 - 3m + 5$ is even, then $m$ is even.",
+    "trapEn": "A common mistake is confusing proof by contradiction with proof by contraposition; in contradiction you must explicitly assume both $p$ and $\\neg q$ and highlight the contradiction."
+  },
+  "final_44_1_q2_a": {
+    "hintEn": "Use the definition of divisibility: $10 \\mid (m^4 - n^4) \\iff m^4 - n^4 = 10c$ for some $c \\in \\mathbb{Z}$. For part (iii), it suffices to check $3R(-1)$.",
+    "methodLabelEn": "Equivalence Relation Verification",
+    "stepsEn": [
+      "**(i) Proving $R$ is an equivalence relation:**",
+      "- **Reflexive:** For all $m \\in \\mathbb{Z}$, $m^4 - m^4 = 0 = 10(0)$, so $10 \\mid (m^4 - m^4)$ and hence $mRm$.",
+      "- **Symmetric:** Let $m, n \\in \\mathbb{Z}$ with $mRn$. Then $m^4 - n^4 = 10c$ for some $c \\in \\mathbb{Z}$. Multiplying by $-1$ gives $n^4 - m^4 = 10(-c)$, and since $-c \\in \\mathbb{Z}$, $10 \\mid (n^4 - m^4)$, i.e., $nRm$.",
+      "- **Transitive:** Let $m, n, p \\in \\mathbb{Z}$ with $mRn$ and $nRp$. Then $m^4 - n^4 = 10c_1$ and $n^4 - p^4 = 10c_2$ for some $c_1, c_2 \\in \\mathbb{Z}$. Adding the two equations gives $m^4 - p^4 = 10(c_1 + c_2)$, and since $c_1 + c_2 \\in \\mathbb{Z}$, $10 \\mid (m^4 - p^4)$, i.e., $mRp$.",
+      "Therefore $R$ is an equivalence relation on $\\mathbb{Z}$.",
+      "**(ii)** For all $m \\in \\mathbb{Z}$: $$m^4 - (-m)^4 = m^4 - m^4 = 0 = 10(0).$$ Thus $10 \\mid (m^4 - (-m)^4)$, hence $mR(-m)$, i.e., $(m, -m) \\in R$.",
+      "**(iii)** Check whether $3R(-1)$: $$3^4 - (-1)^4 = 81 - 1 = 80 = 10(8).$$ Since $10 \\mid 80$, we have $3R(-1)$, and because $R$ is an equivalence relation, $[3] = [-1]$."
+    ],
+    "rubricEn": [
+      "(i) Prove reflexive (1 mark), symmetric (1 mark), and transitive (1 mark), explicitly stating the constants belong to $\\mathbb{Z}$.",
+      "(ii) Compute $m^4 - (-m)^4 = 0$ and conclude $(m, -m) \\in R$ (1 mark).",
+      "(iii) Compute $3^4 - (-1)^4 = 80$, show $10 \\mid 80$, and conclude yes, $[3] = [-1]$ (1 mark)."
+    ],
+    "finalEn": "(i) $R$ is an equivalence relation on $\\mathbb{Z}$. (ii) $(m, -m) \\in R$ for all $m \\in \\mathbb{Z}$. (iii) Yes, $[3] = [-1]$ since $3^4 - (-1)^4 = 80$ is divisible by $10$.",
+    "trapEn": "Watch the sign of the even exponent: $(-m)^4 = +m^4$ and $(-1)^4 = +1$, not $-1$. Also explicitly state that $c, -c, c_1+c_2 \\in \\mathbb{Z}$ in each step."
+  },
+  "final_44_1_q2_b": {
+    "hintEn": "In a Hasse diagram, to recover all pairs of the partial order $P$: add the reflexive loops $(x, x)$, then the direct upward edges, then the pairs implied by transitivity.",
+    "methodLabelEn": "Reading a Hasse Diagram",
+    "stepsEn": [
+      "**(i)** Read all ordered pairs from the diagram:",
+      "- **Reflexive pairs (6 pairs):** $(a,a), (b,b), (c,c), (d,d), (e,e), (f,f)$.",
+      "- **Direct upward-edge pairs (4 pairs):** $(e,a), (e,b), (b,d), (f,c)$.",
+      "- **Transitive pairs (1 pair):** Since $ePb$ and $bPd$, we have $(e,d) \\in P$.",
+      "Total: $11$ ordered pairs: $$P = \\{(a,a), (b,b), (c,c), (d,d), (e,e), (f,f), (e,a), (e,b), (b,d), (e,d), (f,c)\\}.$$",
+      "**(ii)** Is $P$ a total order? **No**, because there exist incomparable elements such as $a$ and $c$: $(a, c) \\notin P$ and $(c, a) \\notin P$. (Likewise $a, b$ are incomparable, and $e, f$ are incomparable.)"
+    ],
+    "rubricEn": [
+      "(i) Write all 11 pairs correctly including reflexive, direct, and transitive pair $(e,d)$ (2 marks).",
+      "(ii) Answer \"no\" and state an incomparable pair such as $a, c$ or $a, b$ (1 mark)."
+    ],
+    "finalEn": "(i) $P = \\{(a,a),(b,b),(c,c),(d,d),(e,e),(f,f),(e,a),(e,b),(b,d),(e,d),(f,c)\\}$.\n(ii) No, $P$ is not a total order because $(a,c) \\notin P$ and $(c,a) \\notin P$.",
+    "trapEn": "The most common error is forgetting the reflexive pairs $(x,x)$ or forgetting the transitive pair $(e,d)$ because the direct edge between $e$ and $d$ is omitted in a Hasse diagram."
+  },
+  "final_44_1_q2_c": {
+    "hintEn": "Each pair $(x, y) \\in S$ is drawn as an arrow from $x$ to $y$ (and if $x = y$, as a self-loop at $x$). A relation is antisymmetric only if no two distinct vertices have arrows in both directions.",
+    "methodLabelEn": "Digraph & Antisymmetry Check",
+    "stepsEn": [
+      "**(i) Directed graph (Digraph):** Draw vertices $1, 2, 3, 4, 5$, then draw the following arrows (7 pairs):",
+      "- **Self-loops (Loops):** $1 \\to 1$, $4 \\to 4$, $5 \\to 5$.",
+      "- **Directed edges between distinct vertices:** $1 \\to 2$, $2 \\to 3$, $3 \\to 2$, $3 \\to 4$.",
+      "**(ii) Is $S$ antisymmetric?** **No**, because $(2, 3) \\in S$ and $(3, 2) \\in S$ while $2 \\neq 3$ (there are opposite arrows between vertices $2$ and $3$)."
+    ],
+    "rubricEn": [
+      "(i) Draw the 5 vertices with the 3 loops at $1, 4, 5$ and the 4 correct directed edges (1 mark).",
+      "(ii) Answer \"no\" and give the counterexample $(2,3) \\in S$ and $(3,2) \\in S$ with $2 \\neq 3$ (1 mark)."
+    ],
+    "finalEn": "(i) Vertices $\\{1,2,3,4,5\\}$ with loops at $1,4,5$ and edges $1\\to 2,\\; 2\\to 3,\\; 3\\to 2,\\; 3\\to 4$.\n(ii) No, $S$ is not antisymmetric because $(2,3), (3,2) \\in S$ and $2 \\neq 3$.",
+    "trapEn": "Self-loops like $(1,1), (4,4), (5,5)$ do not violate antisymmetry! The only violation here is the pair $(2,3)$ and $(3,2)$."
+  },
+  "final_44_1_q3_a": {
+    "hintEn": "Use the Handshaking Lemma together with the fact that every vertex in an $r$-regular graph has degree $r$.",
+    "methodLabelEn": "Handshaking Lemma",
+    "stepsEn": [
+      "Since $G$ is a regular graph of degree $r$ ($r$-regular), $\\deg(v) = r$ for every $v \\in V$.",
+      "By the Handshaking Lemma: $$r|V| = \\sum_{v \\in V} \\deg(v) = 2|E|.$$",
+      "Since $|V| = |E|$ (for a non-empty graph with $|E| > 0$), substitute and divide by $|E|$: $$r|E| = 2|E| \\implies r = 2.$$"
+    ],
+    "rubricEn": [
+      "Apply $r|V| = 2|E|$ and substitute $|V| = |E|$ to obtain $r = 2$ (1 mark)."
+    ],
+    "finalEn": "$$r = 2$$",
+    "trapEn": "Do not forget the factor of $2$ in the Handshaking Lemma ($2|E|$, not $|E|$), which would wrongly give $r = 1$."
+  },
+  "final_44_1_q3_b": {
+    "hintEn": "Sum the degrees of the four vertices and set the total equal to $2|E| = 2(9)$.",
+    "methodLabelEn": "Handshaking Lemma",
+    "stepsEn": [
+      "By the Handshaking Lemma with $|E| = 9$: $$(b - 1) + b + (b + 1) + (b + 2) = 2(9).$$",
+      "Combine like terms: $$4b + 2 = 18.$$",
+      "Subtract $2$ and divide by $4$: $$4b = 16 \\implies b = 4.$$"
+    ],
+    "rubricEn": [
+      "Write the equation $(b-1)+b+(b+1)+(b+2) = 2(9)$ (1 mark).",
+      "Solve the equation to obtain $b = 4$ (1 mark)."
+    ],
+    "finalEn": "$$b = 4$$",
+    "trapEn": "Useful note: the resulting degree sequence is $3, 4, 5, 6$ on $4$ vertices, which represents a general graph (allowing loops or parallel edges) rather than a simple graph; that is why the question says \"graph\" instead of \"simple graph\"."
+  },
+  "final_44_1_q3_c": {
+    "hintEn": "Read the edges from the $1$s above the main diagonal of the matrix, then check connectivity and 2-coloring of the vertices ($+$ and $-$).",
+    "methodLabelEn": "Adjacency Matrix Analysis & 2-Coloring",
+    "stepsEn": [
+      "**(i) Extracting edges and drawing $N$:** From the upper triangle of the matrix, the vertices are $\\{1, 2, 3, 4, 5\\}$ and the edges are (5 edges): $$E(N) = \\{\\{1,2\\},\\; \\{1,4\\},\\; \\{2,3\\},\\; \\{2,5\\},\\; \\{3,4\\}\\}.$$",
+      "**(ii) Connectivity:** **Yes**, graph $N$ is connected because there is a path between every pair of vertices (for example, the path visiting all vertices: $5 - 2 - 1 - 4 - 3$), so the number of connected components is $c(N) = 1$.",
+      "**(iii) Bipartiteness:** Color the vertices with two colors so no two adjacent vertices share the same color: put $1$ in $V_1$ ($+$), so its neighbors $2, 4$ go into $V_2$ ($-$), and the uncolored neighbors of $2, 4$ ($3, 5$) go into $V_1$ ($+$). We obtain the partition: $$V_1 = \\{1, 3, 5\\}, \\qquad V_2 = \\{2, 4\\}.$$",
+      "Check all five edges: $\\{1,2\\}, \\{1,4\\}, \\{2,3\\}, \\{2,5\\}, \\{3,4\\}$ — every edge connects a vertex in $V_1$ to a vertex in $V_2$, with no edges inside $V_1$ or inside $V_2$. Thus $N$ is **bipartite**."
+    ],
+    "rubricEn": [
+      "(i) Draw graph $N$ with the 5 vertices and 5 correct edges (1 mark).",
+      "(ii) Answer \"yes\" and justify via a path between every pair of vertices or $c(N) = 1$ (1 mark).",
+      "(iii) Prove it is bipartite, give the partition $V_1 = \\{1,3,5\\}$ and $V_2 = \\{2,4\\}$, and draw the bipartite representation (2 marks)."
+    ],
+    "finalEn": "(i) $E(N)=\\{\\{1,2\\},\\{1,4\\},\\{2,3\\},\\{2,5\\},\\{3,4\\}\\}$.\n(ii) Yes, connected ($c(N)=1$).\n(iii) Yes, bipartite with partition $V_1 = \\{1,3,5\\}$ and $V_2 = \\{2,4\\}$.",
+    "trapEn": "Note: In the handwritten solution sheet (page 9), \"(i) N is connected\" was mistakenly written instead of \"(ii)\". Make sure every edge in the bipartite drawing crosses between the two parts only."
+  },
+  "final_44_1_q3_d": {
+    "hintEn": "Compare degrees first to match the unique vertex of degree $4$ in each graph, then pair the degree-$3$ vertices, then the degree-$2$ vertices, and verify that all seven edges are preserved.",
+    "methodLabelEn": "Graph Isomorphism Bijection",
+    "stepsEn": [
+      "Count the vertices, edges, and vertex degrees:",
+      "- In $I$: $|V(I)| = 5$, $|E(I)| = 7$, and degrees: $\\deg(1)=4$, $\\deg(2)=3$, $\\deg(5)=3$, $\\deg(3)=2$, $\\deg(4)=2$.",
+      "- In $J$: $|V(J)| = 5$, $|E(J)| = 7$, and degrees: $\\deg(c)=4$, $\\deg(d)=3$, $\\deg(e)=3$, $\\deg(a)=2$, $\\deg(b)=2$.",
+      "Define the bijection $f: V(I) \\to V(J)$ as follows: $$\\begin{array}{c|ccccc} x & 1 & 2 & 3 & 4 & 5 \\\\ \\hline f(x) & c & d & b & a & e \\end{array}$$",
+      "Verify that all 7 edges are preserved:\n$\\{1,2\\} \\mapsto \\{c,d\\}$, $\\{1,3\\} \\mapsto \\{c,b\\}$, $\\{1,4\\} \\mapsto \\{c,a\\}$, $\\{1,5\\} \\mapsto \\{c,e\\}$, $\\{2,3\\} \\mapsto \\{d,b\\}$, $\\{2,5\\} \\mapsto \\{d,e\\}$, $\\{4,5\\} \\mapsto \\{a,e\\}$.",
+      "All of them are edges in $J$, so **$I$ and $J$ are isomorphic ($I \\cong J$)**."
+    ],
+    "rubricEn": [
+      "Define a valid degree-preserving bijection (such as $1\\mapsto c, 2\\mapsto d, 3\\mapsto b, 4\\mapsto a, 5\\mapsto e$) (1 mark).",
+      "Verify preservation of all edges (or matching adjacency matrices) and conclude $I \\cong J$ (1 mark)."
+    ],
+    "finalEn": "Yes, the graphs are isomorphic ($I \\cong J$) via: $f(1)=c,\\; f(2)=d,\\; f(3)=b,\\; f(4)=a,\\; f(5)=e$.",
+    "trapEn": "Having the same degree sequence is not enough to prove isomorphism! You must provide the bijection $f$ and verify that every edge is preserved (and note that $3$ maps to $b$ because it is adjacent to $2 \\mapsto d$, not to $5 \\mapsto e$)."
+  },
+  "final_44_1_q4_a": {
+    "hintEn": "In Depth-First Search (DFS), keep moving along one path until hitting a dead end, then backtrack. In Breadth-First Search (BFS), add **all** unvisited neighbors of $r$ first at level 1 ($q, s, t$) before moving to level 2 ($u, v$).",
+    "methodLabelEn": "DFS & BFS Spanning Trees",
+    "stepsEn": [
+      "Read the edges of graph $L$ carefully (6 vertices, 7 edges): $\\{q,v\\}, \\{q,r\\}, \\{r,s\\}, \\{r,t\\}, \\{s,t\\}, \\{s,u\\}, \\{t,u\\}$. Note that **there is no edge between $r$ and $u$**.",
+      "**(i) DFS from root $r$:** Traverse $r \\to s \\to t \\to u$ (no unvisited neighbor from $u$), then backtrack to $r$ and traverse $r \\to q \\to v$. Resulting spanning tree edges (5 edges): $$E(T_{\\text{DFS}}) = \\{\\{r,s\\},\\; \\{s,t\\},\\; \\{t,u\\},\\; \\{r,q\\},\\; \\{q,v\\}\\}.$$",
+      "**(ii) BFS from root $r$:**",
+      "- **Level 0:** $r$.",
+      "- **Level 1 (all neighbors of $r$):** $s, q, t$ via edges $\\{r,s\\}, \\{r,q\\}, \\{r,t\\}$.",
+      "- **Level 2:** Check neighbors of $s$, then $q$, then $t$: from $s$ add $u$ via $\\{s,u\\}$, and from $q$ add $v$ via $\\{q,v\\}$.",
+      "Resulting spanning tree edges (5 edges): $$E(T_{\\text{BFS}}) = \\{\\{r,s\\},\\; \\{r,q\\},\\; \\{r,t\\},\\; \\{s,u\\},\\; \\{q,v\\}\\}.$$",
+      "(Note: BFS/DFS trees are not unique and depend on neighbor traversal order; for example, visiting $t$ before $s$ at level 2 yields edge $\\{t,u\\}$ instead of $\\{s,u\\}$.)"
+    ],
+    "rubricEn": [
+      "(i) Construct a valid DFS spanning tree rooted at $r$ with 5 edges (1 mark).",
+      "(ii) Construct a valid BFS spanning tree rooted at $r$ placing neighbors of $r$ ($q, s, t$) at level 1, then $u, v$ at level 2 (1 mark)."
+    ],
+    "finalEn": "(i) $E(T_{\\text{DFS}}) = \\{\\{r,s\\},\\{s,t\\},\\{t,u\\},\\{r,q\\},\\{q,v\\}\\}$.\n(ii) $E(T_{\\text{BFS}}) = \\{\\{r,s\\},\\{r,q\\},\\{r,t\\},\\{s,u\\},\\{q,v\\}\\}$.",
+    "trapEn": "Double-check that the edge $\\{r,u\\}$ does not exist in the original graph; $u$ is not adjacent to $r$, so it belongs to level 2 in BFS (connected to $s$ or $t$)."
+  },
+  "final_44_1_q4_b": {
+    "hintEn": "Make the first word (`Makkah`) the root, and when inserting each new word compare alphabetically: smaller goes left and larger goes right.",
+    "methodLabelEn": "Binary Search Tree Construction",
+    "stepsEn": [
+      "**(i) Inserting the words in the given order:**",
+      "1. `Makkah`: Root.",
+      "2. `Madinah`: less than `Makkah` (since `d < k`) -> left child of `Makkah`.",
+      "3. `Riyadh`: greater than `Makkah` -> right child of `Makkah`.",
+      "4. `Jeddah`: less than `Makkah`, less than `Madinah` -> left child of `Madinah`.",
+      "5. `Qassim`: greater than `Makkah`, less than `Riyadh` -> left child of `Riyadh`.",
+      "6. `Al-Khobar`: less than `Makkah`, less than `Madinah`, less than `Jeddah` -> left child of `Jeddah`.",
+      "7. `Dammam`: less than `Makkah`, less than `Madinah`, less than `Jeddah`, greater than `Al-Khobar` -> right child of `Al-Khobar`.",
+      "**(ii) Is it a full binary tree?** **No**, because a full binary tree requires every internal vertex to have either $0$ or $2$ children, whereas `Madinah`, `Riyadh`, `Jeddah`, and `Al-Khobar` each have only **one** child."
+    ],
+    "rubricEn": [
+      "(i) Construct the correct binary search tree with all seven words in their proper alphabetical positions (2 marks).",
+      "(ii) Answer \"no\" and name at least one internal vertex that has only one child (1 mark)."
+    ],
+    "finalEn": "(i) Root `Makkah` (left `Madinah`, right `Riyadh`); left of `Madinah` is `Jeddah`; left of `Jeddah` is `Al-Khobar` and right of `Al-Khobar` is `Dammam`; left of `Riyadh` is `Qassim`.\n(ii) No, it is not a full binary tree because `Madinah` (as well as `Riyadh`, `Jeddah`, and `Al-Khobar`) has only one child.",
+    "trapEn": "Note: In the original exam scan (page 2), the edge of `Madinah` was cropped to `Madin`, confirmed as full `Madinah` on the solution page (page 11). Remember the order: `Madinah` precedes `Makkah` because the third letter `d` comes before `k`."
+  },
+  "final_44_1_q5_a": {
+    "hintEn": "Expand the parentheses to obtain a sum of products, then add the missing variable to each term using $a + \\bar{a} = 1$ (or use a Karnaugh map). For CPS, complement $\\operatorname{CSP}(\\bar{f})$ via De Morgan's law.",
+    "methodLabelEn": "Canonical Boolean Expansions (CSP & CPS)",
+    "stepsEn": [
+      "First expand the parentheses: $$f(x,y,z) = \\bar{x}x + \\bar{x}z + x\\bar{y} + \\bar{y}z = 0 + \\bar{x}z + x\\bar{y} + \\bar{y}z = \\bar{x}z + x\\bar{y} + \\bar{y}z.$$",
+      "Represent $f$ in a Karnaugh map ($x, \\bar{x}$ rows; $yz, y\\bar{z}, \\bar{y}\\bar{z}, \\bar{y}z$ columns): $$\\begin{array}{c|cccc} & yz & y\\bar{z} & \\bar{y}\\bar{z} & \\bar{y}z \\\\ \\hline x & 0 & 0 & 1 & 1 \\\\ \\bar{x} & 1 & 0 & 0 & 1 \\end{array}$$",
+      "**(i) CSP:** Read the cells containing $1$: $$\\operatorname{CSP}(f) = x\\bar{y}\\bar{z} + x\\bar{y}z + \\bar{x}yz + \\bar{x}\\bar{y}z.$$",
+      "**(ii) CPS:** Read the cells containing $0$ to obtain $\\operatorname{CSP}(\\bar{f})$: $$\\operatorname{CSP}(\\bar{f}) = xyz + xy\\bar{z} + \\bar{x}y\\bar{z} + \\bar{x}\\bar{y}\\bar{z}.$$",
+      "Taking the complement and applying De Morgan's law gives $\\operatorname{CPS}(f) = \\overline{\\operatorname{CSP}(\\bar{f})}$: $$\\operatorname{CPS}(f) = (\\bar{x} + \\bar{y} + \\bar{z})(\\bar{x} + \\bar{y} + z)(x + \\bar{y} + z)(x + y + z).$$"
+    ],
+    "rubricEn": [
+      "(i) Simplify and find the four correct minterms of $\\operatorname{CSP}(f)$ (2 marks).",
+      "(ii) Find $\\operatorname{CSP}(\\bar{f})$, then complement using De Morgan's law to obtain the four factors of $\\operatorname{CPS}(f)$ (2 marks)."
+    ],
+    "finalEn": "(i) $\\operatorname{CSP}(f) = x\\bar{y}\\bar{z} + x\\bar{y}z + \\bar{x}yz + \\bar{x}\\bar{y}z$.\n(ii) $\\operatorname{CPS}(f) = (\\bar{x}+\\bar{y}+\\bar{z})(\\bar{x}+\\bar{y}+z)(x+\\bar{y}+z)(x+y+z)$.",
+    "trapEn": "When converting each term of $\\operatorname{CSP}(\\bar{f})$ into a factor of $\\operatorname{CPS}(f)$, remember to complement **every** literal and swap products with sums and sums with products."
+  },
+  "final_44_1_q5_b": {
+    "hintEn": "Order the columns in Gray code order ($yz, y\\bar{z}, \\bar{y}\\bar{z}, \\bar{y}z$) and remember wrap-around between the first and last columns!",
+    "methodLabelEn": "Karnaugh Map Minimization (MSP)",
+    "stepsEn": [
+      "**(i) Karnaugh map for $g$:** Place $1$ at the five given minterms: $$\\begin{array}{c|cccc} & yz & y\\bar{z} & \\bar{y}\\bar{z} & \\bar{y}z \\\\ \\hline x & 1 & 1 & 0 & 1 \\\\ \\bar{x} & 0 & 1 & 1 & 0 \\end{array}$$",
+      "**(ii) Grouping and minimization (MSP):** There are no groups of size $4$, so form the largest pairs to cover all $1$s with the fewest terms:",
+      "- **Group 1 (horizontal wrap-around in row $x$):** $(x, yz)$ with $(x, \\bar{y}z)$ gives $xz$ (essential for covering $xyz$ and $x\\bar{y}z$).",
+      "- **Group 2 (horizontal in row $\\bar{x}$):** $(\\bar{x}, y\\bar{z})$ with $(\\bar{x}, \\bar{y}\\bar{z})$ gives $\\bar{x}\\bar{z}$ (essential for covering $\\bar{x}\\bar{y}\\bar{z}$).",
+      "- **Group 3 (vertical to cover $xy\\bar{z}$):** $(x, y\\bar{z})$ with $(\\bar{x}, y\\bar{z})$ gives $y\\bar{z}$.",
+      "Thus the minimal form is: $$\\operatorname{MSP}(g) = xz + y\\bar{z} + \\bar{x}\\bar{z}.$$",
+      "Note: Alternatively, $xy\\bar{z}$ can be grouped horizontally with $xyz$ to yield an equally minimal solution (3 terms, 6 literals): $xz + xy + \\bar{x}\\bar{z}$."
+    ],
+    "rubricEn": [
+      "(i) Draw the Karnaugh map in Gray code order and place the five $1$s correctly (1 mark).",
+      "(ii) Form three valid size-2 groups (including wrap-around) and write the correct $\\operatorname{MSP}(g)$ (2 marks)."
+    ],
+    "finalEn": "$$\\operatorname{MSP}(g) = xz + y\\bar{z} + \\bar{x}\\bar{z}$$ (another equivalent solution: $xz + xy + \\bar{x}\\bar{z}$).",
+    "trapEn": "Do not forget the wrap-around between the first column ($yz$) and the fourth column ($\\bar{y}z$); many students mistakenly keep $x\\bar{y}z$ as a 3-variable term! Also, the handwritten solution page (12) slipped and wrote `Msp(f)` instead of `Msp(g)`."
+  },
+  "final_43_1_q1_a": {
+    "hintEn": "Group the first two terms and factor out $q$ using distributivity, then apply distributivity again with the third term.",
+    "methodLabelEn": "Logical Equivalences (Distributive Law)",
+    "stepsEn": [
+      "Regroup and apply the distributive law to the first two terms: $$[(p \\land q) \\lor (\\neg p \\land q)] \\lor (p \\land \\neg q) \\equiv [(p \\lor \\neg p) \\land q] \\lor (p \\land \\neg q)$$",
+      "By the complement law $p \\lor \\neg p \\equiv \\mathbf{T}$ and then identity: $$\\equiv (\\mathbf{T} \\land q) \\lor (p \\land \\neg q) \\equiv q \\lor (p \\land \\neg q)$$",
+      "Apply the distributive law again: $$\\equiv (q \\lor p) \\land (q \\lor \\neg q)$$",
+      "By the complement law $q \\lor \\neg q \\equiv \\mathbf{T}$, then identity and commutativity: $$\\equiv (q \\lor p) \\land \\mathbf{T} \\equiv p \\lor q$$"
+    ],
+    "rubricEn": [
+      "1 mark: Simplify $(p \\land q) \\lor (\\neg p \\land q)$ to $q$.",
+      "1 mark: Simplify $q \\lor (p \\land \\neg q)$ to $p \\lor q$ via distributivity and complement law."
+    ],
+    "finalEn": "Proved: $(p \\land q) \\lor (\\neg p \\land q) \\lor (p \\land \\neg q) \\equiv p \\lor q$.",
+    "trapEn": "Stopping at $q \\lor (p \\land \\neg q)$ without completing the second distributive step loses half credit; apply distributivity and complement law to reach $p \\lor q$."
+  },
+  "final_43_1_q1_b": {
+    "hintEn": "Write $b = ak + 1$ and $c = am + 1$, then compute $bc - 1$ and factor out $a$.",
+    "methodLabelEn": "Direct Proof (Definition of Divisibility)",
+    "stepsEn": [
+      "Assume $a, b, c \\in \\mathbb{Z}$ and that $a \\mid (b - 1)$ and $a \\mid (c - 1)$.",
+      "By the definition of divisibility, there exist integers $k, m \\in \\mathbb{Z}$ such that: $$b - 1 = ak \\quad \\text{and} \\quad c - 1 = am$$",
+      "Thus $b = ak + 1$ and $c = am + 1$.",
+      "Compute $bc - 1$: $$bc - 1 = (ak + 1)(am + 1) - 1 = (a^2km + ak + am + 1) - 1 = a^2km + ak + am$$",
+      "Factor out $a$: $$bc - 1 = a(akm + k + m)$$",
+      "Since $a, k, m \\in \\mathbb{Z}$, the number $r = akm + k + m$ is an integer ($r \\in \\mathbb{Z}$). Thus $bc - 1 = ar$, which means $a \\mid (bc - 1)$."
+    ],
+    "rubricEn": [
+      "1 mark: Translate the hypotheses into $b = ak + 1$ and $c = am + 1$ with $k, m \\in \\mathbb{Z}$.",
+      "1.5 marks: Compute $bc - 1$ and factor out $a$.",
+      "0.5 marks: State that $akm + k + m \\in \\mathbb{Z}$ and conclude $a \\mid (bc - 1)$."
+    ],
+    "finalEn": "Proved directly: $bc - 1 = a(akm + k + m)$, so $a \\mid (bc - 1)$.",
+    "trapEn": "Do not reuse the same symbol $k$ for both hypotheses ($b-1=ak$ and $c-1=ak$)! That common logical mistake forces $b=c$ without justification; use two distinct variables $k$ and $m$."
+  },
+  "final_43_1_q1_c": {
+    "hintEn": "Verify $n=1$, then assume $P(k)$ holds and add the $(k+1)$-th term $4(k+1)-3 = 4k+1$ to both sides.",
+    "methodLabelEn": "Mathematical Induction",
+    "stepsEn": [
+      "Let $P(n): \\; 1 + 5 + 9 + \\dots + (4n - 3) = n(2n - 1)$ for all $n \\ge 1$.",
+      "**Basis Step:** For $n = 1$: $\\text{LHS} = 4(1) - 3 = 1$, and $\\text{RHS} = 1(2(1) - 1) = 1$. Since $\\text{LHS} = \\text{RHS}$, $P(1)$ is true.",
+      "**Inductive Step:** Let $k \\in \\mathbb{Z}$ with $k \\ge 1$, and assume $P(k)$ holds: $$1 + 5 + 9 + \\dots + (4k - 3) = k(2k - 1)$$",
+      "Goal: prove $P(k+1)$: $$1 + 5 + 9 + \\dots + (4k - 3) + [4(k+1) - 3] = (k+1)[2(k+1) - 1]$$",
+      "Add $[4(k+1) - 3]$ to both sides of the inductive hypothesis: $$\\text{LHS} = k(2k - 1) + [4(k+1) - 3] = 2k^2 - k + 4k + 4 - 3 = 2k^2 + 3k + 1$$",
+      "Factor the expression: $$2k^2 + 3k + 1 = (k + 1)(2k + 1) = (k + 1)[2(k + 1) - 1] = \\text{RHS}$$",
+      "Thus $P(k+1)$ is true, and by mathematical induction $P(n)$ holds for all $n \\ge 1$."
+    ],
+    "rubricEn": [
+      "1 mark: Basis step at $n=1$.",
+      "1 mark: Inductive hypothesis $P(k)$ and goal statement $P(k+1)$.",
+      "1.5 marks: Add $4(k+1)-3$ and factor to $(k+1)[2(k+1)-1]$.",
+      "0.5 marks: Concluding statement."
+    ],
+    "finalEn": "Proved by mathematical induction that $1 + 5 + 9 + \\dots + (4n - 3) = n(2n - 1)$ for all $n \\ge 1$.",
+    "trapEn": "In the handwritten sheet, the term $4k-3$ was accidentally omitted from the goal line, though it was used correctly in the proof line; always keep it explicitly written."
+  },
+  "final_43_1_q2_a": {
+    "hintEn": "Use $xRy \\iff x - y \\in \\mathbb{Z}$ and verify closure under additive inverses and addition.",
+    "methodLabelEn": "Equivalence Relation Verification & Classes",
+    "stepsEn": [
+      "**(i) Proving $R$ is an equivalence relation on $\\mathbb{Q}$:**",
+      "• **Reflexive:** For all $x \\in \\mathbb{Q}$, $x - x = 0 \\in \\mathbb{Z}$. Hence $xRx$.",
+      "• **Symmetric:** Let $x, y \\in \\mathbb{Q}$ with $xRy$. Then $x - y = m \\in \\mathbb{Z}$. Multiplying both sides by $(-1)$ yields $y - x = -m \\in \\mathbb{Z}$. Hence $yRx$.",
+      "• **Transitive:** Let $x, y, z \\in \\mathbb{Q}$ with $xRy$ and $yRz$. Then $x - y = m_1 \\in \\mathbb{Z}$ and $y - z = m_2 \\in \\mathbb{Z}$. Adding the two equations gives $x - z = (x - y) + (y - z) = m_1 + m_2 \\in \\mathbb{Z}$. Hence $xRz$.",
+      "Therefore $R$ is an equivalence relation on $\\mathbb{Q}$.",
+      "**(ii) Finding the equivalence class $[0]$:** $$[0] = \\{x \\in \\mathbb{Q} : xR0\\} = \\{x \\in \\mathbb{Q} : x - 0 \\in \\mathbb{Z}\\} = \\{x \\in \\mathbb{Q} : x \\in \\mathbb{Z}\\} = \\mathbb{Z}$$",
+      "**(iii) Proving $[7/16] \\neq [-1/8]$:** Compute the difference: $$\\frac{7}{16} - \\left(-\\frac{1}{8}\\right) = \\frac{7}{16} + \\frac{2}{16} = \\frac{9}{16} \\notin \\mathbb{Z}$$ Thus $\\frac{7}{16} \\not R \\left(-\\frac{1}{8}\\right)$, so $\\frac{7}{16} \\notin \\left[-\\frac{1}{8}\\right]$, and hence $\\left[\\frac{7}{16}\\right] \\neq \\left[-\\frac{1}{8}\\right]$."
+    ],
+    "rubricEn": [
+      "1 mark: Reflexive.",
+      "1 mark: Symmetric.",
+      "1 mark: Transitive.",
+      "1 mark: Prove $[0] = \\mathbb{Z}$.",
+      "1 mark: Compute the difference $\\frac{9}{16} \\notin \\mathbb{Z}$ and conclude."
+    ],
+    "finalEn": "(i) $R$ is an equivalence relation. (ii) $[0] = \\mathbb{Z}$. (iii) The difference is $\\frac{9}{16} \\notin \\mathbb{Z}$, so $[7/16] \\neq [-1/8]$.",
+    "trapEn": "In the definition of $[0]$, write $x \\in \\mathbb{Q}$ (the domain set) first and then conclude it equals $\\mathbb{Z}$; the handwritten solution mistakenly wrote $x \\in \\mathbb{Z}$ before simplifying. Also watch the negative sign in $\\frac{7}{16} - (-\\frac{1}{8}) = \\frac{9}{16}$ (not $\\frac{5}{16}$)."
+  },
+  "final_43_1_q2_b": {
+    "hintEn": "In the digraph, draw the self-loops and the two arrows $a \\to c$ and $b \\to d$; in the Hasse diagram, remove self-loops and arrowheads and place larger elements above smaller ones.",
+    "methodLabelEn": "Partial Order, Digraph & Hasse Diagram",
+    "stepsEn": [
+      "(i) Digraph: $4$ vertices $a, b, c, d$ with a self-loop at each vertex and two directed edges: $a \\to c$ and $b \\to d$.",
+      "(ii) Reflexive: All pairs $(a,a),(b,b),(c,c),(d,d) \\in P$, so $P$ is reflexive.",
+      "(ii) Antisymmetric: The two non-diagonal pairs in $P$ are $(a,c)$ and $(b,d)$; we observe $(c,a) \\notin P$ and $(d,b) \\notin P$, so $P$ is antisymmetric.",
+      "(ii) Transitive: For any $(x,y),(y,z) \\in P$, if $x = y$ or $y = z$ then $(x,z) \\in P$ immediately. There is no path of length $2$ between distinct vertices (since $c$ and $d$ have no outgoing arrows to other vertices), so $P$ is transitive. Hence $P$ is a partial order.",
+      "(iii) It is not a total order, because $a$ and $b$ are incomparable: $(a,b) \\notin P$ and $(b,a) \\notin P$.",
+      "(iv) Hasse diagram: two separate vertical chains — point $c$ above $a$ connected by a segment, and point $d$ above $b$ connected by a segment (no loops or arrowheads)."
+    ],
+    "rubricEn": [
+      "(i) Digraph with loops and arrows $a \\to c, b \\to d$ (1).",
+      "(ii) Prove reflexive (1), antisymmetric (1), and transitive (1).",
+      "(iii) \"No\" with an incomparable pair such as $a, b$ (1).",
+      "(iv) Hasse diagram with two separate columns $a-c$ and $b-d$ (1)."
+    ],
+    "finalEn": "(ii) $P$ is a partial order. (iii) No, it is not a total order because $a, b$ are incomparable. (iv) The Hasse diagram consists of two columns: $c$ above $a$ and $d$ above $b$.",
+    "trapEn": "The solution in `p11.jpg` only writes \"$P$ is transitive\" without justification; on an exam, explicitly state there are no pairs $(x,y),(y,z)$ with consecutive distinct vertices to guarantee full credit."
+  },
+  "final_43_1_q5_a": {
+    "hintEn": "Notice this is the Boolean analogue of the logic identity in Q1(a); factor out $x$ from the first two parentheses using distributivity of $+$ over multiplication.",
+    "methodLabelEn": "Boolean Algebra Laws",
+    "stepsEn": [
+      "Apply distributivity of $+$ over multiplication to the first two parentheses: $$(x + y)(x + \\bar{y})(\\bar{x} + y) = (x + y\\bar{y})(\\bar{x} + y)$$",
+      "By the complement law $y\\bar{y} = 0$ and then identity $x + 0 = x$: $$= (x + 0)(\\bar{x} + y) = x(\\bar{x} + y)$$",
+      "Apply distributivity of multiplication over $+$: $$= x\\bar{x} + xy = 0 + xy = xy = \\text{RHS}$$"
+    ],
+    "rubricEn": [
+      "1 mark: Simplify $(x+y)(x+\\bar{y})$ to $x$.",
+      "1 mark: Distribute $x(\\bar{x}+y)$ and reach $xy$."
+    ],
+    "finalEn": "Proved: $(x + y)(x + \\bar{y})(\\bar{x} + y) = xy$.",
+    "trapEn": "This is the direct Boolean form of the logic law $(p \\lor q) \\land (p \\lor \\neg q) \\land (\\neg p \\lor q) \\equiv p \\land q$."
+  },
+  "final_43_1_q5_b": {
+    "hintEn": "Expand the parentheses first, then insert the missing variables by multiplying by $(y+\\bar{y})$ and $(x+\\bar{x})$, or use a Karnaugh map.",
+    "methodLabelEn": "Algebraic Expansion to CSP",
+    "stepsEn": [
+      "Expand using distributivity: $$f(x,y,z) = x\\bar{x} + xz + \\bar{x}\\bar{y}z + \\bar{y}zz = 0 + xz + \\bar{x}\\bar{y}z + \\bar{y}z$$",
+      "By absorption $\\bar{x}\\bar{y}z + \\bar{y}z = \\bar{y}z(\\bar{x} + 1) = \\bar{y}z$, we obtain: $$f(x,y,z) = xz + \\bar{y}z$$",
+      "Complete each term with its missing variable:",
+      "• $xz = xz(y + \\bar{y}) = xyz + x\\bar{y}z$.",
+      "• $\\bar{y}z = (x + \\bar{x})\\bar{y}z = x\\bar{y}z + \\bar{x}\\bar{y}z$.",
+      "Sum and remove duplicate terms ($A + A = A$): $$\\text{CSP}(f) = xyz + x\\bar{y}z + \\bar{x}\\bar{y}z$$"
+    ],
+    "rubricEn": [
+      "1 mark: Distribute and simplify to $xz + \\bar{y}z$.",
+      "1 mark: Fill in missing variables and drop duplicates to get $xyz + x\\bar{y}z + \\bar{x}\\bar{y}z$."
+    ],
+    "finalEn": "$\\text{CSP}(f) = xyz + x\\bar{y}z + \\bar{x}\\bar{y}z$.",
+    "trapEn": "Make sure to remove the duplicate term $x\\bar{y}z$, since canonical CSP never repeats a minterm."
+  },
+  "final_43_1_q5_c": {
+    "hintEn": "Mark the cells equal to 1 from $\\bar{y}$ and from $x\\bar{z}$, then read the remaining cells (zeros) to form $\\text{CSP}(\\bar{g})$ and take its complement via De Morgan's law.",
+    "methodLabelEn": "K-Map + De Morgan's Law for CPS",
+    "stepsEn": [
+      "The given function is $g(x, y, z) = \\bar{y} + x\\bar{z}$ (already in SP form).",
+      "Fill the Karnaugh map (columns $yz, y\\bar{z}, \\bar{y}\\bar{z}, \\bar{y}z$ and rows $x, \\bar{x}$):",
+      "• Row $x$: place $1$ at $xy\\bar{z}$ (from $x\\bar{z}$) and at $x\\bar{y}\\bar{z}, x\\bar{y}z$ (from $\\bar{y}$), leaving $0$ at $xyz$ -> $[0, 1, 1, 1]$.",
+      "• Row $\\bar{x}$: place $1$ at $\\bar{x}\\bar{y}\\bar{z}, \\bar{x}\\bar{y}z$ (from $\\bar{y}$), leaving $0$ at $\\bar{x}yz, \\bar{x}y\\bar{z}$ -> $[0, 0, 1, 1]$.",
+      "Write $\\text{CSP}(\\bar{g})$ from the three cells equal to $0$: $$\\text{CSP}(\\bar{g}) = xyz + \\bar{x}yz + \\bar{x}y\\bar{z}$$",
+      "Apply De Morgan's law to find $\\text{CPS}(g) = \\overline{\\text{CSP}(\\bar{g})}$: $$\\text{CPS}(g) = (\\bar{x} + \\bar{y} + \\bar{z})(x + \\bar{y} + \\bar{z})(x + \\bar{y} + z)$$"
+    ],
+    "rubricEn": [
+      "1 mark: Fill the Karnaugh map correctly and identify the three zeros.",
+      "0.5 marks: Write $\\text{CSP}(\\bar{g}) = xyz + \\bar{x}yz + \\bar{x}y\\bar{z}$.",
+      "0.5 marks: Apply De Morgan's law to obtain the three maxterm factors in $\\text{CPS}(g)$."
+    ],
+    "finalEn": "$\\text{CPS}(g) = (\\bar{x} + \\bar{y} + \\bar{z})(x + \\bar{y} + \\bar{z})(x + \\bar{y} + z)$.",
+    "trapEn": "Heads-up on a typo in the handwritten solution on page 13: the instructor wrote $\\text{CSP}(\\bar{f})$ and $\\text{CPS}(f)$ with function name $f$ instead of the given function $g$! The K-map cells and three maxterms are 100% correct and verified algebraically: $(\\bar{y}+x)(\\bar{y}+\\bar{z}) = (x+\\bar{y}+z)(x+\\bar{y}+\\bar{z})(\\bar{x}+\\bar{y}+\\bar{z})$."
+  },
+  "final_43_1_q5_d": {
+    "hintEn": "Place the five 1s in the map; you will find that all four groups are Essential Prime Implicants even though they share the cell $x\\bar{y}z$.",
+    "methodLabelEn": "3-Variable Karnaugh Map (MSP)",
+    "stepsEn": [
+      "Fill the Karnaugh map with the five given terms: row $x$ is $[1, 0, 1, 1]$, and row $\\bar{x}$ is $[0, 1, 0, 1]$.",
+      "Extract the essential maximal groups (each cell must be covered by the largest possible $2^n$ rectangle):",
+      "• Cell $\\bar{x}y\\bar{z}$ is completely isolated (size $2^0 = 1$) -> term $\\bar{x}y\\bar{z}$.",
+      "• Cell $xyz$ wraps around horizontally with $x\\bar{y}z$ (size $2^1 = 2$) -> term $xz$.",
+      "• Cell $x\\bar{y}\\bar{z}$ groups horizontally with $x\\bar{y}z$ (size $2^1 = 2$) -> term $x\\bar{y}$.",
+      "• Cell $\\bar{x}\\bar{y}z$ groups vertically with $x\\bar{y}z$ (size $2^1 = 2$) -> term $\\bar{y}z$.",
+      "All four groups are essential (each covers a cell covered by no other group), giving the unique MSP: $$\\text{MSP}(f) = \\bar{x}y\\bar{z} + xz + x\\bar{y} + \\bar{y}z$$"
+    ],
+    "rubricEn": [
+      "0.5 marks: Draw the Karnaugh map correctly.",
+      "1.5 marks: Identify the four correct groups (the isolated cell and three pairs) and write $\\text{MSP}(f)$."
+    ],
+    "finalEn": "$\\text{MSP}(f) = \\bar{x}y\\bar{z} + xz + x\\bar{y} + \\bar{y}z$.",
+    "trapEn": "Reusing the cell $x\\bar{y}z$ inside 3 different groups is both valid and **required** to enlarge each group from a 3-variable term to a 2-variable term; what is forbidden is adding a redundant group that covers no new cell."
+  },
+  "final_43_1_q4_a": {
+    "hintEn": "Vertex $r$ at the top connects only to $m$ and $l$. Remember to backtrack in DFS when you hit a dead end.",
+    "methodLabelEn": "Spanning Trees (DFS & BFS)",
+    "stepsEn": [
+      "Adjacency list of graph $H$ (alphabetical order): $N(i)=\\{j,m\\}$, $N(j)=\\{i,k,l,m\\}$, $N(k)=\\{j,l\\}$, $N(l)=\\{j,k,r\\}$, $N(m)=\\{i,j,r\\}$, $N(r)=\\{l,m\\}$.",
+      "**(i) DFS tree from root $r$ (alphabetical order):**",
+      "$r \\to l \\to j \\to i \\to m$. At $m$, all neighbors ($i, j, r$) are already visited, so backtrack to $i$ and then to $j$, and visit $k$ via $\\{j,k\\}$.",
+      "Edges: $E(T_{\\text{DFS}}) = \\{\\{r,l\\}, \\{l,j\\}, \\{j,i\\}, \\{i,m\\}, \\{j,k\\}\\}$.",
+      "**(ii) BFS tree from root $r$ (alphabetical order):**",
+      "Level 0: $r$.",
+      "Level 1 (neighbors of $r$): $l, m$ via $\\{r,l\\}, \\{r,m\\}$.",
+      "Level 2 (from $l$): $j, k$ via $\\{l,j\\}, \\{l,k\\}$. (From $m$): $i$ via $\\{m,i\\}$.",
+      "Edges: $E(T_{\\text{BFS}}) = \\{\\{r,l\\}, \\{r,m\\}, \\{l,j\\}, \\{l,k\\}, \\{m,i\\}\\}$."
+    ],
+    "rubricEn": [
+      "Find a valid DFS tree covering all 6 vertices with 5 edges and proper backtracking (1 mark).",
+      "Find a valid level-by-level BFS tree with 5 edges (1 mark)."
+    ],
+    "finalEn": "DFS: $\\{rl, lj, ji, im, jk\\}$. BFS: $\\{rl, rm, lj, lk, mi\\}$.",
+    "trapEn": "In DFS after visiting $m$, you cannot jump directly from $m$ to $k$ because there is no edge between them; you must backtrack to $j$."
+  },
+  "final_43_1_q4_b": {
+    "hintEn": "The first word becomes the root. For each subsequent word, compare the first letter (case-insensitive): alphabetically smaller goes left and larger goes right.",
+    "methodLabelEn": "Binary Search Tree Construction (BST)",
+    "stepsEn": [
+      "Alphabetical order of initial letters: $\\text{a}(1) < \\text{c}(3) < \\text{e}(5) < \\text{f}(6) < \\text{g}(7) < \\text{r}(18) < \\text{s}(19)$.",
+      "1. **english**: root.",
+      "2. **chinese** $< \\text{english}$: left child of `english`.",
+      "3. **russian** $> \\text{english}$: right child of `english`.",
+      "4. **german** $> \\text{english}$ and $< \\text{russian}$: left child of `russian`.",
+      "5. **arabic** $< \\text{english}$ and $< \\text{chinese}$: left child of `chinese`.",
+      "6. **spanish** $> \\text{english}$ and $> \\text{russian}$: right child of `russian`.",
+      "7. **french** $> \\text{english}$, $< \\text{russian}$, and $< \\text{german}$: left child of `german`.",
+      "Fullness check: **not** a full binary tree because `chinese` (and also `german`) has only one child."
+    ],
+    "rubricEn": [
+      "Place root `english` and branch each word left/right in proper alphabetical order (1.5 marks).",
+      "Draw edges and levels clearly without omitting any of the 7 words (0.5 marks)."
+    ],
+    "finalEn": "Root `english` -> left: `chinese` (left: `arabic`); right: `russian` (left: `german` -> left: `french`; right: `spanish`).",
+    "trapEn": "Alphabetical comparison is case-insensitive (`E` = `e`); and an inorder traversal must yield: arabic, chinese, english, french, german, russian, spanish."
+  },
+  "final_43_1_q3_c": {
+    "hintEn": "Compare graph invariants (number of vertices, number of edges, degree sequence), then give an explicit bijection $f: V(M) \\to V(N)$ and verify that all edges are preserved.",
+    "methodLabelEn": "Graph Isomorphism",
+    "stepsEn": [
+      "For both $M$ and $N$: vertex count $|V| = 5$, edge count $|E| = 6$, and degree sequence $(3,3,2,2,2)$.",
+      "Edges of $M$: $\\{1,4\\}, \\{1,5\\}, \\{2,3\\}, \\{2,4\\}, \\{2,5\\}, \\{3,5\\}$ (the two degree-3 vertices are $2, 5$; vertex $3$ is the unique degree-2 vertex adjacent to both).",
+      "Edges of $N$: $\\{v,w\\}, \\{v,z\\}, \\{w,x\\}, \\{w,z\\}, \\{x,y\\}, \\{y,z\\}$ (the two degree-3 vertices are $w, z$; vertex $v$ is the unique degree-2 vertex adjacent to both).",
+      "Define the bijection $f: V(M) \\to V(N)$ as: $f(1)=x,\\; f(2)=z,\\; f(3)=v,\\; f(4)=y,\\; f(5)=w$.",
+      "Verify edge preservation: $\\{1,4\\}\\mapsto\\{x,y\\}$, $\\{1,5\\}\\mapsto\\{x,w\\}$, $\\{2,3\\}\\mapsto\\{z,v\\}$, $\\{2,4\\}\\mapsto\\{z,y\\}$, $\\{2,5\\}\\mapsto\\{z,w\\}$, $\\{3,5\\}\\mapsto\\{v,w\\}$.",
+      "All edges are preserved, therefore **$M \\cong N$** (isomorphic)."
+    ],
+    "rubricEn": [
+      "State the answer (yes, isomorphic) and give the correct bijection $f$ (1 mark).",
+      "Verify adjacency/edge preservation or equality of adjacency matrices (1 mark)."
+    ],
+    "finalEn": "Yes, $M \\cong N$ via the bijection $f(1)=x,\\; f(2)=z,\\; f(3)=v,\\; f(4)=y,\\; f(5)=w$.",
+    "trapEn": "Showing equal counts of vertices, edges, and degree sequences is not enough; to prove isomorphism you must give the function $f$ and verify all 6 edges."
+  },
+  "final_43_1_q3_b": {
+    "hintEn": "Try coloring the vertices with (+) and (-). Remember: path length is the number of **edges**, not vertices!",
+    "methodLabelEn": "Bipartite Graphs, Paths & Cycles",
+    "stepsEn": [
+      "The 12 edges of graph $G$: $\\{ab, ac, ag, bd, bh, cd, cf, de, ef, eh, fg, gh\\}$ (this is actually the cube graph $Q_3$!).",
+      "**(i) Is $G$ bipartite?** **Yes**. Partition the vertices into:",
+      "$$V_1 = \\{a, d, f, h\\}, \\qquad V_2 = \\{b, c, e, g\\}$$",
+      "Check: all neighbors of every vertex in $V_1$ lie exclusively in $V_2$ ($N(a)=\\{b,c,g\\}, N(d)=\\{b,c,e\\}, N(f)=\\{c,e,g\\}, N(h)=\\{b,e,g\\}$), with no edges inside either set.",
+      "**(ii) Simple path from $a$ to $h$ of length 4 (4 edges and 5 distinct vertices):**",
+      "$a - b - d - e - h$.",
+      "**(iii) Cycle from $a$ to $a$ of length 6 (6 edges):**",
+      "$a - b - d - e - f - c - a$ (verify each edge: $ab, bd, de, ef, fc, ca$, with all intermediate vertices distinct)."
+    ],
+    "rubricEn": [
+      "Prove $G$ is bipartite and give the partition $V_1=\\{a,d,f,h\\}, V_2=\\{b,c,e,g\\}$ (2 marks).",
+      "Write a valid simple path from $a$ to $h$ with 4 edges (1 mark).",
+      "Write a valid cycle from $a$ to $a$ with 6 edges (1 mark)."
+    ],
+    "finalEn": "(i) Yes, $V_1=\\{a,d,f,h\\}, V_2=\\{b,c,e,g\\}$. (ii) $a-b-d-e-h$. (iii) $a-b-d-e-f-c-a$.",
+    "trapEn": "Length = number of edges, so a path of length 4 visits 5 consecutive vertices, and a cycle of length 6 starts and ends at $a$ with 5 distinct vertices in between."
+  },
+  "final_43_1_q3_a": {
+    "hintEn": "The number of edges in the complete graph $K_n$ is $\\frac{n(n-1)}{2}$.",
+    "methodLabelEn": "Complete Graph Edge Formula",
+    "stepsEn": [
+      "From the complete graph edge formula: $\\frac{n(n-1)}{2} = 36$.",
+      "Multiply both sides by $2$: $n(n-1) = 72$.",
+      "Solve the equation: $n^2 - n - 72 = 0 \\implies (n - 9)(n + 8) = 0$.",
+      "Since the number of vertices must be a positive integer ($n > 0$), reject $n = -8$ and accept $n = 9$."
+    ],
+    "rubricEn": [
+      "Write the formula $|E(K_n)| = \\frac{n(n-1)}{2} = 36$ (1 mark).",
+      "Solve the equation and obtain $n = 9$ (1 mark)."
+    ],
+    "finalEn": "$n = 9$.",
+    "trapEn": "Do not forget to divide by $2$ in the edge formula for $K_n$, and verify: $\\frac{9 \\times 8}{2} = 36$."
+  },
+  "final_42_1_q1_1": {
+    "hintEn": "Apply the distributive law in reverse to factor $p$ out of the first two parentheses, then use the negation and identity laws.",
+    "methodLabelEn": "Logical Equivalences (Tautology)",
+    "stepsEn": [
+      "Group the first two terms using associativity: $[(p \\land q) \\lor (p \\land \\neg q)] \\lor \\neg p$.",
+      "Apply the reverse distributive law: $[p \\land (q \\lor \\neg q)] \\lor \\neg p$.",
+      "Using the negation law ($q \\lor \\neg q \\equiv \\mathbf{T}$): $(p \\land \\mathbf{T}) \\lor \\neg p$.",
+      "Using the identity law ($p \\land \\mathbf{T} \\equiv p$): $p \\lor \\neg p$.",
+      "Using the negation law ($p \\lor \\neg p \\equiv \\mathbf{T}$): therefore the statement is a tautology."
+    ],
+    "rubricEn": [
+      "Factor out $p$ using reverse distributivity to get $p \\land (q \\lor \\neg q)$ (1 mark).",
+      "Simplify using negation and identity laws to reach $\\mathbf{T}$ (1 mark)."
+    ],
+    "finalEn": "The statement is logically equivalent to $\\mathbf{T}$, so it is a tautology.",
+    "trapEn": "Do not use truth tables because the question explicitly forbids it, and write the name of each logical equivalence next to every step on the exam for full credit."
+  },
+  "final_42_1_q1_2": {
+    "hintEn": "Apply the three steps of mathematical induction: basis step at $n = 1$, inductive hypothesis at $k$, then add the term $\\frac{1}{(k+1)(k+2)}$ to factor the numerator as a perfect square.",
+    "methodLabelEn": "Mathematical Induction",
+    "stepsEn": [
+      "Basis step ($n = 1$): $\\mathrm{LHS} = \\frac{1}{1(1+1)} = \\frac{1}{2}$, and $\\mathrm{RHS} = \\frac{1}{1+1} = \\frac{1}{2}$. Since $\\mathrm{LHS} = \\mathrm{RHS}$, $P(1)$ is true.",
+      "Inductive hypothesis: Assume $P(k)$ holds for some integer $k \\ge 1$, i.e.: $$\\frac{1}{1(2)} + \\frac{1}{2(3)} + \\cdots + \\frac{1}{k(k+1)} = \\frac{k}{k+1}$$",
+      "Inductive step: Our goal is to prove $P(k+1)$, i.e., that the sum up to $\\frac{1}{(k+1)(k+2)}$ equals $\\frac{k+1}{k+2}$.",
+      "Add $\\frac{1}{(k+1)(k+2)}$ to both sides of the inductive hypothesis: $$\\frac{k}{k+1} + \\frac{1}{(k+1)(k+2)} = \\frac{k(k+2) + 1}{(k+1)(k+2)} = \\frac{k^2 + 2k + 1}{(k+1)(k+2)} = \\frac{(k+1)^2}{(k+1)(k+2)} = \\frac{k+1}{k+2}$$",
+      "Since $k + 1 \\neq 0$ (because $k \\ge 1$), canceling is safe, so $P(k+1)$ holds. Therefore $P(n)$ is true for all $n \\ge 1$."
+    ],
+    "rubricEn": [
+      "Verify the basis step $P(1)$ (1 mark).",
+      "State the inductive hypothesis $P(k)$ and target $P(k+1)$ (1 mark).",
+      "Add the new term, find a common denominator, factor $k^2+2k+1 = (k+1)^2$, and simplify (1.5 marks).",
+      "Concluding statement by mathematical induction (0.5 marks)."
+    ],
+    "finalEn": "Proved by mathematical induction that the identity holds for all integers $n \\ge 1$.",
+    "trapEn": "Common mistakes include writing the $(k+1)$-th term as $\\frac{1}{(k+1)(k+1)}$ instead of $\\frac{1}{(k+1)(k+2)}$, or failing to notice that $k^2 + 2k + 1$ factors as $(k+1)^2$."
+  },
+  "final_42_1_q1_3": {
+    "hintEn": "Because the domain is the integers $\\mathbb{Z}$, proving a property requires a general proof for all $m, n \\in \\mathbb{Z}$, while disproving it requires just one numerical counterexample.",
+    "methodLabelEn": "Relation Properties on Z",
+    "stepsEn": [
+      "Reflexive: Not reflexive. Counterexample: take $1 \\in \\mathbb{Z}$; we get $1 + 1 = 2 \\neq 4$, so $(1, 1) \\notin R$.",
+      "Symmetric: Symmetric. General proof: let $m, n \\in \\mathbb{Z}$ with $m R n$. Then $m + n = 4$. Because addition is commutative, $n + m = 4$, hence $n R m$.",
+      "Antisymmetric: Not antisymmetric. Counterexample: take $1, 3 \\in \\mathbb{Z}$; we have $1 + 3 = 4$ ($1 R 3$) and $3 + 1 = 4$ ($3 R 1$), yet $1 \\neq 3$.",
+      "Transitive: Not transitive. Counterexample: take $-1, 5 \\in \\mathbb{Z}$; we have $-1 + 5 = 4$ ($(-1) R 5$) and $5 + (-1) = 4$ ($5 R (-1)$), yet $-1 + (-1) = -2 \\neq 4$, i.e., $(-1, -1) \\notin R$."
+    ],
+    "rubricEn": [
+      "Disprove reflexivity with a valid counterexample (1 mark).",
+      "Prove symmetry with a general proof over $m, n \\in \\mathbb{Z}$ (1 mark).",
+      "Disprove antisymmetry with a valid counterexample (1 mark).",
+      "Disprove transitivity with a valid counterexample (1 mark)."
+    ],
+    "finalEn": "Relation $R$: symmetric only (not reflexive, not antisymmetric, not transitive).",
+    "trapEn": "Giving one numerical example such as $1 R 3 \\Rightarrow 3 R 1$ is not enough to prove symmetry; a general proof is required. Also, for the transitivity counterexample, any two unequal integers summing to 4 (i.e., anything other than $2, 2$) works."
+  },
+  "final_42_1_q2_1": {
+    "hintEn": "Apply the Handshaking Theorem; in an $r$-regular graph, the sum of degrees is $|V| \\cdot r = 2|E|$.",
+    "methodLabelEn": "Handshaking Theorem",
+    "stepsEn": [
+      "Since $G$ is $r$-regular, every vertex has degree $r$.",
+      "We are given $|V(G)| = 4r$ and $|E(G)| = 18$.",
+      "Substituting into the Handshaking Theorem: $18 = \\frac{4r \\cdot r}{2} \\Rightarrow 18 = 2r^2 \\Rightarrow r^2 = 9$.",
+      "Since the degree $r$ is a non-negative integer ($r \\ge 0$), choose the positive solution $r = 3$."
+    ],
+    "rubricEn": [
+      "Write the Handshaking Theorem and substitute $|V|=4r, |E|=18$ (1 mark).",
+      "Solve $2r^2 = 18$ and select the positive root $r = 3$ (1 mark)."
+    ],
+    "finalEn": "$$r = 3$$",
+    "trapEn": "Reject the negative root $r = -3$ because a vertex degree cannot be negative."
+  },
+  "final_42_1_q2_2": {
+    "hintEn": "In the complete graph $K_n$, every vertex is connected to all other vertices, so its degree is $n - 1$.",
+    "methodLabelEn": "Complete Graph Properties",
+    "stepsEn": [
+      "Since every vertex of $K_n$ has degree $9$, we have $n - 1 = 9 \\implies n = 10$.",
+      "Substitute into the complete graph edge formula: $|E(K_{10})| = \\frac{10 \\times 9}{2} = 45$."
+    ],
+    "rubricEn": [
+      "Find $n = 10$ and compute $|E(K_{10})| = 45$ (1 mark)."
+    ],
+    "finalEn": "The number of edges is $45$.",
+    "trapEn": "Do not plug in $n = 9$ directly; the degree in $K_n$ is $n - 1$, not $n$."
+  },
+  "final_42_1_q2_3": {
+    "hintEn": "Try 2-coloring the vertices ($+$ and $-$) or look for an odd cycle ($C_3$ or $C_5$).",
+    "methodLabelEn": "Odd Cycle Characterization of Bipartite Graphs",
+    "stepsEn": [
+      "Edges of the graph: $(a,b), (a,d), (b,c), (b,f), (c,e), (d,e), (e,f)$.",
+      "Attempt to partition the vertices: put $a \\in (+)$, so its neighbors $b, d \\in (-)$. From $b$, put its neighbor $f \\in (+)$, and from $f$, put its neighbor $e \\in (-)$. Now edge $(d, e)$ joins two vertices in the same set $(-)$ — conflict!",
+      "Hence there is a 5-cycle (odd length): $C_5: a - b - f - e - d - a$.",
+      "Since the graph contains an odd cycle $C_5$, it is not bipartite."
+    ],
+    "rubricEn": [
+      "Conclude it is not bipartite and identify the odd cycle $C_5: a-b-f-e-d-a$ (1 mark)."
+    ],
+    "finalEn": "The graph is not bipartite because it contains the odd cycle $C_5: a-b-f-e-d-a$.",
+    "trapEn": "Having an even cycle such as $b-c-e-f-b$ ($C_4$) does not guarantee the graph is bipartite; there must be **no** odd cycle anywhere in the graph."
+  },
+  "final_42_1_q2_4": {
+    "hintEn": "Start with the unique degree-4 vertex in each graph ($5$ in $G_1$ and $w$ in $G_2$), then distinguish the two degree-2 vertices: one lies in a triangle and the other in a square.",
+    "methodLabelEn": "Graph Isomorphism Mapping",
+    "stepsEn": [
+      "Both graphs have $|V| = 5$, $|E| = 7$, and the same degree sequence $(4, 3, 3, 2, 2)$.",
+      "In $G_1$: $\\deg(5) = 4$, $\\deg(2) = \\deg(3) = 3$, $\\deg(1) = \\deg(4) = 2$. In $G_2$: $\\deg(w) = 4$, $\\deg(z) = \\deg(y) = 3$, $\\deg(v) = \\deg(x) = 2$.",
+      "Define the bijection: $f(1) = v,\\ f(2) = z,\\ f(3) = y,\\ f(4) = x,\\ f(5) = w$.",
+      "Verify preservation of all seven edges: $(1,2)\\mapsto(v,z)$, $(1,5)\\mapsto(v,w)$, $(2,3)\\mapsto(z,y)$, $(2,5)\\mapsto(z,w)$, $(3,4)\\mapsto(y,x)$, $(3,5)\\mapsto(y,w)$, $(4,5)\\mapsto(x,w)$. All are edges in $G_2$, so $G_1 \\cong G_2$."
+    ],
+    "rubricEn": [
+      "State that the graphs are isomorphic $G_1 \\cong G_2$ (0.5 marks).",
+      "Provide a valid bijection $f$ and verify the edges (1.5 marks)."
+    ],
+    "finalEn": "Yes, $G_1 \\cong G_2$ under the mapping: $$\\begin{array}{c|ccccc} x & 1 & 2 & 3 & 4 & 5 \\\\ \\hline f(x) & v & z & y & x & w \\end{array}$$",
+    "trapEn": "Do not reverse the vertex order without checking edges; fortunately, symmetry here also allows $1\\leftrightarrow x, 2\\leftrightarrow y, 3\\leftrightarrow z, 4\\leftrightarrow v, 5\\leftrightarrow w$, but the mapping must be consistent and preserve every edge."
+  },
+  "final_42_1_q3_1": {
+    "hintEn": "Make `soccer` the root, then compare each subsequent word letter by letter down the tree until finding an empty slot.",
+    "methodLabelEn": "Binary Search Tree Construction",
+    "stepsEn": [
+      "`soccer`: root of the tree.",
+      "`handball`: `h` < `s`, placed left of `soccer`.",
+      "`volleyball`: `v` > `s`, placed right of `soccer`.",
+      "`basketball`: less than `soccer` (left), less than `handball` (`b` < `h` -> left), placed left of `handball`.",
+      "`tennis`: greater than `soccer` (`t` > `s` -> right), less than `volleyball` (`t` < `v` -> left), placed left of `volleyball`.",
+      "`badminton`: left of `soccer`, left of `handball`, then `bad` < `bas`, placed left of `basketball`.",
+      "`squash`: `sq` > `so` (right of `soccer`), `s` < `v` (left of `volleyball`), `s` < `t` (left of `tennis`), placed left of `tennis`."
+    ],
+    "rubricEn": [
+      "Build root `soccer` and left subtree (`handball -> basketball -> badminton`) (1 mark).",
+      "Build right subtree (`volleyball -> tennis -> squash`) (1 mark)."
+    ],
+    "finalEn": "Tree: root `soccer`; left `handball` -> left `basketball` -> left `badminton`; right `volleyball` -> left `tennis` -> left `squash`.",
+    "trapEn": "The most common trap is mistakenly placing `squash` to the left of `soccer`! Remember to compare the second letter: `so` < `sq` since `o` comes before `q` alphabetically."
+  },
+  "final_42_1_q3_2": {
+    "hintEn": "Start from root $a$ and follow alphabetical order whenever multiple unvisited neighbors exist.",
+    "methodLabelEn": "DFS & BFS Spanning Trees (Alphabetical)",
+    "stepsEn": [
+      "Edges of graph $G$: $\\{(a,b), (a,f), (b,c), (b,e), (b,f), (c,f), (d,e), (e,f)\\}$.",
+      "(a) DFS (alphabetical): start at $a \\to b$ (before $f$) $\\to c$ (before $e, f$) $\\to f$ (only unvisited neighbor) $\\to e \\to d$. Spanning tree edges: $\\{(a,b), (b,c), (c,f), (f,e), (e,d)\\}$.",
+      "(b) BFS (alphabetical): start with queue $[a]$. From $a$, add $b, f$ (edges $(a,b), (a,f)$). Then from $b$, add unvisited $c, e$ (edges $(b,c), (b,e)$). Vertices $f$ and $c$ have no unvisited neighbors. Finally from $e$, add $d$ (edge $(e,d)$). Spanning tree edges: $\\{(a,b), (a,f), (b,c), (b,e), (e,d)\\}$."
+    ],
+    "rubricEn": [
+      "Draw the correct DFS spanning tree (1 mark).",
+      "Draw the correct BFS spanning tree (1 mark)."
+    ],
+    "finalEn": "(a) DFS: path $a-b-c-f-e-d$.\n(b) BFS: edges $\\{(a,b), (a,f), (b,c), (b,e), (e,d)\\}$.",
+    "trapEn": "In BFS, vertex $d$ must not be added through $f$ or before inspecting $b, f, c$; also, the handwritten key has a numbering slip repeating $T_5$ (the final tree on 6 vertices is $T_6$, or $T_5$ if indexing starts at $T_0$)."
+  },
+  "final_42_1_q4_1": {
+    "hintEn": "Expand the parentheses by distributivity first to get a sum-of-products (SP) form, dropping terms containing a variable and its complement ($y\\bar{y} = 0$ and $z\\bar{z} = 0$).",
+    "methodLabelEn": "K-Map & Canonical Sum of Products (CSP)",
+    "stepsEn": [
+      "Expand using distributivity: $$f(x,y,z) = x\\bar{y} + xz + y\\bar{y}\\bar{z} + yz\\bar{z} = x\\bar{y} + xz$$",
+      "Identify the cells equal to $1$ in a 3-variable Karnaugh map: $x\\bar{y}$ covers $(x, \\bar{y}\\bar{z})$ and $(x, \\bar{y}z)$; $xz$ covers $(x, yz)$ and $(x, \\bar{y}z)$.",
+      "(a) Karnaugh map:\n$$\\begin{array}{c|cccc} & yz & y\\bar{z} & \\bar{y}\\bar{z} & \\bar{y}z \\\\ \\hline x & 1 & 0 & 1 & 1 \\\\ \\bar{x} & 0 & 0 & 0 & 0 \\end{array}$$",
+      "(b) Read the minterms of the three $1$s in the map: $$\\mathrm{CSP}(f) = xyz + x\\bar{y}\\bar{z} + x\\bar{y}z$$"
+    ],
+    "rubricEn": [
+      "Draw the Karnaugh map and fill all $1$s and $0$s correctly (2 marks).",
+      "Write the canonical form $\\mathrm{CSP}(f)$ with the three correct minterms (2 marks)."
+    ],
+    "finalEn": "$$\\mathrm{CSP}(f) = xyz + x\\bar{y}\\bar{z} + x\\bar{y}z$$",
+    "trapEn": "Do not forget Gray code order for the Karnaugh map columns: $yz, y\\bar{z}, \\bar{y}\\bar{z}, \\bar{y}z$, and make sure to write $0$s in the remaining cells (or clarify they are 0)."
+  },
+  "final_42_1_q4_2": {
+    "hintEn": "Expand the parentheses to get SP, then build the Karnaugh map to find the cells equal to $0$, and write $\\mathrm{CPS}(g) = \\overline{\\mathrm{CSP}(\\bar{g})}$.",
+    "methodLabelEn": "Canonical Product of Sums (CPS)",
+    "stepsEn": [
+      "Distribute the parentheses: $$g(x,y,z) = x\\bar{y} + xz + \\bar{y}\\bar{z} + z\\bar{z} = x\\bar{y} + xz + \\bar{y}\\bar{z}$$",
+      "Build the Karnaugh map with $1$s and $0$s:\n$$\\begin{array}{c|cccc} & yz & y\\bar{z} & \\bar{y}\\bar{z} & \\bar{y}z \\\\ \\hline x & 1 & 0 & 1 & 1 \\\\ \\bar{x} & 0 & 0 & 1 & 0 \\end{array}$$",
+      "Sum the minterms of the four zeros to obtain $\\mathrm{CSP}(\\bar{g})$: $$\\mathrm{CSP}(\\bar{g}) = xy\\bar{z} + \\bar{x}yz + \\bar{x}y\\bar{z} + \\bar{x}\\bar{y}z$$",
+      "Take the complement of $\\mathrm{CSP}(\\bar{g})$ via De Morgan's law: $$\\mathrm{CPS}(g) = (\\bar{x}+\\bar{y}+z)(x+\\bar{y}+\\bar{z})(x+\\bar{y}+z)(x+y+\\bar{z})$$"
+    ],
+    "rubricEn": [
+      "Identify the four zeros of the function or find $\\mathrm{CSP}(\\bar{g})$ (1 mark).",
+      "Convert them into the four maxterms to write $\\mathrm{CPS}(g)$ (1 mark)."
+    ],
+    "finalEn": "$$\\mathrm{CPS}(g) = (\\bar{x}+\\bar{y}+z)(x+\\bar{y}+\\bar{z})(x+\\bar{y}+z)(x+y+\\bar{z})$$",
+    "trapEn": "Note on the handwritten key: the instructor accidentally wrote function name $f$ instead of $g$, and omitted the overbar above $[\\mathrm{CSP}(\\bar{f})]$ even though it was applied correctly on the next line. Always write the outer complement bar."
+  },
+  "final_42_1_q4_3": {
+    "hintEn": "Look for the three quads (groups of 4) covering all nine $1$s; do not forget the wrap-around between the top row ($xy$) and bottom row ($\\bar{x}y$).",
+    "methodLabelEn": "Karnaugh Map Minimization (MSP)",
+    "stepsEn": [
+      "Vertically wrapping quad (red): rows $xy, \\bar{x}y$ and columns $zw, z\\bar{w}$ yield $yz$ (essential for covering $xyzw$ and $\\bar{x}yzw$).",
+      "Quad (green): rows $xy, x\\bar{y}$ and columns $z\\bar{w}, \\bar{z}\\bar{w}$ yield $x\\bar{w}$ (essential for covering $xy\\bar{z}\\bar{w}$).",
+      "Quad (blue): rows $x\\bar{y}, \\bar{x}\\bar{y}$ and columns $z\\bar{w}, \\bar{z}\\bar{w}$ yield $\\bar{y}\\bar{w}$ (essential for covering $\\bar{x}\\bar{y}z\\bar{w}$ and $\\bar{x}\\bar{y}\\bar{z}\\bar{w}$).",
+      "All three terms are essential prime implicants covering all nine $1$s, so the MSP is unique."
+    ],
+    "rubricEn": [
+      "Extract the three correct quads: $yz$, $x\\bar{w}$, and $\\bar{y}\\bar{w}$ (1.5 marks).",
+      "Write the final $\\mathrm{MSP}(h)$ correctly (0.5 marks)."
+    ],
+    "finalEn": "$$\\mathrm{MSP}(h) = yz + x\\bar{w} + \\bar{y}\\bar{w}$$",
+    "trapEn": "A common mistake is missing the wrap-around between the first and last rows, resulting in two 3-variable terms instead of the quad $yz$. Also notice no extra term is needed because every $1$ is already covered by one of the three quads."
+  },
+  "final_41_1_q1_a": {
+    "hintEn": "Replace the biconditional with its equivalent using $\\land$ and $\\lor$, then apply the double negation law.",
+    "methodLabelEn": "Logical Equivalences",
+    "stepsEn": [
+      "Start from the left-hand side and apply the definition of the biconditional: $p \\leftrightarrow q \\equiv (p \\land q) \\lor (\\neg p \\land \\neg q)$.",
+      "Apply the double negation law to $p$ and $q$: $p \\equiv \\neg(\\neg p)$ and $q \\equiv \\neg(\\neg q)$.",
+      "Substitute to obtain: $(\\neg(\\neg p) \\land \\neg(\\neg q)) \\lor (\\neg p \\land \\neg q)$.",
+      "Using commutativity of $\\lor$: $(\\neg p \\land \\neg q) \\lor (\\neg(\\neg p) \\land \\neg(\\neg q))$.",
+      "Applying the definition of the biconditional in reverse to $\\neg p$ and $\\neg q$ yields $\\neg p \\leftrightarrow \\neg q$."
+    ],
+    "rubricEn": [
+      "Write the definition of $p \\leftrightarrow q$ in terms of conjunction and disjunction (1 mark).",
+      "Apply double negation and commutativity to reach $\\neg p \\leftrightarrow \\neg q$ (1 mark)."
+    ],
+    "finalEn": "Proved: $p \\leftrightarrow q \\equiv \\neg p \\leftrightarrow \\neg q$ using logical equivalences without truth tables.",
+    "trapEn": "Using a truth table loses the credit because the question explicitly forbids it. Also remember that $(p \\to q) \\equiv (\\neg q \\to \\neg p)$, not $(\\neg p \\to \\neg q)$ alone; the equivalence holds here because it is a biconditional."
+  },
+  "final_41_1_q1_b": {
+    "hintEn": "Use Mathematical Induction, noting carefully that the base case starts at $n = 0$, not $n = 1$.",
+    "methodLabelEn": "Mathematical Induction",
+    "stepsEn": [
+      "Define the statement $P(n): 3 + \\frac{3}{4} + \\cdots + \\frac{3}{4^n} = \\frac{4^{n+1}-1}{4^n}$ for every integer $n \\ge 0$.",
+      "Basis step ($n = 0$): $\\mathrm{LHS} = \\frac{3}{4^0} = 3$, and $\\mathrm{RHS} = \\frac{4^{0+1}-1}{4^0} = \\frac{4-1}{1} = 3$. Thus $\\mathrm{LHS} = \\mathrm{RHS}$, so $P(0)$ is true.",
+      "Inductive hypothesis: Assume $P(k)$ holds for some integer $k \\ge 0$, i.e.: $3 + \\frac{3}{4} + \\cdots + \\frac{3}{4^k} = \\frac{4^{k+1}-1}{4^k}$.",
+      "Inductive step: We want to prove $P(k+1)$, i.e., $3 + \\frac{3}{4} + \\cdots + \\frac{3}{4^{k+1}} = \\frac{4^{k+2}-1}{4^{k+1}}$.",
+      "Add the term $\\frac{3}{4^{k+1}}$ to both sides of the inductive hypothesis: $$\\frac{4^{k+1}-1}{4^k} + \\frac{3}{4^{k+1}} = \\frac{4(4^{k+1}-1) + 3}{4^{k+1}} = \\frac{4^{k+2}-4+3}{4^{k+1}} = \\frac{4^{k+2}-1}{4^{k+1}}$$",
+      "Therefore $P(k+1)$ is true, and by mathematical induction $P(n)$ holds for all integers $n \\ge 0$."
+    ],
+    "rubricEn": [
+      "State $P(n)$ and verify the base case $P(0)$ (1 mark).",
+      "Write the inductive hypothesis $P(k)$ and goal $P(k+1)$ (1 mark).",
+      "Add $\\frac{3}{4^{k+1}}$, combine over a common denominator, and simplify to the RHS of $P(k+1)$ (1.5 marks).",
+      "Concluding statement by mathematical induction (0.5 marks)."
+    ],
+    "finalEn": "Proved by mathematical induction that the identity holds for all integers $n \\ge 0$.",
+    "trapEn": "The most common mistakes are starting at $n = 1$ instead of $n = 0$, or making a sign/distribution error when multiplying $(4^{k+1}-1)$ by $4$ and forgetting to distribute onto $(-1)$."
+  },
+  "final_41_1_q1_c": {
+    "hintEn": "A single counterexample suffices to disprove each of the four properties. Check missing pairs in $R$ and the composition $R \\circ R$.",
+    "methodLabelEn": "Relation Properties Verification",
+    "stepsEn": [
+      "Reflexive: Since $z \\in A$ but $(z, z) \\notin R$, relation $R$ is not reflexive.",
+      "Symmetric: Since $(y, x) \\in R$ but $(x, y) \\notin R$ (or because $R^{-1} = \\{(x,x), (x,y), (y,y), (z,y), (y,z)\\} \\neq R$), $R$ is not symmetric.",
+      "Antisymmetric: Since $(y, z) \\in R$ and $(z, y) \\in R$ while $y \\neq z$, $R$ is not antisymmetric.",
+      "Transitive: Since $(z, y) \\in R$ and $(y, x) \\in R$ yet $(z, x) \\notin R$ (and also $(z, y), (y, z) \\in R$ yet $(z, z) \\notin R$), $R$ is not transitive. This can also be verified via $R^2 = R \\circ R = \\{(x,x), (y,x), (y,y), (y,z), (z,x), (z,y), (z,z)\\} \\not\\subseteq R$."
+    ],
+    "rubricEn": [
+      "Identify that $R$ is not reflexive with counterexample $(z, z) \\notin R$ (1 mark).",
+      "Identify that $R$ is not symmetric with a counterexample or $R^{-1} \\neq R$ (1 mark).",
+      "Identify that $R$ is not antisymmetric with counterexample $(y,z), (z,y) \\in R, y \\neq z$ (1 mark).",
+      "Identify that $R$ is not transitive with a counterexample or $R^2 \\not\\subseteq R$ (1 mark)."
+    ],
+    "finalEn": "Relation $R$: not reflexive, not symmetric, not antisymmetric, and not transitive.",
+    "trapEn": "Be careful: failing to be symmetric does not imply a relation is antisymmetric; they are not logical opposites. Also, in the original answer key, $(z, y)$ was mistakenly highlighted along with $(z, x)$, whereas the two genuinely new pairs in $R^2 \\setminus R$ are $(z, x)$ and $(z, z)$."
+  },
+  "final_41_1_q2_a": {
+    "hintEn": "Apply De Morgan's law first to rewrite the function as a sum of products (SP), then expand each term by inserting missing variables via $(a + \\bar{a}) = 1$. For CPS, use $\\mathrm{CPS}(f) = \\overline{\\mathrm{CSP}(\\bar{f})}$.",
+    "methodLabelEn": "Boolean Algebra & Canonical Forms (De Morgan)",
+    "stepsEn": [
+      "For CSP: simplify $f$ using De Morgan's law: $$f(x,y,z) = \\overline{x + \\bar{x}\\bar{y}z} = \\bar{x} \\cdot (x + y + \\bar{z}) = \\bar{x}x + \\bar{x}y + \\bar{x}\\bar{z} = \\bar{x}y + \\bar{x}\\bar{z}$$",
+      "Insert missing variables in each term: $$\\bar{x}y(z + \\bar{z}) + \\bar{x}(y + \\bar{y})\\bar{z} = \\bar{x}yz + \\bar{x}y\\bar{z} + \\bar{x}y\\bar{z} + \\bar{x}\\bar{y}\\bar{z}$$",
+      "After removing duplicates, the canonical sum of products is: $$\\mathrm{CSP}(f) = \\bar{x}yz + \\bar{x}y\\bar{z} + \\bar{x}\\bar{y}\\bar{z}$$",
+      "For CPS: find the complement $\\bar{f}(x,y,z) = x + \\bar{x}\\bar{y}z$, then expand it: $$\\bar{f} = x(y+\\bar{y})(z+\\bar{z}) + \\bar{x}\\bar{y}z$$",
+      "So the minterms of $\\bar{f}$ are: $$\\mathrm{CSP}(\\bar{f}) = xyz + xy\\bar{z} + x\\bar{y}z + x\\bar{y}\\bar{z} + \\bar{x}\\bar{y}z$$",
+      "Applying De Morgan's complement to $\\mathrm{CSP}(\\bar{f})$ yields: $$\\mathrm{CPS}(f) = (\\bar{x}+\\bar{y}+\\bar{z})(\\bar{x}+\\bar{y}+z)(\\bar{x}+y+\\bar{z})(\\bar{x}+y+z)(x+y+\\bar{z})$$"
+    ],
+    "rubricEn": [
+      "Simplify $f$ and find all three minterms of $\\mathrm{CSP}(f)$ (2 marks).",
+      "Find $\\mathrm{CSP}(\\bar{f})$, then complement every literal and operator to obtain the five factors of $\\mathrm{CPS}(f)$ (2 marks)."
+    ],
+    "finalEn": "$$\\mathrm{CSP}(f) = \\bar{x}yz + \\bar{x}y\\bar{z} + \\bar{x}\\bar{y}\\bar{z}$$ $$\\mathrm{CPS}(f) = (\\bar{x}+\\bar{y}+\\bar{z})(\\bar{x}+\\bar{y}+z)(\\bar{x}+y+\\bar{z})(\\bar{x}+y+z)(x+y+\\bar{z})$$",
+    "trapEn": "The total number of terms in $\\mathrm{CSP}(f)$ plus factors in $\\mathrm{CPS}(f)$ must always equal $2^3 = 8$ (here $3 + 5 = 8$). Also do not miss the top complement bar covering all of $x + \\bar{x}\\bar{y}z$."
+  },
+  "final_41_1_q2_b": {
+    "hintEn": "First look for the largest possible groups (size 4 or 2), remembering wrap-around between the first and last rows and between the first and last columns.",
+    "methodLabelEn": "Karnaugh Map Minimization (MSP)",
+    "stepsEn": [
+      "Notice there are nine $1$s in this 4-variable Karnaugh map.",
+      "Quad (red): cells in rows $\\bar{x}\\bar{y}, \\bar{x}y$ and columns $z\\bar{w}, \\bar{z}\\bar{w}$ give the term $\\bar{x}\\bar{w}$.",
+      "Vertically wrapping quad (green): cells in rows $xy, \\bar{x}y$ and columns $z\\bar{w}, \\bar{z}\\bar{w}$ give the term $y\\bar{w}$.",
+      "Horizontally wrapping pair (orange): cells $(x\\bar{y}, zw)$ and $(x\\bar{y}, \\bar{z}w)$ give the term $x\\bar{y}w$ (essential for covering $x\\bar{y}\\bar{z}w$).",
+      "Vertical pair (blue): cells $(xy, zw)$ and $(x\\bar{y}, zw)$ give the term $xzw$ to cover the remaining cell $(xy, zw)$ (equivalently, it can be replaced by $xyz$ using $(xy, zw)$ and $(xy, z\\bar{w})$).",
+      "Sum the four terms to get the minimized MSP form."
+    ],
+    "rubricEn": [
+      "Cover the two quads $\\bar{x}\\bar{w}$ and $y\\bar{w}$ correctly (1 mark).",
+      "Cover the two pairs $xzw$ (or $xyz$) and $x\\bar{y}w$ and write the final result (1 mark)."
+    ],
+    "finalEn": "$$\\mathrm{MSP}(g) = \\bar{x}\\bar{w} + y\\bar{w} + xzw + x\\bar{y}w$$",
+    "trapEn": "A common error is overlooking the wrap-around between the first and last columns ($zw$ and $\\bar{z}w$), leaving cell $(x\\bar{y}, \\bar{z}w)$ as an isolated 4-variable term instead of a pair. Also note this problem accepts another equivalent solution replacing $xzw$ with $xyz$."
+  },
+  "final_41_1_q3_a": {
+    "hintEn": "Compute the degree sequence of each graph first, match vertices of unique degree (such as the degree-2 vertex), and verify that all edges are preserved.",
+    "methodLabelEn": "Graph Isomorphism Mapping",
+    "stepsEn": [
+      "Count vertices and edges: both graphs have $|V| = 6$ and $|E| = 10$.",
+      "Vertex degrees in $G$: $\\deg(3) = 2$, $\\deg(1) = \\deg(6) = 3$, $\\deg(2) = \\deg(4) = \\deg(5) = 4$.",
+      "Vertex degrees in $H$: $\\deg(d) = 2$, $\\deg(a) = \\deg(f) = 3$, $\\deg(b) = \\deg(c) = \\deg(e) = 4$. The degree sequences match: $(4, 4, 4, 3, 3, 2)$.",
+      "The unique degree-2 vertex is $3$ in $G$ and $d$ in $H$, so set $f(3) = d$.",
+      "Define the bijection: $f(1) = a,\\ f(2) = b,\\ f(3) = d,\\ f(4) = c,\\ f(5) = e,\\ f(6) = f$.",
+      "Verify preservation of all ten edges: $(1,2)\\mapsto(a,b)$, $(1,4)\\mapsto(a,c)$, $(1,6)\\mapsto(a,f)$, $(2,3)\\mapsto(b,d)$, $(2,4)\\mapsto(b,c)$, $(2,5)\\mapsto(b,e)$, $(3,5)\\mapsto(d,e)$, $(4,5)\\mapsto(c,e)$, $(4,6)\\mapsto(c,f)$, $(5,6)\\mapsto(e,f)$. All are edges in $H$."
+    ],
+    "rubricEn": [
+      "State that the graphs are isomorphic ($G \\cong H$) (0.5 marks).",
+      "Provide the valid bijection $f$ between the vertices of $G$ and $H$ (1.5 marks)."
+    ],
+    "finalEn": "The graphs are isomorphic ($G \\cong H$) via the bijection: $$\\begin{array}{c|cccccc} x & 1 & 2 & 3 & 4 & 5 & 6 \\\\ \\hline f(x) & a & b & d & c & e & f \\end{array}$$",
+    "trapEn": "Matching vertex counts, edge counts, and degree sequences is not sufficient to prove isomorphism; you must provide an explicit bijection and verify adjacency (edge) preservation. Note that vertex $4$ maps to $c$, not $d$, because $\\deg(4) = 4 = \\deg(c)$."
+  },
+  "final_41_1_q3_b": {
+    "hintEn": "Label the rows and columns $a, b, c, d$ and extract the edges from the entries equal to $1$ in the upper triangle of the matrix.",
+    "methodLabelEn": "Adjacency Matrix Analysis",
+    "stepsEn": [
+      "Label the vertices $a, b, c, d$ in order. From the symmetric matrix, the edges are: $E(J) = \\{\\{a,b\\}, \\{a,c\\}, \\{a,d\\}, \\{c,d\\}\\}$.",
+      "For (i): notice that vertices $a, c, d$ form a 3-cycle $C_3: a - c - d - a$ (odd length = 3). Since a bipartite graph contains no odd cycles, $J$ is not bipartite.",
+      "For (ii): graph $J$ contains a cycle ($a - c - d - a$), and $|E| = 4 \\neq |V| - 1 = 3$, so $J$ is not a tree."
+    ],
+    "rubricEn": [
+      "Prove $J$ is not bipartite by identifying the odd cycle $C_3: a, c, d$ (1 mark).",
+      "Prove $J$ is not a tree by noting a cycle or $|E| = 4 \\neq 3 = |V| - 1$ (1 mark)."
+    ],
+    "finalEn": "(i) $J$ is not bipartite (contains $C_3$).\n(ii) $J$ is not a tree (contains a cycle and has $4 \\neq 3$ edges).",
+    "trapEn": "When counting edges from the adjacency matrix of an undirected graph, avoid double-counting: sum only above the main diagonal or divide the total matrix sum by 2."
+  },
+  "final_41_1_q3_c": {
+    "hintEn": "Every tree satisfies the fundamental relation $e = v - 1$. Substitute this into the given equation and check whether $v$ is a natural number.",
+    "methodLabelEn": "Tree Edge-Vertex Property",
+    "stepsEn": [
+      "Assume for contradiction that there exists a tree with $v$ vertices and $e$ edges such that $3v = 5e$.",
+      "Because the graph is a tree, $e = v - 1$.",
+      "Substituting into the equation: $3v = 5(v - 1) \\Rightarrow 3v = 5v - 5 \\Rightarrow 2v = 5 \\Rightarrow v = \\frac{5}{2}$.",
+      "Since the number of vertices must be a positive integer ($v \\in \\mathbb{N}$) and $\\frac{5}{2} \\notin \\mathbb{N}$, this is a contradiction."
+    ],
+    "rubricEn": [
+      "Use $e = v - 1$ and substitute into $3v = 5e$ (1 mark).",
+      "Solve to get $v = \\frac{5}{2} \\notin \\mathbb{N}$ and conclude no such tree exists (1 mark)."
+    ],
+    "finalEn": "No, there is no tree satisfying $3v = 5e$ because it leads to $v = \\frac{5}{2} \\notin \\mathbb{N}$.",
+    "trapEn": "Do not omit the full mathematical justification stating that $v$ is not a positive integer; answering \"no\" alone without proof earns no credit."
+  },
+  "final_41_1_q3_d": {
+    "hintEn": "For a complete graph $K_n$ to be a tree, it must contain no triangles ($C_3$), so $n \\le 2$. Also, a complete bipartite graph $K_{m,n}$ requires two non-empty parts.",
+    "methodLabelEn": "Special Graph Classification",
+    "stepsEn": [
+      "Complete graphs $K_n$ contain $C_3$ for all $n \\ge 3$, so they are neither trees nor bipartite.",
+      "Graph $K_2$ consists of two vertices and one edge between them: it is complete ($K_2$), complete bipartite ($K_{1,1}$), and connected with no cycles, hence a tree.",
+      "(Note: $K_1$ is complete and a tree, but is usually not considered complete bipartite since one part would be empty, so the unique standard answer is $K_2 \\cong K_{1,1}$.)"
+    ],
+    "rubricEn": [
+      "State $K_2$ or $K_{1,1}$ or draw two vertices connected by one edge (1 mark)."
+    ],
+    "finalEn": "The required example is $K_{1,1} \\cong K_2$ (two vertices connected by a single edge).",
+    "trapEn": "Do not choose $K_3$ or $K_4$ because they contain cycles (neither trees nor bipartite), and do not choose $K_{1,2}$ because it is not complete."
+  },
+  "final_41_1_q4_a": {
+    "hintEn": "Insert the words in the given order starting with the first word as the root, placing alphabetically smaller words in the left subtree and larger words in the right subtree.",
+    "methodLabelEn": "Binary Search Tree Construction",
+    "stepsEn": [
+      "`beetle` is the first word, so it becomes the root.",
+      "`fly`: since `fly` > `beetle`, place it as the right child of `beetle`.",
+      "`ant`: since `ant` < `beetle`, place it as the left child of `beetle`.",
+      "`butterfly`: compare with `beetle` (`bu` > `be` -> right), then with `fly` (`bu` < `f` -> left), so it is the left child of `fly`.",
+      "`bee`: compare with `beetle` (`bee` < `beet` -> left), then with `ant` (`b` > `a` -> right), so it is the right child of `ant`.",
+      "`termite`: compare with `beetle` (`t` > `b` -> right), then with `fly` (`t` > `f` -> right), so it is the right child of `fly`."
+    ],
+    "rubricEn": [
+      "Place root `beetle` and left branch (`ant` with right child `bee`) correctly (1 mark).",
+      "Place right branch (`fly` with left child `butterfly` and right child `termite`) correctly (1 mark)."
+    ],
+    "finalEn": "Final tree: root `beetle`; left `ant` (right of `ant` is `bee`); right `fly` (left of `fly` is `butterfly` and right is `termite`).",
+    "trapEn": "Pay attention when comparing `bee` and `beetle`: the shorter prefix word (`bee`) comes alphabetically before the longer word (`beetle`). Also `be` < `bu` when comparing `beetle` and `butterfly`."
+  },
+  "final_41_1_q4_b": {
+    "hintEn": "For a general ordered rooted tree: Preorder = (root, then all subtrees left to right), Inorder = (first subtree, then root, then remaining subtrees), Postorder = (all subtrees left to right, then root).",
+    "methodLabelEn": "Ordered Rooted Tree Traversals",
+    "stepsEn": [
+      "Tree structure: children of $a$ are $(b, c, d)$; children of $b$ are $(e, f)$; children of $c$ are $(g, h, i)$; children of $g$ are $(j, k)$; children of $k$ are $(l, m)$.",
+      "(i) Preorder: visit root $a$, then subtree $b$: $(b, e, f)$, then subtree $c$: $(c, g, j, k, l, m, h, i)$, then $d$. Result: $a, b, e, f, c, g, j, k, l, m, h, i, d$.",
+      "(ii) Inorder: visit first subtree $T(b)$: $(e, b, f)$, then root $a$, then remaining subtrees of $a$: in $T(c)$ visit first subtree $T(g)$: $(j, g, l, k, m)$, then $c$, then $h, i$, and finally $d$. Result: $e, b, f, a, j, g, l, k, m, c, h, i, d$.",
+      "(iii) Postorder: visit $T(b)$: $(e, f, b)$, then $T(c)$: ($T(g)$: $j, l, m, k, g$, then $h, i$, then $c$), then $d$, and finally root $a$. Result: $e, f, b, j, l, m, k, g, h, i, c, d, a$."
+    ],
+    "rubricEn": [
+      "Correct Preorder traversal (2 marks).",
+      "Correct Inorder traversal (2 marks).",
+      "Correct Postorder traversal (2 marks)."
+    ],
+    "finalEn": "(i) Preorder: `a b e f c g j k l m h i d`\n(ii) Inorder: `e b f a j g l k m c h i d`\n(iii) Postorder: `e f b j l m k g h i c d a`",
+    "trapEn": "In Inorder for a non-binary tree (such as $a$ and $c$, each with 3 children), the parent is listed after the **first subtree only** and before the second and third — not between the second and third! Also verify each traversal contains exactly 13 nodes."
+  },
+  "final_41_1_q4_c": {
+    "hintEn": "The main operator splitting the expression into two parts is `/`, so it is the root. Then Prefix is Preorder of the tree, and Postfix is Postorder of the tree.",
+    "methodLabelEn": "Expression Trees & Polish Notations",
+    "stepsEn": [
+      "(i) Building the tree: root `/`; left subtree `*` (left `+` with children `4` and `y`, right `x`); right subtree `↑` (left `-` with children `y` and `3`, right `4`).",
+      "(ii) Prefix notation (= Preorder): visit root, then left, then right to get `/ * + 4 y x ↑ - y 3 4`.",
+      "(iii) Postfix notation (= Postorder): visit left, then right, then root to get `4 y + x * y 3 - 4 ↑ /`."
+    ],
+    "rubricEn": [
+      "Draw the expression tree correctly with all operators and leaves (2 marks).",
+      "Write the correct Prefix notation (1 mark).",
+      "Write the correct Postfix notation (1 mark)."
+    ],
+    "finalEn": "(i) Tree rooted at `/` with children `*` and `↑` as shown in the diagram.\n(ii) Prefix: `/ * + 4 y x ↑ - y 3 4`\n(iii) Postfix: `4 y + x * y 3 - 4 ↑ /`",
+    "trapEn": "Parentheses are never written in Prefix or Postfix notation, and operand order must not be swapped for non-commutative operators such as `/`, `-`, and `↑`."
+  },
+  "final_41_1_q4_d": {
+    "hintEn": "In DFS we move to the farthest unvisited vertex before backtracking, while in BFS we visit all neighbors of the current vertex first before advancing to the next level. Since the question asks for any spanning tree (not strictly alphabetical), any consistent ordering is accepted.",
+    "methodLabelEn": "DFS & BFS Spanning Trees",
+    "stepsEn": [
+      "Vertices of graph $L$: $\\{u, v, w, x, y, z\\}$, and edges: $\\{(u,v), (u,y), (u,z), (v,w), (w,x), (w,y), (x,y), (y,z)\\}$.",
+      "(i) DFS from root $v$ (taking $w$ before $u$ as in the approved key): start at $v$ and follow $w \\to x \\to y \\to z \\to u$. The spanning tree edges are: $\\{(v,w), (w,x), (x,y), (y,z), (z,u)\\}$.",
+      "(ii) BFS from root $v$ (taking $w$ before $u$): level 1 adds $w$ then $u$ via $(v,w)$ and $(v,u)$. Then from $w$ add all its unvisited neighbors $x, y$ via $(w,x)$ and $(w,y)$. Finally from $u$ add $z$ via $(u,z)$. The spanning tree edges are: $\\{(v,w), (v,u), (w,x), (w,y), (u,z)\\}$."
+    ],
+    "rubricEn": [
+      "Draw a valid DFS spanning tree rooted at $v$ with 5 edges (1 mark).",
+      "Draw a valid BFS spanning tree rooted at $v$ with 5 edges (1 mark)."
+    ],
+    "finalEn": "(i) DFS edges: $(v,w), (w,x), (x,y), (y,z), (z,u)$.\n(ii) BFS edges: $(v,w), (v,u), (w,x), (w,y), (u,z)$.",
+    "trapEn": "Note: The approved solution chose $w$ before $u$ (non-alphabetical order), which is valid because the question did not require alphabetical order; using alphabetical order in BFS would attach $y$ and $z$ to $u$ instead of attaching $y$ to $w$. Always verify the resulting tree covers all 6 vertices and has exactly 5 edges with no cycles."
+  }
+}

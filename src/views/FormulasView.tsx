@@ -61,15 +61,18 @@ export const FormulasView: React.FC<FormulasViewProps> = ({ lang, dataset, onOpe
           </button>
           {showQuickRef && (
             <div className="px-4 pb-3 pt-2 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-              {quickReference.map((item, idx) => (
-                <div key={idx} className="px-3 py-2 rounded border border-slate-200 dark:border-slate-800 bg-[#FAFAF9] dark:bg-[#0B0F14] space-y-1">
-                  <div className="flex items-center justify-between gap-2 text-[11px]">
-                    <span className="font-bold text-slate-800 dark:text-slate-200">{pickBi(lang, item.labelAr, item.labelEn)}</span>
-                    <span dir={lang === 'en' ? 'rtl' : 'ltr'} className="text-[10px] text-slate-500">{pickSecondary(lang, item.labelAr, item.labelEn)}</span>
+              {quickReference.map((item, idx) => {
+                const sec = pickSecondary(lang, item.labelAr, item.labelEn);
+                return (
+                  <div key={idx} className="px-3 py-2 rounded border border-slate-200 dark:border-slate-800 bg-[#FAFAF9] dark:bg-[#0B0F14] space-y-1">
+                    <div className="flex items-center justify-between gap-2 text-[11px]">
+                      <span className="font-bold text-slate-800 dark:text-slate-200">{pickBi(lang, item.labelAr, item.labelEn)}</span>
+                      {sec && <span dir="ltr" className="text-[10px] text-slate-500">{sec}</span>}
+                    </div>
+                    <LatexBlock tex={item.tex} displayMode={false} className="text-xs font-bold text-blue-800 dark:text-blue-300" />
                   </div>
-                  <LatexBlock tex={item.tex} displayMode={false} className="text-xs font-bold text-blue-800 dark:text-blue-300" />
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </section>
@@ -117,7 +120,9 @@ export const FormulasView: React.FC<FormulasViewProps> = ({ lang, dataset, onOpe
               <div className="flex flex-wrap items-center gap-2">
                 <span dir="ltr" className="text-xs font-bold text-blue-700 dark:text-blue-400">{ch.code}</span>
                 <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">{pickBi(lang, ch.titleAr, ch.titleEn)}</h2>
-                <span dir={lang === 'en' ? 'rtl' : 'ltr'} className="text-xs font-semibold text-slate-500 dark:text-slate-400">· {pickSecondary(lang, ch.titleAr, ch.titleEn)}</span>
+                {pickSecondary(lang, ch.titleAr, ch.titleEn) && (
+                  <span dir="ltr" className="text-xs font-semibold text-slate-500 dark:text-slate-400">· {pickSecondary(lang, ch.titleAr, ch.titleEn)}</span>
+                )}
               </div>
               <div className="flex items-center gap-1.5">
                 {onOpenChapterLesson && (
@@ -147,46 +152,43 @@ export const FormulasView: React.FC<FormulasViewProps> = ({ lang, dataset, onOpe
                   {fv.termsTitle}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                  {ch.glossary.map((g, gidx) => (
-                    <div key={gidx} className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-800 bg-[#FAFAF9] dark:bg-[#0B0F14] flex items-center justify-between gap-2 text-xs">
-                      <div className="min-w-0">
-                        <div className="font-bold text-slate-900 dark:text-slate-100 truncate">{pickBi(lang, g.nameAr, g.nameEn)}</div>
-                        <div dir={lang === 'en' ? 'rtl' : 'ltr'} className="text-[11px] text-slate-500 dark:text-slate-400 truncate text-start">{pickSecondary(lang, g.nameAr, g.nameEn)}</div>
+                  {ch.glossary.map((g, gidx) => {
+                    const sec = pickSecondary(lang, g.nameAr, g.nameEn);
+                    return (
+                      <div key={gidx} className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-800 bg-[#FAFAF9] dark:bg-[#0B0F14] flex items-center justify-between gap-2 text-xs">
+                        <div className="min-w-0">
+                          <div className="font-bold text-slate-900 dark:text-slate-100 truncate">{pickBi(lang, g.nameAr, g.nameEn)}</div>
+                          {sec && <div dir="ltr" className="text-[11px] text-slate-500 dark:text-slate-400 truncate text-start">{sec}</div>}
+                        </div>
+                        <div dir="ltr" className="font-bold text-blue-700 dark:text-blue-400 shrink-0">
+                          <MathText text={`$${g.symbol}$`} />
+                        </div>
                       </div>
-                      <div dir="ltr" className="font-bold text-blue-700 dark:text-blue-400 shrink-0">
-                        <MathText text={`$${g.symbol}$`} />
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             )}
 
             <div className="divide-y divide-slate-200 dark:divide-slate-800">
-              {ch.formulas.map((f, idx) => (
-                <div key={idx} className="px-4 py-3 space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-extrabold text-slate-900 dark:text-slate-100">{pickBi(lang, f.labelAr, f.labelEn)}</span>
-                    <span dir={lang === 'en' ? 'rtl' : 'ltr'} className="text-[11px] font-bold text-slate-500 dark:text-slate-400">{pickSecondary(lang, f.labelAr, f.labelEn)}</span>
-                  </div>
-                  <LatexBlock tex={f.tex} displayMode={true} className="text-sm text-slate-900 dark:text-slate-100" />
-                  {(f.whenAr || f.whenEn) && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-[11px] leading-5">
-                      {lang === 'en' ? (
-                        <>
-                          {f.whenEn && (
-                            <div dir="ltr" className="text-slate-700 dark:text-slate-300">
-                              <MathText dir="ltr" text={f.whenEn} />
-                            </div>
-                          )}
-                          {f.whenAr && (
-                            <div dir="rtl" className="text-slate-500 dark:text-slate-400">
-                              <MathText dir="rtl" text={f.whenAr} />
-                            </div>
-                          )}
-                        </>
+              {ch.formulas.map((f, idx) => {
+                const secLbl = pickSecondary(lang, f.labelAr, f.labelEn);
+                return (
+                  <div key={idx} className="px-4 py-3 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-extrabold text-slate-900 dark:text-slate-100">{pickBi(lang, f.labelAr, f.labelEn)}</span>
+                      {secLbl && <span dir="ltr" className="text-[11px] font-bold text-slate-500 dark:text-slate-400">{secLbl}</span>}
+                    </div>
+                    <LatexBlock tex={f.tex} displayMode={true} className="text-sm text-slate-900 dark:text-slate-100" />
+                    {(f.whenAr || f.whenEn) && (
+                      lang === 'en' ? (
+                        f.whenEn ? (
+                          <div dir="ltr" className="text-[11px] leading-5 text-slate-700 dark:text-slate-300">
+                            <MathText dir="ltr" text={f.whenEn} />
+                          </div>
+                        ) : null
                       ) : (
-                        <>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-[11px] leading-5">
                           {f.whenAr && (
                             <div dir="rtl" className="text-slate-700 dark:text-slate-300">
                               <MathText dir="rtl" text={f.whenAr} />
@@ -197,12 +199,12 @@ export const FormulasView: React.FC<FormulasViewProps> = ({ lang, dataset, onOpe
                               <MathText dir="ltr" text={f.whenEn} />
                             </div>
                           )}
-                        </>
-                      )}
-                    </div>
-                  )}
-                </div>
-              ))}
+                        </div>
+                      )
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </section>
         ))}
