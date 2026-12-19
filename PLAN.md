@@ -1,0 +1,38 @@
+# MATH 151 (ريض 151 — Discrete Mathematics) Study Platform — Living Plan
+
+> **Status:** `COMPLETE — SYLLABUS-461 LEARNING-FIRST EDITION BUILT, VALIDATED & VISUALLY VERIFIED`
+> **Workspace Root:** `c:\Users\f\Documents\cmds\New folder\!inprog\math151`
+> **Source Materials:** `C:\Users\f\OneDrive - King Saud University\academic\448\ريض151`
+> **Privacy Exclusion:** `Adobe Scan 17 Nov 2026.pdf` is strictly excluded (0 references verified in export & assets).
+
+---
+
+## 1. Context Synthesized from Sibling Platforms
+- **From `phys103` (Primary UI/UX & Pipeline Architecture):**
+  - Scientific-instrument restraint (`#FAFAF9`/`#FFFFFF` light, `#0B0F14`/`#131920` dark, `1px` borders, single cobalt accent `#1D4ED8`/`#3B82F6`). Zero glows, gradients, glassmorphism, streaks, or cheerleading copy.
+  - Arabic RTL shell (`Tajawal`) with strictly LTR English/KaTeX equations and zero horizontal scrollbars on `.math-inline`.
+  - 6 terse 1-word tabs fitting 390px mobile: `الخريطة`, `التعلم`, `الخطة`, `التدريب`, `الاختبارات`, `القوانين` (no `العملي` tab).
+  - Personal goal/daily-progress strip, `مهام اليوم` synced daily plan, `الشفافية` completeness panel, `FoundationPanel` drawer with bilingual terms & worked examples, `check_katex.mjs` gate, GitHub Pages deploy workflow (`base: '/math151/'` + `404.html`).
+- **From `math106` (Written-Math Pedagogy):**
+  - Written multi-part free-response problems with explicit point values (`kind: 'written'`), progressive line-by-line solution reveal (`تلميح` → `الخطوة التالية` → `الحل الكامل`), Full-Mark Grading Rubric checklist, Common Pitfalls (`trapAr`), and self-rating bar (`متقن` / `مراجعة` / `صعب`).
+  - Timed past exams with post-submission **Guided Rubric Self-Grading** (`كامل` / `جزئي` / `خطأ` → computed points score & per-chapter breakdown).
+
+## 2. Official 6-Chapter / 26-Skill Taxonomy (`S1.1`–`S6.4`) — Aligned with `Math 151-New Syllabus-461.pdf`
+- **Ch. 1 (`mid1`) — Propositional Logic & Quantifiers:** `S1.1`, `S1.2`, `S1.3`, `S1.4` (`1.1, 1.3, 1.4` included; `1.2, 1.5, 1.6` excluded)
+- **Ch. 2 (`mid1`) — Methods of Proof & Induction:** `S2.1`, `S2.2`, `S2.3`, ~~`S2.4`~~ *(excluded `1.8`)*, `S2.5`, **`S2.6`** *(added `5.2` Strong Induction Q1–Q3)*
+- **Ch. 3 (`mid2`) — Relations:** `S3.1`, `S3.2`, `S3.3`, `S3.4` (`9.1, 9.3, 9.5, 9.6` included, incl. inverse/complement & `6a≡b mod 5`)
+- **Ch. 4 (`mid2`) — Graph Theory:** `S4.1`, `S4.2`, `S4.3`, `S4.4` (`10.1` no Graph Models, `10.2, 10.3, 10.4` incl. `r`-regular `|E|=nr/2` & `iso_pqrstu`)
+- **Ch. 5 (`final`) — Trees:** `S5.1`, `S5.2` *(BST only)*, ~~`S5.3`~~ *(excluded `11.3`)*, `S5.4` *(incl. `span_abcdgh` root `g`)*
+- **Ch. 6 (`final`) — Boolean Algebra:** `S6.1`, `S6.2` *(incl. duality `CPS(f)=[CSP(f^d)]^d`)*, `S6.3` *(up to p.835; no Quine–McCluskey/Don't-Cares)*, ~~`S6.4`~~ *(excluded `12.3`)*
+
+**Final-Exam Included Skills:** `23` included + `3` optional/excluded (`S2.4`, `S5.3`, `S6.4`).
+
+## 3. Milestone Tracker
+| Phase | Milestone | Status |
+|---|---|---|
+| **1** | Scaffolding, config, `PLAN.md`, `check_katex.mjs`, `npm install` | **Done** |
+| **2** | Render 8 exam/exercise PDFs (`126p`) + 4 standalone images & extract 22 lecture/syllabus PDFs (`773p`) | **Done** |
+| **3** | Complete visual transcription & independent verification across **8 batches** (`213` raw records, incl. `batch_h_syllabus_461.json` + bonus Finals + `23` KSU 1448H lecture gap-fillers) + **`64` unique WebP diagram crops** | **Done** |
+| **4** | `26` rich textbook lessons (`pipeline/lessons/ch*.py`, **`100` fully-explained worked examples**), Syllabus-461 flags, repeat linking, KaTeX gate (**`11,098` checked, `0` errors**), privacy check (**`0` leaks**), export (`170` verified Qs, `21` sources [`11` complete papers, `10` partial/exercise sets], `public/data/math151.json`) | **Done** |
+| **5** | React 18 + TS + Tailwind + KaTeX web app (`src/`, **6 views** centered on **`LearnView` (`التعلم`)** with example-first expanded lessons, Syllabus-461 toggle, progressive reveal, rubric self-grading, and recursive `MathText` inline `**bold**`/`` `code` ``/`$math$` tokenizer) | **Done** |
+| **6** | `tsc --noEmit` (`0` errors), `vite build` (`dist/` verified, `64` WebPs), live Playwright QA v2 (`1280×800` & `390×844`, light & dark mode, **all-26-lesson sweep**: `0` console errors, `0` HTTP `>=400`, `0px` overflow, `0` `.math-inline` scrollbars, `0` raw LaTeX/markdown leaks, `0` broken images, lesson mark-read+next PASS) | **Done** |

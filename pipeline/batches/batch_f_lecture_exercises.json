@@ -1,0 +1,1027 @@
+[
+  {
+    "examId": "lect_1448_ch1",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 1",
+    "examTitleEn": "Ch. 1 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch1",
+    "qLabel": "Ex 1.1",
+    "qOrder": 1,
+    "points": 2,
+    "skillId": "S1.1",
+    "stem": "Use the truth table to decide whether the following compound proposition is a tautology, a contradiction, or a contingency: $(p \\wedge q) \\to (\\neg p \\to q)$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "أنشئ جدول الصدق لمتغيرين ($2^2 = 4$ صفوف)، ثم احسب الأعمدة الوسيطة $\\neg p$ و $p \\wedge q$ و $\\neg p \\to q$ قبل العمود النهائي.",
+      "methodLabel": "Truth Table Classification (التصنيف بجدول الصدق)",
+      "formula": "a \\to b \\equiv F \\iff (a = T \\;\\text{and}\\; b = F)",
+      "stepsAr": [
+        "عدد المتغيرات $n = 2$، إذن عدد الصفوف في جدول الصدق هو $2^2 = 4$ صفوف.",
+        "نحسب الأعمدة الوسيطة والعمود النهائي كما في الجدول التالي:",
+        "$$\\begin{array}{c|c|c|c|c|c} p & q & \\neg p & p \\wedge q & \\neg p \\to q & (p \\wedge q) \\to (\\neg p \\to q) \\\\ \\hline T & T & F & T & T & T \\\\ T & F & F & F & T & T \\\\ F & T & T & F & T & T \\\\ F & F & T & F & F & T \\end{array}$$",
+        "نلاحظ أن جميع قيم العمود النهائي صائبة ($T$) في الصفوف الأربعة كافة.",
+        "إذن العبارة المركبة تحصيل حاصل (Tautology)."
+      ],
+      "rubricAr": [
+        "بناء الأعمدة الأساسية $(p, q)$ بجميع التركيبات الأربع (0.5 درجة).",
+        "حساب الأعمدة الوسيطة $\\neg p$ و $p \\wedge q$ و $\\neg p \\to q$ بشكل صحيح (1 درجة).",
+        "حساب العمود النهائي واستنتاج أنها Tautology (0.5 درجة)."
+      ],
+      "finalAr": "جميع قيم العمود النهائي هي $T$، لذا فإن $(p \\wedge q) \\to (\\neg p \\to q)$ هي تحصيل حاصل (Tautology).",
+      "trapAr": "العبارة الشرطية $F \\to F$ تكون صائبة ($T$) وليست خاطئة؛ انتبه للصف الأخير حيث $\\neg p \\to q$ قيمتها $F$ لكن المقدمة $p \\wedge q$ قيمتها $F$ أيضاً."
+    }
+  },
+  {
+    "examId": "lect_1448_ch1",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 1",
+    "examTitleEn": "Ch. 1 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch1",
+    "qLabel": "Ex 1.2",
+    "qOrder": 2,
+    "points": 2,
+    "skillId": "S1.1",
+    "stem": "Use the truth table to decide whether the following compound proposition is a tautology, a contradiction, or a contingency: $(p \\vee \\neg q) \\to (p \\wedge q)$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "تذكّر أن العبارة الشرطية تكون خاطئة فقط عندما تكون المقدمة $T$ والنتيجة $F$. افحص كل صف من الصفوف الأربعة.",
+      "methodLabel": "Truth Table Classification (التصنيف بجدول الصدق)",
+      "formula": "\\text{Contingency}: \\text{contains both } T \\text{ and } F",
+      "stepsAr": [
+        "لأن لدينا متغيرين ($p, q$)، نُنشئ جدول صدق مكوّناً من $2^2 = 4$ صفوف.",
+        "نحسب الأعمدة $\\neg q$ ثم $p \\vee \\neg q$ ثم $p \\wedge q$ ثم العبارة الشرطية النهائية:",
+        "$$\\begin{array}{c|c|c|c|c|c} p & q & \\neg q & p \\vee \\neg q & p \\wedge q & (p \\vee \\neg q) \\to (p \\wedge q) \\\\ \\hline T & T & F & T & T & T \\\\ T & F & T & T & F & F \\\\ F & T & F & F & F & T \\\\ F & F & T & T & F & F \\end{array}$$",
+        "بما أن العمود النهائي يحتوي على قيمتين صائبتين ($T$) وقيمتين خاطئتين ($F$)، فإن العبارة ليست تحصيل حاصل ولا تناقضاً.",
+        "إذن العبارة هي عبارة ممكنة/مشروطة (Contingency)."
+      ],
+      "rubricAr": [
+        "إنشاء الصفوف الأربعة والأعمدة الوسيطة بشكل صحيح (1 درجة).",
+        "إكمال العمود النهائي: $T, F, T, F$ (0.5 درجة).",
+        "التصنيف الصحيح كـ Contingency (0.5 درجة)."
+      ],
+      "finalAr": "قيم العمود النهائي هي $(T, F, T, F)$، لذا فإن العبارة $(p \\vee \\neg q) \\to (p \\wedge q)$ هي Contingency.",
+      "trapAr": "لا تتسرع بالحكم من أول صفين؛ يجب التحقق من جميع الصفوف الأربعة للتمييز بين Tautology و Contradiction و Contingency."
+    }
+  },
+  {
+    "examId": "lect_1448_ch1",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 1",
+    "examTitleEn": "Ch. 1 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch1",
+    "qLabel": "Ex 1.3",
+    "qOrder": 3,
+    "points": 3,
+    "skillId": "S1.1",
+    "stem": "Construct the truth table of the compound proposition $p \\wedge \\neg[q \\to (p \\vee r)]$, and determine whether it is a tautology, a contradiction, or a contingency.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "بوجود 3 متغيرات ($p, q, r$) نحتاج إلى $2^3 = 8$ صفوف. احسب ما داخل القوس المربع أولاً ثم انفِه ثم اربطه بـ $p$ بأداة الوصل $\\wedge$.",
+      "methodLabel": "3-Variable Truth Table (جدول صدق لثلاثة متغيرات)",
+      "formula": "\\text{Number of rows} = 2^n = 2^3 = 8",
+      "stepsAr": [
+        "بما أن عدد المتغيرات $n = 3$ فإن عدد الصفوف يساوي $2^3 = 8$ صفوف.",
+        "نحسب الأعمدة بالترتيب: $p \\vee r$، ثم $q \\to (p \\vee r)$، ثم $\\neg[q \\to (p \\vee r)]$، وأخيراً $p \\wedge \\neg[q \\to (p \\vee r)]$:",
+        "$$\\begin{array}{c|c|c|c|c|c|c} p & q & r & p \\vee r & q \\to (p \\vee r) & \\neg[q \\to (p \\vee r)] & p \\wedge \\neg[q \\to (p \\vee r)] \\\\ \\hline T & T & T & T & T & F & F \\\\ T & T & F & T & T & F & F \\\\ T & F & T & T & T & F & F \\\\ T & F & F & T & T & F & F \\\\ F & T & T & T & T & F & F \\\\ F & T & F & F & F & T & F \\\\ F & F & T & T & T & F & F \\\\ F & F & F & F & T & F & F \\end{array}$$",
+        "نلاحظ أن العمود النهائي يساوي $F$ في جميع الصفوف الثمانية.",
+        "إذن العبارة المركبة تناقض منطقي (Contradiction)."
+      ],
+      "rubricAr": [
+        "سرد التركيبات الثماني الصحيحة للمتغيرات $p, q, r$ (0.5 درجة).",
+        "حساب $p \\vee r$ و $q \\to (p \\vee r)$ بدقة (1 درجة).",
+        "حساب النفي $\\neg[q \\to (p \\vee r)]$ والوصل النهائي (1 درجة).",
+        "تحديد أن العبارة Contradiction (0.5 درجة)."
+      ],
+      "finalAr": "العمود النهائي يساوي $F$ لجميع الصفوف الثمانية، إذن العبارة تناقض (Contradiction).",
+      "trapAr": "في الصف السادس ($F, T, F$) تكون $\\neg[q \\to (p \\vee r)] = T$، لكن لأن $p = F$ فإن الوصل $p \\wedge T = F$. انتبه لترتيب الأقواس!"
+    }
+  },
+  {
+    "examId": "lect_1448_ch1",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 1",
+    "examTitleEn": "Ch. 1 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch1",
+    "qLabel": "Ex 1.4",
+    "qOrder": 4,
+    "points": 2,
+    "skillId": "S1.2",
+    "stem": "State the converse, the inverse, and the contrapositive of the following conditional proposition: \\\"If $x \\ge 3$ and $y < 3$, then $x - y > 0$.\\\"",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "حدّد المقدمة $p$ والنتيجة $q$ ثم احسب نفي كل منهما باستخدام قانون دي مورغان عند نفي «and» لتتحوّل إلى «or».",
+      "methodLabel": "Conditional Forms (العكس والمعكوس والمكافئ العكسي)",
+      "formula": "\\text{Converse: } q \\to p,\\quad \\text{Inverse: } \\neg p \\to \\neg q,\\quad \\text{Contrapositive: } \\neg q \\to \\neg p",
+      "stepsAr": [
+        "نحدّد العبارتين البسيطتين: $p$: $x \\ge 3 \\text{ and } y < 3$، و $q$: $x - y > 0$.",
+        "نوجد نفي كل عبارة (مع تطبيق قانون دي مورغان على $p$):",
+        "$$\\neg p: x < 3 \\text{ or } y \\ge 3, \\qquad \\neg q: x - y \\le 0$$",
+        "العكس (Converse: $q \\to p$): \\\"If $x - y > 0$, then $x \\ge 3$ and $y < 3$.\\\"",
+        "المعكوس (Inverse: $\\neg p \\to \\neg q$): \\\"If $x < 3$ or $y \\ge 3$, then $x - y \\le 0$.\\\"",
+        "المكافئ العكسي (Contrapositive: $\\neg q \\to \\neg p$): \\\"If $x - y \\le 0$, then $x < 3$ or $y \\ge 3$.\\\""
+      ],
+      "rubricAr": [
+        "كتابة $\\neg p$ بشكل صحيح باستخدام دي مورغان (تبديل and إلى or وعكس المتباينات) (0.5 درجة).",
+        "كتابة العكس (Converse) صحيحاً (0.5 درجة).",
+        "كتابة المعكوس (Inverse) صحيحاً (0.5 درجة).",
+        "كتابة المكافئ العكسي (Contrapositive) صحيحاً (0.5 درجة)."
+      ],
+      "finalAr": "Converse: If $x-y>0$, then $x\\ge 3$ and $y<3$. Inverse: If $x<3$ or $y\\ge 3$, then $x-y\\le 0$. Contrapositive: If $x-y\\le 0$, then $x<3$ or $y\\ge 3$.",
+      "trapAr": "نفي $x \\ge 3$ هو $x < 3$ وليس $x \\le 3$، ونفي $y < 3$ هو $y \\ge 3$ وليس $y > 3$، كما يتحوّل الرابط and إلى or."
+    }
+  },
+  {
+    "examId": "lect_1448_ch1",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 1",
+    "examTitleEn": "Ch. 1 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch1",
+    "qLabel": "Ex 1.5",
+    "qOrder": 5,
+    "points": 2,
+    "skillId": "S1.2",
+    "stem": "State the converse, the inverse, and the contrapositive of the following conditional proposition: \\\"If $x + y < 10$, then $x < 5$ or $y < 5$.\\\"",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "عند نفي النتيجة $q$ المحتوية على «or»، تذكّر تطبيق قانون دي مورغان لتحويلها إلى «and» مع نفي كل متباينة.",
+      "methodLabel": "Conditional Forms (العكس والمعكوس والمكافئ العكسي)",
+      "formula": "\\neg(a \\vee b) \\equiv \\neg a \\wedge \\neg b",
+      "stepsAr": [
+        "نعرّف: $p$: $x + y < 10$، و $q$: $x < 5 \\text{ or } y < 5$.",
+        "نوجد النفي الصحيح لكل من $p$ و $q$:",
+        "$$\\neg p: x + y \\ge 10, \\qquad \\neg q: x \\ge 5 \\text{ and } y \\ge 5$$",
+        "العكس (Converse: $q \\to p$): \\\"If $x < 5$ or $y < 5$, then $x + y < 10$.\\\"",
+        "المعكوس (Inverse: $\\neg p \\to \\neg q$): \\\"If $x + y \\ge 10$, then $x \\ge 5$ and $y \\ge 5$.\\\"",
+        "المكافئ العكسي (Contrapositive: $\\neg q \\to \\neg p$): \\\"If $x \\ge 5$ and $y \\ge 5$, then $x + y \\ge 10$.\\\""
+      ],
+      "rubricAr": [
+        "تحديد $\\neg p$ و $\\neg q$ بشكل صحيح مع تحويل or إلى and (0.5 درجة).",
+        "صياغة Converse بشكل صحيح (0.5 درجة).",
+        "صياغة Inverse بشكل صحيح (0.5 درجة).",
+        "صياغة Contrapositive بشكل صحيح (0.5 درجة)."
+      ],
+      "finalAr": "Converse: If $x<5$ or $y<5$, then $x+y<10$. Inverse: If $x+y\\ge 10$, then $x\\ge 5$ and $y\\ge 5$. Contrapositive: If $x\\ge 5$ and $y\\ge 5$, then $x+y\\ge 10$.",
+      "trapAr": "الخطأ الأكثر شيوعاً هو إبقاء كلمة or عند نفي النتيجة. الصحيح أن نفي «$x<5$ أو $y<5$» هو «$x\\ge 5$ و $y\\ge 5$»."
+    }
+  },
+  {
+    "examId": "lect_1448_ch1",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 1",
+    "examTitleEn": "Ch. 1 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch1",
+    "qLabel": "Ex 1.6",
+    "qOrder": 6,
+    "points": 2,
+    "skillId": "S1.2",
+    "stem": "State the converse, the inverse, and the contrapositive of the proposition: \\\"I sleep until noon whenever I stay up late the night before.\\\" Also state which one is logically equivalent to the original statement.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "صيغة «$q$ whenever $p$» تعني منطقياً «If $p$, then $q$» أي $p \\to q$؛ لذا أعد كتابة العبارة أولاً بصورة «If ..., then ...» قبل اشتقاق الأشكال الثلاثة.",
+      "methodLabel": "Translating 'whenever' + Conditional Forms",
+      "formula": "(q \\text{ whenever } p) \\equiv (p \\to q) \\equiv (\\neg q \\to \\neg p)",
+      "stepsAr": [
+        "نعيد صياغة العبارة الأصلية لأن «$q$ whenever $p$» تعني «If $p$, then $q$»:",
+        "\\\"If I stay up late the night before, then I sleep until noon.\\\"",
+        "نحدّد: $p$: I stay up late the night before، و $q$: I sleep until noon.",
+        "النفي: $\\neg p$: I do not stay up late the night before، و $\\neg q$: I do not sleep until noon.",
+        "العكس (Converse: $q \\to p$): \\\"If I sleep until noon, then I stay up late the night before.\\\"",
+        "المعكوس (Inverse: $\\neg p \\to \\neg q$): \\\"If I do not stay up late the night before, then I do not sleep until noon.\\\"",
+        "المكافئ العكسي (Contrapositive: $\\neg q \\to \\neg p$): \\\"If I do not sleep until noon, then I do not stay up late the night before.\\\"",
+        "المكافئ المنطقي الوحيد للعبارة الأصلية هو المكافئ العكسي (Contrapositive)."
+      ],
+      "rubricAr": [
+        "تحويل صيغة whenever إلى If $p$, then $q$ بالترتيب الصحيح (0.5 درجة).",
+        "كتابة Converse و Inverse و Contrapositive بشكل صحيح (1 درجة).",
+        "تحديد أن Contrapositive فقط هو المكافئ منطقياً للعبارة الأصلية (0.5 درجة)."
+      ],
+      "finalAr": "المقدمة $p$: السهر، والنتيجة $q$: النوم حتى الظهر. المكافئ العكسي فقط ($\\neg q \\to \\neg p$) يكافئ العبارة الأصلية منطقياً.",
+      "trapAr": "انتبه لترتيب العبارة! كلمة whenever تأتي بعدها المقدمة $p$ وليس النتيجة $q$، فلا تعكس اتجاه السهم."
+    }
+  },
+  {
+    "examId": "lect_1448_ch1",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 1",
+    "examTitleEn": "Ch. 1 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch1",
+    "qLabel": "Ex 1.7",
+    "qOrder": 7,
+    "points": 3,
+    "skillId": "S1.4",
+    "stem": "Determine the truth value of each of these statements and justify your answer:",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "$\\forall x \\in \\mathbb{R},\\; x^2 - 4x + 4 \\ge 0$",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "$\\exists x \\in \\mathbb{Z},\\; x^2 + 3x + 2 = 0$",
+        "points": 1
+      },
+      {
+        "label": "(iii)",
+        "text": "$\\exists x \\in \\mathbb{Q},\\; x^2 = 7$",
+        "points": 1
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "لإثبات صحة عبارة كليّة $\\forall x$ يجب تقديم تبرير عام، ولنفيها يكفي مثال مضاد؛ ولإثبات عبارة وجوديّة $\\exists x$ يكفي مثال واحد صحيح، ولنفيها يجب إثبات استحالتها في النطاق المحدّد.",
+      "methodLabel": "Evaluating Quantified Statements (قيم الصدق للمكمّمات)",
+      "formula": "\\forall x\\, P(x) \\text{ false} \\iff \\exists x\\, \\neg P(x);\\quad \\exists x\\, P(x) \\text{ true} \\iff \\text{witness } x_0",
+      "stepsAr": [
+        "(i) $\\forall x \\in \\mathbb{R},\\; x^2 - 4x + 4 \\ge 0$: نُحلّل الطرف الأيسر فنجد $x^2 - 4x + 4 = (x - 2)^2$. وبما أن مربع أي عدد حقيقي غير سالب دائماً، أي $(x - 2)^2 \\ge 0$ لكل $x \\in \\mathbb{R}$، فإن العبارة **صائبة (True)**.",
+        "(ii) $\\exists x \\in \\mathbb{Z},\\; x^2 + 3x + 2 = 0$: بالتحليل نحصل على $(x + 1)(x + 2) = 0$، ومنه $x = -1 \\in \\mathbb{Z}$ (وكذلك $x = -2 \\in \\mathbb{Z}$). بالتعويض مثلاً عند $x = -1$: $(-1)^2 + 3(-1) + 2 = 1 - 3 + 2 = 0$. إذن العبارة **صائبة (True)**.",
+        "(iii) $\\exists x \\in \\mathbb{Q},\\; x^2 = 7$: الحلان الحقيقيان للمعادلة هما $x = \\pm\\sqrt{7}$. وبما أن $7$ عدد أولي ليس مربعاً كاملاً فإن $\\sqrt{7}$ عدد غير نسبي ($\\pm\\sqrt{7} \\notin \\mathbb{Q}$). إذن لا يوجد عدد نسبي مربعه $7$، فالعبارة **خاطئة (False)**."
+      ],
+      "rubricAr": [
+        "الفقرة (i): إثبات $(x-2)^2 \\ge 0$ واستنتاج True (1 درجة).",
+        "الفقرة (ii): إعطاء شاهد صحيح مثل $x=-1$ أو $x=-2$ واستنتاج True (1 درجة).",
+        "الفقرة (iii): بيان أن $\\pm\\sqrt{7} \\notin \\mathbb{Q}$ واستنتاج False (1 درجة)."
+      ],
+      "finalAr": "(i) True، (ii) True، (iii) False.",
+      "trapAr": "انتبه دائماً لمجموعة التعويض (Domain)! العبارة $\\exists x,\\; x^2 = 7$ تكون صائبة على $\\mathbb{R}$ لكنها خاطئة على $\\mathbb{Q}$."
+    }
+  },
+  {
+    "examId": "lect_1448_ch1",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 1",
+    "examTitleEn": "Ch. 1 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch1",
+    "qLabel": "Ex 1.8",
+    "qOrder": 8,
+    "points": 3,
+    "skillId": "S1.4",
+    "stem": "Let $Q(x)$ be the statement \\\"$x + 1 > 2x$.\\\" If the domain consists of all integers ($\\mathbb{Z}$), what are these truth values?",
+    "subparts": [
+      {
+        "label": "(a)",
+        "text": "$Q(0)$",
+        "points": 0.4
+      },
+      {
+        "label": "(b)",
+        "text": "$Q(-1)$",
+        "points": 0.4
+      },
+      {
+        "label": "(c)",
+        "text": "$Q(1)$",
+        "points": 0.4
+      },
+      {
+        "label": "(d)",
+        "text": "$\\exists x\\, Q(x)$",
+        "points": 0.45
+      },
+      {
+        "label": "(e)",
+        "text": "$\\forall x\\, Q(x)$",
+        "points": 0.45
+      },
+      {
+        "label": "(f)",
+        "text": "$\\exists x\\, \\neg Q(x)$",
+        "points": 0.45
+      },
+      {
+        "label": "(g)",
+        "text": "$\\forall x\\, \\neg Q(x)$",
+        "points": 0.45
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "بسّط المتباينة $x + 1 > 2x$ إلى $x < 1$ لتسهيل الحكم على العبارات المكمّمة، وعوّض مباشرة للقيم الفردية.",
+      "methodLabel": "Propositional Functions & Quantifiers (دوال القضايا والمكمّمات)",
+      "formula": "x + 1 > 2x \\iff x < 1",
+      "stepsAr": [
+        "(a) $Q(0)$: نعوّض $x = 0$ فنحصل على $0 + 1 > 2(0) \\iff 1 > 0$، وهي **True**.",
+        "(b) $Q(-1)$: نعوّض $x = -1$ فنحصل على $-1 + 1 > 2(-1) \\iff 0 > -2$، وهي **True**.",
+        "(c) $Q(1)$: نعوّض $x = 1$ فنحصل على $1 + 1 > 2(1) \\iff 2 > 2$، وهي **False**.",
+        "(d) $\\exists x\\, Q(x)$: بما أن $Q(0)$ صائبة ($0 \\in \\mathbb{Z}$)، فالعبارة **True**.",
+        "(e) $\\forall x\\, Q(x)$: بما أن $Q(1)$ خاطئة ($x = 1$ مثال مضاد)، فالعبارة **False**.",
+        "(f) $\\exists x\\, \\neg Q(x)$: تكافئ $\\neg \\forall x\\, Q(x)$، وتتحقق عند $x = 1$ لأن $\\neg Q(1)$ صائبة، فهي **True**.",
+        "(g) $\\forall x\\, \\neg Q(x)$: تكافئ $\\neg \\exists x\\, Q(x)$، وهي خاطئة لأن $Q(0)$ صائبة ($x = 0$ مثال مضاد لـ $\\neg Q(x)$)، فهي **False**."
+      ],
+      "rubricAr": [
+        "قيم التعويض المباشر (a), (b), (c): True, True, False (1 درجة).",
+        "قيم (d) و (e) مع التبرير (1 درجة).",
+        "قيم (f) و (g) مع استخدام قانون دي مورغان أو المثال المضاد (1 درجة)."
+      ],
+      "finalAr": "(a) T، (b) T، (c) F، (d) T، (e) F، (f) T، (g) F.",
+      "trapAr": "العبارة (f) و (g) ليستا متضادتين مع (d) و (e) مباشرة؛ بل (f) هي نفي (e)، و (g) هي نفي (d) حسب قوانين دي مورغان للمكمّمات."
+    }
+  },
+  {
+    "examId": "lect_1448_ch1",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 1",
+    "examTitleEn": "Ch. 1 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch1",
+    "qLabel": "Ex 1.9",
+    "qOrder": 9,
+    "points": 2,
+    "skillId": "S1.4",
+    "stem": "Determine the truth value of each of these statements if the domain consists of all real numbers ($\\mathbb{R}$), and justify your answer:",
+    "subparts": [
+      {
+        "label": "(a)",
+        "text": "$\\exists x\\, (x^3 = -1)$",
+        "points": 0.5
+      },
+      {
+        "label": "(b)",
+        "text": "$\\exists x\\, (x^4 < x^2)$",
+        "points": 0.5
+      },
+      {
+        "label": "(c)",
+        "text": "$\\forall x\\, ((-x)^2 = x^2)$",
+        "points": 0.5
+      },
+      {
+        "label": "(d)",
+        "text": "$\\forall x\\, (2x > x)$",
+        "points": 0.5
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "انتبه للكسور الحقيقية بين $0$ و $1$ (مثل $x = \\tfrac{1}{2}$) والعدد $0$ والأعداد السالبة عند البحث عن شاهد أو مثال مضاد على $\\mathbb{R}$.",
+      "methodLabel": "Quantifiers over $\\mathbb{R}$ (المكمّمات على الأعداد الحقيقية)",
+      "formula": "x \\in (0, 1) \\implies x^4 < x^2 < x < 1",
+      "stepsAr": [
+        "(a) $\\exists x\\, (x^3 = -1)$: بأخذ الشاهد $x = -1 \\in \\mathbb{R}$ نجد $(-1)^3 = -1$، إذن العبارة **صائبة (True)**.",
+        "(b) $\\exists x\\, (x^4 < x^2)$: بأخذ الشاهد $x = \\tfrac{1}{2} \\in \\mathbb{R}$ نجد $x^4 = \\tfrac{1}{16} < \\tfrac{1}{4} = x^2$، إذن العبارة **صائبة (True)**.",
+        "(c) $\\forall x\\, ((-x)^2 = x^2)$: لكل عدد حقيقي $x$ لدينا $(-x)^2 = (-1)^2 x^2 = 1 \\cdot x^2 = x^2$، إذن العبارة **صائبة (True)**.",
+        "(d) $\\forall x\\, (2x > x)$: بأخذ المثال المضاد $x = 0 \\in \\mathbb{R}$ (أو أي $x \\le 0$) نجد $2(0) = 0 \\not> 0$، إذن العبارة **خاطئة (False)**."
+      ],
+      "rubricAr": [
+        "الفقرة (a): شاهد $x = -1$ واستنتاج True (0.5 درجة).",
+        "الفقرة (b): شاهد في $(0,1)$ أو $(-1,0)$ مثل $x = \\tfrac{1}{2}$ واستنتاج True (0.5 درجة).",
+        "الفقرة (c): تبرير عام واستنتاج True (0.5 درجة).",
+        "الفقرة (d): مثال مضاد $x \\le 0$ مثل $x = 0$ واستنتاج False (0.5 درجة)."
+      ],
+      "finalAr": "(a) True، (b) True، (c) True، (d) False.",
+      "trapAr": "الفقرة (b) تكون خاطئة لو كان النطاق $\\mathbb{Z}$، لكنها صائبة على $\\mathbb{R}$ بسبب الكسور مثل $\\tfrac{1}{2}$! والفقرة (d) تصح فقط للأعداد الموجبة $x > 0$."
+    }
+  },
+  {
+    "examId": "lect_1448_ch1",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 1",
+    "examTitleEn": "Ch. 1 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch1",
+    "qLabel": "Ex 1.10",
+    "qOrder": 10,
+    "points": 3,
+    "skillId": "S1.4",
+    "stem": "Write the negation of each of the following statements:",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Some students did not listen to the instructions.",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "$\\exists x \\in D,\\; x^2 > 3$",
+        "points": 1
+      },
+      {
+        "label": "(iii)",
+        "text": "If you collect enough points, you will win the game.",
+        "points": 1
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "استخدم قوانين دي مورغان للمكمّمات ($\\neg \\exists x\\, P(x) \\equiv \\forall x\\, \\neg P(x)$)، ولنفي العبارة الشرطية تذكّر $\\neg(p \\to q) \\equiv p \\wedge \\neg q$.",
+      "methodLabel": "Negating Quantifiers & Conditionals (نفي المكمّمات والعبارات الشرطية)",
+      "formula": "\\neg \\exists x\\, P(x) \\equiv \\forall x\\, \\neg P(x),\\qquad \\neg(p \\to q) \\equiv p \\wedge \\neg q",
+      "stepsAr": [
+        "(i) \\\"Some students did not listen to the instructions.\\\" تُكتب رمزياً $\\exists x\\, \\neg L(x)$ حيث $L(x)$ تعني «الطالب $x$ استمع للتعليمات».",
+        "نفيها بقانون دي مورغان هو $\\forall x\\, L(x)$، أي: \\\"All students listened to the instructions.\\\" (أو: «كل الطلاب استمعوا للتعليمات»).",
+        "(ii) $\\exists x \\in D,\\; x^2 > 3$: نُبدّل المكمّم الوجودي $\\exists$ إلى كلي $\\forall$ وننفي المتباينة $x^2 > 3$ لتصبح $x^2 \\le 3$:",
+        "$$\\neg(\\exists x \\in D,\\; x^2 > 3) \\equiv \\forall x \\in D,\\; x^2 \\le 3$$",
+        "(iii) \\\"If you collect enough points, you will win the game.\\\" هذه عبارة شرطية $p \\to q$.",
+        "نفيها هو $p \\wedge \\neg q$، أي: \\\"You collect enough points and you will not win the game.\\\""
+      ],
+      "rubricAr": [
+        "الفقرة (i): تحويل Some ... did not إلى All ... did (1 درجة).",
+        "الفقرة (ii): كتابة $\\forall x \\in D,\\; x^2 \\le 3$ (1 درجة).",
+        "الفقرة (iii): كتابة نفي الشرط بصيغة $p \\wedge \\neg q$ بدون «if ... then» (1 درجة)."
+      ],
+      "finalAr": "(i) All students listened to the instructions. (ii) $\\forall x \\in D,\\; x^2 \\le 3$. (iii) You collect enough points and you will not win the game.",
+      "trapAr": "نفي العبارة الشرطية ليس عبارة شرطية أبداً! فلا تقل «If you collect enough points, you will not win». وكذلك نفي $>$ هو $\\le$ وليس $<$."
+    }
+  },
+  {
+    "examId": "lect_1448_ch2",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 2",
+    "examTitleEn": "Ch. 2 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch2",
+    "qLabel": "Ex 2.1",
+    "qOrder": 1,
+    "points": 3,
+    "skillId": "S2.3",
+    "stem": "Prove that $\\sqrt{2}$ is irrational by giving a proof by contradiction.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "افترض العكس أن $\\sqrt{2} = a/b$ في أبسط صورة ($\\gcd(a, b) = 1$)، ثم ربّع الطرفين لتثبت أن كلاً من $a$ و $b$ زوجي مما يناقض كون الكسر في أبسط صورة.",
+      "methodLabel": "Proof by Contradiction (البرهان بالتناقض)",
+      "formula": "\\neg p \\to (r \\wedge \\neg r) \\implies p",
+      "stepsAr": [
+        "نفرض على سبيل التناقض أن $\\sqrt{2}$ عدد نسبي ($\\sqrt{2} \\in \\mathbb{Q}$).",
+        "إذن يوجد عددان صحيحان $a, b \\in \\mathbb{Z}$ بحيث $b \\neq 0$ و $\\gcd(a, b) = 1$ (أي الكسر في أبسط صورة) و:",
+        "$$\\sqrt{2} = \\frac{a}{b}$$",
+        "بتربيع الطرفين نحصل على $2 = \\frac{a^2}{b^2}$، ومنه $a^2 = 2b^2 \\quad \\text{--- (1)}$.",
+        "هذا يعني أن $a^2$ عدد زوجي ($2 \\mid a^2$). وبما أن مربع العدد الفردي فردي، يجب أن يكون $a$ زوجياً ($2 \\mid a$).",
+        "إذن يوجد $k \\in \\mathbb{Z}$ بحيث $a = 2k$. بالتعويض في المعادلة (1):",
+        "$$(2k)^2 = 2b^2 \\implies 4k^2 = 2b^2 \\implies b^2 = 2k^2$$",
+        "إذن $b^2$ زوجي ($2 \\mid b^2$)، ومنه $b$ زوجي أيضاً ($2 \\mid b$).",
+        "نستنتج أن $2 \\mid a$ و $2 \\mid b$، وهذا يناقض الفرض أن $\\gcd(a, b) = 1$.",
+        "إذن الافتراض باطل، وعليه فإن $\\sqrt{2}$ عدد غير نسبي."
+      ],
+      "rubricAr": [
+        "كتابة فرض التناقض $\\sqrt{2} = a/b$ مع شرط $b \\neq 0$ و $\\gcd(a,b)=1$ (0.5 درجة).",
+        "استنتاج $a^2 = 2b^2$ ثم إثبات أن $a$ زوجي ($a=2k$) (1 درجة).",
+        "التعويض وإثبات أن $b$ زوجي أيضاً (1 درجة).",
+        "الإشارة الواضحة للتناقض مع $\\gcd(a,b)=1$ وختم البرهان (0.5 درجة)."
+      ],
+      "finalAr": "تم التوصل إلى أن $2$ قاسم مشترك لكل من $a$ و $b$ مما يناقض $\\gcd(a, b) = 1$، إذن $\\sqrt{2}$ غير نسبي.",
+      "trapAr": "لا تنسَ شرط أن الكسر في أبسط صورة $\\gcd(a, b) = 1$ في بداية البرهان؛ بدونه لن تحصل على تناقض في النهاية!"
+    }
+  },
+  {
+    "examId": "lect_1448_ch2",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 2",
+    "examTitleEn": "Ch. 2 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch2",
+    "qLabel": "Ex 2.2",
+    "qOrder": 2,
+    "points": 2,
+    "skillId": "S2.3",
+    "stem": "Use a proof by contradiction to prove that there do not exist positive integers $a, b \\in \\mathbb{Z}^+$ such that $a + b = 500$ and $\\gcd(a, b) = 7$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "افترض وجود $a, b \\in \\mathbb{Z}^+$ يحققان الشرطين، ثم استخدم تعريف القاسم المشترك الأكبر: $a = 7k$ و $b = 7h$.",
+      "methodLabel": "Proof by Contradiction (البرهان بالتناقض)",
+      "formula": "\\gcd(a, b) = d \\implies (d \\mid a \\;\\wedge\\; d \\mid b)",
+      "stepsAr": [
+        "نفرض على سبيل التناقض أنه يوجد $a, b \\in \\mathbb{Z}^+$ بحيث:",
+        "$$a + b = 500 \\quad \\text{و} \\quad \\gcd(a, b) = 7$$",
+        "بما أن $\\gcd(a, b) = 7$، فإن $7 \\mid a$ و $7 \\mid b$؛ إذن يوجد عددان صحيحان موجبان $k, h \\in \\mathbb{Z}^+$ بحيث $a = 7k$ و $b = 7h$.",
+        "بالتعويض في المعادلة $a + b = 500$:",
+        "$$7k + 7h = 500 \\implies 7(k + h) = 500$$",
+        "بما أن $c = k + h \\in \\mathbb{Z}^+$، فإن $500 = 7c$ مما يعني أن $7 \\mid 500$.",
+        "ولكن $500 = 7 \\times 71 + 3$ (الباقي $3 \\neq 0$)، أي أن $7 \\nmid 500$. وهذا تناقض!",
+        "إذن لا يوجد عددان صحيحان موجبان $a, b$ يحققان $a + b = 500$ و $\\gcd(a, b) = 7$."
+      ],
+      "rubricAr": [
+        "افتراض وجود $a, b \\in \\mathbb{Z}^+$ وكتابة $a=7k, b=7h$ (0.5 درجة).",
+        "التعويض واستخراج $7$ عاملاً مشتركاً للحصول على $7(k+h)=500$ (1 درجة).",
+        "إثبات التناقض ($7 \\nmid 500$) واستنتاج المطلوب (0.5 درجة)."
+      ],
+      "finalAr": "الوصول إلى $7 \\mid 500$ تناقض لأن $500 = 7(71) + 3$، إذن $\\nexists a, b \\in \\mathbb{Z}^+$ يحققان الشرطين.",
+      "trapAr": "اذكر صراحةً أن $k + h \\in \\mathbb{Z}^+$ حتى يكون الاستنتاج $7 \\mid 500$ مبرّراً وفق تعريف قابلية القسمة."
+    }
+  },
+  {
+    "examId": "lect_1448_ch2",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 2",
+    "examTitleEn": "Ch. 2 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch2",
+    "qLabel": "Ex 2.3",
+    "qOrder": 3,
+    "points": 2,
+    "skillId": "S2.4",
+    "stem": "Prove by exhaustion that $(n + 1)^3 \\ge 3^n$ if $n$ is a positive integer with $n \\le 4$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "النطاق محدود جداً ($n \\in \\{1, 2, 3, 4\\}$)، لذا تحقق من طرفي المتباينة في كل حالة من الحالات الأربع على حدة.",
+      "methodLabel": "Exhaustive Proof (البرهان بالاستقصاء/استنفاد الحالات)",
+      "formula": "n \\in \\{1, 2, 3, 4\\} \\implies \\text{check all 4 cases individually}",
+      "stepsAr": [
+        "الأعداد الصحيحة الموجبة التي تحقق $n \\le 4$ هي فقط $n = 1, 2, 3, 4$. نختبر المتباينة $(n+1)^3 \\ge 3^n$ لكل قيمة:",
+        "الحالة $n = 1$: الطرف الأيسر $(1 + 1)^3 = 2^3 = 8$، والطرف الأيمن $3^1 = 3$. وبما أن $8 \\ge 3$ فالمتباينة صحيحة.",
+        "الحالة $n = 2$: الطرف الأيسر $(2 + 1)^3 = 3^3 = 27$، والطرف الأيمن $3^2 = 9$. وبما أن $27 \\ge 9$ فالمتباينة صحيحة.",
+        "الحالة $n = 3$: الطرف الأيسر $(3 + 1)^3 = 4^3 = 64$، والطرف الأيمن $3^3 = 27$. وبما أن $64 \\ge 27$ فالمتباينة صحيحة.",
+        "الحالة $n = 4$: الطرف الأيسر $(4 + 1)^3 = 5^3 = 125$، والطرف الأيمن $3^4 = 81$. وبما أن $125 \\ge 81$ فالمتباينة صحيحة.",
+        "بما أن المتباينة تحققت في جميع القيم الممكنة ($1, 2, 3, 4$)، فقد تم الإثبات بطريقة الاستقصاء (Exhaustion)."
+      ],
+      "rubricAr": [
+        "حصر الحالات الأربع $n = 1, 2, 3, 4$ (0.5 درجة).",
+        "حساب القيم والمقارنة الصحيحة في كل حالة (1 درجة).",
+        "ختم البرهان بأن جميع الإمكانات قد فُحصت (0.5 درجة)."
+      ],
+      "finalAr": "المتباينة صحيحة للحالات الأربع كافة: $8\\ge 3$، $27\\ge 9$، $64\\ge 27$، $125\\ge 81$.",
+      "trapAr": "تأكد من تضمين $n = 4$ (لأن الشرط $n \\le 4$ وليس $n < 4$)، وعدم اختبار $n = 0$ لأن السؤال نص على «positive integer»."
+    }
+  },
+  {
+    "examId": "lect_1448_ch2",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 2",
+    "examTitleEn": "Ch. 2 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch2",
+    "qLabel": "Ex 2.4",
+    "qOrder": 4,
+    "points": 2,
+    "skillId": "S2.4",
+    "stem": "Prove that if $n$ is an integer, then $n^2 \\ge n$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "قسّم الأعداد الصحيحة $\\mathbb{Z}$ إلى ثلاث حالات شاملة ومتنافية: $n = 0$، و $n \\ge 1$، و $n \\le -1$.",
+      "methodLabel": "Proof by Cases (البرهان بالحالات)",
+      "formula": "[(p_1 \\vee p_2 \\vee p_3) \\to q] \\equiv (p_1 \\to q) \\wedge (p_2 \\to q) \\wedge (p_3 \\to q)",
+      "stepsAr": [
+        "نغطّي جميع الأعداد الصحيحة $n \\in \\mathbb{Z}$ بتقسيمها إلى ثلاث حالات:",
+        "الحالة (1): $n = 0$. عندئذٍ $n^2 = 0^2 = 0 = n$، إذن $n^2 \\ge n$ صحيحة.",
+        "الحالة (2): $n \\ge 1$. بما أن $n > 0$، نضرب طرفي المتباينة $n \\ge 1$ في $n$ (دون تغيير اتجاه المتباينة) فنحصل على $n \\cdot n \\ge n \\cdot 1$، أي $n^2 \\ge n$.",
+        "الحالة (3): $n \\le -1$. نعلم أن $n^2 \\ge 0$ لكل عدد صحيح (وبالأخص $n^2 \\ge 1 > 0$)، بينما $n < 0$. إذن $n^2 \\ge 0 > n$، ومنه $n^2 \\ge n$.",
+        "بما أن الحالات الثلاث تستغرق جميع الأعداد الصحيحة $\\mathbb{Z}$ والمتباينة صحيحة في كل حالة، فإن $n^2 \\ge n$ لكل $n \\in \\mathbb{Z}$."
+      ],
+      "rubricAr": [
+        "تقسيم $\\mathbb{Z}$ إلى حالات تغطّي جميع القيم (0.5 درجة).",
+        "إثبات الحالة $n=0$ والحالة $n\\ge 1$ مع تبرير إشارة الضرب (1 درجة).",
+        "إثبات الحالة $n\\le -1$ وختم البرهان (0.5 درجة)."
+      ],
+      "finalAr": "المتباينة $n^2 \\ge n$ صحيحة في الحالات الثلاث ($n=0$, $n\\ge 1$, $n\\le -1$)، إذن هي صحيحة لكل $n \\in \\mathbb{Z}$.",
+      "trapAr": "في الحالة (2) يجب ذكر أن $n$ موجب قبل الضرب في طرفي المتباينة؛ فضرب المتباينة في عدد سالب يعكس اتجاهها."
+    }
+  },
+  {
+    "examId": "lect_1448_ch2",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 2",
+    "examTitleEn": "Ch. 2 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch2",
+    "qLabel": "Ex 2.5",
+    "qOrder": 5,
+    "points": 3,
+    "skillId": "S2.4",
+    "stem": "Use a proof by cases to show that $|xy| = |x|\\,|y|$, where $x$ and $y$ are real numbers. (Recall that $|a| = a$ when $a \\ge 0$ and $|a| = -a$ when $a < 0$.)",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "لوجود $|x|$ و $|y|$ نقسّم الإمكانات حسب إشارتي $x$ و $y$ إلى أربع حالات شاملة: $(+,+)$ و $(+,-)$ و $(-,+)$ و $(-,-)$.",
+      "methodLabel": "Proof by Cases (البرهان بالحالات)",
+      "formula": "|a| = \\begin{cases} a & a \\ge 0 \\\\ -a & a < 0 \\end{cases}",
+      "stepsAr": [
+        "نحتاج إلى تغطية أربع حالات تشمل جميع الأزواج $(x, y) \\in \\mathbb{R}^2$:",
+        "الحالة (1): $x \\ge 0$ و $y \\ge 0$. عندئذٍ $xy \\ge 0$، ومنه $|xy| = xy$، وأيضاً $|x| = x$ و $|y| = y$، لذا $|xy| = xy = |x|\\,|y|$.",
+        "الحالة (2): $x \\ge 0$ و $y < 0$. عندئذٍ $xy \\le 0$، لذا $|xy| = -xy = x(-y) = |x|\\,|y|$ (لأن $|x| = x$ و $|y| = -y$).",
+        "الحالة (3): $x < 0$ و $y \\ge 0$. بنفس أسلوب الحالة (2) مع تبادل دوري $x$ و $y$: نجد $xy \\le 0$، ومنه $|xy| = -xy = (-x)y = |x|\\,|y|$.",
+        "الحالة (4): $x < 0$ و $y < 0$. عندئذٍ $xy > 0$، لذا $|xy| = xy = (-x)(-y) = |x|\\,|y|$ (لأن $|x| = -x$ و $|y| = -y$).",
+        "بما أن الحالات الأربع تغطي جميع الاحتمالات الممكنة لـ $x, y \\in \\mathbb{R}$، فإن $|xy| = |x|\\,|y|$ صحيحة دائماً."
+      ],
+      "rubricAr": [
+        "تحديد الحالات الأربع التي تستغرق كل $\\mathbb{R}^2$ (0.5 درجة).",
+        "إثبات الحالة (1) والحالة (4) (1 درجة).",
+        "إثبات الحالة (2) والحالة (3) (أو التماثل الصحيح) وختم البرهان (1.5 درجة)."
+      ],
+      "finalAr": "المساواة $|xy| = |x|\\,|y|$ متحققة في الحالات الأربع كافة، فهي صحيحة لجميع $x, y \\in \\mathbb{R}$.",
+      "trapAr": "انتبه للصفر! عندما $x = 0$ و $y < 0$ فإن $xy = 0 \\le 0$، ويكون $-xy = -0 = 0 = xy$، لذا استخدم $xy \\le 0$ وليس $xy < 0$ في الحالتين (2) و (3)."
+    }
+  },
+  {
+    "examId": "lect_1448_ch3",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 3",
+    "examTitleEn": "Ch. 3 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch3",
+    "qLabel": "Ex 3.1",
+    "qOrder": 1,
+    "points": 2,
+    "skillId": "S3.1",
+    "stem": "What is the composite of the relations $R$ and $S$, where $R$ is the relation from $\\{1, 2, 3\\}$ to $\\{1, 2, 3, 4\\}$ with $R = \\{(1, 1), (1, 4), (2, 3), (3, 1), (3, 4)\\}$, and $S$ is the relation from $\\{1, 2, 3, 4\\}$ to $\\{0, 1, 2\\}$ with $S = \\{(1, 0), (2, 0), (3, 1), (3, 2), (4, 1)\\}$?",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "لإيجاد $S \\circ R$ ابدأ بكل زوج $(a, b) \\in R$ وابحث عن كل زوج $(b, c) \\in S$ يبدأ بنفس العنصر الوسيط $b$، ثم أضف $(a, c)$.",
+      "methodLabel": "Composition of Relations (تركيب العلاقات)",
+      "formula": "S \\circ R = \\{(a, c) \\in A \\times C \\mid \\exists b \\in B,\\; (a, b) \\in R \\;\\wedge\\; (b, c) \\in S\\}",
+      "stepsAr": [
+        "نختبر كل زوج مرتب $(a, b) \\in R$ ونطابق $b$ مع المسقط الأول في $S$:",
+        "من $(1, 1) \\in R$: الزوج في $S$ الذي يبدأ بـ $1$ هو $(1, 0) \\implies$ ينتج $(1, 0)$.",
+        "من $(1, 4) \\in R$: الزوج في $S$ الذي يبدأ بـ $4$ هو $(4, 1) \\implies$ ينتج $(1, 1)$.",
+        "من $(2, 3) \\in R$: الأزواج في $S$ التي تبدأ بـ $3$ هي $(3, 1), (3, 2) \\implies$ ينتج $(2, 1), (2, 2)$.",
+        "من $(3, 1) \\in R$: الزوج في $S$ الذي يبدأ بـ $1$ هو $(1, 0) \\implies$ ينتج $(3, 0)$.",
+        "من $(3, 4) \\in R$: الزوج في $S$ الذي يبدأ بـ $4$ هو $(4, 1) \\implies$ ينتج $(3, 1)$.",
+        "نجمع جميع الأزواج الناتجة دون تكرار:"
+      ],
+      "rubricAr": [
+        "تطبيق تعريف التركيب $S \\circ R$ بالترتيب الصحيح ($R$ أولاً ثم $S$) (0.5 درجة).",
+        "إيجاد الأزواج الستة الصحيحة دون نقص أو خطأ (1.5 درجة)."
+      ],
+      "finalAr": "$S \\circ R = \\{(1, 0), (1, 1), (2, 1), (2, 2), (3, 0), (3, 1)\\}$.",
+      "trapAr": "في $S \\circ R$ تُطبّق $R$ أولاً ثم $S$ (من اليمين إلى اليسار)! الزوج $(2, 0) \\in S$ لا يُستخدَم لأنه لا يوجد زوج في $R$ ينتهي بالعدد $2$."
+    }
+  },
+  {
+    "examId": "lect_1448_ch3",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 3",
+    "examTitleEn": "Ch. 3 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch3",
+    "qLabel": "Ex 3.2",
+    "qOrder": 2,
+    "points": 3,
+    "skillId": "S3.1",
+    "stem": "Let $R$ be a relation represented by the matrix $$M_R = \\begin{bmatrix} 0 & 1 & 1 \\\\ 1 & 1 & 0 \\\\ 1 & 0 & 1 \\end{bmatrix}$$ Find the matrices representing: (a) $R^{-1}$, (b) $\\overline{R}$, (c) $R^2$.",
+    "subparts": [
+      {
+        "label": "(a)",
+        "text": "$R^{-1}$",
+        "points": 0.75
+      },
+      {
+        "label": "(b)",
+        "text": "$\\overline{R}$",
+        "points": 0.75
+      },
+      {
+        "label": "(c)",
+        "text": "$R^2$",
+        "points": 1.5
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "المعكوس هو المدور $M_{R^{-1}} = M_R^T$، والمتمم يعكس $0 \\leftrightarrow 1$، والتربيع $R^2$ هو الضرب البولي $M_R \\odot M_R$ (حيث الجمع يُستبدل بـ $\\vee$).",
+      "methodLabel": "Boolean Matrix Operations (عمليات المصفوفات البولية)",
+      "formula": "M_{R^{-1}} = M_R^T,\\quad (M_{\\overline{R}})_{ij} = 1 - (M_R)_{ij},\\quad M_{R^2} = M_R \\odot M_R",
+      "stepsAr": [
+        "(a) مصفوفة العلاقة العكسية $R^{-1}$ هي مدوّر المصفوفة $M_R$ (نلاحظ أن $M_R$ متماثلة):",
+        "$$M_{R^{-1}} = M_R^T = \\begin{bmatrix} 0 & 1 & 1 \\\\ 1 & 1 & 0 \\\\ 1 & 0 & 1 \\end{bmatrix}$$",
+        "(b) مصفوفة متمم العلاقة $\\overline{R}$ نحصل عليها بعكس كل عنصر ($0 \\to 1$ و $1 \\to 0$):",
+        "$$M_{\\overline{R}} = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & 1 & 0 \\end{bmatrix}$$",
+        "(c) مصفوفة $R^2 = R \\circ R$ هي حاصل الضرب البولي $M_R^{[2]} = M_R \\odot M_R$:",
+        "$$M_{R^2} = \\begin{bmatrix} 0 & 1 & 1 \\\\ 1 & 1 & 0 \\\\ 1 & 0 & 1 \\end{bmatrix} \\odot \\begin{bmatrix} 0 & 1 & 1 \\\\ 1 & 1 & 0 \\\\ 1 & 0 & 1 \\end{bmatrix}$$",
+        "نتحقق من العناصر: الصف 1: $(0\\vee 1\\vee 1,\\; 0\\vee 1\\vee 0,\\; 0\\vee 0\\vee 1)=(1,1,1)$؛ الصف 2: $(0\\vee 1\\vee 0,\\; 1\\vee 1\\vee 0,\\; 1\\vee 0\\vee 0)=(1,1,1)$؛ الصف 3: $(0\\vee 0\\vee 1,\\; 1\\vee 0\\vee 0,\\; 1\\vee 0\\vee 1)=(1,1,1)$.",
+        "$$M_{R^2} = \\begin{bmatrix} 1 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix}$$"
+      ],
+      "rubricAr": [
+        "إيجاد $M_{R^{-1}} = M_R^T$ صحيحاً (0.75 درجة).",
+        "إيجاد $M_{\\overline{R}}$ صحيحاً (0.75 درجة).",
+        "حساب الضرب البولي $M_{R^2} = M_R \\odot M_R$ صحيحاً (1.5 درجة)."
+      ],
+      "finalAr": "$M_{R^{-1}} = \\begin{bmatrix} 0 & 1 & 1 \\\\ 1 & 1 & 0 \\\\ 1 & 0 & 1 \\end{bmatrix}$, $M_{\\overline{R}} = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & 1 & 0 \\end{bmatrix}$, $M_{R^2} = \\begin{bmatrix} 1 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix}$.",
+      "trapAr": "الضرب البولي ليس ضرب مصفوفات عادياً! ناتج $1 + 1$ في الضرب البولي هو $1$ (OR) وليس $2$."
+    }
+  },
+  {
+    "examId": "lect_1448_ch3",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 3",
+    "examTitleEn": "Ch. 3 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch3",
+    "qLabel": "Ex 3.3",
+    "qOrder": 3,
+    "points": 3,
+    "skillId": "S3.1",
+    "stem": "Let $R_1$ and $R_2$ be relations on a set $A$ represented by the matrices $$M_{R_1} = \\begin{bmatrix} 0 & 1 & 0 \\\\ 1 & 1 & 1 \\\\ 1 & 0 & 0 \\end{bmatrix} \\quad \\text{and} \\quad M_{R_2} = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix}$$ Find the matrices representing: (a) $R_1 \\cup R_2$, (b) $R_1 \\cap R_2$, (c) $R_1 \\circ R_2$, (d) $R_2 \\circ R_1$.",
+    "subparts": [
+      {
+        "label": "(a)",
+        "text": "$R_1 \\cup R_2$",
+        "points": 0.5
+      },
+      {
+        "label": "(b)",
+        "text": "$R_1 \\cap R_2$",
+        "points": 0.5
+      },
+      {
+        "label": "(c)",
+        "text": "$R_1 \\circ R_2$",
+        "points": 1
+      },
+      {
+        "label": "(d)",
+        "text": "$R_2 \\circ R_1$",
+        "points": 1
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "للاتحاد نستخدم OR عنصرياً ($\\vee$)، وللتقاطع AND عنصرياً ($\\wedge$). أما التركيب فانتبه للترتيب العكسي في الضرب البولي: $M_{S \\circ R} = M_R \\odot M_S$.",
+      "methodLabel": "Boolean Join, Meet & Product (الاتحاد والتقاطع والضرب البولي)",
+      "formula": "M_{R_1 \\cup R_2} = M_{R_1} \\vee M_{R_2},\\quad M_{R_1 \\cap R_2} = M_{R_1} \\wedge M_{R_2},\\quad M_{S \\circ R} = M_R \\odot M_S",
+      "stepsAr": [
+        "(a) مصفوفة الاتحاد $M_{R_1 \\cup R_2} = M_{R_1} \\vee M_{R_2}$ (العنصر 1 إذا كان 1 في أي منهما):",
+        "$$M_{R_1 \\cup R_2} = \\begin{bmatrix} 0 & 1 & 0 \\\\ 1 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix}$$",
+        "(b) مصفوفة التقاطع $M_{R_1 \\cap R_2} = M_{R_1} \\wedge M_{R_2}$ (العنصر 1 إذا كان 1 في كليهما):",
+        "$$M_{R_1 \\cap R_2} = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 1 & 1 \\\\ 1 & 0 & 0 \\end{bmatrix}$$",
+        "(c) مصفوفة $R_1 \\circ R_2$ هي $M_{R_2} \\odot M_{R_1}$ (حيث تُطبّق $R_2$ أولاً ثم $R_1$):",
+        "$$M_{R_1 \\circ R_2} = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix} \\odot \\begin{bmatrix} 0 & 1 & 0 \\\\ 1 & 1 & 1 \\\\ 1 & 0 & 0 \\end{bmatrix} = \\begin{bmatrix} 1 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix}$$",
+        "(d) مصفوفة $R_2 \\circ R_1$ هي $M_{R_1} \\odot M_{R_2}$ (حيث تُطبّق $R_1$ أولاً ثم $R_2$):",
+        "$$M_{R_2 \\circ R_1} = \\begin{bmatrix} 0 & 1 & 0 \\\\ 1 & 1 & 1 \\\\ 1 & 0 & 0 \\end{bmatrix} \\odot \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix} = \\begin{bmatrix} 0 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ 0 & 1 & 0 \\end{bmatrix}$$"
+      ],
+      "rubricAr": [
+        "إيجاد $M_{R_1 \\cup R_2}$ و $M_{R_1 \\cap R_2}$ بشكل صحيح (1 درجة).",
+        "الالتزام بالترتيب العكسي للضرب البولي في $M_{R_1 \\circ R_2} = M_{R_2} \\odot M_{R_1}$ وحسابها صحيحاً (1 درجة).",
+        "حساب $M_{R_2 \\circ R_1} = M_{R_1} \\odot M_{R_2}$ صحيحاً (1 درجة)."
+      ],
+      "finalAr": "$M_{R_1 \\cup R_2} = \\begin{bmatrix} 0 & 1 & 0 \\\\ 1 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix}$, $M_{R_1 \\cap R_2} = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 1 & 1 \\\\ 1 & 0 & 0 \\end{bmatrix}$, $M_{R_1 \\circ R_2} = \\begin{bmatrix} 1 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix}$, $M_{R_2 \\circ R_1} = \\begin{bmatrix} 0 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ 0 & 1 & 0 \\end{bmatrix}$.",
+      "trapAr": "أكثر خطأ شيوعاً في اختبارات MATH 151 هو الخلط بين $M_{R_1 \\circ R_2} = M_{R_2} \\odot M_{R_1}$ و $M_{R_1} \\odot M_{R_2}$! تذكّر أن الضرب البولي غير إبدالي والترتيب يُعكس في المصفوفات."
+    }
+  },
+  {
+    "examId": "lect_1448_ch5",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 5",
+    "examTitleEn": "Ch. 5 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch5",
+    "qLabel": "Ex 5.1",
+    "qOrder": 1,
+    "points": 2,
+    "skillId": "S5.3",
+    "stem": "Evaluate the prefix expression (where $\\uparrow$ denotes exponentiation): $$+ \\; - \\; \\uparrow \\; 3 \\; 2 \\; \\uparrow \\; 2 \\; 3 \\; / \\; 6 \\; - \\; 4 \\; 2$$",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "في التدوين البادئ (Prefix) ابدأ من **اليمين إلى اليسار**، وكلما وجدت معامِلاً يتبعه عددان على يمينه نفّذ العملية (الأول على اليسار هو المعامل الأول) وضع الناتج مكانهما.",
+      "methodLabel": "Prefix Expression Evaluation (تقييم التعبير البادئ)",
+      "formula": "\\text{op}\\; a\\; b \\;\\longrightarrow\\; (a \\;\\text{op}\\; b)",
+      "stepsAr": [
+        "التعبير الأصلي: $+ \\; - \\; \\uparrow \\; 3 \\; 2 \\; \\uparrow \\; 2 \\; 3 \\; / \\; 6 \\; - \\; 4 \\; 2$",
+        "الخطوة 1: نفّذ آخر عملية من اليمين $(- \\; 4 \\; 2) = 4 - 2 = 2$:",
+        "$$+ \\; - \\; \\uparrow \\; 3 \\; 2 \\; \\uparrow \\; 2 \\; 3 \\; / \\; 6 \\; 2$$",
+        "الخطوة 2: نفّذ $(/ \\; 6 \\; 2) = 6 / 2 = 3$:",
+        "$$+ \\; - \\; \\uparrow \\; 3 \\; 2 \\; \\uparrow \\; 2 \\; 3 \\; 3$$",
+        "الخطوة 3: نفّذ $(\\uparrow \\; 2 \\; 3) = 2^3 = 8$:",
+        "$$+ \\; - \\; \\uparrow \\; 3 \\; 2 \\; 8 \\; 3$$",
+        "الخطوة 4: نفّذ $(\\uparrow \\; 3 \\; 2) = 3^2 = 9$:",
+        "$$+ \\; - \\; 9 \\; 8 \\; 3$$",
+        "الخطوة 5: نفّذ $(- \\; 9 \\; 8) = 9 - 8 = 1$:",
+        "$$+ \\; 1 \\; 3$$",
+        "الخطوة 6: نفّذ $(+ \\; 1 \\; 3) = 1 + 3 = 4$."
+      ],
+      "rubricAr": [
+        "تطبيق القراءة الصحيحة من اليمين إلى اليسار (0.5 درجة).",
+        "تنفيذ العمليات الوسيطة ($2, 3, 8, 9, 1$) بالترتيب الصحيح (1 درجة).",
+        "الوصول إلى الناتج النهائي $4$ (0.5 درجة)."
+      ],
+      "finalAr": "قيمة التعبير البادئ هي $4$ (وهو يكافئ التعبير العادي $(3^2 - 2^3) + \\frac{6}{4-2} = 1 + 3 = 4$).",
+      "trapAr": "في العمليات غير الإبدالية مثل الطرح والقسمة والأس، تأكد أن العدد الأقرب للمعامل على اليمين هو الطرف الأيسر: مثلاً $\\uparrow 2 \\; 3 = 2^3 = 8$ وليس $3^2 = 9$."
+    }
+  },
+  {
+    "examId": "lect_1448_ch5",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 5",
+    "examTitleEn": "Ch. 5 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch5",
+    "qLabel": "Ex 5.2",
+    "qOrder": 2,
+    "points": 2,
+    "skillId": "S5.3",
+    "stem": "Evaluate the postfix expression (where $\\uparrow$ denotes exponentiation): $$3 \\; 2 \\; * \\; 2 \\; \\uparrow \\; 5 \\; 3 \\; - \\; 8 \\; 4 \\; / \\; * \\; -$$",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "في التدوين اللاحق (Postfix) ابدأ من **اليسار إلى اليمين** (أو استخدم مكدّساً Stack): كلما وجدت معامِلاً بعد عددين نفّذ العملية (العدد الأيسر أولاً ثم الأيمن).",
+      "methodLabel": "Postfix Expression Evaluation (تقييم التعبير اللاحق)",
+      "formula": "a\\; b\\; \\text{op} \\;\\longrightarrow\\; (a \\;\\text{op}\\; b)",
+      "stepsAr": [
+        "التعبير الأصلي: $3 \\; 2 \\; * \\; 2 \\; \\uparrow \\; 5 \\; 3 \\; - \\; 8 \\; 4 \\; / \\; * \\; -$",
+        "الخطوة 1: نفّذ أول عملية من اليسار $(3 \\; 2 \\; *) = 3 \\times 2 = 6$:",
+        "$$6 \\; 2 \\; \\uparrow \\; 5 \\; 3 \\; - \\; 8 \\; 4 \\; / \\; * \\; -$$",
+        "الخطوة 2: نفّذ $(6 \\; 2 \\; \\uparrow) = 6^2 = 36$:",
+        "$$36 \\; 5 \\; 3 \\; - \\; 8 \\; 4 \\; / \\; * \\; -$$",
+        "الخطوة 3: نفّذ $(5 \\; 3 \\; -) = 5 - 3 = 2$:",
+        "$$36 \\; 2 \\; 8 \\; 4 \\; / \\; * \\; -$$",
+        "الخطوة 4: نفّذ $(8 \\; 4 \\; /) = 8 / 4 = 2$:",
+        "$$36 \\; 2 \\; 2 \\; * \\; -$$",
+        "الخطوة 5: نفّذ $(2 \\; 2 \\; *) = 2 \\times 2 = 4$:",
+        "$$36 \\; 4 \\; -$$",
+        "الخطوة 6: نفّذ $(36 \\; 4 \\; -) = 36 - 4 = 32$."
+      ],
+      "rubricAr": [
+        "القراءة الصحيحة من اليسار إلى اليمين (0.5 درجة).",
+        "تنفيذ العمليات الوسيطة ($6, 36, 2, 2, 4$) بشكل صحيح (1 درجة).",
+        "الوصول إلى الناتج النهائي $32$ (0.5 درجة)."
+      ],
+      "finalAr": "قيمة التعبير اللاحق هي $32$ (ويكافئ التعبير العادي $(3 \\times 2)^2 - (5 - 3)(8 / 4) = 36 - 4 = 32$).",
+      "trapAr": "عند استخدام المكدّس في الطرح والقسمة والأس، أول قيمة تُسحب (`pop`) هي الطرف **الأيمن** والثانية هي الطرف **الأيسر**!"
+    }
+  },
+  {
+    "examId": "lect_1448_ch6",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 6",
+    "examTitleEn": "Ch. 6 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch6",
+    "qLabel": "Ex 6.1",
+    "qOrder": 1,
+    "points": 2,
+    "skillId": "S6.4",
+    "stem": "A committee of three individuals decides issues for an organization. Each individual votes either yes ($1$) or no ($0$) for each proposal that arises. A proposal is passed if it receives at least two yes votes. Design a combinational logic circuit (give its truth table, Boolean function, and gate-level specification) that determines whether a proposal passes.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "عرّف ثلاثة متغيرات بولية $x, y, z \\in \\{0, 1\\}$، اكتب جدول الصدق (تخرج $1$ إذا كان مجموع الأصوات $\\ge 2$)، ثم بسّط مجموع المضاريب إلى $xy + xz + yz$.",
+      "methodLabel": "Combinational Circuit Design (تصميم دائرة منطقية توافقية)",
+      "formula": "F(x, y, z) = xy + xz + yz",
+      "stepsAr": [
+        "نُعرّف المتغيرات: $x = 1$ إذا صوّت العضو الأول بنعم و $0$ إن صوّت بلا، وبالمثل لـ $y$ و $z$.",
+        "يتم تمرير المقترح ($F = 1$) إذا كان اثنان أو أكثر من المتغيرات يساوي $1$:",
+        "$$\\begin{array}{ccc|c} x & y & z & F(x,y,z) \\\\ \\hline 1 & 1 & 1 & 1 \\\\ 1 & 1 & 0 & 1 \\\\ 1 & 0 & 1 & 1 \\\\ 1 & 0 & 0 & 0 \\\\ 0 & 1 & 1 & 1 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 0 \\end{array}$$",
+        "مجموع المضاريب الكامل هو: $F(x,y,z) = xyz + xyz' + xy'z + x'yz$.",
+        "بالتبسيط (تجميع $xyz$ ثلاث مرات بقانون التكرار):",
+        "$$F(x,y,z) = (xyz + xyz') + (xyz + xy'z) + (xyz + x'yz) = xy + xz + yz$$",
+        "وصف الدائرة المنطقية (Gate-level specification): نستخدم **ثلاث بوابات AND ثنائية الدخل** لحساب $(x \\cdot y)$ و $(x \\cdot z)$ و $(y \\cdot z)$، ثم نوصل مخارجها الثلاثة إلى **بوابة OR ثلاثية الدخل** (أو بوابتَي OR ثنائيتي الدخل على التوالي) لإنتاج المخرج $F(x, y, z)$."
+      ],
+      "rubricAr": [
+        "تمثيل المتغيرات وكتابة جدول الصدق الصحيح (0.5 درجة).",
+        "استخراج الدالة البولية المبسطة $xy + xz + yz$ (0.75 درجة).",
+        "وصف بوابات الدائرة الصحيحة (3 بوابات AND + بوابة OR ثلاثية الدخل) (0.75 درجة)."
+      ],
+      "finalAr": "الدالة $F(x, y, z) = xy + xz + yz$ وتُنفَّذ باستخدام 3 بوابات AND ثنائية الدخل تتبعها بوابة OR ثلاثية الدخل.",
+      "trapAr": "لا تنسَ حالة التصويت بالإجماع $(1,1,1)$؛ فجملة «at least two» تعني 2 **أو** 3 أصوات نعم، لا 2 فقط."
+    }
+  },
+  {
+    "examId": "lect_1448_ch6",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 6",
+    "examTitleEn": "Ch. 6 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch6",
+    "qLabel": "Ex 6.2",
+    "qOrder": 2,
+    "points": 4,
+    "skillId": "S6.4",
+    "stem": "Let the following be the Karnaugh map for $f(x, y, z, w)$: $$\\begin{array}{c|cccc} & zw & zw' & z'w' & z'w \\\\ \\hline xy & 0 & 1 & 0 & 1 \\\\ xy' & 1 & 1 & 1 & 1 \\\\ x'y' & 1 & 0 & 1 & 0 \\\\ x'y & 0 & 0 & 0 & 0 \\end{array}$$ (1) Find $\\mathrm{MSP}(f)$ and $\\mathrm{MPS}(f)$. (2) Describe a minimal circuit using AND–OR gates with output $f(x, y, z, w)$. (3) Use NAND gates to construct a circuit with output $f(x, y, z, w)$. (4) Use NOR gates to construct a circuit with output $f(x, y, z, w)$.",
+    "subparts": [
+      {
+        "label": "(1)",
+        "text": "Find $\\mathrm{MSP}(f)$ and $\\mathrm{MPS}(f)$.",
+        "points": 2
+      },
+      {
+        "label": "(2)",
+        "text": "Construct a minimal circuit using AND–OR gates with output $f(x, y, z, w)$.",
+        "points": 0.5
+      },
+      {
+        "label": "(3)",
+        "text": "Use NAND gates to construct a circuit with output $f(x, y, z, w)$.",
+        "points": 0.75
+      },
+      {
+        "label": "(4)",
+        "text": "Use NOR gates to construct a circuit with output $f(x, y, z, w)$.",
+        "points": 0.75
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "اجمع الآحاد في أكبر مستطيلات من قوى العدد 2 لإيجاد $\\mathrm{MSP}(f)$، واجمع الأصفار لإيجاد $\\mathrm{MSP}(f')$ ثم طبّق دي مورغان لإيجاد $\\mathrm{MPS}(f)$. بعد ذلك حوّل AND–OR إلى NAND–NAND، و OR–AND إلى NOR–NOR.",
+      "methodLabel": "K-map Minimization & Universal Gates (تبسيط كارنو والبوابات الشاملة)",
+      "formula": "f = \\overline{\\overline{P_1} \\cdot \\overline{P_2} \\cdots \\overline{P_k}} \\text{ (NAND)},\\qquad f = \\overline{\\overline{S_1} + \\overline{S_2} + \\cdots + \\overline{S_k}} \\text{ (NOR)}",
+      "stepsAr": [
+        "(1) لإيجاد $\\mathrm{MSP}(f)$ نجمع خلايا الـ $1$ (علماً أن العمودين $zw'$ و $z'w$ غير متجاورين):",
+        "• الصف الكامل $xy'$ (4 خلايا) يعطي الحد: $xy'$.",
+        "• في العمود $zw$: الخليتان $(xy', zw)$ و $(x'y', zw)$ تعطيان $y'zw$.",
+        "• في العمود $z'w'$: الخليتان $(xy', z'w')$ و $(x'y', z'w')$ تعطيان $y'z'w'$.",
+        "• في العمود $zw'$: الخليتان $(xy, zw')$ و $(xy', zw')$ تعطيان $xzw'$.",
+        "• في العمود $z'w$: الخليتان $(xy, z'w)$ و $(xy', z'w)$ تعطيان $xz'w$.",
+        "جميع الحدود الخمسة ضرورية (Essential)، إذن:",
+        "$$\\mathrm{MSP}(f) = xy' + y'zw + y'z'w' + xzw' + xz'w$$",
+        "لإيجاد $\\mathrm{MPS}(f)$ نجمع خلايا الـ $0$ (مع الانتباه لتجاور الصف الأول $xy$ والصف الأخير $x'y$ بالتفاف):",
+        "• الصف $x'y$ (4 خلايا) $\\to x'y$؛ العمود $zw$ التفاف $(xy, x'y) \\to yzw$؛ العمود $z'w'$ التفاف $(xy, x'y) \\to yz'w'$؛ العمود $zw'$ الصفان $(x'y', x'y) \\to x'zw'$؛ العمود $z'w$ الصفان $(x'y', x'y) \\to x'z'w$.",
+        "إذن $\\mathrm{MSP}(f') = x'y + yzw + yz'w' + x'zw' + x'z'w$، وبأخذ المتمم (دي مورغان):",
+        "$$\\mathrm{MPS}(f) = (x + y')(y' + z' + w')(y' + z + w)(x + z' + w)(x + z + w')$$",
+        "(2) دائرة AND–OR الدنيا (من $\\mathrm{MSP}(f)$): نحتاج عاكسات (NOT) للحصول على $y', z', w'$، ثم 5 بوابات AND (واحدة ثنائية الدخل لـ $xy'$ وأربع ثلاثية الدخل للحدود الأربعة الباقية)، تتصل مخارجها بـ بوابة OR خماسية الدخل لإخراج $f$.",
+        "(3) دائرة NAND فقط: بتطبيق النفي المزدوج ودي مورغان على $\\mathrm{MSP}(f)$:",
+        "$$f = \\overline{\\;\\overline{xy'} \\cdot \\overline{y'zw} \\cdot \\overline{y'z'w'} \\cdot \\overline{xzw'} \\cdot \\overline{xz'w}\\;}$$",
+        "نولّد المتممات $y'=\\overline{y\\cdot y},\\; z'=\\overline{z\\cdot z},\\; w'=\\overline{w\\cdot w}$ ببوابات NAND، ثم نمرر كل حد عبر بوابة NAND (واحدة ثنائية + أربع ثلاثية)، ونجمع المخارج الخمسة في بوابة NAND خماسية الدخل.",
+        "(4) دائرة NOR فقط: بتطبيق النفي المزدوج ودي مورغان على $\\mathrm{MPS}(f)$:",
+        "$$f = \\overline{\\;\\overline{x+y'} + \\overline{y'+z'+w'} + \\overline{y'+z+w} + \\overline{x+z'+w} + \\overline{x+z+w'}\\;}$$",
+        "نولّد $y'=\\overline{y+y},\\; z'=\\overline{z+z},\\; w'=\\overline{w+w}$ ببوابات NOR، ثم نمرر كل قوس عبر بوابة NOR (واحدة ثنائية + أربع ثلاثية)، ونربط المخارج الخمسة في بوابة NOR خماسية الدخل."
+      ],
+      "rubricAr": [
+        "إيجاد $\\mathrm{MSP}(f)$ الصحيحة ذات الحدود الخمسة (1 درجة).",
+        "إيجاد $\\mathrm{MPS}(f)$ الصحيحة باستخدام التفاف الأصفار ودي مورغان (1 درجة).",
+        "وصف دائرة AND–OR الدنيا بشكل صحيح (0.5 درجة).",
+        "التحويل الصحيح إلى صيغة NAND-only من $\\mathrm{MSP}(f)$ (0.75 درجة).",
+        "التحويل الصحيح إلى صيغة NOR-only من $\\mathrm{MPS}(f)$ (0.75 درجة)."
+      ],
+      "finalAr": "$\\mathrm{MSP}(f) = xy' + y'zw + y'z'w' + xzw' + xz'w$، و $\\mathrm{MPS}(f) = (x+y')(y'+z'+w')(y'+z+w)(x+z'+w)(x+z+w')$، مع تنفيذ كلتا الدائرتين بـ NAND-NAND و NOR-NOR.",
+      "trapAr": "الخطأ المتكرر هو ظن أن العمود $zw'$ مجاور للعمود $z'w$! هما يختلفان في متغيرين ($z$ و $w$) فلا يجوز تجميعهما، بينما الصف الأول $xy$ والصف الرابع $x'y$ متجاوران بالالتفاف."
+    }
+  },
+  {
+    "examId": "lect_1448_ch6",
+    "examType": "exercise",
+    "examTitleAr": "تمارين المحاضرات — الفصل 6",
+    "examTitleEn": "Ch. 6 Lecture Exercises",
+    "term": "1448-1",
+    "chapterId": "ch6",
+    "qLabel": "Ex 6.3",
+    "qOrder": 3,
+    "points": 4,
+    "skillId": "S6.4",
+    "stem": "Let the following be the Karnaugh map for $f(x, y, z, w)$: $$\\begin{array}{c|cccc} & zw & zw' & z'w' & z'w \\\\ \\hline xy & 0 & 1 & 1 & 0 \\\\ xy' & 1 & 1 & 1 & 0 \\\\ x'y' & 0 & 1 & 1 & 0 \\\\ x'y & 1 & 1 & 1 & 1 \\end{array}$$ (1) Find $\\mathrm{MSP}(f)$ and $\\mathrm{MPS}(f)$. (2) Describe a minimal circuit using AND–OR gates with output $f(x, y, z, w)$. (3) Use NAND gates to construct a circuit with output $f(x, y, z, w)$. (4) Use NOR gates to construct a circuit with output $f(x, y, z, w)$.",
+    "subparts": [
+      {
+        "label": "(1)",
+        "text": "Find $\\mathrm{MSP}(f)$ and $\\mathrm{MPS}(f)$.",
+        "points": 2
+      },
+      {
+        "label": "(2)",
+        "text": "Construct a minimal circuit using AND–OR gates with output $f(x, y, z, w)$.",
+        "points": 0.5
+      },
+      {
+        "label": "(3)",
+        "text": "Use NAND gates to construct a circuit with output $f(x, y, z, w)$.",
+        "points": 0.75
+      },
+      {
+        "label": "(4)",
+        "text": "Use NOR gates to construct a circuit with output $f(x, y, z, w)$.",
+        "points": 0.75
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "لاحظ أن العمودين الوسطيين ($zw'$ و $z'w'$) ممتلئان بالآحاد (كتلة من 8 خلايا تعطي $w'$). وبالنسبة للأصفار انتبه لالتفاف العمود الأول مع العمود الرابع، واستبعد أي حد غير ضروري!",
+      "methodLabel": "K-map Minimization & Universal Gates (تبسيط كارنو والبوابات الشاملة)",
+      "formula": "\\text{NAND-only from MSP},\\qquad \\text{NOR-only from MPS}",
+      "stepsAr": [
+        "(1) لإيجاد $\\mathrm{MSP}(f)$ نجمع خلايا الـ $1$:",
+        "• العمودان $zw'$ و $z'w'$ لكل الصفوف (8 خلايا) $\\to w'$.",
+        "• الصف الكامل $x'y$ (4 خلايا) $\\to x'y$.",
+        "• الخلية المتبقية $(xy', zw)$ نجمعها مع جارتها $(xy', zw')$ (خليتان) $\\to xy'z$.",
+        "إذن: $\\mathrm{MSP}(f) = w' + x'y + xy'z$.",
+        "لإيجاد $\\mathrm{MPS}(f)$ نجمع خلايا الـ $0$ الخمس الموجودة في العمودين $zw$ و $z'w$:",
+        "• الصف $xy$: التفاف $(xy, zw)$ و $(xy, z'w)$ $\\to xyw$.",
+        "• الصف $x'y'$: التفاف $(x'y', zw)$ و $(x'y', z'w)$ $\\to x'y'w$.",
+        "• العمود $z'w$: الخليتان $(xy, z'w)$ و $(xy', z'w)$ $\\to xz'w$.",
+        "(الحد $y'z'w$ غير ضروري لأن خلاياه مغطّاة بالحدين $x'y'w$ و $xz'w$.)",
+        "إذن $\\mathrm{MSP}(f') = xyw + x'y'w + xz'w$، وبأخذ المتمم (دي مورغان):",
+        "$$\\mathrm{MPS}(f) = (x' + y' + w')(x + y + w')(x' + z + w')$$",
+        "(2) دائرة AND–OR الدنيا (من $\\mathrm{MSP}(f)$): عاكسات لـ $x', y', w'$، ثم بوابة AND ثنائية الدخل لـ $x'y$ وبوابة AND ثلاثية الدخل لـ $xy'z$، ثم بوابة OR ثلاثية الدخل تجمع $w'$ مع ناتجَي البوابتين لإخراج $f$.",
+        "(3) دائرة NAND فقط: بتطبيق دي مورغان على $\\mathrm{MSP}(f)$ (ولاحظ أن $\\overline{w'} = w$ مباشرةً مما يوفّر بوابة!):",
+        "$$f = \\overline{\\;w \\cdot \\overline{x'y} \\cdot \\overline{xy'z}\\;}$$",
+        "نولّد $x' = \\overline{x\\cdot x}$ و $y' = \\overline{y\\cdot y}$ ببوابتَي NAND، ثم نحسب $\\overline{x'y}$ (NAND ثنائية) و $\\overline{xy'z}$ (NAND ثلاثية)، وأخيراً بوابة NAND ثلاثية الدخل لمداخلها $(w,\\; \\overline{x'y},\\; \\overline{xy'z})$.",
+        "(4) دائرة NOR فقط: بتطبيق دي مورغان على $\\mathrm{MPS}(f)$:",
+        "$$f = \\overline{\\;\\overline{x'+y'+w'} + \\overline{x+y+w'} + \\overline{x'+z+w'}\\;}$$",
+        "نولّد $x'=\\overline{x+x},\\; y'=\\overline{y+y},\\; w'=\\overline{w+w}$ ببوابات NOR، ثم ثلاث بوابات NOR ثلاثية الدخل للأقواس الثلاثة، ومخارجها تدخل إلى بوابة NOR ثلاثية الدخل أخيرة لإخراج $f$."
+      ],
+      "rubricAr": [
+        "إيجاد $\\mathrm{MSP}(f) = w' + x'y + xy'z$ (1 درجة).",
+        "إيجاد $\\mathrm{MPS}(f) = (x'+y'+w')(x+y+w')(x'+z+w')$ دون حدود زائدة (1 درجة).",
+        "وصف دائرة AND–OR الدنيا (0.5 درجة).",
+        "صيغة ووصف دائرة NAND فقط مع الاستفادة من $\\overline{w'}=w$ (0.75 درجة).",
+        "صيغة ووصف دائرة NOR فقط من $\\mathrm{MPS}(f)$ (0.75 درجة)."
+      ],
+      "finalAr": "$\\mathrm{MSP}(f) = w' + x'y + xy'z$، و $\\mathrm{MPS}(f) = (x'+y'+w')(x+y+w')(x'+z+w')$، وبصيغة NAND: $f = \\overline{w \\cdot \\overline{x'y} \\cdot \\overline{xy'z}}$، وبصيغة NOR: $f = \\overline{\\overline{x'+y'+w'} + \\overline{x+y+w'} + \\overline{x'+z+w'}}$.",
+      "trapAr": "في خريطة الأصفار يوجد مستطيل التفاف رابع هو $y'z'w$، لكنه زائد (Redundant) لأن خليتيه تغطّيان بالكامل بالحدّين الأساسيين $x'y'w$ و $xz'w$!"
+    }
+  }
+]

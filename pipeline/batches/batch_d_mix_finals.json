@@ -1,0 +1,1204 @@
+[
+  {
+    "examId": "final_44-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-2",
+    "examTitleEn": "Final Exam 1444-2",
+    "term": "1444-2",
+    "qLabel": "Q1 (a)",
+    "qOrder": 1,
+    "points": 3,
+    "chapterId": "ch1",
+    "skillId": "S1.3",
+    "stem": "Without using truth tables show that $[(p \\to q) \\land p] \\to q$ is a tautology.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "حوّل كل سهم استلزام باستخدام قاعدة $A \\to B \\equiv \\neg A \\lor B$ ثم طبّق قوانين دي مورغان والتجميع والتكافؤ.",
+      "methodLabel": "Logical Equivalences (No Truth Table)",
+      "formula": "A \\to B \\equiv \\neg A \\lor B, \\quad \\neg(A \\land B) \\equiv \\neg A \\lor \\neg B",
+      "stepsAr": [
+        "نحوّل الاستلزام الداخلي: $[(p \\to q) \\land p] \\to q \\equiv [(\\neg p \\lor q) \\land p] \\to q$.",
+        "نحوّل الاستلزام الخارجي: $\\equiv \\neg[(\\neg p \\lor q) \\land p] \\lor q$.",
+        "نطبّق قانون دي مورغان على النفي: $\\equiv [\\neg(\\neg p \\lor q) \\lor \\neg p] \\lor q$.",
+        "نطبّق دي مورغان والنفي المزدوج مرة أخرى: $\\equiv [(p \\land \\neg q) \\lor \\neg p] \\lor q$.",
+        "باستخدام التجميع والتبديل (أو التوزيع على $(\\neg p \\lor q) \\land p \\equiv p \\land q$): نبسط مباشرة من الخطوة 1: $(\\neg p \\lor q) \\land p \\equiv (\\neg p \\land p) \\lor (q \\land p) \\equiv \\mathbf{F} \\lor (p \\land q) \\equiv p \\land q$.",
+        "نكمل بالطريقة الأقصر: $(p \\land q) \\to q \\equiv \\neg(p \\land q) \\lor q \\equiv (\\neg p \\lor \\neg q) \\lor q \\equiv \\neg p \\lor (\\neg q \\lor q) \\equiv \\neg p \\lor \\mathbf{T} \\equiv \\mathbf{T}$.",
+        "بما أن العبارة تكافئ $\\mathbf{T}$ منطقيًا، فهي تحصيل حاصل (Tautology) — وهي قاعدة Modus Ponens."
+      ],
+      "rubricAr": [
+        "1 درجة: تحويل الاستلزام الداخلي والخارجي بشكل صحيح.",
+        "1 درجة: تطبيق قوانين التوزيع أو دي مورغان للوصول إلى $\\neg p \\lor (\\neg q \\lor q)$.",
+        "1 درجة: استخدام قانون المكمّل $\\neg q \\lor q \\equiv \\mathbf{T}$ والهيمنة $\\neg p \\lor \\mathbf{T} \\equiv \\mathbf{T}$ للاستنتاج."
+      ],
+      "finalAr": "تم الإثبات: $[(p \\to q) \\land p] \\to q \\equiv \\mathbf{T}$، إذن العبارة تحصيل حاصل (tautology).",
+      "trapAr": "تجنّب استخدام جدول الصدق لأن السؤال ينص صراحة على عدم استخدامه، وتأكد من وضع الأقواس بدقة عند توزيع النفي بقاعدة دي مورغان."
+    }
+  },
+  {
+    "examId": "final_44-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-2",
+    "examTitleEn": "Final Exam 1444-2",
+    "term": "1444-2",
+    "qLabel": "Q1 (b)",
+    "qOrder": 2,
+    "points": 4,
+    "chapterId": "ch2",
+    "skillId": "S2.5",
+    "stem": "Use induction to show that $4 + 12 + 20 + \\dots + (8n - 4) = (2n)^2$ for all $n \\ge 1$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "عرّف $P(n)$، تحقّق من خطوة الأساس $n=1$، ثم افترض صحة $P(k)$ وأضف الحد $(k+1)$ وهو $8(k+1)-4$ للطرفين.",
+      "methodLabel": "Mathematical Induction",
+      "formula": "P(k) \\implies P(k+1), \\quad a_{k+1} = 8(k+1) - 4",
+      "stepsAr": [
+        "لتكن العبارة $P(n): \\; 4 + 12 + 20 + \\dots + (8n - 4) = (2n)^2$ لكل عدد صحيح $n \\ge 1$.",
+        "**خطوة الأساس (Basis Step):** عند $n = 1$: الطرف الأيسر $\\text{LHS} = 8(1) - 4 = 4$، والطرف الأيمن $\\text{RHS} = [2(1)]^2 = 2^2 = 4$. بما أن $\\text{LHS} = \\text{RHS}$، فإن $P(1)$ صحيحة.",
+        "**الخطوة الاستقرائية (Inductive Step):** ليكن $k \\in \\mathbb{Z}$ بحيث $k \\ge 1$، ونفترض أن $P(k)$ صحيحة (فرضية الاستقراء): $$4 + 12 + 20 + \\dots + (8k - 4) = (2k)^2$$",
+        "الهدف إثبات صحة $P(k+1)$: $$4 + 12 + 20 + \\dots + (8k - 4) + [8(k+1) - 4] = [2(k+1)]^2$$",
+        "نضيف الحد $8(k+1) - 4$ إلى طرفي فرضية الاستقراء: $$\\text{LHS} = (2k)^2 + [8(k+1) - 4] = 4k^2 + (8k + 8 - 4) = 4k^2 + 8k + 4$$",
+        "نُخرج العامل المشترك $4$ ثم نحلل: $$4(k^2 + 2k + 1) = 4(k + 1)^2 = [2(k + 1)]^2 = \\text{RHS}$$",
+        "إذن $P(k+1)$ صحيحة، وبمبدأ الاستقراء الرياضي فإن $P(n)$ صحيحة لجميع الأعداد الصحيحة $n \\ge 1$."
+      ],
+      "rubricAr": [
+        "1 درجة: خطوة الأساس الصحيحة عند $n=1$ ومطابقة الطرفين.",
+        "1 درجة: صياغة فرضية الاستقراء $P(k)$ والهدف $P(k+1)$ بوضوح.",
+        "1.5 درجة: إضافة الحد $8(k+1)-4$ والتبسيط إلى $4(k+1)^2 = [2(k+1)]^2$.",
+        "0.5 درجة: جملة الخاتمة بمبدأ الاستقراء الرياضي."
+      ],
+      "finalAr": "تم الإثبات بالاستقراء الرياضي أن $4 + 12 + 20 + \\dots + (8n - 4) = (2n)^2$ لكل $n \\ge 1$.",
+      "trapAr": "في الورقة المكتوبة بخط اليد حُذف الحد $8k-4$ سهوًا أثناء كتابة سطر الهدف (Goal)، لكنه أُعيد في سطر الإثبات الفعلي؛ احرص على كتابة الحد الأخير في $P(k)$ قبل الحد الجديد في $P(k+1)$."
+    }
+  },
+  {
+    "examId": "final_44-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-2",
+    "examTitleEn": "Final Exam 1444-2",
+    "term": "1444-2",
+    "qLabel": "Q2 (a)",
+    "qOrder": 3,
+    "points": 5,
+    "chapterId": "ch3",
+    "skillId": "S3.3",
+    "stem": "Let $E$ be the relation on $\\mathbb{R} - \\{0\\}$ defined as follows: $xEy$ if and only if $\\frac{x}{y}$ is a positive rational number.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Show that $E$ is an equivalence relation.",
+        "points": 3
+      },
+      {
+        "label": "(ii)",
+        "text": "Find $[1]$.",
+        "points": 1
+      },
+      {
+        "label": "(iii)",
+        "text": "Is $\\sqrt{27}$ in $[-\\sqrt{12}]$? (Justify your answer.)",
+        "points": 1
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "اكتب شرط العلاقة كـ $\\frac{x}{y} \\in \\mathbb{Q}^+$ واستخدم أن مجموعة الأعداد النسبية الموجبة مغلقة تحت المقلوب والضرب وتحتوي على $1$.",
+      "methodLabel": "Equivalence Relation Verification & Classes",
+      "formula": "xEy \\iff \\frac{x}{y} \\in \\mathbb{Q}^+, \\qquad [a] = \\{x \\in \\mathbb{R} - \\{0\\} : xEa\\}",
+      "stepsAr": [
+        "**(i) إثبات أنها علاقة تكافؤ على $\\mathbb{R}^* = \\mathbb{R} - \\{0\\}$:**",
+        "• **انعكاسية (Reflexive):** لكل $x \\in \\mathbb{R}^*$، لدينا $\\frac{x}{x} = 1 \\in \\mathbb{Q}^+$ (لأن $x \\neq 0$). إذن $xEx$، فالعلاقة انعكاسية.",
+        "• **متناظرة (Symmetric):** ليكن $x, y \\in \\mathbb{R}^*$ بحيث $xEy$. إذن $\\frac{x}{y} = m_1 \\in \\mathbb{Q}^+$ (وبما أن $m_1 > 0$ فإن $m_1 \\neq 0$). بقلب الطرفين نحصل على $\\frac{y}{x} = \\frac{1}{m_1} \\in \\mathbb{Q}^+$. إذن $yEx$، فالعلاقة متناظرة.",
+        "• **متعدية (Transitive):** ليكن $x, y, z \\in \\mathbb{R}^*$ بحيث $xEy$ و $yEz$. إذن $\\frac{x}{y} = m_1 \\in \\mathbb{Q}^+$ و $\\frac{y}{z} = m_2 \\in \\mathbb{Q}^+$. بضرب المعادلتين: $\\frac{x}{z} = \\frac{x}{y} \\cdot \\frac{y}{z} = m_1 m_2 \\in \\mathbb{Q}^+$ (حاصل ضرب عددين نسبيين موجبين هو عدد نسبي موجب). إذن $xEz$، فالعلاقة متعدية.",
+        "بما أن $E$ انعكاسية ومتناظرة ومتعدية، فهي علاقة تكافؤ على $\\mathbb{R} - \\{0\\}$.",
+        "**(ii) إيجاد صف التكافؤ $[1]$:** $$[1] = \\{x \\in \\mathbb{R}^* : xE1\\} = \\left\\{x \\in \\mathbb{R}^* : \\frac{x}{1} \\in \\mathbb{Q}^+\\right\\} = \\mathbb{Q}^+$$",
+        "**(iii) التحقق هل $\\sqrt{27} \\in [-\\sqrt{12}]$:** نحسب النسبة: $$\\frac{\\sqrt{27}}{-\\sqrt{12}} = \\frac{3\\sqrt{3}}{-2\\sqrt{3}} = -\\frac{3}{2} \\notin \\mathbb{Q}^+$$ (لأنها سالبة!). إذن $\\sqrt{27} \\not E (-\\sqrt{12})$، وبالتالي $\\sqrt{27} \\notin [-\\sqrt{12}]$."
+      ],
+      "rubricAr": [
+        "1 درجة: إثبات الانعكاسية مع ملاحظة $x \\neq 0$.",
+        "1 درجة: إثبات التناظر بأخذ المقلوب.",
+        "1 درجة: إثبات التعدي بالضرب وإغلاق $\\mathbb{Q}^+$ تحت الضرب.",
+        "1 درجة: تحديد $[1] = \\mathbb{Q}^+$.",
+        "1 درجة: تبسيط النسبة إلى $-\\frac{3}{2}$ والاستنتاج الصحيح بعدم الانتماء."
+      ],
+      "finalAr": "(i) $E$ علاقة تكافؤ. (ii) $[1] = \\mathbb{Q}^+$. (iii) لا، $\\sqrt{27} \\notin [-\\sqrt{12}]$ لأن النسبة $-\\frac{3}{2} < 0$.",
+      "trapAr": "لاحظ أن $-\\frac{3}{2}$ عدد نسبي لكنه **سالب**، وشرط العلاقة يشترط نسبيًا **موجبًا**. كما توجد زلة كتابية بسيطة في السطر الأخير من الحل اليدوي حيث كُتبت $\\sqrt{27} \\notin (-\\sqrt{12})$ بدلًا من $\\sqrt{27} \\not E (-\\sqrt{12})$."
+    }
+  },
+  {
+    "examId": "final_44-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-2",
+    "examTitleEn": "Final Exam 1444-2",
+    "term": "1444-2",
+    "qLabel": "Q4 (b)",
+    "qOrder": 4,
+    "points": 1,
+    "chapterId": "ch5",
+    "skillId": "S5.1",
+    "stem": "Show that a tree with 12 vertices cannot be a complete graph.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "قارن بين عدد الحواف في شجرة لها $n=12$ رأسًا وعدد الحواف في البيان التام $K_{12}$.",
+      "methodLabel": "Edge Count Comparison",
+      "formula": "|E(T)| = n - 1, \\qquad |E(K_n)| = \\frac{n(n-1)}{2}",
+      "stepsAr": [
+        "أي شجرة $T$ تحتوي على $n = 12$ رأسًا لها بالضبط $|E(T)| = n - 1 = 12 - 1 = 11$ حافة.",
+        "أما البيان التام $K_{12}$ الذي يحتوي على $12$ رأسًا فله $|E(K_{12})| = \\frac{12(12 - 1)}{2} = \\frac{12 \\times 11}{2} = 66$ حافة.",
+        "بما أن $11 \\neq 66$، فلا يمكن لشجرة ذات $12$ رأسًا أن تكون بيانًا تامًا. (كما يمكن القول إن $K_{12}$ يحتوي على دورات مثل $K_3$، بينما الشجرة خالية من الدورات)."
+      ],
+      "rubricAr": [
+        "0.5 درجة: ذكر عدد حواف الشجرة ($11$) وعدد حواف البيان التام $K_{12}$ ($66$).",
+        "0.5 درجة: الاستنتاج بعدم التساوي ($11 \\neq 66$)."
+      ],
+      "finalAr": "الشجرة لها $11$ حافة بينما $K_{12}$ له $66$ حافة ($11 \\neq 66$)، إذن لا يمكن أن تكون بيانًا تامًا.",
+      "trapAr": "تذكّر أن الحالة الوحيدة التي تكون فيها شجرة بيانًا تامًا هي $n=1$ ($K_1$) أو $n=2$ ($K_2$)، ولأي $n \\ge 3$ يستحيل ذلك."
+    }
+  },
+  {
+    "examId": "final_44-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-2",
+    "examTitleEn": "Final Exam 1444-2",
+    "term": "1444-2",
+    "qLabel": "Q5 (a)",
+    "qOrder": 5,
+    "points": 2,
+    "chapterId": "ch6",
+    "skillId": "S6.1",
+    "stem": "Without using tables, prove the following Boolean identity: $\\overline{x\\bar{y} + y} = \\overline{x + y}$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "بسّط ما تحت خط النفي باستخدام قانون توزيع الجمع (+) على الضرب (·)، أو طبّق قانون دي مورغان مباشرة ثم التوزيع.",
+      "methodLabel": "Boolean Algebra Laws",
+      "formula": "a + bc = (a + b)(a + c), \\quad y + \\bar{y} = 1, \\quad a \\cdot 1 = a",
+      "stepsAr": [
+        "نبدأ من الطرف الأيسر $\\text{LHS} = \\overline{x\\bar{y} + y}$.",
+        "نطبّق قانون توزيع الجمع على الضرب على المقدار الداخلي: $x\\bar{y} + y = (x + y)(\\bar{y} + y)$.",
+        "بقانون المكمّل $\\bar{y} + y = 1$، نحصل على: $\\overline{(x + y) \\cdot 1}$.",
+        "بقانون المحايد $(x + y) \\cdot 1 = x + y$، نحصل على: $\\overline{x + y} = \\text{RHS}$."
+      ],
+      "rubricAr": [
+        "1 درجة: تطبيق قانون التوزيع $x\\bar{y} + y = (x + y)(\\bar{y} + y)$.",
+        "1 درجة: تطبيق المكمّل والمحايد للوصول إلى $\\overline{x + y}$."
+      ],
+      "finalAr": "تم الإثبات: $\\overline{x\\bar{y} + y} = \\overline{x + y}$.",
+      "trapAr": "يمكن الإثبات أيضًا بدي مورغان: $\\overline{x\\bar{y}+y} = \\overline{x\\bar{y}} \\cdot \\bar{y} = (\\bar{x}+y)\\bar{y} = \\bar{x}\\bar{y} + y\\bar{y} = \\bar{x}\\bar{y} = \\overline{x+y}$؛ كلتا الطريقتين صحيحة ومكافئة."
+    }
+  },
+  {
+    "examId": "final_44-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-2",
+    "examTitleEn": "Final Exam 1444-2",
+    "term": "1444-2",
+    "qLabel": "Q5 (b)",
+    "qOrder": 6,
+    "points": 4,
+    "chapterId": "ch6",
+    "skillId": "S6.2",
+    "stem": "Let $f(x, y, z) = (x + yz)(y + \\bar{z})$ be a Boolean function.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Find the complete sum-of-products expansion (CSP) of $f$.",
+        "points": 2
+      },
+      {
+        "label": "(ii)",
+        "text": "Find the complete product-of-sums expansion (CPS) of $f$.",
+        "points": 2
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "mix_past_finals",
+        "page": 14,
+        "bbox": [
+          105,
+          342,
+          612,
+          522
+        ],
+        "target": "solution",
+        "caption": "K-map for f(x,y,z) = (x+yz)(y+z̄) (T2-1444H Q5b)"
+      }
+    ],
+    "solution": {
+      "hintAr": "فكّ الأقواس أولًا لتحصل على صيغة SP، ثم املأ خريطة كارنوف لقراءة حدود CSP من الخلايا ذات القيمة 1 وحدود CPS من نفي حدود الخلايا ذات القيمة 0.",
+      "methodLabel": "Expansion + K-Map for CSP & CPS",
+      "formula": "\\text{CPS}(f) = \\overline{\\text{CSP}(\\bar{f})}",
+      "stepsAr": [
+        "نفكّ الأقواس بالتوزيع: $$f(x,y,z) = (x + yz)(y + \\bar{z}) = xy + x\\bar{z} + yz + yz\\bar{z}$$",
+        "بما أن $z\\bar{z} = 0$، نحصل على صيغة مجموع المضاريب: $f(x,y,z) = xy + x\\bar{z} + yz$.",
+        "ننشئ خريطة كارنوف (أعمدة $yz, y\\bar{z}, \\bar{y}\\bar{z}, \\bar{y}z$ وصفوف $x, \\bar{x}$):",
+        "• الصف $x$: القيم $[1, 1, 1, 0]$ (من $xy$ نحصل على $xyz, xy\\bar{z}$؛ ومن $x\\bar{z}$ نحصل على $xy\\bar{z}, x\\bar{y}\\bar{z}$؛ ومن $yz$ نحصل على $xyz$).",
+        "• الصف $\\bar{x}$: القيم $[1, 0, 0, 0]$ (من $yz$ نحصل على $\\bar{x}yz$).",
+        "**(i) الصيغة القياسية CSP** (من الخلايا ذات القيمة $1$): $$\\text{CSP}(f) = xyz + xy\\bar{z} + x\\bar{y}\\bar{z} + \\bar{x}yz$$",
+        "**(ii) الصيغة القياسية CPS** (نكتب أولًا $\\text{CSP}(\\bar{f})$ من الخلايا ذات القيمة $0$): $$\\text{CSP}(\\bar{f}) = x\\bar{y}z + \\bar{x}y\\bar{z} + \\bar{x}\\bar{y}\\bar{z} + \\bar{x}\\bar{y}z$$",
+        "نأخذ المكمّل بتطبيق قانون دي مورغان: $$\\text{CPS}(f) = \\overline{\\text{CSP}(\\bar{f})} = (\\bar{x} + y + \\bar{z})(x + \\bar{y} + z)(x + y + z)(x + y + \\bar{z})$$"
+      ],
+      "rubricAr": [
+        "1 درجة: التبسيط إلى $xy + x\\bar{z} + yz$ وتحديد قيم الخلايا الثمانية.",
+        "1 درجة: كتابة جميع الحدود الأربعة في $\\text{CSP}(f)$.",
+        "1 درجة: كتابة $\\text{CSP}(\\bar{f})$ للخلايا الأربع الصفرية.",
+        "1 درجة: تطبيق دي مورغان بشكل سليم لإنتاج جميع حدود $\\text{CPS}(f)$."
+      ],
+      "finalAr": "$\\text{CSP}(f) = xyz + xy\\bar{z} + x\\bar{y}\\bar{z} + \\bar{x}yz$، و $\\text{CPS}(f) = (\\bar{x} + y + \\bar{z})(x + \\bar{y} + z)(x + y + z)(x + y + \\bar{z})$.",
+      "trapAr": "انتبه للترتيب القياسي لأعمدة خريطة كارنوف ($yz, y\\bar{z}, \\bar{y}\\bar{z}, \\bar{y}z$) ولا تنسَ عكس كل متغير وتحويل $+$ إلى $\\cdot$ والعكس عند الانتقال من $\\text{CSP}(\\bar{f})$ إلى $\\text{CPS}(f)$."
+    }
+  },
+  {
+    "examId": "final_44-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-2",
+    "examTitleEn": "Final Exam 1444-2",
+    "term": "1444-2",
+    "qLabel": "Q5 (c)",
+    "qOrder": 7,
+    "points": 3,
+    "chapterId": "ch6",
+    "skillId": "S6.3",
+    "stem": "Let $g(x, y, z) = xy\\bar{z} + x\\bar{y}\\bar{z} + \\bar{x}yz + \\bar{x}y\\bar{z} + \\bar{x}\\bar{y}z$ be a Boolean function.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Build the Karnaugh map of $g$.",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "Simplify $g$ (i.e., write it in MSP form).",
+        "points": 2
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "ضع الرقم 1 في الخلايا الخمس الموافقة لحدود $g$، ثم حدّد المجموعتين الأساسيتين (essential prime implicants) أولًا قبل تغطية الخلية المتبقية $\\bar{x}y\\bar{z}$.",
+      "methodLabel": "3-Variable Karnaugh Map (MSP)",
+      "formula": "\\begin{array}{c|c|c|c|c} & yz & y\\bar{z} & \\bar{y}\\bar{z} & \\bar{y}z \\\\ \\hline x & 0 & 1 & 1 & 0 \\\\ \\hline \\bar{x} & 1 & 1 & 0 & 1 \\end{array}",
+      "stepsAr": [
+        "**(i) خريطة كارنوف لـ $g$:** نضع $1$ في الخلايا الخمس المعطاة ($xy\\bar{z}, x\\bar{y}\\bar{z}, \\bar{x}yz, \\bar{x}y\\bar{z}, \\bar{x}\\bar{y}z$) و $0$ في الخلايا الثلاث الباقية ($xyz, x\\bar{y}z, \\bar{x}\\bar{y}\\bar{z}$) كما في الجدول أعلاه.",
+        "**(ii) إيجاد التغطية الأصغر (MSP):**",
+        "• الخلية $x\\bar{y}\\bar{z}$ لا يمكن تجميعها إلا مع $xy\\bar{z}$ ← مجموعة أساسية (حجم 2) تعطي الحد $x\\bar{z}$.",
+        "• الخلية $\\bar{x}\\bar{y}z$ لا يمكن تجميعها إلا مع $\\bar{x}yz$ (التفاف أفقي بين العمود الأول والرابع!) ← مجموعة أساسية (حجم 2) تعطي الحد $\\bar{x}z$.",
+        "• تبقّت الخلية $\\bar{x}y\\bar{z}$ غير مغطاة، ويمكن تجميعها إما عموديًا مع $xy\\bar{z}$ فتعطي $y\\bar{z}$، أو أفقيًا مع $\\bar{x}yz$ فتعطي $\\bar{x}y$.",
+        "إذن توجد صيغتان أصغريتان متكافئتان (كل منهما 3 حدود بمتغيرين): $$\\text{MSP}_1(g) = x\\bar{z} + \\bar{x}z + y\\bar{z} \\qquad \\text{أو} \\qquad \\text{MSP}_2(g) = x\\bar{z} + \\bar{x}z + \\bar{x}y$$"
+      ],
+      "rubricAr": [
+        "1 درجة: بناء خريطة كارنوف بوضع الـ $1$ات الخمسة في أماكنها الصحيحة.",
+        "1 درجة: تحديد المجموعتين الأساسيتين $x\\bar{z}$ و $\\bar{x}z$ (مع ملاحظة الالتفاف الأفقي).",
+        "1 درجة: تغطية الخلية المتبقية $\\bar{x}y\\bar{z}$ بحدّ ثنائي ($y\\bar{z}$ أو $\\bar{x}y$) وكتابة MSP كاملة."
+      ],
+      "finalAr": "$\\text{MSP}(g) = x\\bar{z} + \\bar{x}z + y\\bar{z}$ (أو المكافئ بنفس البساطة: $x\\bar{z} + \\bar{x}z + \\bar{x}y$).",
+      "trapAr": "لا تنسَ أن هذه الدالة لها **حلان متكافئان في أبسط صورة**؛ كلاهما صحيح ويحتوي على 3 حدود وكل حد من متغيرين. ولا تُهمل الالتفاف الأفقي بين عمود $yz$ وعمود $\\bar{y}z$."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q1 (a)",
+    "qOrder": 1,
+    "points": 3,
+    "chapterId": "ch1",
+    "skillId": "S1.3",
+    "stem": "Without using truth tables, show that $(p \\lor q) \\land (p \\lor \\neg q) \\land (\\neg p \\lor q)$ is logically equivalent to $p \\land q$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "استخرج $p \\lor$ كعامل مشترك من القوسين الأولين باستخدام قانون التوزيع، ثم بسّط الناتج مع القوس الثالث.",
+      "methodLabel": "Logical Equivalences (Distributive Law)",
+      "formula": "(p \\lor q) \\land (p \\lor \\neg q) \\equiv p \\lor (q \\land \\neg q) \\equiv p",
+      "stepsAr": [
+        "نجمع القوسين الأولين ونطبّق قانون التوزيع: $$(p \\lor q) \\land (p \\lor \\neg q) \\land (\\neg p \\lor q) \\equiv [p \\lor (q \\land \\neg q)] \\land (\\neg p \\lor q)$$",
+        "بقانون المكمّل $q \\land \\neg q \\equiv \\mathbf{F}$: $$\\equiv (p \\lor \\mathbf{F}) \\land (\\neg p \\lor q)$$",
+        "بقانون المحايد $p \\lor \\mathbf{F} \\equiv p$: $$\\equiv p \\land (\\neg p \\lor q)$$",
+        "نطبّق التوزيع مرة أخرى: $$\\equiv (p \\land \\neg p) \\lor (p \\land q)$$",
+        "بقانون المكمّل ثم المحايد: $$\\equiv \\mathbf{F} \\lor (p \\land q) \\equiv p \\land q$$"
+      ],
+      "rubricAr": [
+        "1 درجة: دمج أول قوسين بقانون التوزيع.",
+        "1 درجة: التبسيط إلى $p \\land (\\neg p \\lor q)$.",
+        "1 درجة: التوزيع مجددًا والوصول إلى $p \\land q$."
+      ],
+      "finalAr": "تم الإثبات: $(p \\lor q) \\land (p \\lor \\neg q) \\land (\\neg p \\lor q) \\equiv p \\land q$.",
+      "trapAr": "يمكن أيضًا ملاحظة أن $p \\land (\\neg p \\lor q)$ هي صيغة مألوفة تتبسط إلى $p \\land q$؛ تذكّر دائمًا ذكر قانوني المكمّل ($\\mathbf{F}$) والمحايد خطوة بخطوة لنيل الدرجة الكاملة."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q1 (b)",
+    "qOrder": 2,
+    "points": 4,
+    "chapterId": "ch2",
+    "skillId": "S2.5",
+    "stem": "Use induction to show the following for every $n \\ge 1$: $2 + 8 + 14 + \\dots + (6n - 4) = n(3n - 1)$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "تحقّق من $n=1$، ثم افترض صحة $P(k)$ وأضف الحد $(k+1)$ وهو $6(k+1)-4 = 6k+2$ للطرفين.",
+      "methodLabel": "Mathematical Induction",
+      "formula": "P(k) \\implies P(k+1), \\quad a_{k+1} = 6(k+1) - 4 = 6k + 2",
+      "stepsAr": [
+        "لتكن $P(n): \\; 2 + 8 + 14 + \\dots + (6n - 4) = n(3n - 1)$ لكل $n \\ge 1$.",
+        "**خطوة الأساس (Basis Step):** عند $n = 1$: $\\text{LHS} = 6(1) - 4 = 2$، و $\\text{RHS} = 1(3(1) - 1) = 2$. بما أن $\\text{LHS} = \\text{RHS}$، فإن $P(1)$ صحيحة.",
+        "**الخطوة الاستقرائية (Inductive Step):** ليكن $k \\ge 1$ ونفترض صحة $P(k)$: $$2 + 8 + 14 + \\dots + (6k - 4) = k(3k - 1)$$",
+        "نريد إثبات $P(k+1)$: $$2 + 8 + 14 + \\dots + (6k - 4) + [6(k+1) - 4] = (k+1)[3(k+1) - 1] = (k+1)(3k + 2)$$",
+        "بإضافة الحد $6(k+1) - 4$ إلى طرفي فرضية الاستقراء: $$\\text{LHS} = k(3k - 1) + (6k + 2) = 3k^2 - k + 6k + 2 = 3k^2 + 5k + 2$$",
+        "نحلل العبارة التربيعية: $$3k^2 + 5k + 2 = (k + 1)(3k + 2) = (k + 1)[3(k + 1) - 1] = \\text{RHS}$$",
+        "إذن $P(k+1)$ صحيحة، وبمبدأ الاستقراء الرياضي فإن $P(n)$ صحيحة لكل $n \\ge 1$."
+      ],
+      "rubricAr": [
+        "1 درجة: خطوة الأساس عند $n=1$.",
+        "1 درجة: فرضية الاستقراء $P(k)$ وصياغة الهدف $P(k+1)$.",
+        "1.5 درجة: إضافة $6k+2$ والتحليل إلى $(k+1)(3k+2) = (k+1)[3(k+1)-1]$.",
+        "0.5 درجة: خاتمة الاستقراء الرياضي."
+      ],
+      "finalAr": "تم الإثبات بالاستقراء الرياضي أن $2 + 8 + 14 + \\dots + (6n - 4) = n(3n - 1)$ لكل $n \\ge 1$.",
+      "trapAr": "من الأسهل فكّ الطرف الأيمن للهدف جانبًا للتأكد: $(k+1)(3k+2) = 3k^2+5k+2$، ثم كتابة سلسلة المساويات بالاتجاه الصحيح من اليسار إلى اليمين."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q2 (a)",
+    "qOrder": 3,
+    "points": 5,
+    "chapterId": "ch3",
+    "skillId": "S3.3",
+    "stem": "Let $R$ be the relation on $\\mathbb{Z}$ defined by $mRn$ if and only if $10$ divides $m^4 - n^4$.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Show that $R$ is an equivalence relation.",
+        "points": 3
+      },
+      {
+        "label": "(ii)",
+        "text": "Show that $(m, -m) \\in R$ for every $m \\in \\mathbb{Z}$.",
+        "points": 1
+      },
+      {
+        "label": "(iii)",
+        "text": "Is $[3] = [-1]$? (Justify your answer.)",
+        "points": 1
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "استبدل $10 \\mid (m^4 - n^4)$ بالمعادلة $m^4 - n^4 = 10k$ حيث $k \\in \\mathbb{Z}$، ثم استخدم التساوي أو الجمع.",
+      "methodLabel": "Divisibility Equivalence Relation",
+      "formula": "mRn \\iff 10 \\mid (m^4 - n^4) \\iff \\exists k \\in \\mathbb{Z},\\; m^4 - n^4 = 10k",
+      "stepsAr": [
+        "**(i) إثبات أنها علاقة تكافؤ على $\\mathbb{Z}$:**",
+        "• **انعكاسية (Reflexive):** لكل $m \\in \\mathbb{Z}$، لدينا $m^4 - m^4 = 0 = 10(0)$، إذن $10 \\mid (m^4 - m^4)$ ومنه $mRm$.",
+        "• **متناظرة (Symmetric):** ليكن $m, n \\in \\mathbb{Z}$ بحيث $mRn$. إذن $m^4 - n^4 = 10k$ لبعض $k \\in \\mathbb{Z}$. بضرب الطرفين بـ $(-1)$ نحصل على $n^4 - m^4 = 10(-k) = 10h$ حيث $h = -k \\in \\mathbb{Z}$. إذن $10 \\mid (n^4 - m^4)$ ومنه $nRm$.",
+        "• **متعدية (Transitive):** ليكن $m, n, p \\in \\mathbb{Z}$ بحيث $mRn$ و $nRp$. إذن $m^4 - n^4 = 10k_1$ و $n^4 - p^4 = 10k_2$ لبعض $k_1, k_2 \\in \\mathbb{Z}$. بجمع المعادلتين: $m^4 - p^4 = 10(k_1 + k_2) = 10H$ حيث $H = k_1 + k_2 \\in \\mathbb{Z}$. إذن $10 \\mid (m^4 - p^4)$ ومنه $mRp$.",
+        "إذن $R$ علاقة تكافؤ على $\\mathbb{Z}$.",
+        "**(ii) إثبات $(m, -m) \\in R$ لكل $m \\in \\mathbb{Z}$:** نحسب الفرق: $m^4 - (-m)^4 = m^4 - m^4 = 0$. وبما أن $10 \\mid 0$ (لأن $0 = 10 \\cdot 0$)، فإن $mR(-m)$ أي $(m, -m) \\in R$.",
+        "**(iii) التحقق هل $[3] = [-1]$:** نعلم أن $[3] = [-1] \\iff 3R(-1)$. نحسب: $$3^4 - (-1)^4 = 81 - 1 = 80 = 10(8)$$ وبما أن $10 \\mid 80$، فإن $3R(-1)$، وبالتالي نعم: $[3] = [-1]$."
+      ],
+      "rubricAr": [
+        "1 درجة: إثبات الانعكاسية ($10 \\mid 0$).",
+        "1 درجة: إثبات التناظر بالضرب بـ $-1$ وذكر $-k \\in \\mathbb{Z}$.",
+        "1 درجة: إثبات التعدي بالجمع وذكر $k_1+k_2 \\in \\mathbb{Z}$.",
+        "1 درجة: إثبات $(m,-m) \\in R$ عبر $(-m)^4 = m^4$.",
+        "1 درجة: حساب $81 - 1 = 80$ واستنتاج $[3] = [-1]$."
+      ],
+      "finalAr": "(i) $R$ علاقة تكافؤ. (ii) صحيح لأن $m^4 - (-m)^4 = 0$ ويقبل القسمة على $10$. (iii) نعم، $[3] = [-1]$ لأن $3^4 - (-1)^4 = 80$ يقبل القسمة على $10$.",
+      "trapAr": "في الأس الزوجي $(-1)^4 = +1$ وليس $-1$! لو كان الأس فرديًا لكانت النتيجة $82$."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q2 (c)",
+    "qOrder": 4,
+    "points": 2,
+    "chapterId": "ch3",
+    "skillId": "S3.1",
+    "stem": "Let $S = \\{(1,1), (1,2), (2,3), (3,2), (3,4), (4,4), (5,5)\\}$ be a relation on $B = \\{1, 2, 3, 4, 5\\}$.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Represent $S$ by a digraph.",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "Is $S$ antisymmetric? (Justify your answer.)",
+        "points": 1
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "ارسم 5 رؤوس مرقّمة من 1 إلى 5، وضع عروة (loop) لكل زوج $(a,a)$، ثم ابحث عن زوجين متعاكسين $(a,b)$ و $(b,a)$ مع $a \\neq b$.",
+      "methodLabel": "Digraph Representation & Antisymmetry Check",
+      "formula": "M_S = \\begin{pmatrix} 1 & 1 & 0 & 0 & 0 \\\\ 0 & 0 & 1 & 0 & 0 \\\\ 0 & 1 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 0 & 1 \\end{pmatrix}",
+      "stepsAr": [
+        "**(i) البيان الموجّه (Digraph) للعلاقة $S$:**",
+        "• الرؤوس: $V = \\{1, 2, 3, 4, 5\\}$.",
+        "• العُرى الذاتية (Loops): عند الرؤوس $1$ و $4$ و $5$ فقط (الأزواج $(1,1), (4,4), (5,5)$).",
+        "• الأسهم بين الرؤوس المختلفة: $1 \\to 2$، $2 \\to 3$، $3 \\to 2$، $3 \\to 4$. (ويمثّلها المصفوفة $M_S$ أعلاه).",
+        "**(ii) هل $S$ ضد متناظرة (Antisymmetric)؟** لا، ليست ضد متناظرة.",
+        "**التبرير:** لأن $(2, 3) \\in S$ و $(3, 2) \\in S$، بينما $2 \\neq 3$ (وفي البيان الموجّه يوجد سهمان متعاكسان بين الرأسين $2$ و $3$)."
+      ],
+      "rubricAr": [
+        "1 درجة: رسم الرؤوس الخمسة مع العُرى الثلاث والأسهم الأربعة الصحيحة (بما فيها الرأس $5$ المعزول بعروته فقط).",
+        "1 درجة: الإجابة بـ (لا) مع إعطاء المثال المضاد $(2,3), (3,2) \\in S$ مع $2 \\neq 3$."
+      ],
+      "finalAr": "(i) بيان موجّه من 5 رؤوس بعُرى عند $\\{1,4,5\\}$ وأسهم $1\\to 2, 2\\leftrightarrow 3, 3\\to 4$. (ii) لا، لأن $(2,3),(3,2)\\in S$ و $2\\neq 3$.",
+      "trapAr": "لا تنسَ رسم الرأس $5$ مع عروته الذاتية $(5,5)$ حتى لو لم يرتبط بأي رأس آخر! كما أن وجود العُرى $(1,1),(4,4),(5,5)$ لا يضرّ بضد التناظر، بل وجود السهمين المتعاكسين بين $2$ و $3$ هو الذي يُبطله."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q3 (d)",
+    "qOrder": 5,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.4",
+    "stem": "Determine whether the following graphs $I$ and $J$ are isomorphic.",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "mix_past_finals",
+        "page": 5,
+        "bbox": [
+          200,
+          148,
+          955,
+          318
+        ],
+        "target": "stem",
+        "caption": "Graphs I and J (T1-1444H Q3d)"
+      }
+    ],
+    "solution": {
+      "hintAr": "احسب درجات الرؤوس في كل بيان، ثم اربط الرأس الوحيد من الدرجة 4 مع نظيره، ورؤوس الدرجة 3 معًا، ورؤوس الدرجة 2 معًا، وتحقق من حفظ جميع الحواف.",
+      "methodLabel": "Graph Isomorphism (Explicit Bijection)",
+      "formula": "f: V(I) \\to V(J), \\quad 1 \\mapsto c,\\; 5 \\mapsto e,\\; 2 \\mapsto d,\\; 4 \\mapsto a,\\; 3 \\mapsto b",
+      "stepsAr": [
+        "نتحقق أولًا من الثوابت: في $I$ لدينا $5$ رؤوس و $7$ حواف، وهي: $\\{1,2\\},\\{1,3\\},\\{1,4\\},\\{1,5\\},\\{2,3\\},\\{2,5\\},\\{4,5\\}$. الدرجات: $\\deg(1)=4$، $\\deg(2)=\\deg(5)=3$، $\\deg(3)=\\deg(4)=2$.",
+        "في $J$ لدينا $5$ رؤوس و $7$ حواف، وهي: $\\{a,c\\},\\{a,e\\},\\{b,c\\},\\{b,d\\},\\{c,d\\},\\{c,e\\},\\{d,e\\}$. الدرجات: $\\deg(c)=4$، $\\deg(d)=\\deg(e)=3$، $\\deg(a)=\\deg(b)=2$.",
+        "نعرّف التطبيق المتقابل $f: V(I) \\to V(J)$ بحفظ الدرجات والمجاورة: $$\\begin{array}{c|ccccc} x & 1 & 5 & 2 & 4 & 3 \\\\ \\hline f(x) & c & e & d & a & b \\end{array}$$",
+        "نتحقق من حفظ جميع الحواف السبع: $\\{1,2\\}\\mapsto\\{c,d\\}$، $\\{1,3\\}\\mapsto\\{c,b\\}$، $\\{1,4\\}\\mapsto\\{c,a\\}$، $\\{1,5\\}\\mapsto\\{c,e\\}$، $\\{2,3\\}\\mapsto\\{d,b\\}$، $\\{2,5\\}\\mapsto\\{d,e\\}$، $\\{4,5\\}\\mapsto\\{a,e\\}$.",
+        "جميعها حواف موجودة في $J$، والتطبيق متقابل (bijection) بين $V(I)$ و $V(J)$ (وتكافؤ الحواف متحقق لأن العدد $7=7$). إذن $I \\cong J$."
+      ],
+      "rubricAr": [
+        "0.5 درجة: حساب عدد الرؤوس والحواف ودرجات الرؤوس في البيانين.",
+        "1 درجة: تقديم التطبيق المتقابل الصحيح (أو التماثل البديل بتبديل $e\\leftrightarrow d$ و $a\\leftrightarrow b$).",
+        "0.5 درجة: التحقق من حفظ الحواف والاستنتاج $I \\cong J$."
+      ],
+      "finalAr": "نعم، البيانان متشاكلان ($I \\cong J$) عبر الدالة $f(1)=c,\\; f(5)=e,\\; f(2)=d,\\; f(4)=a,\\; f(3)=b$.",
+      "trapAr": "انتبه عند بناء الدالة أن الرأس $4$ مجاور للرأس $5$ (وليس $2$)، لذا إذا أرسلتَ $5 \\mapsto e$ فيجب إرسال $4 \\mapsto a$ (المجاور لـ $e$) وليس $b$."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q5 (a)",
+    "qOrder": 6,
+    "points": 4,
+    "chapterId": "ch6",
+    "skillId": "S6.2",
+    "stem": "Let $f(x, y, z) = (\\bar{x} + \\bar{y})(x + z)$ be a Boolean function.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Find the complete sum-of-products expansion (CSP) of $f$.",
+        "points": 2
+      },
+      {
+        "label": "(ii)",
+        "text": "Find the complete product-of-sums expansion (CPS) of $f$.",
+        "points": 2
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "وزّع الأقواس لإزالة الحد $\\bar{x}x = 0$ والحصول على صيغة بسيطة، ثم ضع القيم في خريطة كارنوف أو أكمل كل حد بالمتغير الناقص.",
+      "methodLabel": "Boolean Expansion (CSP & CPS)",
+      "formula": "f(x,y,z) = \\bar{x}z + x\\bar{y} + \\bar{y}z",
+      "stepsAr": [
+        "نفكّ الأقواس: $$f(x,y,z) = (\\bar{x} + \\bar{y})(x + z) = \\bar{x}x + \\bar{x}z + x\\bar{y} + \\bar{y}z = \\bar{x}z + x\\bar{y} + \\bar{y}z$$",
+        "نملأ خريطة كارنوف (أعمدة $yz, y\\bar{z}, \\bar{y}\\bar{z}, \\bar{y}z$ وصفوف $x, \\bar{x}$): $$\\begin{array}{c|c|c|c|c} & yz & y\\bar{z} & \\bar{y}\\bar{z} & \\bar{y}z \\\\ \\hline x & 0 & 0 & 1 & 1 \\\\ \\hline \\bar{x} & 1 & 0 & 0 & 1 \\end{array}$$",
+        "للتحقق: في الصف $x$ لدينا $x\\bar{y} = 1$ (أي $x\\bar{y}\\bar{z}, x\\bar{y}z$). في الصف $\\bar{x}$ لدينا $\\bar{x}z = 1$ (أي $\\bar{x}yz, \\bar{x}\\bar{y}z$).",
+        "**(i) الصيغة القياسية CSP** (من الخلايا الأربع التي قيمتها $1$): $$\\text{CSP}(f) = x\\bar{y}\\bar{z} + x\\bar{y}z + \\bar{x}yz + \\bar{x}\\bar{y}z$$",
+        "**(ii) الصيغة القياسية CPS** (من الخلايا الأربع التي قيمتها $0$): $$\\text{CSP}(\\bar{f}) = xyz + xy\\bar{z} + \\bar{x}y\\bar{z} + \\bar{x}\\bar{y}\\bar{z}$$",
+        "بأخذ المكمّل عبر دي مورغان: $$\\text{CPS}(f) = \\overline{\\text{CSP}(\\bar{f})} = (\\bar{x} + \\bar{y} + \\bar{z})(\\bar{x} + \\bar{y} + z)(x + \\bar{y} + z)(x + y + z)$$"
+      ],
+      "rubricAr": [
+        "1 درجة: التبسيط إلى $\\bar{x}z + x\\bar{y}$ (أو إكمال الحدود بالمتغيرات الناقصة).",
+        "1 درجة: كتابة الحدود الأربعة الصحيحة لـ $\\text{CSP}(f)$.",
+        "1 درجة: تحديد الحدود الأربعة الصفرية في $\\text{CSP}(\\bar{f})$.",
+        "1 درجة: تطبيق دي مورغان لإيجاد جميع حدود $\\text{CPS}(f)$."
+      ],
+      "finalAr": "$\\text{CSP}(f) = x\\bar{y}\\bar{z} + x\\bar{y}z + \\bar{x}yz + \\bar{x}\\bar{y}z$، و $\\text{CPS}(f) = (\\bar{x}+\\bar{y}+\\bar{z})(\\bar{x}+\\bar{y}+z)(x+\\bar{y}+z)(x+y+z)$.",
+      "trapAr": "يمكن إيجاد $\\text{CPS}(f)$ مباشرة من الصيغة الأصلية $(\\bar{x}+\\bar{y})(x+z)$ بإضافة $z\\bar{z}=0$ للأول و $y\\bar{y}=0$ للثاني ثم التوزيع! ستنتج نفس الأقواس الأربعة."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q5 (b)",
+    "qOrder": 7,
+    "points": 3,
+    "chapterId": "ch6",
+    "skillId": "S6.3",
+    "stem": "Let $g(x, y, z) = xyz + xy\\bar{z} + x\\bar{y}z + \\bar{x}y\\bar{z} + \\bar{x}\\bar{y}\\bar{z}$ be a Boolean function.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Build the K-map of $g$.",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "Simplify $g$ (i.e., write in MSP form).",
+        "points": 2
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "حدّد الخلايا الخمس التي تحمل القيمة 1 في خريطة كارنوف، وابحث أولًا عن المجموعتين الأساسيتين ($xz$ بالالتفاف، و $\\bar{x}\\bar{z}$).",
+      "methodLabel": "3-Variable Karnaugh Map (MSP)",
+      "formula": "\\begin{array}{c|c|c|c|c} & yz & y\\bar{z} & \\bar{y}\\bar{z} & \\bar{y}z \\\\ \\hline x & 1 & 1 & 0 & 1 \\\\ \\hline \\bar{x} & 0 & 1 & 1 & 0 \\end{array}",
+      "stepsAr": [
+        "**(i) خريطة كارنوف لـ $g$:** نضع $1$ في الخلايا الخمس ($xyz, xy\\bar{z}, x\\bar{y}z, \\bar{x}y\\bar{z}, \\bar{x}\\bar{y}\\bar{z}$) و $0$ في الخلايا الثلاث ($x\\bar{y}\\bar{z}, \\bar{x}yz, \\bar{x}\\bar{y}z$) كما في الجدول أعلاه.",
+        "**(ii) إيجاد التغطية الأصغر (MSP):**",
+        "• الخلية $x\\bar{y}z$ لا تُجمّع إلا مع $xyz$ (التفاف أفقي) ← مجموعة أساسية تعطي $xz$.",
+        "• الخلية $\\bar{x}\\bar{y}\\bar{z}$ لا تُجمّع إلا مع $\\bar{x}y\\bar{z}$ ← مجموعة أساسية تعطي $\\bar{x}\\bar{z}$.",
+        "• الخلية المتبقية الوحيدة هي $xy\\bar{z}$، ويمكن تجميعها إما عموديًا مع $\\bar{x}y\\bar{z}$ فتعطي $y\\bar{z}$، أو أفقيًا مع $xyz$ فتعطي $xy$.",
+        "لذلك توجد صيغتان أصغريتان متكافئتان (كل منهما 3 حدود ثنائية): $$\\text{MSP}_1(g) = xz + \\bar{x}\\bar{z} + y\\bar{z} \\qquad \\text{أو} \\qquad \\text{MSP}_2(g) = xz + \\bar{x}\\bar{z} + xy$$"
+      ],
+      "rubricAr": [
+        "1 درجة: بناء خريطة كارنوف صحيحة للحدود الخمسة.",
+        "1 درجة: استخراج المجموعتين الأساسيتين $xz$ و $\\bar{x}\\bar{z}$.",
+        "1 درجة: تغطية الخلية $xy\\bar{z}$ بحد ثنائي ($y\\bar{z}$ أو $xy$) وكتابة MSP."
+      ],
+      "finalAr": "$\\text{MSP}(g) = xz + \\bar{x}\\bar{z} + y\\bar{z}$ (أو المكافئ بنفس البساطة: $xz + \\bar{x}\\bar{z} + xy$).",
+      "trapAr": "تأكد من عدم ترك $xy\\bar{z}$ كخلية منفردة (حدّ ثلاثي) لأن ضمّها لإحدى جاراتها يُقلّل عدد الرموز! وكلا الحلّين $y\\bar{z}$ و $xy$ مقبولان كـ MSP."
+    }
+  },
+  {
+    "examId": "final_43-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1443-1",
+    "examTitleEn": "Final Exam 1443-1",
+    "term": "1443-1",
+    "qLabel": "Q1 (a)",
+    "qOrder": 1,
+    "points": 2,
+    "chapterId": "ch1",
+    "skillId": "S1.3",
+    "stem": "Without using truth tables show that $(p \\land q) \\lor (\\neg p \\land q) \\lor (p \\land \\neg q) \\equiv p \\lor q$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "اجمع الحدين الأولين واستخرج $q$ عاملًا مشتركًا بالتوزيع، ثم أعد التوزيع مع الحد الثالث.",
+      "methodLabel": "Logical Equivalences (Distributive Law)",
+      "formula": "(p \\land q) \\lor (\\neg p \\land q) \\equiv (p \\lor \\neg p) \\land q \\equiv q",
+      "stepsAr": [
+        "نعيد التجميع ونطبّق التوزيع على الحدين الأولين: $$[(p \\land q) \\lor (\\neg p \\land q)] \\lor (p \\land \\neg q) \\equiv [(p \\lor \\neg p) \\land q] \\lor (p \\land \\neg q)$$",
+        "بقانون المكمّل $p \\lor \\neg p \\equiv \\mathbf{T}$ ثم المحايد: $$\\equiv (\\mathbf{T} \\land q) \\lor (p \\land \\neg q) \\equiv q \\lor (p \\land \\neg q)$$",
+        "نطبّق قانون التوزيع مرة أخرى: $$\\equiv (q \\lor p) \\land (q \\lor \\neg q)$$",
+        "بقانون المكمّل $q \\lor \\neg q \\equiv \\mathbf{T}$ ثم المحايد والتبديل: $$\\equiv (q \\lor p) \\land \\mathbf{T} \\equiv p \\lor q$$"
+      ],
+      "rubricAr": [
+        "1 درجة: تبسيط $(p \\land q) \\lor (\\neg p \\land q)$ إلى $q$.",
+        "1 درجة: تبسيط $q \\lor (p \\land \\neg q)$ إلى $p \\lor q$ بالتوزيع والمكمّل."
+      ],
+      "finalAr": "تم الإثبات: $(p \\land q) \\lor (\\neg p \\land q) \\lor (p \\land \\neg q) \\equiv p \\lor q$.",
+      "trapAr": "الوقوف عند $q \\lor (p \\land \\neg q)$ دون استكمال خطوة التوزيع يفقدك نصف الدرجة؛ استخدم التوزيع ثم المكمّل للوصول إلى $p \\lor q$."
+    }
+  },
+  {
+    "examId": "final_43-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1443-1",
+    "examTitleEn": "Final Exam 1443-1",
+    "term": "1443-1",
+    "qLabel": "Q1 (b)",
+    "qOrder": 2,
+    "points": 3,
+    "chapterId": "ch2",
+    "skillId": "S2.1",
+    "stem": "Suppose $a$, $b$ and $c$ are integers. Prove that if $a$ divides $(b - 1)$ and $a$ divides $(c - 1)$; then $a$ divides $(bc - 1)$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "اكتب $b = ak + 1$ و $c = am + 1$ ثم احسب $bc - 1$ واستخرج $a$ عاملًا مشتركًا.",
+      "methodLabel": "Direct Proof (Definition of Divisibility)",
+      "formula": "a \\mid x \\iff \\exists k \\in \\mathbb{Z},\\; x = ak",
+      "stepsAr": [
+        "نفترض أن $a, b, c \\in \\mathbb{Z}$ وأن $a \\mid (b - 1)$ و $a \\mid (c - 1)$.",
+        "بتعريف قابلية القسمة، يوجد عددان صحيحان $k, m \\in \\mathbb{Z}$ بحيث: $$b - 1 = ak \\quad \\text{و} \\quad c - 1 = am$$",
+        "إذن $b = ak + 1$ و $c = am + 1$.",
+        "نحسب المقدار $bc - 1$: $$bc - 1 = (ak + 1)(am + 1) - 1 = (a^2km + ak + am + 1) - 1 = a^2km + ak + am$$",
+        "نُخرج $a$ عاملًا مشتركًا: $$bc - 1 = a(akm + k + m)$$",
+        "بما أن $a, k, m \\in \\mathbb{Z}$، فإن العدد $r = akm + k + m$ عدد صحيح ($r \\in \\mathbb{Z}$). إذن $bc - 1 = ar$، مما يعني أن $a \\mid (bc - 1)$."
+      ],
+      "rubricAr": [
+        "1 درجة: ترجمة الفرض إلى $b = ak + 1$ و $c = am + 1$ مع $k, m \\in \\mathbb{Z}$.",
+        "1.5 درجة: حساب $bc - 1$ وإخراج $a$ عاملًا مشتركًا.",
+        "0.5 درجة: التصريح بأن $akm + k + m \\in \\mathbb{Z}$ والاستنتاج $a \\mid (bc - 1)$."
+      ],
+      "finalAr": "تم الإثبات مباشرة: $bc - 1 = a(akm + k + m)$، إذن $a \\mid (bc - 1)$.",
+      "trapAr": "لا تستعمل نفس الرمز $k$ لكلا الفرضين ($b-1=ak$ و $c-1=ak$)! فهذا خطأ منطقي شائع يفرض تساوي $b=c$ دون مبرر؛ استخدم متغيرين مختلفين $k$ و $m$."
+    }
+  },
+  {
+    "examId": "final_43-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1443-1",
+    "examTitleEn": "Final Exam 1443-1",
+    "term": "1443-1",
+    "qLabel": "Q1 (c)",
+    "qOrder": 3,
+    "points": 4,
+    "chapterId": "ch2",
+    "skillId": "S2.5",
+    "stem": "Use induction to show that $1 + 5 + 9 + \\dots + (4n - 3) = n(2n - 1)$ for all $n \\ge 1$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "تحقّق عند $n=1$، ثم افترض صحة $P(k)$ وأضف الحد $(k+1)$ وهو $4(k+1)-3 = 4k+1$ إلى الطرفين.",
+      "methodLabel": "Mathematical Induction",
+      "formula": "P(k) \\implies P(k+1), \\quad a_{k+1} = 4(k+1) - 3 = 4k + 1",
+      "stepsAr": [
+        "لتكن $P(n): \\; 1 + 5 + 9 + \\dots + (4n - 3) = n(2n - 1)$ لكل $n \\ge 1$.",
+        "**خطوة الأساس (Basis Step):** عند $n = 1$: $\\text{LHS} = 4(1) - 3 = 1$، و $\\text{RHS} = 1(2(1) - 1) = 1$. بما أن $\\text{LHS} = \\text{RHS}$، فإن $P(1)$ صحيحة.",
+        "**الخطوة الاستقرائية (Inductive Step):** ليكن $k \\in \\mathbb{Z}$ بحيث $k \\ge 1$، ونفترض صحة $P(k)$: $$1 + 5 + 9 + \\dots + (4k - 3) = k(2k - 1)$$",
+        "الهدف إثبات $P(k+1)$: $$1 + 5 + 9 + \\dots + (4k - 3) + [4(k+1) - 3] = (k+1)[2(k+1) - 1]$$",
+        "نضيف الحد $[4(k+1) - 3]$ لطرفي فرضية الاستقراء: $$\\text{LHS} = k(2k - 1) + [4(k+1) - 3] = 2k^2 - k + 4k + 4 - 3 = 2k^2 + 3k + 1$$",
+        "نحلل المقدار: $$2k^2 + 3k + 1 = (k + 1)(2k + 1) = (k + 1)[2(k + 1) - 1] = \\text{RHS}$$",
+        "إذن $P(k+1)$ صحيحة، وبمبدأ الاستقراء الرياضي فإن $P(n)$ صحيحة لكل $n \\ge 1$."
+      ],
+      "rubricAr": [
+        "1 درجة: خطوة الأساس عند $n=1$.",
+        "1 درجة: فرضية الاستقراء $P(k)$ وتحديد الهدف $P(k+1)$.",
+        "1.5 درجة: إضافة $4(k+1)-3$ والتحليل إلى $(k+1)[2(k+1)-1]$.",
+        "0.5 درجة: جملة الخاتمة."
+      ],
+      "finalAr": "تم الإثبات بالاستقراء الرياضي أن $1 + 5 + 9 + \\dots + (4n - 3) = n(2n - 1)$ لكل $n \\ge 1$.",
+      "trapAr": "في الورقة المكتوبة بخط اليد حُذف الحد $4k-3$ سهوًا من سطر الهدف، لكنه استُخدم صحيحًا في سطر البرهان؛ احرص على إبقائه ظاهرًا دائمًا."
+    }
+  },
+  {
+    "examId": "final_43-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1443-1",
+    "examTitleEn": "Final Exam 1443-1",
+    "term": "1443-1",
+    "qLabel": "Q2 (a)",
+    "qOrder": 4,
+    "points": 5,
+    "chapterId": "ch3",
+    "skillId": "S3.3",
+    "stem": "Let $R$ be the relation on $\\mathbb{Q}$ (the set of rational numbers) defined by $xRy$ if and only if $x - y$ is an integer.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Show that $R$ is an equivalence relation.",
+        "points": 3
+      },
+      {
+        "label": "(ii)",
+        "text": "Find the equivalence class $[0]$.",
+        "points": 1
+      },
+      {
+        "label": "(iii)",
+        "text": "Show that $[7/16] \\neq [-1/8]$.",
+        "points": 1
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "استخدم أن $xRy \\iff x - y \\in \\mathbb{Z}$، وتحقق من الإغلاق تحت المعكوس الجمعي والجمع.",
+      "methodLabel": "Equivalence Relation Verification & Classes",
+      "formula": "xRy \\iff x - y \\in \\mathbb{Z}, \\qquad [a] = [b] \\iff aRb",
+      "stepsAr": [
+        "**(i) إثبات أنها علاقة تكافؤ على $\\mathbb{Q}$:**",
+        "• **انعكاسية (Reflexive):** لكل $x \\in \\mathbb{Q}$، لدينا $x - x = 0 \\in \\mathbb{Z}$. إذن $xRx$.",
+        "• **متناظرة (Symmetric):** ليكن $x, y \\in \\mathbb{Q}$ بحيث $xRy$. إذن $x - y = m \\in \\mathbb{Z}$. بضرب الطرفين بـ $(-1)$ نحصل على $y - x = -m \\in \\mathbb{Z}$. إذن $yRx$.",
+        "• **متعدية (Transitive):** ليكن $x, y, z \\in \\mathbb{Q}$ بحيث $xRy$ و $yRz$. إذن $x - y = m_1 \\in \\mathbb{Z}$ و $y - z = m_2 \\in \\mathbb{Z}$. بجمع المعادلتين نحصل على $x - z = (x - y) + (y - z) = m_1 + m_2 \\in \\mathbb{Z}$. إذن $xRz$.",
+        "إذن $R$ علاقة تكافؤ على $\\mathbb{Q}$.",
+        "**(ii) إيجاد صف التكافؤ $[0]$:** $$[0] = \\{x \\in \\mathbb{Q} : xR0\\} = \\{x \\in \\mathbb{Q} : x - 0 \\in \\mathbb{Z}\\} = \\{x \\in \\mathbb{Q} : x \\in \\mathbb{Z}\\} = \\mathbb{Z}$$",
+        "**(iii) إثبات أن $[7/16] \\neq [-1/8]$:** نحسب الفرق: $$\\frac{7}{16} - \\left(-\\frac{1}{8}\\right) = \\frac{7}{16} + \\frac{2}{16} = \\frac{9}{16} \\notin \\mathbb{Z}$$ إذن $\\frac{7}{16} \\not R \\left(-\\frac{1}{8}\\right)$، ومن ثم $\\frac{7}{16} \\notin \\left[-\\frac{1}{8}\\right]$، وبالتالي $\\left[\\frac{7}{16}\\right] \\neq \\left[-\\frac{1}{8}\\right]$."
+      ],
+      "rubricAr": [
+        "1 درجة: الانعكاسية.",
+        "1 درجة: التناظر.",
+        "1 درجة: التعدي.",
+        "1 درجة: إثبات أن $[0] = \\mathbb{Z}$.",
+        "1 درجة: حساب الفرق $\\frac{9}{16} \\notin \\mathbb{Z}$ والاستنتاج."
+      ],
+      "finalAr": "(i) $R$ علاقة تكافؤ. (ii) $[0] = \\mathbb{Z}$. (iii) الفرق $\\frac{9}{16} \\notin \\mathbb{Z}$ إذن $[7/16] \\neq [-1/8]$.",
+      "trapAr": "في تعريف $[0]$ يجب أن تكتب $x \\in \\mathbb{Q}$ (المجموعة الأصلية) ثم تستنتج أنه يساوي $\\mathbb{Z}$؛ في الحل اليدوي كُتب سهوًا $x \\in \\mathbb{Z}$ قبل التبسيط، وانتبه لإشارة السالب في $\\frac{7}{16} - (-\\frac{1}{8}) = \\frac{9}{16}$ (وليس $\\frac{5}{16}$)."
+    }
+  },
+  {
+    "examId": "final_43-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1443-1",
+    "examTitleEn": "Final Exam 1443-1",
+    "term": "1443-1",
+    "qLabel": "Q5 (a)",
+    "qOrder": 5,
+    "points": 2,
+    "chapterId": "ch6",
+    "skillId": "S6.1",
+    "stem": "Prove the following Boolean identity: $(x + y)(x + \\bar{y})(\\bar{x} + y) = xy$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "لاحظ أنها نظير متطابقة المنطق في Q1(a)؛ استخرج $x$ من القوسين الأولين بقانون توزيع الجمع على الضرب.",
+      "methodLabel": "Boolean Algebra Laws",
+      "formula": "(x + y)(x + \\bar{y}) = x + y\\bar{y} = x",
+      "stepsAr": [
+        "نطبّق قانون توزيع الجمع على الضرب على القوسين الأولين: $$(x + y)(x + \\bar{y})(\\bar{x} + y) = (x + y\\bar{y})(\\bar{x} + y)$$",
+        "بقانون المكمّل $y\\bar{y} = 0$ ثم المحايد $x + 0 = x$: $$= (x + 0)(\\bar{x} + y) = x(\\bar{x} + y)$$",
+        "نطبّق توزيع الضرب على الجمع: $$= x\\bar{x} + xy = 0 + xy = xy = \\text{RHS}$$"
+      ],
+      "rubricAr": [
+        "1 درجة: تبسيط $(x+y)(x+\\bar{y})$ إلى $x$.",
+        "1 درجة: توزيع $x(\\bar{x}+y)$ والوصول إلى $xy$."
+      ],
+      "finalAr": "تم الإثبات: $(x + y)(x + \\bar{y})(\\bar{x} + y) = xy$.",
+      "trapAr": "هذه هي الصيغة البوليانية المباشرة لقاعدة المنطق $(p \\lor q) \\land (p \\lor \\neg q) \\land (\\neg p \\lor q) \\equiv p \\land q$."
+    }
+  },
+  {
+    "examId": "final_43-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1443-1",
+    "examTitleEn": "Final Exam 1443-1",
+    "term": "1443-1",
+    "qLabel": "Q5 (b)",
+    "qOrder": 6,
+    "points": 2,
+    "chapterId": "ch6",
+    "skillId": "S6.2",
+    "stem": "Find the complete sum-of-products expansion (CSP) for the function $f(x, y, z) = (x + \\bar{y}z)(\\bar{x} + z)$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "فكّ الأقواس أولًا ثم أكمل المتغيرات الناقصة بالضرب بـ $(y+\\bar{y})$ و $(x+\\bar{x})$، أو استعمل خريطة كارنوف.",
+      "methodLabel": "Algebraic Expansion to CSP",
+      "formula": "f(x,y,z) = xz + \\bar{y}z",
+      "stepsAr": [
+        "نفكّ الأقواس بالتوزيع: $$f(x,y,z) = x\\bar{x} + xz + \\bar{x}\\bar{y}z + \\bar{y}zz = 0 + xz + \\bar{x}\\bar{y}z + \\bar{y}z$$",
+        "بقانون الامتصاص $\\bar{x}\\bar{y}z + \\bar{y}z = \\bar{y}z(\\bar{x} + 1) = \\bar{y}z$ نحصل على: $$f(x,y,z) = xz + \\bar{y}z$$",
+        "نُكمل كل حد بالمتغير الناقص:",
+        "• $xz = xz(y + \\bar{y}) = xyz + x\\bar{y}z$.",
+        "• $\\bar{y}z = (x + \\bar{x})\\bar{y}z = x\\bar{y}z + \\bar{x}\\bar{y}z$.",
+        "نجمع ونحذف التكرار ($A + A = A$): $$\\text{CSP}(f) = xyz + x\\bar{y}z + \\bar{x}\\bar{y}z$$"
+      ],
+      "rubricAr": [
+        "1 درجة: التوزيع والتبسيط إلى $xz + \\bar{y}z$.",
+        "1 درجة: إكمال المتغيرات الناقصة وحذف المكرر للوصول إلى $xyz + x\\bar{y}z + \\bar{x}\\bar{y}z$."
+      ],
+      "finalAr": "$\\text{CSP}(f) = xyz + x\\bar{y}z + \\bar{x}\\bar{y}z$.",
+      "trapAr": "تأكد من حذف الحد المكرر $x\\bar{y}z$ لأن الصيغة القياسية CSP لا تكرّر أي حد أصغري (minterm)."
+    }
+  },
+  {
+    "examId": "final_43-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1443-1",
+    "examTitleEn": "Final Exam 1443-1",
+    "term": "1443-1",
+    "qLabel": "Q5 (c)",
+    "qOrder": 7,
+    "points": 2,
+    "chapterId": "ch6",
+    "skillId": "S6.2",
+    "stem": "Find the complete product-of-sums expansion (CPS) for the function $g(x, y, z) = \\bar{y} + x\\bar{z}$.",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "mix_past_finals",
+        "page": 13,
+        "bbox": [
+          145,
+          185,
+          628,
+          402
+        ],
+        "target": "solution",
+        "caption": "K-map for g(x,y,z) = ȳ + xz̄ (T1-1443H Q5c)"
+      }
+    ],
+    "solution": {
+      "hintAr": "حدّد الخلايا التي قيمتها 1 من $\\bar{y}$ ومن $x\\bar{z}$، ثم اقرأ الخلايا المتبقية (الأصفار) لتكوين $\\text{CSP}(\\bar{g})$ وخذ مكمّلها بدي مورغان.",
+      "methodLabel": "K-Map + De Morgan's Law for CPS",
+      "formula": "\\text{CPS}(g) = \\overline{\\text{CSP}(\\bar{g})}",
+      "stepsAr": [
+        "الدالة المعطاة هي $g(x, y, z) = \\bar{y} + x\\bar{z}$ (لاحظ أنها بالفعل صيغة SP).",
+        "نملأ خريطة كارنوف (أعمدة $yz, y\\bar{z}, \\bar{y}\\bar{z}, \\bar{y}z$ وصفوف $x, \\bar{x}$):",
+        "• الصف $x$: نضع $1$ عند $xy\\bar{z}$ (من $x\\bar{z}$) وعند $x\\bar{y}\\bar{z}, x\\bar{y}z$ (من $\\bar{y}$)، ويبقى $0$ عند $xyz$ → $[0, 1, 1, 1]$.",
+        "• الصف $\\bar{x}$: نضع $1$ عند $\\bar{x}\\bar{y}\\bar{z}, \\bar{x}\\bar{y}z$ (من $\\bar{y}$)، ويبقى $0$ عند $\\bar{x}yz, \\bar{x}y\\bar{z}$ → $[0, 0, 1, 1]$.",
+        "نكتب $\\text{CSP}(\\bar{g})$ من الخلايا الثلاث التي قيمتها $0$: $$\\text{CSP}(\\bar{g}) = xyz + \\bar{x}yz + \\bar{x}y\\bar{z}$$",
+        "نطبّق قانون دي مورغان لإيجاد $\\text{CPS}(g) = \\overline{\\text{CSP}(\\bar{g})}$: $$\\text{CPS}(g) = (\\bar{x} + \\bar{y} + \\bar{z})(x + \\bar{y} + \\bar{z})(x + \\bar{y} + z)$$"
+      ],
+      "rubricAr": [
+        "1 درجة: تعبئة خريطة كارنوف بشكل صحيح وتحديد الأصفار الثلاثة.",
+        "0.5 درجة: كتابة $\\text{CSP}(\\bar{g}) = xyz + \\bar{x}yz + \\bar{x}y\\bar{z}$.",
+        "0.5 درجة: تطبيق دي مورغان للحصول على الأقواس الثلاثة في $\\text{CPS}(g)$."
+      ],
+      "finalAr": "$\\text{CPS}(g) = (\\bar{x} + \\bar{y} + \\bar{z})(x + \\bar{y} + \\bar{z})(x + \\bar{y} + z)$.",
+      "trapAr": "تنبيه على زلة كتابية في الحل اليدوي بصفحة 13: كتب المحاضر $\\text{CSP}(\\bar{f})$ و $\\text{CPS}(f)$ باسم الدالة $f$ بدلًا من اسم الدالة المعطاة في السؤال $g$! أما قيم خلايا خريطة كارنوف وحدود الماكس تيرم الثلاثة فهي صحيحة 100% وتم التحقق منها جبريًا: $(\\bar{y}+x)(\\bar{y}+\\bar{z}) = (x+\\bar{y}+z)(x+\\bar{y}+\\bar{z})(\\bar{x}+\\bar{y}+\\bar{z})$."
+    }
+  },
+  {
+    "examId": "final_43-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1443-1",
+    "examTitleEn": "Final Exam 1443-1",
+    "term": "1443-1",
+    "qLabel": "Q5 (d)",
+    "qOrder": 8,
+    "points": 2,
+    "chapterId": "ch6",
+    "skillId": "S6.3",
+    "stem": "Use a K-map to simplify the following sum-of-products expansion (i.e., write in MSP form): $f(x, y, z) = xyz + x\\bar{y}\\bar{z} + x\\bar{y}z + \\bar{x}y\\bar{z} + \\bar{x}\\bar{y}z$.",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "mix_past_finals",
+        "page": 8,
+        "bbox": [
+          155,
+          200,
+          750,
+          452
+        ],
+        "target": "solution",
+        "caption": "K-map with essential groupings for f(x,y,z) (T1-1443H Q5d)"
+      }
+    ],
+    "solution": {
+      "hintAr": "ضع الـ 1ات الخمسة في الخريطة؛ ستجد أن كل مجموعة من المجموعات الأربع أساسية (Essential Prime Implicant) رغم تشاركها في الخلية $x\\bar{y}z$.",
+      "methodLabel": "3-Variable Karnaugh Map (MSP)",
+      "formula": "\\begin{array}{c|c|c|c|c} & yz & y\\bar{z} & \\bar{y}\\bar{z} & \\bar{y}z \\\\ \\hline x & 1 & 0 & 1 & 1 \\\\ \\hline \\bar{x} & 0 & 1 & 0 & 1 \\end{array}",
+      "stepsAr": [
+        "نملأ خريطة كارنوف بالحدود الخمسة المعطاة: الصف $x$ هو $[1, 0, 1, 1]$، والصف $\\bar{x}$ هو $[0, 1, 0, 1]$.",
+        "نستخرج المجموعات العظمى الأساسية (كل خلية يجب تغطيتها بأكبر مستطيل ممكن من حجم $2^n$):",
+        "• الخلية $\\bar{x}y\\bar{z}$ معزولة تمامًا (حجم $2^0 = 1$) ← الحد $\\bar{x}y\\bar{z}$.",
+        "• الخلية $xyz$ تُجمّع بالالتفاف الأفقي مع $x\\bar{y}z$ (حجم $2^1 = 2$) ← الحد $xz$.",
+        "• الخلية $x\\bar{y}\\bar{z}$ تُجمّع أفقيًا مع $x\\bar{y}z$ (حجم $2^1 = 2$) ← الحد $x\\bar{y}$.",
+        "• الخلية $\\bar{x}\\bar{y}z$ تُجمّع عموديًا مع $x\\bar{y}z$ (حجم $2^1 = 2$) ← الحد $\\bar{y}z$.",
+        "جميع المجموعات الأربع أساسية (لأن كل واحدة تغطي خلية لا يغطيها غيرها)، لذا نحصل على MSP الوحيدة: $$\\text{MSP}(f) = \\bar{x}y\\bar{z} + xz + x\\bar{y} + \\bar{y}z$$"
+      ],
+      "rubricAr": [
+        "0.5 درجة: رسم خريطة كارنوف بشكل صحيح.",
+        "1.5 درجة: تحديد المجموعات الأربع الصحيحة (الخلية المنفردة والثلاث ثنائيات) وكتابة $\\text{MSP}(f)$."
+      ],
+      "finalAr": "$\\text{MSP}(f) = \\bar{x}y\\bar{z} + xz + x\\bar{y} + \\bar{y}z$.",
+      "trapAr": "إعادة استخدام الخلية $x\\bar{y}z$ داخل 3 مجموعات مختلفة أمر صحيح و**واجب** لتكبير كل مجموعة من حد ثلاثي إلى حد ثنائي؛ الممنوع فقط هو إضافة مجموعة زائدة لا تغطي أي خلية جديدة."
+    }
+  },
+  {
+    "examId": "final_42-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1442-1",
+    "examTitleEn": "Final Exam 1442-1",
+    "term": "1442-1",
+    "qLabel": "Q1 (1)",
+    "qOrder": 1,
+    "points": 2,
+    "chapterId": "ch1",
+    "skillId": "S1.3",
+    "stem": "Without using truth tables, show that: $(p \\land q) \\lor (p \\land \\neg q) \\lor \\neg p$ is a tautology.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "استخرج $p$ من الحدين الأولين بقانون التوزيع، ثم طبّق قانون المكمّل مرتين.",
+      "methodLabel": "Logical Equivalences (Tautology Proof)",
+      "formula": "(p \\land q) \\lor (p \\land \\neg q) \\equiv p \\land (q \\lor \\neg q) \\equiv p",
+      "stepsAr": [
+        "نطبّق قانون التوزيع على الحدين الأولين: $$[(p \\land q) \\lor (p \\land \\neg q)] \\lor \\neg p \\equiv [p \\land (q \\lor \\neg q)] \\lor \\neg p$$",
+        "بقانون المكمّل $q \\lor \\neg q \\equiv \\mathbf{T}$: $$\\equiv (p \\land \\mathbf{T}) \\lor \\neg p$$",
+        "بقانون المحايد $p \\land \\mathbf{T} \\equiv p$: $$\\equiv p \\lor \\neg p$$",
+        "بقانون المكمّل مرة أخرى: $$\\equiv \\mathbf{T}$$",
+        "إذن العبارة تحصيل حاصل (Tautology)."
+      ],
+      "rubricAr": [
+        "1 درجة: تبسيط $(p \\land q) \\lor (p \\land \\neg q)$ إلى $p$.",
+        "1 درجة: الوصول إلى $p \\lor \\neg p \\equiv \\mathbf{T}$ والاستنتاج."
+      ],
+      "finalAr": "تم الإثبات: $(p \\land q) \\lor (p \\land \\neg q) \\lor \\neg p \\equiv \\mathbf{T}$ (tautology).",
+      "trapAr": "احرص على تسمية القوانين المستخدمة (التوزيع، المكمّل، المحايد) بجانب كل خطوة في الاختبار."
+    }
+  },
+  {
+    "examId": "final_42-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1442-1",
+    "examTitleEn": "Final Exam 1442-1",
+    "term": "1442-1",
+    "qLabel": "Q1 (2)",
+    "qOrder": 2,
+    "points": 4,
+    "chapterId": "ch2",
+    "skillId": "S2.5",
+    "stem": "Show that: $\\frac{1}{1(2)} + \\frac{1}{2(3)} + \\dots + \\frac{1}{n(n+1)} = \\frac{n}{n+1}$ for all integers $n \\ge 1$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "استخدم الاستقراء الرياضي؛ في الخطوة الاستقرائية أضف $\\frac{1}{(k+1)(k+2)}$ ووحد المقامات ثم حلّل البسط إلى $(k+1)^2$.",
+      "methodLabel": "Mathematical Induction",
+      "formula": "\\frac{k}{k+1} + \\frac{1}{(k+1)(k+2)} = \\frac{k^2 + 2k + 1}{(k+1)(k+2)} = \\frac{k+1}{k+2}",
+      "stepsAr": [
+        "لتكن $P(n): \\; \\frac{1}{1(2)} + \\frac{1}{2(3)} + \\dots + \\frac{1}{n(n+1)} = \\frac{n}{n+1}$ لكل $n \\in \\mathbb{Z},\\; n \\ge 1$.",
+        "**خطوة الأساس (Basis Step):** عند $n = 1$: $\\text{LHS} = \\frac{1}{1(1+1)} = \\frac{1}{2}$، و $\\text{RHS} = \\frac{1}{1+1} = \\frac{1}{2}$. بما أن $\\text{LHS} = \\text{RHS}$، فإن $P(1)$ صحيحة.",
+        "**الخطوة الاستقرائية (Inductive Step):** ليكن $k \\ge 1$ ونفترض صحة $P(k)$: $$\\frac{1}{1(2)} + \\frac{1}{2(3)} + \\dots + \\frac{1}{k(k+1)} = \\frac{k}{k+1}$$",
+        "الهدف إثبات $P(k+1)$: $$\\frac{1}{1(2)} + \\dots + \\frac{1}{k(k+1)} + \\frac{1}{(k+1)(k+2)} = \\frac{k+1}{k+2}$$",
+        "بإضافة $\\frac{1}{(k+1)(k+2)}$ لطرفي فرضية الاستقراء وتوحيد المقامات: $$\\text{LHS} = \\frac{k}{k+1} + \\frac{1}{(k+1)(k+2)} = \\frac{k(k+2) + 1}{(k+1)(k+2)} = \\frac{k^2 + 2k + 1}{(k+1)(k+2)}$$",
+        "نحلل البسط ونختصر $(k+1)$ (حيث $k+1 \\neq 0$ لأن $k \\ge 1$): $$= \\frac{(k+1)^2}{(k+1)(k+2)} = \\frac{k+1}{k+2} = \\frac{k+1}{(k+1)+1} = \\text{RHS}$$",
+        "إذن $P(k+1)$ صحيحة، وبمبدأ الاستقراء الرياضي فإن $P(n)$ صحيحة لجميع الأعداد الصحيحة $n \\ge 1$."
+      ],
+      "rubricAr": [
+        "1 درجة: خطوة الأساس الصحيحة عند $n=1$.",
+        "1 درجة: فرضية الاستقراء $P(k)$ والهدف $P(k+1)$.",
+        "1.5 درجة: توحيد المقامات والتحليل إلى $\\frac{(k+1)^2}{(k+1)(k+2)}$ والاختصار.",
+        "0.5 درجة: خاتمة الاستقراء الرياضي."
+      ],
+      "finalAr": "تم الإثبات بالاستقراء الرياضي أن $\\frac{1}{1(2)} + \\frac{1}{2(3)} + \\dots + \\frac{1}{n(n+1)} = \\frac{n}{n+1}$ لكل $n \\ge 1$.",
+      "trapAr": "عند توحيد المقامات لا تضرب المقامين ببعضهما فتحصل على $(k+1)^2(k+2)$! المقام المشترك الأصغر هو $(k+1)(k+2)$ فقط."
+    }
+  },
+  {
+    "examId": "final_42-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1442-1",
+    "examTitleEn": "Final Exam 1442-1",
+    "term": "1442-1",
+    "qLabel": "Q1 (3)",
+    "qOrder": 3,
+    "points": 4,
+    "chapterId": "ch3",
+    "skillId": "S3.2",
+    "stem": "Let $R$ be the relation on $\\mathbb{Z}$ defined by: $mRn \\iff m + n = 4$. Determine whether $R$ is reflexive, symmetric, antisymmetric, or transitive.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "اختبر كل خاصية من الأربع على حدة: للرفض يكفي مثال مضاد واحد، وللقبول يجب برهان عام لجميع $m, n \\in \\mathbb{Z}$.",
+      "methodLabel": "Relation Properties Testing",
+      "formula": "mRn \\iff m + n = 4 \\quad (m, n \\in \\mathbb{Z})",
+      "stepsAr": [
+        "• **انعكاسية (Reflexive)؟ لا.** مثال مضاد: خذ $m = 1 \\in \\mathbb{Z}$؛ نجد $1 + 1 = 2 \\neq 4$، إذن $1 \\not R 1$.",
+        "• **متناظرة (Symmetric)؟ نعم.** برهان عام: ليكن $m, n \\in \\mathbb{Z}$ بحيث $mRn$. إذن $m + n = 4$. لأن الجمع إبدالي، $n + m = 4$، إذن $nRm$.",
+        "• **ضد متناظرة (Antisymmetric)؟ لا.** مثال مضاد: $1R3$ (لأن $1+3=4$) و $3R1$ (لأن $3+1=4$)، بينما $1 \\neq 3$.",
+        "• **متعدية (Transitive)؟ لا.** مثال مضاد: $1R3$ (لأن $1+3=4$) و $3R1$ (لأن $3+1=4$)، لكن $1 \\not R 1$ (لأن $1+1=2 \\neq 4$)."
+      ],
+      "rubricAr": [
+        "1 درجة: ليست انعكاسية مع مثال مضاد (مثل $m=1$).",
+        "1 درجة: متناظرة مع برهان عام باستخدام إبدال الجمع.",
+        "1 درجة: ليست ضد متناظرة مع مثال مضاد (مثل $1, 3$).",
+        "1 درجة: ليست متعدية مع مثال مضاد (مثل $1, 3, 1$)."
+      ],
+      "finalAr": "$R$ متناظرة فقط (ليست انعكاسية، وليست ضد متناظرة، وليست متعدية).",
+      "trapAr": "لاحظ أن في التحقق من التعدي يُسمح باختيار $p = m$ في الثلاثية $(m, n, p)$! فالثلاثية $(1, 3, 1)$ مثال مضاد سليم وصريح، أو $(0, 4, 0)$."
+    }
+  },
+  {
+    "examId": "final_42-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1442-1",
+    "examTitleEn": "Final Exam 1442-1",
+    "term": "1442-1",
+    "qLabel": "Q4 (1)",
+    "qOrder": 4,
+    "points": 4,
+    "chapterId": "ch6",
+    "skillId": "S6.3",
+    "stem": "Let $f(x, y, z) = (x + y\\bar{z})(\\bar{y} + z)$ be a Boolean function.",
+    "subparts": [
+      {
+        "label": "(a)",
+        "text": "Draw the K-map (Karnaugh map) for $f$.",
+        "points": 2
+      },
+      {
+        "label": "(b)",
+        "text": "Write $f$ in CSP form.",
+        "points": 2
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "mix_past_finals",
+        "page": 9,
+        "bbox": [
+          90,
+          358,
+          680,
+          565
+        ],
+        "target": "solution",
+        "caption": "K-map for f(x,y,z) = (x+y z̄)(ȳ+z) (T1-1442H Q4.1)"
+      }
+    ],
+    "solution": {
+      "hintAr": "فكّ الأقواس بالتوزيع واحذف الحدين المحتويين على $y\\bar{y}=0$ و $z\\bar{z}=0$ لتصل إلى $x\\bar{y}+xz$، ثم ارسم خريطة كارنوف.",
+      "methodLabel": "Boolean Expansion + K-Map",
+      "formula": "f(x,y,z) = x\\bar{y} + xz",
+      "stepsAr": [
+        "نفكّ الأقواس بالتوزيع: $$f(x,y,z) = x\\bar{y} + xz + y\\bar{y}\\bar{z} + yz\\bar{z} = x\\bar{y} + xz + 0 + 0 = x\\bar{y} + xz$$",
+        "**(a) خريطة كارنوف (K-map) لـ $f$:**",
+        "• الصف $x$: نضع $1$ عند $xyz, x\\bar{y}z$ (من $xz$) وعند $x\\bar{y}\\bar{z}, x\\bar{y}z$ (من $x\\bar{y}$)، و $0$ عند $xy\\bar{z}$ → $[1, 0, 1, 1]$.",
+        "• الصف $\\bar{x}$: جميع الخلايا $0$ → $[0, 0, 0, 0]$.",
+        "**(b) الصيغة القياسية CSP** (من الخلايا الثلاث ذات القيمة $1$): $$\\text{CSP}(f) = xyz + x\\bar{y}\\bar{z} + x\\bar{y}z$$",
+        "(معلومة إضافية طلبها المحاضر كواجب على الهامش: $\\text{MSP}(f) = xz + x\\bar{y}$، و $\\text{CPS}(f) = (\\bar{x}+\\bar{y}+z)(x+\\bar{y}+\\bar{z})(x+\\bar{y}+z)(x+y+z)(x+y+\\bar{z})$)."
+      ],
+      "rubricAr": [
+        "1 درجة: التبسيط إلى $x\\bar{y} + xz$.",
+        "1 درجة: رسم خريطة كارنوف بشكل دقيق لجميع الخلايا الثمانية.",
+        "2 درجة: كتابة جميع الحدود الثلاثة في $\\text{CSP}(f)$ بدون تكرار."
+      ],
+      "finalAr": "$\\text{CSP}(f) = xyz + x\\bar{y}\\bar{z} + x\\bar{y}z$ (وإضافة: $\\text{MSP}(f) = xz + x\\bar{y}$).",
+      "trapAr": "لاحظ أن صيغة $x\\bar{y} + xz$ هي فعلًا $\\text{MSP}(f)$ وليست $\\text{CSP}(f)$ لأن كل حد ينقصه متغير! لا تتوقف عندها."
+    }
+  },
+  {
+    "examId": "final_42-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1442-1",
+    "examTitleEn": "Final Exam 1442-1",
+    "term": "1442-1",
+    "qLabel": "Q4 (2)",
+    "qOrder": 5,
+    "points": 2,
+    "chapterId": "ch6",
+    "skillId": "S6.2",
+    "stem": "Write the Boolean function $g(x, y, z) = (x + \\bar{z})(\\bar{y} + z)$ in CPS form.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "بما أن الدالة مكتوبة كحاصل ضرب مجاميع (PS)، فإما أن تكمل المتغير الناقص في كل قوس مباشرة (بإضافة $y\\bar{y}=0$ و $x\\bar{x}=0$) أو تملأ خريطة كارنوف.",
+      "methodLabel": "Direct PS-to-CPS Expansion (or K-Map)",
+      "formula": "a + b\\bar{b} = (a + b)(a + \\bar{b})",
+      "stepsAr": [
+        "نُكمل المتغير الناقص في كل قوس باستخدام قانون توزيع الجمع على الضرب ($a + 0 = a + b\\bar{b} = (a+b)(a+\\bar{b})$):",
+        "• القوس الأول: $x + \\bar{z} = (x + \\bar{z}) + y\\bar{y} = (x + y + \\bar{z})(x + \\bar{y} + \\bar{z})$.",
+        "• القوس الثاني: $\\bar{y} + z = (\\bar{y} + z) + x\\bar{x} = (x + \\bar{y} + z)(\\bar{x} + \\bar{y} + z)$.",
+        "نضرب الناتجين معًا (ولا يوجد أقواس مكررة): $$\\text{CPS}(g) = (x + y + \\bar{z})(x + \\bar{y} + \\bar{z})(x + \\bar{y} + z)(\\bar{x} + \\bar{y} + z)$$",
+        "للتحقق بخريطة كارنوف: $g = x\\bar{y} + xz + \\bar{y}\\bar{z}$، وقيم الصف $x$ هي $[1, 0, 1, 1]$ والصف $\\bar{x}$ هي $[0, 0, 1, 0]$ (أعمدة $yz, y\\bar{z}, \\bar{y}\\bar{z}, \\bar{y}z$). الأصفار الأربعة هي: $xy\\bar{z}, \\bar{x}yz, \\bar{x}y\\bar{z}, \\bar{x}\\bar{y}z$، وبنفيها نصل لنفس الأقواس الأربعة تمامًا!"
+      ],
+      "rubricAr": [
+        "1 درجة: توسيع كل قوس بالمتغير الناقص (أو بناء خريطة كارنوف صحيحة).",
+        "1 درجة: كتابة جميع حدود الماكس تيرم الأربعة بدون أخطاء إشارة أو تكرار."
+      ],
+      "finalAr": "$\\text{CPS}(g) = (x + y + \\bar{z})(x + \\bar{y} + \\bar{z})(x + \\bar{y} + z)(\\bar{x} + \\bar{y} + z)$.",
+      "trapAr": "طريقة خريطة كارنوف قد توقعك في خطأ إشارة عند تحويل $\\text{CSP}(\\bar{g})$ إلى $\\text{CPS}(g)$؛ عندما يكون السؤال جاهزًا بصيغة PS مثل هذا، فإن إضافة $y\\bar{y}$ و $x\\bar{x}$ مباشرة أسرع وأكثر أمانًا."
+    }
+  },
+  {
+    "examId": "final_42-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1442-1",
+    "examTitleEn": "Final Exam 1442-1",
+    "term": "1442-1",
+    "qLabel": "Q4 (3)",
+    "qOrder": 6,
+    "points": 2,
+    "chapterId": "ch6",
+    "skillId": "S6.3",
+    "stem": "Let $h$ be the Boolean function represented by the K-map below. Write $h$ in MSP form.",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "mix_past_finals",
+        "page": 17,
+        "bbox": [
+          388,
+          180,
+          680,
+          345
+        ],
+        "target": "stem",
+        "caption": "4-variable K-map for h(x,y,z,w) (T1-1442H Q4.3)"
+      }
+    ],
+    "solution": {
+      "hintAr": "ابحث عن مجموعات من الحجم 4 (2×2)، ولا تنسَ الالتفاف العمودي بين الصف الأول ($xy$) والصف الأخير ($\\bar{x}y$).",
+      "methodLabel": "4-Variable Karnaugh Map (MSP)",
+      "formula": "\\begin{array}{c|c|c|c|c} & zw & z\\bar{w} & \\bar{z}\\bar{w} & \\bar{z}w \\\\ \\hline xy & 1 & 1 & 1 & 0 \\\\ \\hline x\\bar{y} & 0 & 1 & 1 & 0 \\\\ \\hline \\bar{x}\\bar{y} & 0 & 1 & 1 & 0 \\\\ \\hline \\bar{x}y & 1 & 1 & 0 & 0 \\end{array}",
+      "stepsAr": [
+        "لدينا 9 خلايا بقيمة $1$ في خريطة كارنوف ذات المتغيرات الأربعة $(x, y, z, w)$.",
+        "نستخرج 3 مجموعات عظمى كل منها بحجم $4$ ($2^2$) تغطي جميع الـ $1$ات:",
+        "• **المجموعة الزرقاء ($2 \\times 2$ في الأعلى الأوسط):** الصفان $xy, x\\bar{y}$ والعمودان $z\\bar{w}, \\bar{z}\\bar{w}$. المتغيران الثابتان هما $x$ و $\\bar{w}$ ← الحد $x\\bar{w}$.",
+        "• **المجموعة الحمراء ($2 \\times 2$ في الوسط):** الصفان $x\\bar{y}, \\bar{x}\\bar{y}$ والعمودان $z\\bar{w}, \\bar{z}\\bar{w}$. المتغيران الثابتان هما $\\bar{y}$ و $\\bar{w}$ ← الحد $\\bar{y}\\bar{w}$.",
+        "• **المجموعة الخضراء ($2 \\times 2$ بالالتفاف العمودي):** الصفان $xy, \\bar{x}y$ والعمودان $zw, z\\bar{w}$. المتغيران الثابتان هما $y$ و $z$ ← الحد $yz$.",
+        "كل مجموعة أساسية (تغطي خلايا فريدة: $xy\\bar{z}\\bar{w}$ للأولى، $\\bar{x}\\bar{y}z\\bar{w}$ للثانية، $xyzw$ للثالثة)، فتكون النتيجة الفريدة: $$\\text{MSP}(h) = x\\bar{w} + \\bar{y}\\bar{w} + yz$$"
+      ],
+      "rubricAr": [
+        "1.5 درجة: تحديد المجموعات الثلاث ذات الحجم 4 (مع الالتفاف العمودي لـ $yz$).",
+        "0.5 درجة: كتابة $\\text{MSP}(h) = x\\bar{w} + \\bar{y}\\bar{w} + yz$."
+      ],
+      "finalAr": "$\\text{MSP}(h) = x\\bar{w} + \\bar{y}\\bar{w} + yz$.",
+      "trapAr": "زلة كتابية بسيطة في الحل اليدوي بصفحة 17: كُتب $\\text{MSP}(f)$ بدلًا من $\\text{MSP}(h)$ (اسم الدالة في السؤال هو $h$). كما لاحظ أن التغطية بمربّع $2\\times 2$ أفضل من التجميع العمودي الكامل $4\\times 1$ لأنه لا يغطي العمود $zw$."
+    }
+  },
+  {
+    "examId": "final_mix_archive",
+    "examType": "final",
+    "examTitleAr": "أرشيف النهائيات",
+    "examTitleEn": "Past Finals Archive",
+    "term": "archive",
+    "qLabel": "Ex 1",
+    "qOrder": 1,
+    "points": null,
+    "chapterId": "ch3",
+    "skillId": "S3.2",
+    "stem": "Let $R$ be the relation on $\\mathbb{Z}$ defined by $mRn \\iff m^2 > n$. Determine whether $R$ is reflexive, symmetric, antisymmetric, or transitive.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "جميع الخواص الأربع غير محققة! ابحث عن أمثلة مضادة بسيطة ومباشرة مع الانتباه لاستخدام الأعداد السالبة في ضد التناظر والتعدي.",
+      "methodLabel": "Relation Properties (Counterexamples)",
+      "formula": "mRn \\iff m^2 > n \\quad (m, n \\in \\mathbb{Z})",
+      "stepsAr": [
+        "• **انعكاسية (Reflexive)؟ لا.** مثال مضاد: خذ $m = 1 \\in \\mathbb{Z}$؛ نجد $1^2 = 1 \\not> 1$، إذن $1 \\not R 1$.",
+        "• **متناظرة (Symmetric)؟ لا.** مثال مضاد: $2R1$ لأن $2^2 = 4 > 1$، بينما $1 \\not R 2$ لأن $1^2 = 1 \\not> 2$.",
+        "• **ضد متناظرة (Antisymmetric)؟ لا.** مثال مضاد: $(-2)R2$ لأن $(-2)^2 = 4 > 2$، و $2R(-2)$ لأن $2^2 = 4 > -2$، بينما $-2 \\neq 2$.",
+        "• **متعدية (Transitive)؟ لا.** مثال مضاد: $0R(-2)$ لأن $0^2 = 0 > -2$، و $(-2)R1$ لأن $(-2)^2 = 4 > 1$، بينما $0 \\not R 1$ لأن $0^2 = 0 \\not> 1$.",
+        "(مثال مضاد آخر صحيح للتعدي: $(-2)R3$ لأن $4 > 3$، و $3R5$ لأن $9 > 5$، بينما $(-2) \\not R 5$ لأن $4 \\not> 5$)."
+      ],
+      "rubricAr": [
+        "تُقيّم كل خاصية بمثال مضاد عددي صحيح وصريح مع التحقق من عدم تحقق المتباينة."
+      ],
+      "finalAr": "$R$ لا تحقق أيًا من الخواص الأربع (ليست انعكاسية، وليست متناظرة، وليست ضد متناظرة، وليست متعدية).",
+      "trapAr": "انتبه لخطأ/زلة كتابية في الحل اليدوي بصفحة 26 في الفقرة (ii): كتب المحاضر عند فحص $1 \\not R 2$: $(1)^2 = 1 \\not> 4$، والصواب المقارنة مع $n = 2$ وليس $2^2 = 4$، أي $(1)^2 = 1 \\not> 2$! النتيجة النهائية تظل صحيحة لأن $1 \\not> 2$."
+    }
+  }
+]

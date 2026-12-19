@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Local caches & backups
+scratch/
+*.bak
+*.bak2
+*.local
+.env
+.env.*
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# MATH 151 Pipeline Caches
+pipeline/.venv/
+__pycache__/
+*.pyc
+pipeline/pages/
+pipeline/extracted_text/
+pipeline/raw/

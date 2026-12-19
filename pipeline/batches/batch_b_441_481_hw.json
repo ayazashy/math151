@@ -1,0 +1,1176 @@
+[
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q1 (a)",
+    "qOrder": 1,
+    "points": 3,
+    "chapterId": "ch1",
+    "skillId": "S1.3",
+    "stem": "Without using truth tables, show that $(p \\vee q) \\wedge (p \\vee \\neg q) \\wedge (\\neg p \\vee q)$ is logically equivalent to $p \\wedge q$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "لاحظ أن القوسين الأولين يشتركان في المتغيّر $p$؛ استخدم قانون التوزيع لتجميعهما أولًا ثم بسّط.",
+      "methodLabel": "Logical Equivalence Laws",
+      "formula": "$(p \\vee q) \\wedge (p \\vee \\neg q) \\equiv p \\vee (q \\wedge \\neg q)$",
+      "stepsAr": [
+        "نجمع القوسين الأولين باستخدام قانون التوزيع (Distributive law): $$\\bigl[(p \\vee q) \\wedge (p \\vee \\neg q)\\bigr] \\wedge (\\neg p \\vee q) \\equiv \\bigl[p \\vee (q \\wedge \\neg q)\\bigr] \\wedge (\\neg p \\vee q).$$",
+        "نطبّق قانون النفي (Negation law) لأن $q \\wedge \\neg q \\equiv \\mathbf{F}$: $$\\equiv (p \\vee \\mathbf{F}) \\wedge (\\neg p \\vee q).$$",
+        "نطبّق قانون المحايد (Identity law) لأن $p \\vee \\mathbf{F} \\equiv p$: $$\\equiv p \\wedge (\\neg p \\vee q).$$",
+        "نوزّع $p$ على القوس الثاني: $$\\equiv (p \\wedge \\neg p) \\vee (p \\wedge q).$$",
+        "نطبّق قانون النفي $p \\wedge \\neg p \\equiv \\mathbf{F}$ ثم المحايد $\\mathbf{F} \\vee (p \\wedge q) \\equiv p \\wedge q$ لنصل إلى المطلوب."
+      ],
+      "rubricAr": [
+        "تطبيق قانون التوزيع على القوسين الأولين للوصول إلى $p \\vee (q \\wedge \\neg q)$ (1 درجة).",
+        "تبسيط $(q \\wedge \\neg q) \\equiv \\mathbf{F}$ و $(p \\vee \\mathbf{F}) \\equiv p$ للوصول إلى $p \\wedge (\\neg p \\vee q)$ (1 درجة).",
+        "توزيع $p$ ثم التبسيط باستخدام قانوني النفي والمحايد للوصول إلى $p \\wedge q$ (1 درجة)."
+      ],
+      "finalAr": "$$(p \\vee q) \\wedge (p \\vee \\neg q) \\wedge (\\neg p \\vee q) \\equiv p \\wedge q$$",
+      "trapAr": "لا تستخدم جدول الصواب لأن السؤال يشترط صراحةً \"Without using truth tables\"، وتذكّر أن $q \\wedge \\neg q \\equiv \\mathbf{F}$ و $p \\vee \\mathbf{F} \\equiv p$ وليس $\\mathbf{T}$."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q1 (b)",
+    "qOrder": 2,
+    "points": 4,
+    "chapterId": "ch2",
+    "skillId": "S2.5",
+    "stem": "Use induction to show the following for every $n \\geq 1$:\n$$2 + 8 + 14 + \\cdots + (6n - 4) = n(3n - 1).$$",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "ابدأ بتعريف العبارة $P(n)$ ثم تحقق من حالة الأساس $n = 1$، وبعدها أضف الحد رقم $k + 1$ وهو $6(k+1) - 4 = 6k + 2$ إلى طرفَي فرضية الاستقراء.",
+      "methodLabel": "Mathematical Induction",
+      "formula": "$P(k) \\implies P(k + 1)$",
+      "stepsAr": [
+        "لتكن $P(n)$ هي العبارة: $2 + 8 + 14 + \\cdots + (6n - 4) = n(3n - 1)$.",
+        "**خطوة الأساس (Basis Step):** عند $n = 1$: الطرف الأيسر $\\text{LHS} = 6(1) - 4 = 2$، والطرف الأيمن $\\text{RHS} = 1(3(1) - 1) = 2$. بما أن $\\text{LHS} = \\text{RHS}$ فإن $P(1)$ صحيحة.",
+        "**فرضية الاستقراء (Inductive Hypothesis):** ليكن $k \\in \\mathbb{Z}$ بحيث $k \\geq 1$، ونفترض صحة $P(k)$: $$2 + 8 + 14 + \\cdots + (6k - 4) = k(3k - 1).$$",
+        "**المطلوب إثباته (Goal):** صحة $P(k+1)$، أي: $$2 + 8 + 14 + \\cdots + (6k - 4) + (6k + 2) = (k + 1)(3(k + 1) - 1) = (k + 1)(3k + 2).$$",
+        "**الإثبات:** نضيف الحد التالي $6(k+1) - 4 = 6k + 2$ إلى طرفَي فرضية الاستقراء: $$2 + 8 + 14 + \\cdots + (6k - 4) + (6k + 2) = k(3k - 1) + (6k + 2)$$ $$= 3k^2 - k + 6k + 2 = 3k^2 + 5k + 2 = (k + 1)(3k + 2).$$",
+        "إذن $P(k+1)$ صحيحة، وبمبدأ الاستقراء الرياضي تكون $P(n)$ صحيحة لجميع الأعداد الصحيحة $n \\geq 1$."
+      ],
+      "rubricAr": [
+        "تعريف $P(n)$ والتحقق الصحيح من حالة الأساس $n = 1$ (1 درجة).",
+        "كتابة فرضية الاستقراء $P(k)$ والهدف $P(k+1)$ بشكل واضح (1 درجة).",
+        "إضافة الحد $(6k + 2)$ للطرفين والتبسيط والتحليل إلى $(k+1)(3k+2)$ (1.5 درجة).",
+        "كتابة الاستنتاج النهائي بمبدأ الاستقراء الرياضي لكل $n \\geq 1$ (0.5 درجة)."
+      ],
+      "finalAr": "بمبدأ الاستقراء الرياضي، المساواة $2 + 8 + 14 + \\cdots + (6n - 4) = n(3n - 1)$ صحيحة لجميع $n \\geq 1$.",
+      "trapAr": "لا تنسَ أن الحد ذو الرقم $k + 1$ هو $6(k+1) - 4 = 6k + 2$ وليس $6k - 3$، وتحقق من فك القوسين $(k+1)(3k+2) = 3k^2 + 5k + 2$."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q1 (c)",
+    "qOrder": 3,
+    "points": 2,
+    "chapterId": "ch2",
+    "skillId": "S2.3",
+    "stem": "Prove by contradiction: \"For $m \\in \\mathbb{Z}$, if $m^2 - 3m + 5$ is even, then $m$ is even\".",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "لإثبات $p \\to q$ بالتناقض، افترض تحقق الفرض $p$ ونفي النتيجة $\\neg q$ معًا، ثم استخرج تناقضًا مع $p$.",
+      "methodLabel": "Proof by Contradiction",
+      "formula": "$\\neg(p \\to q) \\equiv p \\wedge \\neg q$",
+      "stepsAr": [
+        "نفترض على سبيل التناقض وجود $m \\in \\mathbb{Z}$ بحيث أن $m^2 - 3m + 5$ زوجي ($p$ صحيح) **و** $m$ فردي ($\\neg q$ صحيح).",
+        "بما أن $m$ فردي، يوجد عدد صحيح $k \\in \\mathbb{Z}$ بحيث $m = 2k + 1$.",
+        "نعوّض في المقدار $m^2 - 3m + 5$: $$m^2 - 3m + 5 = (2k + 1)^2 - 3(2k + 1) + 5$$ $$= 4k^2 + 4k + 1 - 6k - 3 + 5 = 4k^2 - 2k + 3$$ $$= 2(2k^2 - k + 1) + 1.$$",
+        "بما أن $h = 2k^2 - k + 1 \\in \\mathbb{Z}$، فإن $m^2 - 3m + 5 = 2h + 1$ عدد **فردي**.",
+        "وهذا يناقض افتراضنا أن $m^2 - 3m + 5$ زوجي. إذن الافتراض خاطئ، ويجب أن يكون $m$ زوجيًا."
+      ],
+      "rubricAr": [
+        "كتابة افتراض التناقض الصحيح: $m^2 - 3m + 5$ زوجي و $m = 2k + 1$ فردي (0.5 درجة).",
+        "التعويض الصحيح والتبسيط إلى الصورة $2(2k^2 - k + 1) + 1$ (1 درجة).",
+        "توضيح أن $h \\in \\mathbb{Z}$ ومن ثم استنتاج التناقض والنتيجة (0.5 درجة)."
+      ],
+      "finalAr": "حصلنا على تناقض (المقدار فردي رغم افتراضه زوجيًا)، إذن العبارة صحيحة: إذا كان $m^2 - 3m + 5$ زوجيًا فإن $m$ زوجي.",
+      "trapAr": "من الأخطاء الشائعة الخلط بين الإثبات بالتناقض والإثبات بعكس النقيض (Contraposition)؛ في التناقض يجب التصريح بفرض $p$ و $\\neg q$ معًا وإبراز التناقض."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q2 (a)",
+    "qOrder": 4,
+    "points": 5,
+    "chapterId": "ch3",
+    "skillId": "S3.3",
+    "stem": "Let $R$ be the relation on $\\mathbb{Z}$ defined by $mRn$ if and only if $10$ divides $m^4 - n^4$.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Show that $R$ is an equivalence relation.",
+        "points": 3
+      },
+      {
+        "label": "(ii)",
+        "text": "Show that $(m, -m) \\in R$ for every $m \\in \\mathbb{Z}$.",
+        "points": 1
+      },
+      {
+        "label": "(iii)",
+        "text": "Is $[3] = [-1]$? (Justify your answer.)",
+        "points": 1
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "استخدم تعريف قابلية القسمة: $10 \\mid (m^4 - n^4) \\iff m^4 - n^4 = 10c$ لبعض $c \\in \\mathbb{Z}$. وفي الفرع (iii) يكفي التحقق من $3R(-1)$.",
+      "methodLabel": "Equivalence Relation Verification",
+      "formula": "$[a] = [b] \\iff aRb$",
+      "stepsAr": [
+        "**(i) إثبات أن $R$ علاقة تكافؤ:**",
+        "- **الانعكاسية (Reflexive):** لكل $m \\in \\mathbb{Z}$ لدينا $m^4 - m^4 = 0 = 10(0)$، إذن $10 \\mid (m^4 - m^4)$ ومن ثم $mRm$.",
+        "- **التناظرية (Symmetric):** ليكن $m, n \\in \\mathbb{Z}$ بحيث $mRn$. إذن $m^4 - n^4 = 10c$ لبعض $c \\in \\mathbb{Z}$. بالضرب في $-1$ نجد $n^4 - m^4 = 10(-c)$، وبما أن $-c \\in \\mathbb{Z}$ فإن $10 \\mid (n^4 - m^4)$، أي $nRm$.",
+        "- **التعدّي (Transitive):** ليكن $m, n, p \\in \\mathbb{Z}$ بحيث $mRn$ و $nRp$. إذن $m^4 - n^4 = 10c_1$ و $n^4 - p^4 = 10c_2$ لبعض $c_1, c_2 \\in \\mathbb{Z}$. بجمع المعادلتين نحصل على $m^4 - p^4 = 10(c_1 + c_2)$، وبما أن $c_1 + c_2 \\in \\mathbb{Z}$ فإن $10 \\mid (m^4 - p^4)$، أي $mRp$.",
+        "إذن $R$ علاقة تكافؤ على $\\mathbb{Z}$.",
+        "**(ii)** لكل $m \\in \\mathbb{Z}$: $$m^4 - (-m)^4 = m^4 - m^4 = 0 = 10(0).$$ إذن $10 \\mid (m^4 - (-m)^4)$، ومن ثم $mR(-m)$ أي $(m, -m) \\in R$.",
+        "**(iii)** نتحقق هل $3R(-1)$: $$3^4 - (-1)^4 = 81 - 1 = 80 = 10(8).$$ بما أن $10 \\mid 80$ فإن $3R(-1)$، ولأن $R$ علاقة تكافؤ فإن $[3] = [-1]$."
+      ],
+      "rubricAr": [
+        "(i) إثبات الانعكاسية (1 درجة)، التناظرية (1 درجة)، التعدّي (1 درجة) مع ذكر أن الثوابت تنتمي إلى $\\mathbb{Z}$.",
+        "(ii) حساب $m^4 - (-m)^4 = 0$ واستنتاج $(m, -m) \\in R$ (1 درجة).",
+        "(iii) حساب $3^4 - (-1)^4 = 80$ وإثبات $10 \\mid 80$ ثم استنتاج نعم $[3] = [-1]$ (1 درجة)."
+      ],
+      "finalAr": "(i) $R$ علاقة تكافؤ على $\\mathbb{Z}$. (ii) $(m, -m) \\in R$ لجميع $m \\in \\mathbb{Z}$. (iii) نعم، $[3] = [-1]$ لأن $3^4 - (-1)^4 = 80$ يقبل القسمة على $10$.",
+      "trapAr": "انتبه لإشارة الأس الزوجي: $(-m)^4 = +m^4$ و $(-1)^4 = +1$، وليس $-1$. وكذلك يجب التصريح بأن $c, -c, c_1+c_2 \\in \\mathbb{Z}$ في كل خطوة."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q2 (b)",
+    "qOrder": 5,
+    "points": 3,
+    "chapterId": "ch3",
+    "skillId": "S3.4",
+    "stem": "Let $P$ be the partial order on $A = \\{a, b, c, d, e, f\\}$ represented by the following Hasse diagram.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "List all ordered pairs of $P$.",
+        "points": 2
+      },
+      {
+        "label": "(ii)",
+        "text": "Is $P$ a total order? (Justify your answer.)",
+        "points": 1
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "final_44-1",
+        "page": 1,
+        "bbox": [
+          390,
+          445,
+          645,
+          588
+        ],
+        "target": "stem",
+        "caption": "Hasse diagram of partial order P on A = {a, b, c, d, e, f}"
+      }
+    ],
+    "solution": {
+      "hintAr": "في مخطط هاس، لاستعادة جميع أزواج العلاقة الجزئية $P$: أضف الحلقات الذاتية $(x, x)$، ثم الأزواج الصاعدة على الحواف، ثم الأزواج الناتجة عن التعدّي.",
+      "methodLabel": "Reading a Hasse Diagram",
+      "formula": "$xPy \\iff x = y \\text{ or there is an upward path from } x \\text{ to } y$",
+      "stepsAr": [
+        "**(i)** نقرأ جميع الأزواج المرتبة من المخطط:",
+        "- **الأزواج الانعكاسية (6 أزواج):** $(a,a), (b,b), (c,c), (d,d), (e,e), (f,f)$.",
+        "- **الأزواج المباشرة من الحواف الصاعدة (4 أزواج):** $(e,a), (e,b), (b,d), (f,c)$.",
+        "- **الأزواج الناتجة عن التعدّي (زوج واحد):** بما أن $ePb$ و $bPd$ فإن $(e,d) \\in P$.",
+        "إذن المجموع $11$ زوجًا مرتبًا: $$P = \\{(a,a), (b,b), (c,c), (d,d), (e,e), (f,f), (e,a), (e,b), (b,d), (e,d), (f,c)\\}.$$",
+        "**(ii)** هل $P$ ترتيب كلي (Total order)؟ **لا**، لأنه يوجد عنصران غير قابلين للمقارنة مثل $a$ و $c$: $(a, c) \\notin P$ و $(c, a) \\notin P$. (كذلك $a, b$ غير قابلين للمقارنة، و $e, f$ غير قابلين للمقارنة.)"
+      ],
+      "rubricAr": [
+        "(i) كتابة جميع الأزواج الـ 11 بشكل صحيح شاملًا الانعكاسية والمباشرة وزوج التعدّي $(e,d)$ (2 درجة).",
+        "(ii) الإجابة بـ \"لا\" مع ذكر زوج غير قابل للمقارنة مثل $a, c$ أو $a, b$ (1 درجة)."
+      ],
+      "finalAr": "(i) $P = \\{(a,a),(b,b),(c,c),(d,d),(e,e),(f,f),(e,a),(e,b),(b,d),(e,d),(f,c)\\}$.\n(ii) لا، $P$ ليس ترتيبًا كليًا لأن $(a,c) \\notin P$ و $(c,a) \\notin P$.",
+      "trapAr": "أكثر خطأ متكرر هو نسيان الأزواج الانعكاسية $(x,x)$ أو نسيان زوج التعدّي $(e,d)$ لأن الحافة المباشرة بين $e$ و $d$ محذوفة في مخطط هاس."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q2 (c)",
+    "qOrder": 6,
+    "points": 2,
+    "chapterId": "ch3",
+    "skillId": "S3.2",
+    "stem": "Let $S = \\{(1,1), (1,2), (2,3), (3,2), (3,4), (4,4), (5,5)\\}$ be a relation on $B = \\{1, 2, 3, 4, 5\\}$.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Represent $S$ by a digraph.",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "Is $S$ antisymmetric? (Justify your answer.)",
+        "points": 1
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "final_44-1",
+        "page": 8,
+        "bbox": [
+          500,
+          145,
+          935,
+          430
+        ],
+        "target": "solution",
+        "caption": "Digraph representation of S on B = {1, 2, 3, 4, 5}"
+      }
+    ],
+    "solution": {
+      "hintAr": "كل زوج $(x, y) \\in S$ يُمثَّل بسهم من $x$ إلى $y$ (وإذا كان $x = y$ يكون حلقة ذاتية عند $x$). تكون العلاقة ضد تناظرية فقط إذا لم يوجد سهمان متعاكسان بين رأسين مختلفين.",
+      "methodLabel": "Digraph & Antisymmetry Check",
+      "formula": "$\\forall x, y \\in B,\\; (xSy \\wedge ySx) \\implies x = y$",
+      "stepsAr": [
+        "**(i) الرسم البياني الموجّه (Digraph):** نرسم الرؤوس $1, 2, 3, 4, 5$ ثم نرسم الأسهم التالية (7 أزواج):",
+        "- **حلقات ذاتية (Loops):** $1 \\to 1$، $4 \\to 4$، $5 \\to 5$.",
+        "- **أسهم موجّهة بين رؤوس مختلفة:** $1 \\to 2$، $2 \\to 3$، $3 \\to 2$، $3 \\to 4$.",
+        "**(ii) هل $S$ ضد تناظرية (Antisymmetric)؟** **لا**، لأن $(2, 3) \\in S$ و $(3, 2) \\in S$ مع أن $2 \\neq 3$ (يوجد سهمان متعاكسان بين الرأسين $2$ و $3$)."
+      ],
+      "rubricAr": [
+        "(i) رسم الرؤوس الخمسة مع الحلقات الثلاث عند $1, 4, 5$ والأسهم الأربعة الصحيحة (1 درجة).",
+        "(ii) الإجابة بـ \"لا\" مع ذكر المثال المضاد $(2,3) \\in S$ و $(3,2) \\in S$ ولكن $2 \\neq 3$ (1 درجة)."
+      ],
+      "finalAr": "(i) الرؤوس $\\{1,2,3,4,5\\}$ مع الحلقات $1,4,5$ والأسهم $1\\to 2,\\; 2\\to 3,\\; 3\\to 2,\\; 3\\to 4$.\n(ii) لا، $S$ ليست ضد تناظرية لأن $(2,3), (3,2) \\in S$ و $2 \\neq 3$.",
+      "trapAr": "الحلقات الذاتية مثل $(1,1), (4,4), (5,5)$ لا تنقض خاصية ضد التناظرية! الخلل هنا فقط هو الزوجان $(2,3)$ و $(3,2)$."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q3 (a)",
+    "qOrder": 7,
+    "points": 1,
+    "chapterId": "ch4",
+    "skillId": "S4.1",
+    "stem": "Let $G = (V, E)$ be an $r$-regular graph with $|V| = |E|$. Find the value of $r$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "استخدم مبرهنة المصافحة (Handshaking Lemma) مع حقيقة أن كل رأس في البيان المنتظم $r$-regular درجته $r$.",
+      "methodLabel": "Handshaking Lemma",
+      "formula": "$\\sum_{v \\in V} \\deg(v) = r|V| = 2|E|$",
+      "stepsAr": [
+        "بما أن $G$ بيان منتظم من الدرجة $r$ ($r$-regular)، فإن $\\deg(v) = r$ لكل $v \\in V$.",
+        "من مبرهنة المصافحة: $$r|V| = \\sum_{v \\in V} \\deg(v) = 2|E|.$$",
+        "بما أن $|V| = |E|$ (لبيان غير فارغ $|E| > 0$)، نعوّض ونقسم على $|E|$: $$r|E| = 2|E| \\implies r = 2.$$"
+      ],
+      "rubricAr": [
+        "تطبيق $r|V| = 2|E|$ والتعويض $|V| = |E|$ للوصول إلى $r = 2$ (1 درجة)."
+      ],
+      "finalAr": "$$r = 2$$",
+      "trapAr": "لا تنسَ العامل $2$ في مبرهنة المصافحة ($2|E|$ وليس $|E|$)، مما قد يؤدي خطأً إلى $r = 1$."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q3 (b)",
+    "qOrder": 8,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.1",
+    "stem": "Let $H$ be a graph with degree-sequence $b - 1, b, b + 1, b + 2$. Find the value of $b$ if $H$ has $9$ edges.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "اجمع درجات الرؤوس الأربعة وساوِ المجموع بـ $2|E| = 2(9)$.",
+      "methodLabel": "Handshaking Lemma",
+      "formula": "$\\sum_{i=1}^{n} \\deg(v_i) = 2|E|$",
+      "stepsAr": [
+        "من مبرهنة المصافحة مع $|E| = 9$: $$(b - 1) + b + (b + 1) + (b + 2) = 2(9).$$",
+        "نجمع الحدود المتشابهة: $$4b + 2 = 18.$$",
+        "نطرح $2$ ثم نقسم على $4$: $$4b = 16 \\implies b = 4.$$"
+      ],
+      "rubricAr": [
+        "كتابة المعادلة $(b-1)+b+(b+1)+(b+2) = 2(9)$ (1 درجة).",
+        "حل المعادلة والوصول إلى $b = 4$ (1 درجة)."
+      ],
+      "finalAr": "$$b = 4$$",
+      "trapAr": "ملاحظة مفيدة: متتالية الدرجات الناتجة هي $3, 4, 5, 6$ على $4$ رؤوس، وهو بيان عام (يسمح بالحلقات أو الحواف المتوازية) وليس بيانًا بسيطًا، ولذلك قال السؤال \"graph\" ولم يقل \"simple graph\"."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q3 (c)",
+    "qOrder": 9,
+    "points": 4,
+    "chapterId": "ch4",
+    "skillId": "S4.3",
+    "stem": "Let $N$ be the simple graph represented by the following adjacency matrix.\n$$\\begin{array}{c|ccccc} & 1 & 2 & 3 & 4 & 5 \\\\ \\hline 1 & 0 & 1 & 0 & 1 & 0 \\\\ 2 & 1 & 0 & 1 & 0 & 1 \\\\ 3 & 0 & 1 & 0 & 1 & 0 \\\\ 4 & 1 & 0 & 1 & 0 & 0 \\\\ 5 & 0 & 1 & 0 & 0 & 0 \\end{array}$$",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Draw $N$.",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "Is $N$ connected? (Justify your answer.)",
+        "points": 1
+      },
+      {
+        "label": "(iii)",
+        "text": "Determine whether $N$ is bipartite. If so, give a bipartite representation.",
+        "points": 2
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "final_44-1",
+        "page": 9,
+        "bbox": [
+          25,
+          550,
+          940,
+          900
+        ],
+        "target": "solution",
+        "caption": "Graph N with 2-coloring and its bipartite representation"
+      }
+    ],
+    "solution": {
+      "hintAr": "استخرج الحواف من القيم $1$ فوق القطر الرئيسي في المصفوفة، ثم افحص الاتصال وتلوين الرؤوس بلونين ($+$ و $-$).",
+      "methodLabel": "Adjacency Matrix Analysis & 2-Coloring",
+      "formula": "$V(N) = V_1 \\sqcup V_2,\\quad E(N) \\subseteq V_1 \\times V_2$",
+      "stepsAr": [
+        "**(i) استخراج الحواف ورسم $N$:** من المثلث العلوي للمصفوفة، الرؤوس هي $\\{1, 2, 3, 4, 5\\}$ والحواف هي (5 حواف): $$E(N) = \\{\\{1,2\\},\\; \\{1,4\\},\\; \\{2,3\\},\\; \\{2,5\\},\\; \\{3,4\\}\\}.$$",
+        "**(ii) الاتصال:** **نعم**، البيان $N$ متصل لأن هناك مسارًا بين أي زوج من الرؤوس (مثل المسار الذي يمر بكل الرؤوس: $5 - 2 - 1 - 4 - 3$)، إذن عدد المكونات المتصلة $c(N) = 1$.",
+        "**(iii) ثنائية التجزئة (Bipartite):** نلوّن الرؤوس بلونين بحيث لا يشترك رأسان متجاوران في نفس اللون: نضع $1$ في $V_1$ ($+$)، فجيرانه $2, 4$ في $V_2$ ($-$)، وجيران $2, 4$ غير الملوّنة ($3, 5$) في $V_1$ ($+$). نحصل على التجزئة: $$V_1 = \\{1, 3, 5\\}, \\qquad V_2 = \\{2, 4\\}.$$",
+        "نتحقق من جميع الحواف الخمس: $\\{1,2\\}, \\{1,4\\}, \\{2,3\\}, \\{2,5\\}, \\{3,4\\}$ — كل حافة تربط رأسًا من $V_1$ برأس من $V_2$، ولا توجد حافة داخل $V_1$ أو داخل $V_2$. إذن $N$ **ثنائي التجزئة (bipartite)**."
+      ],
+      "rubricAr": [
+        "(i) رسم البيان $N$ بالرؤوس الخمسة والحواف الخمس الصحيحة (1 درجة).",
+        "(ii) الإجابة بـ \"نعم\" مع تبرير وجود مسار بين كل رأسين أو $c(N) = 1$ (1 درجة).",
+        "(iii) إثبات أنه ثنائي التجزئة وتحديد التجزئة $V_1 = \\{1,3,5\\}$ و $V_2 = \\{2,4\\}$ ورسم التمثيل الثنائي (2 درجة)."
+      ],
+      "finalAr": "(i) $E(N)=\\{\\{1,2\\},\\{1,4\\},\\{2,3\\},\\{2,5\\},\\{3,4\\}\\}$.\n(ii) نعم، متصل ($c(N)=1$).\n(iii) نعم، ثنائي التجزئة بالتجزئة $V_1 = \\{1,3,5\\}$ و $V_2 = \\{2,4\\}$.",
+      "trapAr": "ملاحظة: في صفحة الحل اليدوي (صفحة 9) كُتب سهوًا \"(i) N is connected\" بدلًا من \"(ii)\". وتأكد من أن كل حافة في الرسم الثنائي تعبر بين الصفين فقط."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q3 (d)",
+    "qOrder": 10,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.4",
+    "stem": "Determine whether the following graphs $I$ and $J$ are isomorphic.",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "final_44-1",
+        "page": 2,
+        "bbox": [
+          185,
+          165,
+          915,
+          330
+        ],
+        "target": "stem",
+        "caption": "Graphs I and J to test for isomorphism"
+      }
+    ],
+    "solution": {
+      "hintAr": "قارن الدرجات أولًا لتحديد الرأس الوحيد من الدرجة $4$ في كل بيان، ثم اربط الرؤوس ذات الدرجة $3$، وبعدها الرؤوس ذات الدرجة $2$، وتحقق من حفظ جميع الحواف السبعة.",
+      "methodLabel": "Graph Isomorphism Bijection",
+      "formula": "$\\{u, v\\} \\in E(I) \\iff \\{f(u), f(v)\\} \\in E(J)$",
+      "stepsAr": [
+        "نحسب عدد الرؤوس والحواف ودرجات كل رأس:",
+        "- في $I$: $|V(I)| = 5$، $|E(I)| = 7$، والدرجات: $\\deg(1)=4$, $\\deg(2)=3$, $\\deg(5)=3$, $\\deg(3)=2$, $\\deg(4)=2$.",
+        "- في $J$: $|V(J)| = 5$، $|E(J)| = 7$، والدرجات: $\\deg(c)=4$, $\\deg(d)=3$, $\\deg(e)=3$, $\\deg(a)=2$, $\\deg(b)=2$.",
+        "نعرف الدالة التقابلية $f: V(I) \\to V(J)$ كما يلي: $$\\begin{array}{c|ccccc} x & 1 & 2 & 3 & 4 & 5 \\\\ \\hline f(x) & c & d & b & a & e \\end{array}$$",
+        "نتحقق من حفظ جميع الحواف الـ 7:\n$\\{1,2\\} \\mapsto \\{c,d\\}$, $\\{1,3\\} \\mapsto \\{c,b\\}$, $\\{1,4\\} \\mapsto \\{c,a\\}$, $\\{1,5\\} \\mapsto \\{c,e\\}$, $\\{2,3\\} \\mapsto \\{d,b\\}$, $\\{2,5\\} \\mapsto \\{d,e\\}$, $\\{4,5\\} \\mapsto \\{a,e\\}$.",
+        "جميعها حواف في $J$، إذن **$I$ و $J$ متشاكِلان ($I \\cong J$)**."
+      ],
+      "rubricAr": [
+        "تحديد دالة تقابلية صحيحة تحفظ الدرجات (مثل $1\\mapsto c, 2\\mapsto d, 3\\mapsto b, 4\\mapsto a, 5\\mapsto e$) (1 درجة).",
+        "التحقق من حفظ جميع الحواف (أو مطابقة مصفوفة التجاور) واستنتاج $I \\cong J$ (1 درجة)."
+      ],
+      "finalAr": "نعم، البيانان متشاكلان ($I \\cong J$) عبر الدالة: $f(1)=c,\\; f(2)=d,\\; f(3)=b,\\; f(4)=a,\\; f(5)=e$.",
+      "trapAr": "لا يكفي تساوي متتالية الدرجات لإثبات التشاكل! يجب تقديم الدالة التقابلية $f$ والتحقق من حفظ كل حافة (ولا تنسَ الانتباه لربط $3$ بـ $b$ لأنه مجاور لـ $2 \\mapsto d$ وليس لـ $5 \\mapsto e$)."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q4 (a)",
+    "qOrder": 11,
+    "points": 2,
+    "chapterId": "ch5",
+    "skillId": "S5.4",
+    "stem": "For the graph $L$ below, find a spanning tree with root $r$,",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "using depth-first search;",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "using breadth-first search.",
+        "points": 1
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "final_44-1",
+        "page": 2,
+        "bbox": [
+          405,
+          410,
+          690,
+          515
+        ],
+        "target": "stem",
+        "caption": "Graph L with root r for DFS and BFS spanning trees"
+      },
+      {
+        "docId": "final_44-1",
+        "page": 10,
+        "bbox": [
+          550,
+          780,
+          870,
+          925
+        ],
+        "target": "solution",
+        "caption": "Final DFS spanning tree T6 rooted at r"
+      },
+      {
+        "docId": "final_44-1",
+        "page": 11,
+        "bbox": [
+          420,
+          340,
+          735,
+          505
+        ],
+        "target": "solution",
+        "caption": "Final BFS spanning tree T6 rooted at r"
+      }
+    ],
+    "solution": {
+      "hintAr": "في البحث بالعمق (DFS) واصل التقدم على مسار واحد حتى تصل لطريق مسدود ثم تراجع. في البحث بالعرض (BFS) أضف **جميع** الجيران غير المزارين للرأس $r$ أولًا في المستوى 1 ($q, s, t$) قبل الانتقال للمستوى 2 ($u, v$).",
+      "methodLabel": "DFS & BFS Spanning Trees",
+      "formula": "$|E(T)| = |V(L)| - 1 = 6 - 1 = 5$",
+      "stepsAr": [
+        "نقرأ حواف البيان $L$ بدقة (6 رؤوس و 7 حواف): $\\{q,v\\}, \\{q,r\\}, \\{r,s\\}, \\{r,t\\}, \\{s,t\\}, \\{s,u\\}, \\{t,u\\}$. لاحظ أنه **لا توجد حافة بين $r$ و $u$**.",
+        "**(i) البحث بالعمق (DFS) من الجذر $r$:** نتحرك $r \\to s \\to t \\to u$ (لا يوجد جار غير مزار لـ $u$)، ثم نتراجع إلى $r$ ونتحرك $r \\to q \\to v$. حواف الشجرة الممتدة الناتجة (5 حواف): $$E(T_{\\text{DFS}}) = \\{\\{r,s\\},\\; \\{s,t\\},\\; \\{t,u\\},\\; \\{r,q\\},\\; \\{q,v\\}\\}.$$",
+        "**(ii) البحث بالعرض (BFS) من الجذر $r$:**",
+        "- **المستوى 0:** $r$.",
+        "- **المستوى 1 (جميع جيران $r$):** $s, q, t$ عبر الحواف $\\{r,s\\}, \\{r,q\\}, \\{r,t\\}$.",
+        "- **المستوى 2:** نفحص جيران $s$ ثم $q$ ثم $t$: من $s$ نضيف $u$ عبر $\\{s,u\\}$، ومن $q$ نضيف $v$ عبر $\\{q,v\\}$.",
+        "حواف الشجرة الممتدة الناتجة (5 حواف): $$E(T_{\\text{BFS}}) = \\{\\{r,s\\},\\; \\{r,q\\},\\; \\{r,t\\},\\; \\{s,u\\},\\; \\{q,v\\}\\}.$$",
+        "(ملاحظة: شجرة BFS/DFS ليست وحيدة وتعتمد على ترتيب زيارة الجيران؛ فمثلًا إذا زُرنا $t$ قبل $s$ في المستوى 2، نحصل على الحافة $\\{t,u\\}$ بدلًا من $\\{s,u\\}$.)"
+      ],
+      "rubricAr": [
+        "(i) بناء شجرة ممتدة صحيحة بجذر $r$ بطريقة DFS مكوّنة من 5 حواف (1 درجة).",
+        "(ii) بناء شجرة ممتدة صحيحة بجذر $r$ بطريقة BFS بضم جيران $r$ ($q, s, t$) في المستوى 1 ثم $u, v$ في المستوى 2 (1 درجة)."
+      ],
+      "finalAr": "(i) $E(T_{\\text{DFS}}) = \\{\\{r,s\\},\\{s,t\\},\\{t,u\\},\\{r,q\\},\\{q,v\\}\\}$.\n(ii) $E(T_{\\text{BFS}}) = \\{\\{r,s\\},\\{r,q\\},\\{r,t\\},\\{s,u\\},\\{q,v\\}\\}$.",
+      "trapAr": "تحقق جيدًا من عدم وجود الحافة $\\{r,u\\}$ في الرسم الأصلي؛ فـ $u$ ليس جارًا لـ $r$ لذا يقع في المستوى 2 في شجرة BFS (متصلًا بـ $s$ أو $t$)."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q4 (b)",
+    "qOrder": 12,
+    "points": 3,
+    "chapterId": "ch5",
+    "skillId": "S5.2",
+    "stem": "Answer the following questions about binary search trees.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Using alphabetical order, form a binary search tree for the words *Makkah, Madinah, Riyadh, Jeddah, Qassim, Al-Khobar, Dammam*.",
+        "points": 2
+      },
+      {
+        "label": "(ii)",
+        "text": "Is the tree in (i) full binary? (Justify your answer.)",
+        "points": 1
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "final_44-1",
+        "page": 11,
+        "bbox": [
+          40,
+          565,
+          740,
+          975
+        ],
+        "target": "solution",
+        "caption": "Binary search tree for the seven Saudi cities"
+      }
+    ],
+    "solution": {
+      "hintAr": "اجعل أول كلمة (Makkah) هي الجذر، وعند إدراج كل كلمة جديدة قارنها أبجديًا: الأصغر يذهب يسارًا والأكبر يذهب يمينًا.",
+      "methodLabel": "Binary Search Tree Construction",
+      "formula": "$\\text{Left} < \\text{Parent} < \\text{Right}$",
+      "stepsAr": [
+        "**(i) إدراج الكلمات بالترتيب المعطى:**",
+        "1. `Makkah`: الجذر (Root).",
+        "2. `Madinah`: أقل من `Makkah` (لأن `d < k`) ← ابن أيسر لـ `Makkah`.",
+        "3. `Riyadh`: أكبر من `Makkah` ← ابن أيمن لـ `Makkah`.",
+        "4. `Jeddah`: أقل من `Makkah`، وأقل من `Madinah` ← ابن أيسر لـ `Madinah`.",
+        "5. `Qassim`: أكبر من `Makkah`، وأقل من `Riyadh` ← ابن أيسر لـ `Riyadh`.",
+        "6. `Al-Khobar`: أقل من `Makkah`، أقل من `Madinah`، أقل من `Jeddah` ← ابن أيسر لـ `Jeddah`.",
+        "7. `Dammam`: أقل من `Makkah`، أقل من `Madinah`، أقل من `Jeddah`، أكبر من `Al-Khobar` ← ابن أيمن لـ `Al-Khobar`.",
+        "**(ii) هل الشجرة ثنائية كاملة (Full binary tree)؟** **لا**، لأن الشجرة الثنائية الكاملة يشترط أن يكون لكل رأس داخلي ابنان اثنان بالضبط ($0$ أو $2$)، بينما الرؤوس `Madinah` و `Riyadh` و `Jeddah` و `Al-Khobar` لكل منها ابن **واحد** فقط."
+      ],
+      "rubricAr": [
+        "(i) بناء شجرة البحث الثنائية الصحيحة بجميع الكلمات السبع في مواضعها الأبجدية الصحيحة (2 درجة).",
+        "(ii) الإجابة بـ \"لا\" مع ذكر رأس داخلي واحد على الأقل له ابن واحد فقط (1 درجة)."
+      ],
+      "finalAr": "(i) الجذر `Makkah` (يساره `Madinah`، يمينه `Riyadh`)؛ يسار `Madinah` هو `Jeddah`؛ يسار `Jeddah` هو `Al-Khobar` ويمين `Al-Khobar` هو `Dammam`؛ يسار `Riyadh` هو `Qassim`.\n(ii) لا، ليست full binary لأن `Madinah` (وكذلك `Riyadh` و `Jeddah` و `Al-Khobar`) له ابن واحد فقط.",
+      "trapAr": "ملاحظة: في صورة الورقة الأصلية (صفحة 2) قُطِعَت حافة كلمة `Madinah` لتظهر `Madin` وتأكدت كاملة في صفحة الحل (صفحة 11). وتذكّر الترتيب: `Madinah` قبل `Makkah` لأن الحرف الثالث `d` قبل `k`."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q5 (a)",
+    "qOrder": 13,
+    "points": 4,
+    "chapterId": "ch6",
+    "skillId": "S6.2",
+    "stem": "Let $f(x, y, z) = (\\bar{x} + \\bar{y})(x + z)$ be a Boolean function.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Find the complete sum-of-products expansion (CSP) of $f$.",
+        "points": 2
+      },
+      {
+        "label": "(ii)",
+        "text": "Find the complete product-of-sums expansion (CPS) of $f$.",
+        "points": 2
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "فكّ الأقواس لتصل إلى مجموع مضاريب، ثم أضف المتغيّر الناقص لكل حد بقاعدة $a + \\bar{a} = 1$ (أو استخدم خريطة كارنو). ولإيجاد CPS خذ متمم $\\operatorname{CSP}(\\bar{f})$ باستخدام قانون دي مورغان.",
+      "methodLabel": "Canonical Boolean Expansions (CSP & CPS)",
+      "formula": "$\\operatorname{CPS}(f) = \\overline{\\operatorname{CSP}(\\bar{f})}$",
+      "stepsAr": [
+        "نفكّ الأقواس أولًا: $$f(x,y,z) = \\bar{x}x + \\bar{x}z + x\\bar{y} + \\bar{y}z = 0 + \\bar{x}z + x\\bar{y} + \\bar{y}z = \\bar{x}z + x\\bar{y} + \\bar{y}z.$$",
+        "نمثّل $f$ في جدول خريطة كارنو ($x, \\bar{x}$ صفوف؛ $yz, y\\bar{z}, \\bar{y}\\bar{z}, \\bar{y}z$ أعمدة): $$\\begin{array}{c|cccc} & yz & y\\bar{z} & \\bar{y}\\bar{z} & \\bar{y}z \\\\ \\hline x & 0 & 0 & 1 & 1 \\\\ \\bar{x} & 1 & 0 & 0 & 1 \\end{array}$$",
+        "**(i) CSP:** نقرأ خلايا القيمة $1$: $$\\operatorname{CSP}(f) = x\\bar{y}\\bar{z} + x\\bar{y}z + \\bar{x}yz + \\bar{x}\\bar{y}z.$$",
+        "**(ii) CPS:** نقرأ خلايا القيمة $0$ لنحصل على $\\operatorname{CSP}(\\bar{f})$: $$\\operatorname{CSP}(\\bar{f}) = xyz + xy\\bar{z} + \\bar{x}y\\bar{z} + \\bar{x}\\bar{y}\\bar{z}.$$",
+        "بأخذ المتمم وتطبيق قانون دي مورغان نحصل على $\\operatorname{CPS}(f) = \\overline{\\operatorname{CSP}(\\bar{f})}$: $$\\operatorname{CPS}(f) = (\\bar{x} + \\bar{y} + \\bar{z})(\\bar{x} + \\bar{y} + z)(x + \\bar{y} + z)(x + y + z).$$"
+      ],
+      "rubricAr": [
+        "(i) التبسيط وإيجاد الحدود الصغرى الأربعة الصحيحة لـ $\\operatorname{CSP}(f)$ (2 درجة).",
+        "(ii) إيجاد $\\operatorname{CSP}(\\bar{f})$ ثم أخذ متممها بقانون دي مورغان للحصول على العوامل الأربعة لـ $\\operatorname{CPS}(f)$ (2 درجة)."
+      ],
+      "finalAr": "(i) $\\operatorname{CSP}(f) = x\\bar{y}\\bar{z} + x\\bar{y}z + \\bar{x}yz + \\bar{x}\\bar{y}z$.\n(ii) $\\operatorname{CPS}(f) = (\\bar{x}+\\bar{y}+\\bar{z})(\\bar{x}+\\bar{y}+z)(x+\\bar{y}+z)(x+y+z)$.",
+      "trapAr": "عند تحويل كل حد في $\\operatorname{CSP}(\\bar{f})$ إلى عامل في $\\operatorname{CPS}(f)$، تذكّر أن تعكس **كل** حرف وتبدّل الضرب بجمع والجمع بضرب."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-1",
+    "examTitleEn": "Final Exam 1444-1",
+    "term": "1444-1",
+    "qLabel": "Q5 (b)",
+    "qOrder": 14,
+    "points": 3,
+    "chapterId": "ch6",
+    "skillId": "S6.3",
+    "stem": "Let $g(x, y, z) = xyz + xy\\bar{z} + x\\bar{y}z + \\bar{x}y\\bar{z} + \\bar{x}\\bar{y}\\bar{z}$ be a Boolean function.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Build the K-map of $g$.",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "Simplify $g$ (i.e., write in MSP form).",
+        "points": 2
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "final_44-1",
+        "page": 12,
+        "bbox": [
+          355,
+          634,
+          910,
+          830
+        ],
+        "target": "solution",
+        "caption": "K-map of g(x, y, z) showing the three size-2 groupings"
+      }
+    ],
+    "solution": {
+      "hintAr": "رتّب الأعمدة بترتيب غراي ($yz, y\\bar{z}, \\bar{y}\\bar{z}, \\bar{y}z$) وتذكّر إمكانية الالتفاف بين العمود الأول والأخير!",
+      "methodLabel": "Karnaugh Map Minimization (MSP)",
+      "formula": "$\\operatorname{MSP}(g) = xz + y\\bar{z} + \\bar{x}\\bar{z}$",
+      "stepsAr": [
+        "**(i) خريطة كارنو للدالة $g$:** نضع $1$ عند الحدود الخمسة المعطاة: $$\\begin{array}{c|cccc} & yz & y\\bar{z} & \\bar{y}\\bar{z} & \\bar{y}z \\\\ \\hline x & 1 & 1 & 0 & 1 \\\\ \\bar{x} & 0 & 1 & 1 & 0 \\end{array}$$",
+        "**(ii) التجميع والتبسيط (MSP):** لا توجد مجموعات من الحجم $4$، فنجمع أكبر مجموعات ثنائية لتغطية جميع الواحدات بأقل عدد من الحدود:",
+        "- **مجموعة 1 (التفاف أفقي في صف $x$):** $(x, yz)$ مع $(x, \\bar{y}z)$ يعطينا الحد $xz$ (أساسي لتغطية $xyz$ و $x\\bar{y}z$).",
+        "- **مجموعة 2 (أفقي في صف $\\bar{x}$):** $(\\bar{x}, y\\bar{z})$ مع $(\\bar{x}, \\bar{y}\\bar{z})$ يعطينا الحد $\\bar{x}\\bar{z}$ (أساسي لتغطية $\\bar{x}\\bar{y}\\bar{z}$).",
+        "- **مجموعة 3 (عمودي لتغطية $xy\\bar{z}$):** $(x, y\\bar{z})$ مع $(\\bar{x}, y\\bar{z})$ يعطينا الحد $y\\bar{z}$.",
+        "إذن الصيغة الأبسط: $$\\operatorname{MSP}(g) = xz + y\\bar{z} + \\bar{x}\\bar{z}.$$",
+        "ملاحظة: يمكن أيضًا تغطية $xy\\bar{z}$ أفقيًا مع $xyz$ لإنتاج حل مكافئ بنفس البساطة (3 حدود، 6 أحرف): $xz + xy + \\bar{x}\\bar{z}$."
+      ],
+      "rubricAr": [
+        "(i) رسم خريطة كارنو بترتيب غراي ووضع الواحدات الخمسة في أماكنها الصحيحة (1 درجة).",
+        "(ii) تكوين ثلاث مجموعات ثنائية صحيحة (بما فيها الالتفاف) وكتابة $\\operatorname{MSP}(g)$ صحيحة (2 درجة)."
+      ],
+      "finalAr": "$$\\operatorname{MSP}(g) = xz + y\\bar{z} + \\bar{x}\\bar{z}$$ (وحل آخر مكافئ: $xz + xy + \\bar{x}\\bar{z}$).",
+      "trapAr": "لا تنسَ الالتفاف بين العمود الأول ($yz$) والعمود الرابع ($\\bar{y}z$)؛ فكثير من الطلاب يخطئون ويأخذون $x\\bar{y}z$ وحده كحد ثلاثي! كذلك في صفحة الحل اليدوي (12) كُتب سهوًا `Msp(f)` بدلًا من `Msp(g)`."
+    }
+  },
+  {
+    "examId": "final_44-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-2 (مقتطف)",
+    "examTitleEn": "Final Exam 1444-2 (Excerpt)",
+    "term": "1444-2",
+    "qLabel": "Q4 (b)",
+    "qOrder": 1,
+    "points": 1,
+    "chapterId": "ch5",
+    "skillId": "S5.1",
+    "stem": "Show that a tree with $12$ vertices cannot be a complete graph.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "قارن بين عدد حواف شجرة على $12$ رأسًا وعدد حواف البيان الكامل $K_{12}$.",
+      "methodLabel": "Tree vs Complete Graph Edge Count",
+      "formula": "$|E(T)| = |V| - 1, \\qquad |E(K_n)| = \\dfrac{n(n-1)}{2}$",
+      "stepsAr": [
+        "إذا كان $T$ شجرة فيها $|V| = 12$ رأسًا، فإن عدد حوافها يجب أن يساوي: $$|E(T)| = |V| - 1 = 12 - 1 = 11.$$",
+        "أما البيان الكامل $K_{12}$ فعدد حوافه يساوي: $$|E(K_{12})| = \\frac{12(12 - 1)}{2} = \\frac{12 \\times 11}{2} = 66.$$",
+        "بما أن $11 \\neq 66$، فلا يمكن لشجرة ذات $12$ رأسًا أن تكون بيانًا كاملًا."
+      ],
+      "rubricAr": [
+        "حساب $|E(T)| = 11$ و $|E(K_{12})| = 66$ والمقارنة للاستنتاج (1 درجة)."
+      ],
+      "finalAr": "لأن $|E(T)| = 11 \\neq 66 = |E(K_{12})|$، إذن لا يمكن أن تكون الشجرة كاملة.",
+      "trapAr": "ملاحظة إضافية: البيان الكامل $K_n$ لأي $n \\geq 3$ يحتوي على دورات ($K_3$)، بينما الشجرة خالية من الدورات."
+    }
+  },
+  {
+    "examId": "final_44-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-2 (مقتطف)",
+    "examTitleEn": "Final Exam 1444-2 (Excerpt)",
+    "term": "1444-2",
+    "qLabel": "Q5",
+    "qOrder": 2,
+    "points": null,
+    "chapterId": "ch5",
+    "skillId": "S5.1",
+    "stem": "Is there a tree with $v$ vertices and $e$ edges such that $3v = 5e$? (Justify your answer.)",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "عوّض بالعلاقة الأساسية للشجرة $e = v - 1$ في المعادلة المعطاة وتحقق هل $v$ عدد صحيح موجب.",
+      "methodLabel": "Tree Edge-Vertex Relation",
+      "formula": "$e = v - 1$",
+      "stepsAr": [
+        "لو وُجدت شجرة $T$ فإنها تحقق $e = v - 1$ مع $v \\in \\mathbb{N}$ ($v \\geq 1$).",
+        "نعوّض $e = v - 1$ في المعادلة $3v = 5e$: $$3v = 5(v - 1) \\implies 3v = 5v - 5 \\implies 2v = 5 \\implies v = \\frac{5}{2}.$$",
+        "بما أن $\\frac{5}{2} \\notin \\mathbb{N}$ (عدد الرؤوس يجب أن يكون عددًا صحيحًا موجبًا)، فإن مثل هذه الشجرة **لا توجد**."
+      ],
+      "rubricAr": [
+        "التعويض $e = v - 1$ والحل للحصول على $v = \\frac{5}{2} \\notin \\mathbb{N}$ ثم الاستنتاج بـ \"لا توجد\"."
+      ],
+      "finalAr": "لا توجد شجرة بهذه الخاصية لأن $v = \\frac{5}{2} \\notin \\mathbb{N}$.",
+      "trapAr": "انتبه لعدم عكس العلاقة إلى $v = e - 1$! عدد الرؤوس دائمًا أكبر من عدد الحواف بواحد ($v = e + 1$)."
+    }
+  },
+  {
+    "examId": "final_44-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1444-2 (مقتطف)",
+    "examTitleEn": "Final Exam 1444-2 (Excerpt)",
+    "term": "1444-2",
+    "qLabel": "Q6",
+    "qOrder": 3,
+    "points": null,
+    "chapterId": "ch4",
+    "skillId": "S4.2",
+    "stem": "Give an example of a graph $K$ which is complete, complete bipartite and a tree.",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "final_44-1",
+        "page": 14,
+        "bbox": [
+          155,
+          590,
+          325,
+          850
+        ],
+        "target": "solution",
+        "caption": "Graph K2 = K1,1 (a single edge connecting two vertices)"
+      }
+    ],
+    "solution": {
+      "hintAr": "فكّر في أصغر بيان يحتوي على حافة واحدة فقط؛ هل يحقق الشروط الثلاثة معًا؟",
+      "methodLabel": "Special Graph Families",
+      "formula": "$K_2 \\cong K_{1,1}$",
+      "stepsAr": [
+        "المثال هو البيان $K_2$ (رأسان متصلان بحافة واحدة فقط).",
+        "- **كامل (Complete):** نعم، لأنه $K_2$ حيث كل زوج من الرؤوس المختلفة متجاور.",
+        "- **ثنائي التجزئة كامل (Complete Bipartite):** نعم، لأنه يساوي $K_{1,1}$ (مجموعتان غير خاليتين حجم كل منهما $1$ وبينهما حافة واحدة).",
+        "- **شجرة (Tree):** نعم، لأنه متصل وخالٍ من الدورات ($|V| = 2, |E| = 1 = |V| - 1$)."
+      ],
+      "rubricAr": [
+        "تحديد المثال $K_2 \\cong K_{1,1}$ ورسمه (والتحقق من الشروط الثلاثة)."
+      ],
+      "finalAr": "$$K = K_2 \\cong K_{1,1}$$",
+      "trapAr": "لا تختر $K_3$ لأنه يحتوي دورة فليس شجرة ولا ثنائي التجزئة، وتجنّب $K_1$ لأن التعريف الشائع للبيان ثنائي التجزئة يشترط تجزئته إلى مجموعتين غير خاليتين."
+    }
+  },
+  {
+    "examId": "mid2_48-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1448-1",
+    "examTitleEn": "Midterm 2 1448-1",
+    "term": "1448-1",
+    "qLabel": "Q1 (a)",
+    "qOrder": 1,
+    "points": 4,
+    "chapterId": "ch3",
+    "skillId": "S3.2",
+    "stem": "Let $R$ be the relation on $\\mathbb{N}$ defined by: $mRn \\iff m^2 - n^2 \\geq 5$. Determine whether the relation $R$ is reflexive, symmetric, antisymmetric or transitive. (Justify.)",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "اختبر كل خاصية على حدة: للرفض يكفي مثال مضاد بأعداد طبيعية موجبة ($\\geq 1$)، وللقبول قدّم برهانًا عامًا (وانتبه إلى أن ضد التناظرية قد تتحقق بالتفريغ Vacuously).",
+      "methodLabel": "Relation Properties Testing",
+      "formula": "$mRn \\iff m^2 - n^2 \\geq 5$",
+      "stepsAr": [
+        "- **الانعكاسية (Reflexive):** **لا.** مثال مضاد: خذ $m = 1 \\in \\mathbb{N}$؛ نجد $1^2 - 1^2 = 0 < 5$، إذن $(1, 1) \\notin R$. (في الواقع هي ضد انعكاسية دائمًا لأن $m^2 - m^2 = 0 < 5$.)",
+        "- **التناظرية (Symmetric):** **لا.** مثال مضاد: خذ $m = 3, n = 1 \\in \\mathbb{N}$؛ لدينا $3^2 - 1^2 = 8 \\geq 5$ إذن $3R1$، ولكن $1^2 - 3^2 = -8 < 5$ إذن $(1, 3) \\notin R$.",
+        "- **ضد التناظرية (Antisymmetric):** **نعم.** نفترض أن $mRn$ و $nRm$ لبعض $m, n \\in \\mathbb{N}$. إذن $m^2 - n^2 \\geq 5$ و $n^2 - m^2 \\geq 5$. بجمع المتباينتين نحصل على $0 \\geq 10$ وهو مستحيل! إذن لا يمكن تحقق الفرض $(mRn \\wedge nRm)$ أبدًا، فتكون العبارة الشرطية $(mRn \\wedge nRm) \\implies m = n$ صحيحة بالتفريغ (vacuously true).",
+        "- **التعدّي (Transitive):** **نعم.** ليكن $m, n, p \\in \\mathbb{N}$ بحيث $mRn$ و $nRp$. إذن $m^2 - n^2 \\geq 5$ و $n^2 - p^2 \\geq 5$. بجمع المتباينتين نحصل على: $$m^2 - p^2 \\geq 10 \\geq 5,$$ ومن ثم $mRp$."
+      ],
+      "rubricAr": [
+        "الانعكاسية: لا مع مثال مضاد صحيح (1 درجة).",
+        "التناظرية: لا مع مثال مضاد صحيح (1 درجة).",
+        "ضد التناظرية: نعم مع إثبات استحالة تحقق $mRn$ و $nRm$ معًا (1 درجة).",
+        "التعدّي: نعم مع جمع المتباينتين واستنتاج $m^2 - p^2 \\geq 10 \\geq 5$ (1 درجة)."
+      ],
+      "finalAr": "$R$: ليست انعكاسية، وليست تناظرية، لكنها **ضد تناظرية** و**متعدّية**.",
+      "trapAr": "أكثر فخ يقع فيه الطلاب هو الحكم بأن العلاقة غير ضد تناظرية لأنها ليست واضحة؛ تذكّر أنه إذا استحال وجود $(m,n)$ و $(n,m)$ معًا فإن ضد التناظرية تتحقق تلقائيًا بالتفريغ! كما أن استخدام أمثلة موجبة ($m, n \\geq 1$) يضمن صحة الحل سواء عدّت $0 \\in \\mathbb{N}$ أم لا."
+    }
+  },
+  {
+    "examId": "mid2_48-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1448-1",
+    "examTitleEn": "Midterm 2 1448-1",
+    "term": "1448-1",
+    "qLabel": "Q1 (b)",
+    "qOrder": 2,
+    "points": 6,
+    "chapterId": "ch3",
+    "skillId": "S3.3",
+    "stem": "Let $A = \\mathbb{Z} - \\{0\\}$, and let $E$ be the relation on $A \\times A$ defined by:\n$$(a, b)E(c, d) \\text{ iff } ad = bc.$$",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Show that $E$ is an equivalence relation.",
+        "points": 3
+      },
+      {
+        "label": "(ii)",
+        "text": "Prove that the classes $[(x, y)]$ and $[(-x, -y)]$ are equal for every $(x, y) \\in A \\times A$.",
+        "points": 1
+      },
+      {
+        "label": "(iii)",
+        "text": "Find the classes $[(1, 1)]$ and $[(-1, 1)]$.",
+        "points": 2
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "هذه هي علاقة تكافؤ الكسور $\\frac{a}{b} = \\frac{c}{d}$! عند إثبات التعدّي، استفد من أن $d \\neq 0$ (لأن $A = \\mathbb{Z} - \\{0\\}$) عند القسمة عليه.",
+      "methodLabel": "Equivalence Relation on Ordered Pairs",
+      "formula": "$[(a,b)] = [(c,d)] \\iff ad = bc$",
+      "stepsAr": [
+        "**(i) إثبات أن $E$ علاقة تكافؤ على $A \\times A$:**",
+        "- **الانعكاسية:** لكل $(a, b) \\in A \\times A$ لدينا $ab = ba$ (إبدالية الضرب)، إذن $(a, b)E(a, b)$.",
+        "- **التناظرية:** إذا كان $(a, b)E(c, d)$ فإن $ad = bc$، أي $cb = da$، ومن ثم $(c, d)E(a, b)$.",
+        "- **التعدّي:** إذا كان $(a, b)E(c, d)$ و $(c, d)E(e, f)$ فإن $ad = bc$ و $cf = de$. نضرب المعادلة الأولى في $f$ والثانية في $b$: $$adf = bcf = bde \\implies d(af - be) = 0.$$ بما أن $d \\in A = \\mathbb{Z} - \\{0\\}$ فإن $d \\neq 0$، لذا نقسم على $d$ فنحصل على $af = be$، أي $(a, b)E(e, f)$.",
+        "**(ii) إثبات $[(x, y)] = [(-x, -y)]$:** لكل $(x, y) \\in A \\times A$ نختبر العلاقة $(x, y)E(-x, -y)$: $$x(-y) = -xy = y(-x).$$ إذن $(x, y)E(-x, -y)$، وبما أن $E$ علاقة تكافؤ فإن $[(x, y)] = [(-x, -y)]$.",
+        "**(iii) إيجاد الصنفين:**",
+        "- $[(1, 1)] = \\{(a, b) \\in A \\times A : (a, b)E(1, 1)\\} = \\{(a, b) \\in A \\times A : a \\cdot 1 = b \\cdot 1\\} = \\{(a, a) : a \\in \\mathbb{Z} - \\{0\\}\\}$.",
+        "- $[(-1, 1)] = \\{(a, b) \\in A \\times A : (a, b)E(-1, 1)\\} = \\{(a, b) \\in A \\times A : a \\cdot 1 = b(-1)\\} = \\{(a, -a) : a \\in \\mathbb{Z} - \\{0\\}\\}$."
+      ],
+      "rubricAr": [
+        "(i) إثبات الانعكاسية (1 درجة)، التناظرية (1 درجة)، التعدّي مع التبرير الصريح بأن $d \\neq 0$ (1 درجة).",
+        "(ii) التحقق من $x(-y) = y(-x)$ واستنتاج تساوي الصنفين (1 درجة).",
+        "(iii) كتابة $[(1,1)] = \\{(a,a) : a \\in \\mathbb{Z} - \\{0\\}\\}$ (1 درجة) و $[(-1,1)] = \\{(a,-a) : a \\in \\mathbb{Z} - \\{0\\}\\}$ (1 درجة)."
+      ],
+      "finalAr": "(i) $E$ علاقة تكافؤ. (ii) $[(x,y)] = [(-x,-y)]$.\n(iii) $[(1,1)] = \\{(a,a) : a \\in \\mathbb{Z}-\\{0\\}\\}$، و $[(-1,1)] = \\{(a,-a) : a \\in \\mathbb{Z}-\\{0\\}\\}$.",
+      "trapAr": "لا تقسم على $d$ في خطوة التعدّي دون ذكر سبب جواز القسمة وهو $d \\in A = \\mathbb{Z} - \\{0\\} \\implies d \\neq 0$! وكذلك لا تنسَ استبعاد $(0, 0)$ عند كتابة الصنفين في (iii)."
+    }
+  },
+  {
+    "examId": "mid2_48-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1448-1",
+    "examTitleEn": "Midterm 2 1448-1",
+    "term": "1448-1",
+    "qLabel": "Q1 (c)",
+    "qOrder": 3,
+    "points": 6,
+    "chapterId": "ch3",
+    "skillId": "S3.4",
+    "stem": "Let $P = \\{(a, a), (b, b), (c, a), (c, b), (c, c), (c, d), (d, a), (d, b), (d, d)\\}$ be a relation on $B = \\{a, b, c, d\\}$.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Represent $P$ with a digraph.",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "Show that $P$ is a partial order.",
+        "points": 3
+      },
+      {
+        "label": "(iii)",
+        "text": "Is $P$ a total order? (Justify.)",
+        "points": 1
+      },
+      {
+        "label": "(iv)",
+        "text": "Represent $P$ with a Hasse diagram.",
+        "points": 1
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "تنبيه: في الورقة المطبوعة تم تصحيح أول زوج يدويًا من $(a, d)$ إلى $(a, a)$ ليتسق مع كون $P$ علاقة ترتيب جزئي. عند رسم مخطط هاس، احذف الحلقات الذاتية وحواف التعدّي $(c, a)$ و $(c, b)$.",
+      "methodLabel": "Partial Order Verification & Hasse Diagram",
+      "formula": "$\\text{Partial Order} = \\text{Reflexive} + \\text{Antisymmetric} + \\text{Transitive}$",
+      "stepsAr": [
+        "**(i) الرسم البياني الموجّه (Digraph):** نرسم الرؤوس $a, b, c, d$ مع:",
+        "- **حلقات ذاتية (4):** عند جميع الرؤوس $a, b, c, d$.",
+        "- **أسهم موجّهة (5):** $c \\to d$، $d \\to a$، $d \\to b$، $c \\to a$، $c \\to b$.",
+        "**(ii) إثبات أن $P$ ترتيب جزئي:**",
+        "- **الانعكاسية:** جميع الأزواج القطرية $(a,a), (b,b), (c,c), (d,d)$ موجودة في $P$.",
+        "- **ضد التناظرية:** الأزواج غير القطرية هي $(c,a), (c,b), (c,d), (d,a), (d,b)$، ولا يوجد أي زوج معكوس $(a,c), (b,c), (d,c), (a,d), (b,d)$ في $P$. إذن $P$ ضد تناظرية.",
+        "- **التعدّي:** نختبر جميع الأزواج المتتابعة غير التافهة $(x,y), (y,z)$ بحيث $x \\neq y$ و $y \\neq z$: الحالتان الوحيدتان هما:",
+        "  1) $(c, d), (d, a) \\in P$ ونجد $(c, a) \\in P$.",
+        "  2) $(c, d), (d, b) \\in P$ ونجد $(c, b) \\in P$.",
+        "  (لا توجد أسهم خارجة غير ذاتية من $a$ أو $b$.) إذن $P$ متعدّية.",
+        "من الشروط الثلاثة، $P$ **علاقة ترتيب جزئي (partial order)** على $B$.",
+        "**(iii) هل $P$ ترتيب كلي؟** **لا**، لأن العنصرين $a$ و $b$ غير قابلين للمقارنة: $(a, b) \\notin P$ و $(b, a) \\notin P$.",
+        "**(iv) مخطط هاس (Hasse Diagram):** نحذف جميع الحلقات الذاتية، ونحذف الحافتين $(c, a)$ و $(c, b)$ لأنهما ناتجتان بالتعدّي عبر $d$ ($c < d < a$ و $c < d < b$). ينتج مخطط على شكل حرف **Y**: العنصر $c$ في الأسفل، يرتبط بحافة صاعدة إلى $d$ في المنتصف، ويتفرع من $d$ حافتان صاعدتان إلى $a$ و $b$ في الأعلى."
+      ],
+      "rubricAr": [
+        "(i) رسم الرؤوس الأربعة مع الحلقات الأربع والأسهم الخمسة (1 درجة).",
+        "(ii) إثبات الانعكاسية (1 درجة)، ضد التناظرية (1 درجة)، التعدّي بفحص الحالتين (1 درجة).",
+        "(iii) الإجابة بـ \"لا\" وتبرير عدم قابلية مقارنة $a, b$ (1 درجة).",
+        "(iv) رسم مخطط هاس بشكل Y ($c$ أسفل، $d$ وسط، $a, b$ أعلى) بدون حلقات أو أسهم أو حواف تعدٍّ (1 درجة)."
+      ],
+      "finalAr": "(ii) $P$ ترتيب جزئي. (iii) لا، ليس ترتيبًا كليًا لأن $a, b$ غير قابلين للمقارنة. (iv) مخطط هاس: $c < d$، و $d < a$، و $d < b$.",
+      "trapAr": "تصحيح مطبعي في ورقة الاختبار: الزوج الأول كان مطبوعًا بشكل ملتبس `(a, d)` وصُحّح يدويًا إلى `(a, a)`. لو كان `(a, d)` لخالف كلًا من الانعكاسية وضد التناظرية مع وجود `(d, a)`. وفي مخطط هاس احرص على حذف الحواف المختصرة `(c,a)` و `(c,b)` وعدم رسم أسهم."
+    }
+  },
+  {
+    "examId": "mid2_48-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1448-1",
+    "examTitleEn": "Midterm 2 1448-1",
+    "term": "1448-1",
+    "qLabel": "Q2 (a)",
+    "qOrder": 4,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.1",
+    "stem": "Let $a$ be a positive integer. Is there a simple graph with degree sequence $a, a + 1, a + 2, a + 3$? (Justify.)",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "في البيان البسيط ذي $n$ رأسًا، ما أكبر درجة ممكنة لأي رأس؟ قارن ذلك بـ $a + 3$ عندما يكون $a \\geq 1$.",
+      "methodLabel": "Simple Graph Maximum Degree Bound",
+      "formula": "$\\forall v \\in V,\\quad \\deg(v) \\leq |V| - 1$",
+      "stepsAr": [
+        "عدد الرؤوس في متتالية الدرجات المعطاة هو $|V| = 4$.",
+        "في أي بيان **بسيط** (simple graph) لا توجد حلقات ولا حواف متوازية، لذا فإن أقصى درجة ممكنة لأي رأس هي $|V| - 1 = 4 - 1 = 3$.",
+        "بما أن $a$ عدد صحيح موجب ($a \\geq 1$)، فإن أكبر درجة في المتتالية هي: $$a + 3 \\geq 1 + 3 = 4 > 3.$$",
+        "إذن **لا يوجد** بيان بسيط يحقق متتالية الدرجات هذه."
+      ],
+      "rubricAr": [
+        "ذكر أن البيان البسيط على $4$ رؤوس أقصى درجة فيه هي $3$ (1 درجة).",
+        "توضيح أن $a + 3 \\geq 4 > 3$ لأن $a \\geq 1$ والاستنتاج بـ \"لا\" (1 درجة)."
+      ],
+      "finalAr": "لا يوجد، لأن $a \\geq 1 \\implies a + 3 \\geq 4 > 3 = |V| - 1$.",
+      "trapAr": "فخ شهير! إذا اختبرت فقط زوجية مجموع الدرجات ستجد $a+(a+1)+(a+2)+(a+3) = 4a+6 = 2(2a+3)$ وهو **زوجي**! لكن زوجية المجموع شرط لازم وليست كافية للبيان البسيط."
+    }
+  },
+  {
+    "examId": "mid2_48-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1448-1",
+    "examTitleEn": "Midterm 2 1448-1",
+    "term": "1448-1",
+    "qLabel": "Q2 (b)",
+    "qOrder": 5,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.2",
+    "stem": "Is there a complete bipartite graph $K_{m, m+2}$ with equal numbers of vertices and edges? (Justify.)",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "اكتب صيغتَي $|V|$ و $|E|$ للبيان ثنائي التجزئة الكامل $K_{m,n}$ ثم سوّهما وحلّ المعادلة لـ $m \\in \\mathbb{Z}^+$.",
+      "methodLabel": "Complete Bipartite Graph Counts",
+      "formula": "$|V(K_{m,n})| = m + n, \\qquad |E(K_{m,n})| = mn$",
+      "stepsAr": [
+        "للبيان الكامل ثنائي التجزئة $K_{m, m+2}$ (حيث $m$ عدد صحيح موجب):",
+        "- عدد الرؤوس: $|V| = m + (m + 2) = 2m + 2$.",
+        "- عدد الحواف: $|E| = m(m + 2) = m^2 + 2m$.",
+        "بمساواة عدد الرؤوس بعدد الحواف: $$m^2 + 2m = 2m + 2 \\implies m^2 = 2 \\implies m = \\sqrt{2}.$$",
+        "بما أن $\\sqrt{2}$ ليس عددًا صحيحًا موجبًا (بل عدد غير نسبي)، إذن **لا يوجد** مثل هذا البيان."
+      ],
+      "rubricAr": [
+        "كتابة $|V| = 2m + 2$ و $|E| = m(m+2)$ (1 درجة).",
+        "حل المعادلة للوصول إلى $m^2 = 2$ (أي $m = \\sqrt{2} \\notin \\mathbb{Z}^+$) والاستنتاج بـ \"لا\" (1 درجة)."
+      ],
+      "finalAr": "لا يوجد، لأن المعادلة $|V| = |E|$ تعطي $m^2 = 2$ ولا يوجد عدد صحيح $m$ يحقق ذلك.",
+      "trapAr": "تذكّر أن $m$ في $K_{m, m+2}$ يمثل عدد رؤوس فيجب أن يكون عددًا صحيحًا موجبًا، لذا فإن وجود حل حقيقي $m = \\sqrt{2}$ يعني عدم وجود البيان."
+    }
+  },
+  {
+    "examId": "mid2_48-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1448-1",
+    "examTitleEn": "Midterm 2 1448-1",
+    "term": "1448-1",
+    "qLabel": "Q2 (c)",
+    "qOrder": 6,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.3",
+    "stem": "Determine whether the graph $G$, represented with the adjacency matrix $M$ below, is bipartite or not. (Justify.)\n$$M = \\begin{array}{c|ccccc} & a & b & c & d & e \\\\ \\hline a & 0 & 1 & 1 & 0 & 1 \\\\ b & 1 & 0 & 0 & 1 & 0 \\\\ c & 1 & 0 & 0 & 1 & 0 \\\\ d & 0 & 1 & 1 & 0 & 1 \\\\ e & 1 & 0 & 0 & 1 & 0 \\end{array}$$\n*(Note: vertex labels $a, b, c, d, e$ are written by hand above and beside $M$ on the exam sheet.)*",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "لاحظ أن الصفّين $a, d$ متطابقان والصفوف $b, c, e$ متطابقة! جرّب تقسيم الرؤوس بناءً على ذلك.",
+      "methodLabel": "Bipartition from Adjacency Matrix",
+      "formula": "$V(G) = V_1 \\sqcup V_2,\\quad M_{u,v} = 0 \\text{ for } u,v \\in V_1 \\text{ or } u,v \\in V_2$",
+      "stepsAr": [
+        "نستخرج الحواف الست من المصفوفة $M$: $$E(G) = \\{\\{a,b\\},\\; \\{a,c\\},\\; \\{a,e\\},\\; \\{d,b\\},\\; \\{d,c\\},\\; \\{d,e\\}\\}.$$",
+        "نقسّم الرؤوس إلى مجموعتين غير خاليتين منفصلتين: $$V_1 = \\{a, d\\}, \\qquad V_2 = \\{b, c, e\\}.$$",
+        "نتحقق من عدم وجود حواف داخل كل مجموعة:",
+        "- داخل $V_1$: $M_{a,d} = 0$ (لا توجد حافة بين $a$ و $d$).",
+        "- داخل $V_2$: $M_{b,c} = M_{b,e} = M_{c,e} = 0$ (لا توجد حواف بين $b, c, e$).",
+        "كل حافة من الحواف الست تربط رأسًا من $V_1$ برأس من $V_2$. إذن **$G$ ثنائي التجزئة (bipartite)**، بل وهو البيان الكامل ثنائي التجزئة $K_{2,3}$."
+      ],
+      "rubricAr": [
+        "تحديد التجزئة الصحيحة $V_1 = \\{a, d\\}$ و $V_2 = \\{b, c, e\\}$ (1 درجة).",
+        "التحقق من عدم وجود حواف داخل $V_1$ أو داخل $V_2$ والاستنتاج أن $G$ ثنائي التجزئة ($K_{2,3}$) (1 درجة)."
+      ],
+      "finalAr": "نعم، $G$ ثنائي التجزئة بالتجزئة $V_1 = \\{a, d\\}$ و $V_2 = \\{b, c, e\\}$ (وفي الحقيقة $G \\cong K_{2,3}$).",
+      "trapAr": "من الرائع ملاحظة أن الصفين المتطابقين في مصفوفة التجاور (مع صفر على التقاطع) يدلان على أن الرأسين لهما نفس الجيران تمامًا، ويمكن وضعهما في نفس الجزء من التجزئة!"
+    }
+  },
+  {
+    "examId": "mid2_48-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1448-1",
+    "examTitleEn": "Midterm 2 1448-1",
+    "term": "1448-1",
+    "qLabel": "Q2 (d)",
+    "qOrder": 7,
+    "points": 3,
+    "chapterId": "ch4",
+    "skillId": "S4.4",
+    "stem": "Let $H$ be a graph with degree sequence $2, 2, 2, 3, 3$. Find an example of such a graph $H$. Also, find the number of edges of the complement $\\overline{H}$, and then determine whether $H$ is isomorphic to $\\overline{H}$. (Justify your answers.)",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "ابدأ بدورة خماسية $C_5$ ثم أضف وترًا واحدًا للحصول على مثال لـ $H$. بعد ذلك استخدم $|E(\\overline{H})| = |E(K_5)| - |E(H)|$.",
+      "methodLabel": "Graph Construction, Complement & Isomorphism",
+      "formula": "$|E(\\overline{H})| = \\dfrac{n(n-1)}{2} - |E(H)|$",
+      "stepsAr": [
+        "**1) مثال على بيان $H$ بمتتالية الدرجات $2, 2, 2, 3, 3$:**",
+        "نأخذ $5$ رؤوس $V = \\{v_1, v_2, v_3, v_4, v_5\\}$ ونبدأ بدورة خماسية $v_1 - v_2 - v_3 - v_4 - v_5 - v_1$ (كل الدرجات $2$)، ثم نضيف الوتر $\\{v_1, v_3\\}$. تصبح الحواف الست: $$E(H) = \\{\\{v_1,v_2\\},\\; \\{v_2,v_3\\},\\; \\{v_3,v_4\\},\\; \\{v_4,v_5\\},\\; \\{v_5,v_1\\},\\; \\{v_1,v_3\\}\\}.$$ الدرجات هي $\\deg(v_1)=3, \\deg(v_3)=3, \\deg(v_2)=\\deg(v_4)=\\deg(v_5)=2$. (مثال آخر شهير: $K_{2,3}$.)",
+        "**2) عدد حواف المتمّم $\\overline{H}$:**",
+        "من مبرهنة المصافحة: $|E(H)| = \\frac{2+2+2+3+3}{2} = \\frac{12}{2} = 6$. وعدد حواف $K_5$ هو $\\frac{5 \\cdot 4}{2} = 10$. إذن: $$|E(\\overline{H})| = |E(K_5)| - |E(H)| = 10 - 6 = 4.$$",
+        "**3) هل $H \\cong \\overline{H}$؟** **لا**، لأن عدد الحواف غير متساوٍ: $|E(H)| = 6 \\neq 4 = |E(\\overline{H})|$. (وكذلك متتالية درجات $\\overline{H}$ هي $1, 1, 2, 2, 2$ وتختلف عن $2, 2, 2, 3, 3$.)"
+      ],
+      "rubricAr": [
+        "إعطاء مثال صحيح لبيان بسيط $H$ بمتتالية الدرجات $2,2,2,3,3$ (1 درجة).",
+        "حساب $|E(H)| = 6$ ثم $|E(\\overline{H})| = 10 - 6 = 4$ (1 درجة).",
+        "الإجابة بـ \"لا\" مع تبرير $|E(H)| \\neq |E(\\overline{H})|$ أو اختلاف متتالية الدرجات (1 درجة)."
+      ],
+      "finalAr": "مثال $H$: دورة $C_5$ مع وتر واحد (أو $K_{2,3}$).\n$|E(\\overline{H})| = 4$.\n$H \\not\\cong \\overline{H}$ لأن $|E(H)| = 6 \\neq 4 = |E(\\overline{H})|$.",
+      "trapAr": "من الشروط الضرورية ليكون البيان متشاكلًا مع متمّمه (self-complementary) أن يتحقق $|E(H)| = \\frac{n(n-1)}{4}$، وهنا $\\frac{5 \\cdot 4}{4} = 5$ بينما $|E(H)| = 6$."
+    }
+  },
+  {
+    "examId": "hw_1448",
+    "examType": "hw",
+    "examTitleAr": "تمارين وواجبات 1448",
+    "examTitleEn": "Homework Exercises 1448",
+    "term": "1448-1",
+    "qLabel": "HW Ex 3",
+    "qOrder": 1,
+    "points": null,
+    "chapterId": "ch2",
+    "skillId": "S2.1",
+    "stem": "Use a direct proof to show that if $m$ is an integer such that $m + 3$ is even, then $m^2 - 2m + 5$ is divisible by $4$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "بما أن $m + 3$ زوجي، اكتبه على الصورة $m + 3 = 2k$ ثم اعزل $m = 2k - 3$ وعوّض في المقدار وأخرج $4$ عاملًا مشتركًا.",
+      "methodLabel": "Direct Proof",
+      "formula": "$4 \\mid x \\iff \\exists t \\in \\mathbb{Z},\\; x = 4t$",
+      "stepsAr": [
+        "نفترض أن $m \\in \\mathbb{Z}$ وأن $m + 3$ زوجي.",
+        "من تعريف العدد الزوجي، يوجد عدد صحيح $k \\in \\mathbb{Z}$ بحيث: $$m + 3 = 2k \\implies m = 2k - 3.$$",
+        "نعوّض $m = 2k - 3$ في المقدار $m^2 - 2m + 5$: $$m^2 - 2m + 5 = (2k - 3)^2 - 2(2k - 3) + 5$$ $$= (4k^2 - 12k + 9) - (4k - 6) + 5$$ $$= 4k^2 - 16k + 20 = 4(k^2 - 4k + 5).$$",
+        "بما أن $t = k^2 - 4k + 5 \\in \\mathbb{Z}$، فإن $m^2 - 2m + 5 = 4t$، إذن $4 \\mid (m^2 - 2m + 5)$."
+      ],
+      "rubricAr": [
+        "كتابة الفرض $m + 3 = 2k$ واستنتاج $m = 2k - 3$ حيث $k \\in \\mathbb{Z}$.",
+        "التعويض الصحيح وتبسيط المقدار إلى $4(k^2 - 4k + 5)$.",
+        "التصريح بأن $k^2 - 4k + 5 \\in \\mathbb{Z}$ واستنتاج قابلية القسمة على $4$."
+      ],
+      "finalAr": "$m^2 - 2m + 5 = 4(k^2 - 4k + 5)$، وبما أن $k^2 - 4k + 5 \\in \\mathbb{Z}$ فإن $m^2 - 2m + 5$ يقبل القسمة على $4$.",
+      "trapAr": "انتبه لإشارة التوزيع في $-2(2k - 3) = -4k + 6$ وليس $-4k - 6$! (وللتأكد العددي: خذ $m = 1$ فـ $m+3=4$ زوجي و $1-2+5 = 4$ يقبل القسمة على $4$.)"
+    }
+  },
+  {
+    "examId": "hw_1448",
+    "examType": "hw",
+    "examTitleAr": "تمارين وواجبات 1448",
+    "examTitleEn": "Homework Exercises 1448",
+    "term": "1448-1",
+    "qLabel": "HW Ex 4",
+    "qOrder": 2,
+    "points": null,
+    "chapterId": "ch2",
+    "skillId": "S2.1",
+    "stem": "Let $n$ be an integer. Use a direct proof to show that:\n$$\\text{If } 3 \\mid (n - 1), \\text{ then } 9 \\mid (n^2 + n + 16).$$",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "من الفرض $3 \\mid (n - 1)$ اكتب $n = 3k + 1$ ثم عوّض في $n^2 + n + 16$ وأخرج $9$ عاملًا مشتركًا.",
+      "methodLabel": "Direct Proof",
+      "formula": "$a \\mid b \\iff \\exists k \\in \\mathbb{Z},\\; b = ak$",
+      "stepsAr": [
+        "نفترض أن $n \\in \\mathbb{Z}$ وأن $3 \\mid (n - 1)$.",
+        "من تعريف قابلية القسمة، يوجد عدد صحيح $k \\in \\mathbb{Z}$ بحيث: $$n - 1 = 3k \\implies n = 3k + 1.$$",
+        "نعوّض $n = 3k + 1$ في المقدار $n^2 + n + 16$: $$n^2 + n + 16 = (3k + 1)^2 + (3k + 1) + 16$$ $$= (9k^2 + 6k + 1) + (3k + 1) + 16$$ $$= 9k^2 + 9k + 18 = 9(k^2 + k + 2).$$",
+        "بما أن $t = k^2 + k + 2 \\in \\mathbb{Z}$، فإن $n^2 + n + 16 = 9t$، ومن ثم $9 \\mid (n^2 + n + 16)$."
+      ],
+      "rubricAr": [
+        "كتابة $n - 1 = 3k$ واستنتاج $n = 3k + 1$ حيث $k \\in \\mathbb{Z}$.",
+        "التعويض الصحيح وتبسيط المقدار إلى $9(k^2 + k + 2)$.",
+        "التصريح بأن $k^2 + k + 2 \\in \\mathbb{Z}$ واستنتاج $9 \\mid (n^2 + n + 16)$."
+      ],
+      "finalAr": "$n^2 + n + 16 = 9(k^2 + k + 2)$ حيث $k^2 + k + 2 \\in \\mathbb{Z}$، إذن $9 \\mid (n^2 + n + 16)$.",
+      "trapAr": "لا تنسَ الحد الأوسط عند فك المربع الكامل: $(3k+1)^2 = 9k^2 + 6k + 1$ وليس $9k^2 + 1$. (للتحقق: عند $n=4$ يكون $16+4+16 = 36 = 9 \\times 4$.)"
+    }
+  },
+  {
+    "examId": "hw_1448",
+    "examType": "hw",
+    "examTitleAr": "تمارين وواجبات 1448",
+    "examTitleEn": "Homework Exercises 1448",
+    "term": "1448-1",
+    "qLabel": "HW Ex 8",
+    "qOrder": 3,
+    "points": null,
+    "chapterId": "ch1",
+    "skillId": "S1.1",
+    "stem": "Construct the truth table of the proposition $\\neg(p \\wedge \\neg q) \\to (\\neg p \\vee r)$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "لدينا $3$ متغيرات ($p, q, r$) إذن جدول الصواب يتكون من $2^3 = 8$ صفوف. ابنِ الأعمدة الفرعية بالترتيب: $\\neg q$، $p \\wedge \\neg q$، $\\neg(p \\wedge \\neg q)$، $\\neg p$، $\\neg p \\vee r$، ثم الاقتضاء النهائي.",
+      "methodLabel": "Truth Table Construction",
+      "formula": "$A \\to B \\text{ is } \\mathbf{F} \\text{ only when } A = \\mathbf{T} \\text{ and } B = \\mathbf{F}$",
+      "stepsAr": [
+        "نبني جدول الصواب المكوّن من $8$ صفوف لجميع احتمالات $(p, q, r)$:",
+        "$$\\begin{array}{ccc|c|c|c|c|c|c} p & q & r & \\neg q & p \\wedge \\neg q & \\neg(p \\wedge \\neg q) & \\neg p & \\neg p \\vee r & \\neg(p \\wedge \\neg q) \\to (\\neg p \\vee r) \\\\ \\hline \\mathbf{T} & \\mathbf{T} & \\mathbf{T} & \\mathbf{F} & \\mathbf{F} & \\mathbf{T} & \\mathbf{F} & \\mathbf{T} & \\mathbf{T} \\\\ \\mathbf{T} & \\mathbf{T} & \\mathbf{F} & \\mathbf{F} & \\mathbf{F} & \\mathbf{T} & \\mathbf{F} & \\mathbf{F} & \\mathbf{F} \\\\ \\mathbf{T} & \\mathbf{F} & \\mathbf{T} & \\mathbf{T} & \\mathbf{T} & \\mathbf{F} & \\mathbf{F} & \\mathbf{T} & \\mathbf{T} \\\\ \\mathbf{T} & \\mathbf{F} & \\mathbf{F} & \\mathbf{T} & \\mathbf{T} & \\mathbf{F} & \\mathbf{F} & \\mathbf{F} & \\mathbf{T} \\\\ \\mathbf{F} & \\mathbf{T} & \\mathbf{T} & \\mathbf{F} & \\mathbf{F} & \\mathbf{T} & \\mathbf{T} & \\mathbf{T} & \\mathbf{T} \\\\ \\mathbf{F} & \\mathbf{T} & \\mathbf{F} & \\mathbf{F} & \\mathbf{F} & \\mathbf{T} & \\mathbf{T} & \\mathbf{T} & \\mathbf{T} \\\\ \\mathbf{F} & \\mathbf{F} & \\mathbf{T} & \\mathbf{T} & \\mathbf{F} & \\mathbf{T} & \\mathbf{T} & \\mathbf{T} & \\mathbf{T} \\\\ \\mathbf{F} & \\mathbf{F} & \\mathbf{F} & \\mathbf{T} & \\mathbf{F} & \\mathbf{T} & \\mathbf{T} & \\mathbf{T} & \\mathbf{T} \\end{array}$$",
+        "**تحقق جبري سريع:** $\\neg(p \\wedge \\neg q) \\to (\\neg p \\vee r) \\equiv (p \\wedge \\neg q) \\vee (\\neg p \\vee r) \\equiv \\neg p \\vee \\neg q \\vee r$، وهي خاطئة فقط عندما $p = \\mathbf{T},\\; q = \\mathbf{T},\\; r = \\mathbf{F}$ (الصف الثاني)، وصحيحة في الصفوف السبعة الأخرى."
+      ],
+      "rubricAr": [
+        "كتابة جميع الصفوف الثمانية للمتغيرات $p, q, r$ دون تكرار أو نقص.",
+        "حساب الأعمدة الوسيطة $\\neg q, p \\wedge \\neg q, \\neg(p \\wedge \\neg q), \\neg p, \\neg p \\vee r$ بدقة.",
+        "إيجاد العمود النهائي الصحيح (خاطئ في الصف الثاني فقط $\\mathbf{T},\\mathbf{T},\\mathbf{F}$)."
+      ],
+      "finalAr": "العبارة $\\neg(p \\wedge \\neg q) \\to (\\neg p \\vee r)$ تكون **خاطئة ($\\mathbf{F}$)** في حالة واحدة فقط هي $(p,q,r) = (\\mathbf{T},\\mathbf{T},\\mathbf{F})$، و**صحيحة ($\\mathbf{T}$)** في الحالات السبع الباقية (فهي Contingency).",
+      "trapAr": "الخطأ الشائع هو تجاهل النفي الخارجي أمام $(p \\wedge \\neg q)$ أو نسيان أن الاقتضاء $\\mathbf{F} \\to \\mathbf{F}$ قيمته $\\mathbf{T}$ (الصف الرابع) وليس $\\mathbf{F}$."
+    }
+  }
+]

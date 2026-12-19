@@ -1,0 +1,397 @@
+{
+  "sourceRoot": "C:\\Users\\f\\OneDrive - King Saud University\\academic\\448\\ريض151",
+  "excluded": [
+    "Adobe Scan 17 Nov 2026.pdf"
+  ],
+  "exams": [
+    {
+      "docId": "final_41-1",
+      "sourceRel": "411 final exam.pdf",
+      "fileName": "411 final exam.pdf",
+      "pages": 13,
+      "sizeBytes": 682287,
+      "sha256": "e25491c45d81546115c1dbd25c8c074968ad75a98843a28627f00bcd71185fa7",
+      "pageFiles": [
+        "pipeline/pages/final_41-1/p01.jpg",
+        "pipeline/pages/final_41-1/p02.jpg",
+        "pipeline/pages/final_41-1/p03.jpg",
+        "pipeline/pages/final_41-1/p04.jpg",
+        "pipeline/pages/final_41-1/p05.jpg",
+        "pipeline/pages/final_41-1/p06.jpg",
+        "pipeline/pages/final_41-1/p07.jpg",
+        "pipeline/pages/final_41-1/p08.jpg",
+        "pipeline/pages/final_41-1/p09.jpg",
+        "pipeline/pages/final_41-1/p10.jpg",
+        "pipeline/pages/final_41-1/p11.jpg",
+        "pipeline/pages/final_41-1/p12.jpg",
+        "pipeline/pages/final_41-1/p13.jpg"
+      ],
+      "digitalText": "pipeline/extracted_text/final_41-1.txt"
+    },
+    {
+      "docId": "final_42-1",
+      "sourceRel": "421 final exam.pdf",
+      "fileName": "421 final exam.pdf",
+      "pages": 12,
+      "sizeBytes": 5591849,
+      "sha256": "a931255339a3134f8e122e5c44ced725f03467213a3ae43cff3833be2c37451e",
+      "pageFiles": [
+        "pipeline/pages/final_42-1/p01.jpg",
+        "pipeline/pages/final_42-1/p02.jpg",
+        "pipeline/pages/final_42-1/p03.jpg",
+        "pipeline/pages/final_42-1/p04.jpg",
+        "pipeline/pages/final_42-1/p05.jpg",
+        "pipeline/pages/final_42-1/p06.jpg",
+        "pipeline/pages/final_42-1/p07.jpg",
+        "pipeline/pages/final_42-1/p08.jpg",
+        "pipeline/pages/final_42-1/p09.jpg",
+        "pipeline/pages/final_42-1/p10.jpg",
+        "pipeline/pages/final_42-1/p11.jpg",
+        "pipeline/pages/final_42-1/p12.jpg"
+      ],
+      "digitalText": null
+    },
+    {
+      "docId": "final_44-1",
+      "sourceRel": "441 final exam.pdf",
+      "fileName": "441 final exam.pdf",
+      "pages": 14,
+      "sizeBytes": 3682867,
+      "sha256": "fabc0a7a5db1e7e02d08f43b2ccdb3ccd403f38b993adb6a85620b84ac7ba639",
+      "pageFiles": [
+        "pipeline/pages/final_44-1/p01.jpg",
+        "pipeline/pages/final_44-1/p02.jpg",
+        "pipeline/pages/final_44-1/p03.jpg",
+        "pipeline/pages/final_44-1/p04.jpg",
+        "pipeline/pages/final_44-1/p05.jpg",
+        "pipeline/pages/final_44-1/p06.jpg",
+        "pipeline/pages/final_44-1/p07.jpg",
+        "pipeline/pages/final_44-1/p08.jpg",
+        "pipeline/pages/final_44-1/p09.jpg",
+        "pipeline/pages/final_44-1/p10.jpg",
+        "pipeline/pages/final_44-1/p11.jpg",
+        "pipeline/pages/final_44-1/p12.jpg",
+        "pipeline/pages/final_44-1/p13.jpg",
+        "pipeline/pages/final_44-1/p14.jpg"
+      ],
+      "digitalText": null
+    },
+    {
+      "docId": "mid2_46-2_packet",
+      "sourceRel": "462 mid2.pdf",
+      "fileName": "462 mid2.pdf",
+      "pages": 26,
+      "sizeBytes": 10796317,
+      "sha256": "e8a909a6668ed978b88f00852827e9978fac91ba6f0a7f2e25d8a6e56a08913f",
+      "pageFiles": [
+        "pipeline/pages/mid2_46-2_packet/p01.jpg",
+        "pipeline/pages/mid2_46-2_packet/p02.jpg",
+        "pipeline/pages/mid2_46-2_packet/p03.jpg",
+        "pipeline/pages/mid2_46-2_packet/p04.jpg",
+        "pipeline/pages/mid2_46-2_packet/p05.jpg",
+        "pipeline/pages/mid2_46-2_packet/p06.jpg",
+        "pipeline/pages/mid2_46-2_packet/p07.jpg",
+        "pipeline/pages/mid2_46-2_packet/p08.jpg",
+        "pipeline/pages/mid2_46-2_packet/p09.jpg",
+        "pipeline/pages/mid2_46-2_packet/p10.jpg",
+        "pipeline/pages/mid2_46-2_packet/p11.jpg",
+        "pipeline/pages/mid2_46-2_packet/p12.jpg",
+        "pipeline/pages/mid2_46-2_packet/p13.jpg",
+        "pipeline/pages/mid2_46-2_packet/p14.jpg",
+        "pipeline/pages/mid2_46-2_packet/p15.jpg",
+        "pipeline/pages/mid2_46-2_packet/p16.jpg",
+        "pipeline/pages/mid2_46-2_packet/p17.jpg",
+        "pipeline/pages/mid2_46-2_packet/p18.jpg",
+        "pipeline/pages/mid2_46-2_packet/p19.jpg",
+        "pipeline/pages/mid2_46-2_packet/p20.jpg",
+        "pipeline/pages/mid2_46-2_packet/p21.jpg",
+        "pipeline/pages/mid2_46-2_packet/p22.jpg",
+        "pipeline/pages/mid2_46-2_packet/p23.jpg",
+        "pipeline/pages/mid2_46-2_packet/p24.jpg",
+        "pipeline/pages/mid2_46-2_packet/p25.jpg",
+        "pipeline/pages/mid2_46-2_packet/p26.jpg"
+      ],
+      "digitalText": null
+    },
+    {
+      "docId": "mix_past_finals",
+      "sourceRel": "mix past finals.pdf",
+      "fileName": "mix past finals.pdf",
+      "pages": 30,
+      "sizeBytes": 6111721,
+      "sha256": "a456dabe753aa720628f071cab2adf1be15d1f79865237c56e590d6b6525faa5",
+      "pageFiles": [
+        "pipeline/pages/mix_past_finals/p01.jpg",
+        "pipeline/pages/mix_past_finals/p02.jpg",
+        "pipeline/pages/mix_past_finals/p03.jpg",
+        "pipeline/pages/mix_past_finals/p04.jpg",
+        "pipeline/pages/mix_past_finals/p05.jpg",
+        "pipeline/pages/mix_past_finals/p06.jpg",
+        "pipeline/pages/mix_past_finals/p07.jpg",
+        "pipeline/pages/mix_past_finals/p08.jpg",
+        "pipeline/pages/mix_past_finals/p09.jpg",
+        "pipeline/pages/mix_past_finals/p10.jpg",
+        "pipeline/pages/mix_past_finals/p11.jpg",
+        "pipeline/pages/mix_past_finals/p12.jpg",
+        "pipeline/pages/mix_past_finals/p13.jpg",
+        "pipeline/pages/mix_past_finals/p14.jpg",
+        "pipeline/pages/mix_past_finals/p15.jpg",
+        "pipeline/pages/mix_past_finals/p16.jpg",
+        "pipeline/pages/mix_past_finals/p17.jpg",
+        "pipeline/pages/mix_past_finals/p18.jpg",
+        "pipeline/pages/mix_past_finals/p19.jpg",
+        "pipeline/pages/mix_past_finals/p20.jpg",
+        "pipeline/pages/mix_past_finals/p21.jpg",
+        "pipeline/pages/mix_past_finals/p22.jpg",
+        "pipeline/pages/mix_past_finals/p23.jpg",
+        "pipeline/pages/mix_past_finals/p24.jpg",
+        "pipeline/pages/mix_past_finals/p25.jpg",
+        "pipeline/pages/mix_past_finals/p26.jpg",
+        "pipeline/pages/mix_past_finals/p27.jpg",
+        "pipeline/pages/mix_past_finals/p28.jpg",
+        "pipeline/pages/mix_past_finals/p29.jpg",
+        "pipeline/pages/mix_past_finals/p30.jpg"
+      ],
+      "digitalText": null
+    },
+    {
+      "docId": "ex_ch2_proofs",
+      "sourceRel": "ch2 proofs/proofs excercise from past finals.pdf",
+      "fileName": "proofs excercise from past finals.pdf",
+      "pages": 13,
+      "sizeBytes": 2976396,
+      "sha256": "0885bbf6bce6ea8f9112237eec70067c594c3a511a5cd0c569699de6c31584a9",
+      "pageFiles": [
+        "pipeline/pages/ex_ch2_proofs/p01.jpg",
+        "pipeline/pages/ex_ch2_proofs/p02.jpg",
+        "pipeline/pages/ex_ch2_proofs/p03.jpg",
+        "pipeline/pages/ex_ch2_proofs/p04.jpg",
+        "pipeline/pages/ex_ch2_proofs/p05.jpg",
+        "pipeline/pages/ex_ch2_proofs/p06.jpg",
+        "pipeline/pages/ex_ch2_proofs/p07.jpg",
+        "pipeline/pages/ex_ch2_proofs/p08.jpg",
+        "pipeline/pages/ex_ch2_proofs/p09.jpg",
+        "pipeline/pages/ex_ch2_proofs/p10.jpg",
+        "pipeline/pages/ex_ch2_proofs/p11.jpg",
+        "pipeline/pages/ex_ch2_proofs/p12.jpg",
+        "pipeline/pages/ex_ch2_proofs/p13.jpg"
+      ],
+      "digitalText": null
+    },
+    {
+      "docId": "ex_ch5_trees",
+      "sourceRel": "ch5 trees/trees excercise past finals.pdf",
+      "fileName": "trees excercise past finals.pdf",
+      "pages": 12,
+      "sizeBytes": 2118115,
+      "sha256": "568d48f34b900c4849c16834fe0f304927d771b371773e16769a34b1065b6f49",
+      "pageFiles": [
+        "pipeline/pages/ex_ch5_trees/p01.jpg",
+        "pipeline/pages/ex_ch5_trees/p02.jpg",
+        "pipeline/pages/ex_ch5_trees/p03.jpg",
+        "pipeline/pages/ex_ch5_trees/p04.jpg",
+        "pipeline/pages/ex_ch5_trees/p05.jpg",
+        "pipeline/pages/ex_ch5_trees/p06.jpg",
+        "pipeline/pages/ex_ch5_trees/p07.jpg",
+        "pipeline/pages/ex_ch5_trees/p08.jpg",
+        "pipeline/pages/ex_ch5_trees/p09.jpg",
+        "pipeline/pages/ex_ch5_trees/p10.jpg",
+        "pipeline/pages/ex_ch5_trees/p11.jpg",
+        "pipeline/pages/ex_ch5_trees/p12.jpg"
+      ],
+      "digitalText": null
+    },
+    {
+      "docId": "ex_ch6_boolean",
+      "sourceRel": "ch6 boolean algebra/ch6 excercise.pdf",
+      "fileName": "ch6 excercise.pdf",
+      "pages": 6,
+      "sizeBytes": 4568256,
+      "sha256": "32660a95cd3a90e05905116cdbc21b2c4dff57c1c30659f7bf957d301a187b67",
+      "pageFiles": [
+        "pipeline/pages/ex_ch6_boolean/p01.jpg",
+        "pipeline/pages/ex_ch6_boolean/p02.jpg",
+        "pipeline/pages/ex_ch6_boolean/p03.jpg",
+        "pipeline/pages/ex_ch6_boolean/p04.jpg",
+        "pipeline/pages/ex_ch6_boolean/p05.jpg",
+        "pipeline/pages/ex_ch6_boolean/p06.jpg"
+      ],
+      "digitalText": null
+    }
+  ],
+  "standaloneImages": [
+    {
+      "docId": "mid2_48-1",
+      "sourceRel": "481 mid2.jpg",
+      "file": "pipeline/pages/standalone/mid2_48-1.jpg",
+      "width": 1920,
+      "height": 2560,
+      "sha256": "9520178cf554853cdbaac2ac8e4ae5b5e78bb6545d995e0449a0ed60520b7eea"
+    },
+    {
+      "docId": "hw_ex3",
+      "sourceRel": "h.w ex _3.jpeg",
+      "file": "pipeline/pages/standalone/hw_ex3.jpeg",
+      "width": 1600,
+      "height": 665,
+      "sha256": "471b552ff96908e0ae625547678acfee2f5969e7d427c71f47a27373c65c8b9f"
+    },
+    {
+      "docId": "hw_ex4",
+      "sourceRel": "h.w ex _4.png",
+      "file": "pipeline/pages/standalone/hw_ex4.png",
+      "width": 882,
+      "height": 267,
+      "sha256": "c290a1f6f03034a724b93ec5c2a4f3e328fe4d8a8936f16c942380be371a2850"
+    },
+    {
+      "docId": "hw_ex8",
+      "sourceRel": "h.w ex _ 8.png",
+      "file": "pipeline/pages/standalone/hw_ex8.png",
+      "width": 862,
+      "height": 501,
+      "sha256": "1893a369baf9847b62b89053b6f972667e205b34b3dd7574a5103e5951aa1bd8"
+    }
+  ],
+  "lectures": [
+    {
+      "docId": "syllabus",
+      "sourceRel": "syllabus_46.pdf",
+      "pages": 2,
+      "textFile": "pipeline/extracted_text/lectures/syllabus.txt"
+    },
+    {
+      "docId": "ch1_malek",
+      "sourceRel": "ch1 logic/2027 Math151 #1-Propositional Logic  1448H Lect.pdf",
+      "pages": 42,
+      "textFile": "pipeline/extracted_text/lectures/ch1_malek.txt"
+    },
+    {
+      "docId": "ch1_beamer",
+      "sourceRel": "ch1 logic/logic_1.pdf",
+      "pages": 53,
+      "textFile": "pipeline/extracted_text/lectures/ch1_beamer.txt"
+    },
+    {
+      "docId": "ch2_quantifiers",
+      "sourceRel": "ch2 proofs/2027 Math151 #(2)The Universal Quantifier.pdf",
+      "pages": 13,
+      "textFile": "pipeline/extracted_text/lectures/ch2_quantifiers.txt"
+    },
+    {
+      "docId": "ch2_direct",
+      "sourceRel": "ch2 proofs/2027 Math151#(3,1) (A) Direct proof.pdf",
+      "pages": 10,
+      "textFile": "pipeline/extracted_text/lectures/ch2_direct.txt"
+    },
+    {
+      "docId": "ch2_contraposition",
+      "sourceRel": "ch2 proofs/2027 Math151#(3,1) (B) Proof by contraposition.pdf",
+      "pages": 22,
+      "textFile": "pipeline/extracted_text/lectures/ch2_contraposition.txt"
+    },
+    {
+      "docId": "ch2_contradiction",
+      "sourceRel": "ch2 proofs/2027 Math151 #(3.1) (C) Proof by Contradiction.pdf",
+      "pages": 18,
+      "textFile": "pipeline/extracted_text/lectures/ch2_contradiction.txt"
+    },
+    {
+      "docId": "ch2_induction",
+      "sourceRel": "ch2 proofs/2027 Math151 # (3.2) Mathematical Induction 1st Princible.pdf",
+      "pages": 44,
+      "textFile": "pipeline/extracted_text/lectures/ch2_induction.txt"
+    },
+    {
+      "docId": "ch2_beamer",
+      "sourceRel": "ch2 proofs/proofs_1.pdf",
+      "pages": 56,
+      "textFile": "pipeline/extracted_text/lectures/ch2_beamer.txt"
+    },
+    {
+      "docId": "ch3_ops",
+      "sourceRel": "ch3 relation/2027 Math151 #(4.1)Operations on Relations-1.pdf",
+      "pages": 38,
+      "textFile": "pipeline/extracted_text/lectures/ch3_ops.txt"
+    },
+    {
+      "docId": "ch3_equiv",
+      "sourceRel": "ch3 relation/2027 Math151 #(4.2)Equivalence Relation.pdf",
+      "pages": 45,
+      "textFile": "pipeline/extracted_text/lectures/ch3_equiv.txt"
+    },
+    {
+      "docId": "ch3_poset",
+      "sourceRel": "ch3 relation/2027 Math151 #(4.3) Partial order Relation-1.pdf",
+      "pages": 34,
+      "textFile": "pipeline/extracted_text/lectures/ch3_poset.txt"
+    },
+    {
+      "docId": "ch3_props",
+      "sourceRel": "ch3 relation/2027 Math151 #(4.4)Properties of Relations.pdf",
+      "pages": 20,
+      "textFile": "pipeline/extracted_text/lectures/ch3_props.txt"
+    },
+    {
+      "docId": "ch3_beamer",
+      "sourceRel": "ch3 relation/relation_5.pdf",
+      "pages": 70,
+      "textFile": "pipeline/extracted_text/lectures/ch3_beamer.txt"
+    },
+    {
+      "docId": "ch4_term",
+      "sourceRel": "ch4 graph/2027_Math151_#5,1+5_2Graph_Terminology_and_Special_Types_of_Graphs.pdf",
+      "pages": 30,
+      "textFile": "pipeline/extracted_text/lectures/ch4_term.txt"
+    },
+    {
+      "docId": "ch4_iso",
+      "sourceRel": "ch4 graph/2027 Math151 #(5.3)Isomorphic Graphs.pdf",
+      "pages": 22,
+      "textFile": "pipeline/extracted_text/lectures/ch4_iso.txt"
+    },
+    {
+      "docId": "ch4_beamer",
+      "sourceRel": "ch4 graph/graph_1.pdf",
+      "pages": 65,
+      "textFile": "pipeline/extracted_text/lectures/ch4_beamer.txt"
+    },
+    {
+      "docId": "ch5_trees",
+      "sourceRel": "ch5 trees/2027 Math151 #(5.5) trees.pdf",
+      "pages": 23,
+      "textFile": "pipeline/extracted_text/lectures/ch5_trees.txt"
+    },
+    {
+      "docId": "ch5_traversal",
+      "sourceRel": "ch5 trees/2027 Math151 #(5.6) trees traversal & Binary trees.pdf",
+      "pages": 24,
+      "textFile": "pipeline/extracted_text/lectures/ch5_traversal.txt"
+    },
+    {
+      "docId": "ch5_beamer",
+      "sourceRel": "ch5 trees/Tree.pdf",
+      "pages": 71,
+      "textFile": "pipeline/extracted_text/lectures/ch5_beamer.txt"
+    },
+    {
+      "docId": "ch6_malek",
+      "sourceRel": "ch6 boolean algebra/( 6 )BOOLEAN ALGEBRAS 2023.pdf",
+      "pages": 20,
+      "textFile": "pipeline/extracted_text/lectures/ch6_malek.txt"
+    },
+    {
+      "docId": "ch6_beamer",
+      "sourceRel": "ch6 boolean algebra/boolean algebra_0.pdf",
+      "pages": 51,
+      "textFile": "pipeline/extracted_text/lectures/ch6_beamer.txt"
+    }
+  ],
+  "totals": {
+    "examPdfs": 8,
+    "examPages": 126,
+    "standaloneImages": 4,
+    "lecturePdfs": 22,
+    "lecturePages": 773
+  }
+}

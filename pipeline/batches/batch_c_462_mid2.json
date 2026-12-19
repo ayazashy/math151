@@ -1,0 +1,1205 @@
+[
+  {
+    "examId": "mid2_46-2",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1446-2",
+    "examTitleEn": "Midterm 2 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q1 (a)",
+    "qOrder": 1,
+    "points": 4,
+    "chapterId": "ch3",
+    "skillId": "S3.2",
+    "stem": "Let $R$ be the relation on $\\mathbb{Z}$ defined by: $mRn \\iff m^2 > n$. Determine whether $R$ is reflexive, symmetric, antisymmetric or transitive.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "اختبر كل خاصية من الخواص الأربع بالبحث عن مثال مضاد بسيط من $\\mathbb{Z}$، وانتبه أن الأعداد السالبة تصبح موجبة عند التربيع.",
+      "methodLabel": "Properties of Relations (Counterexamples)",
+      "formula": "mRn \\iff m^2 > n \\quad (m, n \\in \\mathbb{Z})",
+      "stepsAr": [
+        "الانعكاسية (Reflexive): غير انعكاسية. خذ $m = 0 \\in \\mathbb{Z}$، نجد $0^2 = 0 \\not> 0$، إذن $(0, 0) \\notin R$ (ومثال آخر: $m = 1$ حيث $1^2 = 1 \\not> 1$).",
+        "التماثلية (Symmetric): غير تماثلية. خذ $(2, 1)$، لدينا $2^2 = 4 > 1$ إذن $2R1$، لكن $1^2 = 1 \\not> 2$ إذن $1 \\not R 2$.",
+        "التماثلية المضادة (Antisymmetric): غير مضادة للتماثل. خذ $(2, 3)$ و $(3, 2)$؛ لدينا $2^2 = 4 > 3$ إذن $2R3$، و $3^2 = 9 > 2$ إذن $3R2$، مع أن $2 \\neq 3$.",
+        "التعدي (Transitive): غير متعدية. خذ $m = 2, n = 3, p = 5$؛ لدينا $2^2 = 4 > 3$ إذن $2R3$، و $3^2 = 9 > 5$ إذن $3R5$، لكن $2^2 = 4 \\not> 5$ إذن $2 \\not R 5$."
+      ],
+      "rubricAr": [
+        "إثبات عدم الانعكاسية بمثال مضاد صحيح (1 درجة).",
+        "إثبات عدم التماثلية بمثال مضاد صحيح (1 درجة).",
+        "إثبات عدم التماثلية المضادة بمثال مضاد صحيح (1 درجة).",
+        "إثبات عدم التعدي بمثال مضاد صحيح (1 درجة)."
+      ],
+      "finalAr": "العلاقة $R$ ليست انعكاسية، ولا تماثلية، ولا مضادة للتماثل، ولا متعدية (لا تحقق أيًّا من الخواص الأربع).",
+      "trapAr": "لا تفترض أن نفي التماثلية يعني تحقق التماثلية المضادة! يمكن للعلاقة أن تفشل في الخاصتين معًا، وهنا الزوجان $(2,3)$ و$(3,2)$ يثبتان فشل المضادة للتماثل بينما $(2,1)$ يثبت فشل التماثلية."
+    }
+  },
+  {
+    "examId": "mid2_46-2",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1446-2",
+    "examTitleEn": "Midterm 2 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q1 (b)",
+    "qOrder": 2,
+    "points": 5,
+    "chapterId": "ch3",
+    "skillId": "S3.3",
+    "stem": "Let $E$ be the relation on $\\mathbb{R}$ defined by: $xEy \\iff x^2 - y^2$ is an integer.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Show that $E$ is an equivalence relation.",
+        "points": 3
+      },
+      {
+        "label": "(ii)",
+        "text": "Show that $[x] = [-x]$ for every real number $x$.",
+        "points": 1
+      },
+      {
+        "label": "(iii)",
+        "text": "Is $\\sqrt{5}$ in $[5]$? (Justify your answer.)",
+        "points": 1
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "لإثبات علاقة التكافؤ استخدم أن $0 \\in \\mathbb{Z}$ وأن $\\mathbb{Z}$ مغلقة تحت السالب والجمع. ولتساوي صفي تكافؤ يكفي إثبات $xE(-x)$.",
+      "methodLabel": "Equivalence Relation & Equivalence Classes",
+      "formula": "xEy \\iff x^2 - y^2 \\in \\mathbb{Z}, \\qquad [a] = [b] \\iff aEb",
+      "stepsAr": [
+        "(i) الانعكاسية: لأي $x \\in \\mathbb{R}$، لدينا $x^2 - x^2 = 0 \\in \\mathbb{Z}$، إذن $xEx$، وبالتالي $E$ انعكاسية.",
+        "(i) التماثلية: لأي $x, y \\in \\mathbb{R}$، نفرض $xEy$، إذن $x^2 - y^2 = m \\in \\mathbb{Z}$. بالضرب في $-1$ نجد $y^2 - x^2 = -m \\in \\mathbb{Z}$، إذن $yEx$، وبالتالي $E$ تماثلية.",
+        "(i) التعدي: لأي $x, y, z \\in \\mathbb{R}$، نفرض $xEy$ و $yEz$، إذن $x^2 - y^2 = m_1 \\in \\mathbb{Z}$ و $y^2 - z^2 = m_2 \\in \\mathbb{Z}$. بجمع المعادلتين نجد $x^2 - z^2 = m_1 + m_2 \\in \\mathbb{Z}$، إذن $xEz$، وبالتالي $E$ متعدية. إذن $E$ علاقة تكافؤ على $\\mathbb{R}$.",
+        "(ii) لأي $x \\in \\mathbb{R}$، نحسب $x^2 - (-x)^2 = x^2 - x^2 = 0 \\in \\mathbb{Z}$، إذن $xE(-x)$. ومن خصائص صفوف التكافؤ ينتج أن $[x] = [-x]$.",
+        "(iii) نتحقق هل $\\sqrt{5} E 5$: نحسب $(\\sqrt{5})^2 - 5^2 = 5 - 25 = -20 \\in \\mathbb{Z}$. إذن $\\sqrt{5} E 5$، وبالتالي نعم، $\\sqrt{5} \\in [5]$."
+      ],
+      "rubricAr": [
+        "(i) إثبات الانعكاسية (1)، التماثلية (1)، التعدي (1).",
+        "(ii) إثبات $x^2 - (-x)^2 = 0 \\in \\mathbb{Z}$ ثم استنتاج $[x] = [-x]$ (1).",
+        "(iii) حساب $(\\sqrt{5})^2 - 5^2 = -20 \\in \\mathbb{Z}$ والاستنتاج الصحيح (1)."
+      ],
+      "finalAr": "(i) $E$ علاقة تكافؤ على $\\mathbb{R}$. (ii) $[x] = [-x]$ لأن $x^2 - (-x)^2 = 0 \\in \\mathbb{Z}$. (iii) نعم، $\\sqrt{5} \\in [5]$ لأن $(\\sqrt{5})^2 - 5^2 = -20 \\in \\mathbb{Z}$.",
+      "trapAr": "الحل المكتوب بخط اليد في الصفحات (p02 وp05 وp16) صحيح رياضيًّا؛ فقط انتبه في (iii) إلى عدم إهمال التربيع عند فحص العلاقة لأن $\\sqrt{5} - 5 \\notin \\mathbb{Z}$ لكن المطلوب هو فرق المربعين."
+    }
+  },
+  {
+    "examId": "mid2_46-2",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1446-2",
+    "examTitleEn": "Midterm 2 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q1 (c)",
+    "qOrder": 3,
+    "points": 6,
+    "chapterId": "ch3",
+    "skillId": "S3.4",
+    "stem": "Let $P = \\{(a,a), (b,b), (c,a), (c,c), (d,a), (d,d), (e,b), (e,e)\\}$ be a relation on $A = \\{a,b,c,d,e\\}$.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Represent $P$ with a digraph.",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "Prove that $P$ is a partial order.",
+        "points": 3
+      },
+      {
+        "label": "(iii)",
+        "text": "Is $P$ a total order? (Justify your answer.)",
+        "points": 1
+      },
+      {
+        "label": "(iv)",
+        "text": "Represent $P$ with a Hasse diagram.",
+        "points": 1
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "في مخطط هاس نحذف العرى الذاتية (self-loops) ونحذف الأسهم الناتجة عن التعدي، ونضع $x$ أسفل $y$ إذا كان $(x,y) \\in P$.",
+      "methodLabel": "Partial Order, Digraph & Hasse Diagram",
+      "formula": "\\text{Partial order} \\iff \\text{Reflexive} \\land \\text{Antisymmetric} \\land \\text{Transitive}",
+      "stepsAr": [
+        "(i) المخطط الموجه (Digraph): يحتوي على الرؤوس $a, b, c, d, e$، مع عروة ذاتية (self-loop) عند كل رأس من الرؤوس الخمسة، وثلاثة أسهم موجهة هي: $c \\to a$، و $d \\to a$، و $e \\to b$.",
+        "(ii) الانعكاسية: جميع الأزواج القطرية $(a,a), (b,b), (c,c), (d,d), (e,e)$ تنتمي إلى $P$، إذن $P$ انعكاسية.",
+        "(ii) التماثلية المضادة: الأزواج غير القطرية في $P$ هي $(c,a), (d,a), (e,b)$، وعكوسها $(a,c), (a,d), (b,e)$ غير موجودة في $P$، إذن $P$ مضادة للتماثل.",
+        "(ii) التعدي: بفحص جميع الأزواج $(x,y), (y,z) \\in P$ بحيث $x \\neq y$ و $y \\neq z$ لا يوجد أي زوجين متسلسلين من غير القطرية (لأن الرأسين $a, b$ لا يخرج منهما أي سهم لرأس آخر)، إذن التعدي متحقق بشكل بديهي (vacuously true). وبالتالي $P$ ترتيب جزئي (partial order).",
+        "(iii) هل $P$ ترتيب كلي؟ لا؛ لأن العنصرين $a$ و $b$ غير قابلين للمقارنة: $(a,b) \\notin P$ و $(b,a) \\notin P$ (وكذلك $c$ و $d$ غير قابلين للمقارنة).",
+        "(iv) مخطط هاس (Hasse Diagram): يتكون من مكوّنين منفصلين: (1) الرأس $a$ في الأعلى ومتصل من الأسفل بكل من $c$ و $d$ (خطان: $c - a$ و $d - a$)؛ (2) الرأس $b$ في الأعلى ومتصل من الأسفل بالرأس $e$ (خط: $e - b$). بدون أسهم وبدون عرى ذاتية."
+      ],
+      "rubricAr": [
+        "(i) رسم المخطط الموجه بالرؤوس الخمسة وجميع العرى والأسهم الثلاثة (1).",
+        "(ii) إثبات الانعكاسية (1)، التماثلية المضادة (1)، التعدي (1).",
+        "(iii) نفي الترتيب الكلي مع ذكر زوج غير قابل للمقارنة (1).",
+        "(iv) رسم مخطط هاس الصحيح بمكونيه بدون أسهم وبدون عرى (1)."
+      ],
+      "finalAr": "$P$ ترتيب جزئي وليس كليًّا (مثلاً $a, b$ غير قابلين للمقارنة). مخطط هاس يتكون من مكوّنين منفصلين: $c, d$ أسفل $a$، و $e$ أسفل $b$.",
+      "trapAr": "انتبه لاتجاه الترتيب في مخطط هاس: الزوج $(c,a) \\in P$ يعني أن $c \\preceq a$ فيوضع $c$ أسفل $a$، لا العكس. وانتبه أيضًا أن التعدي لا يحتاج أزواجًا غير تافهة؛ عدم وجود سلسلة $x \\to y \\to z$ يعني أنه متحقق بالضرورة."
+    }
+  },
+  {
+    "examId": "mid2_46-2",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1446-2",
+    "examTitleEn": "Midterm 2 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q2 (a)",
+    "qOrder": 4,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.1",
+    "stem": "If $n$ is any positive integer, then show that a graph with $3n$ vertices and $n$ edges cannot be regular.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "افترض بالتناقض أن البيان منتظم من الدرجة $k$ (حيث $k$ عدد صحيح غير سالب)، ثم طبّق مبرهنة المصافحة.",
+      "methodLabel": "Handshaking Theorem (Proof by Contradiction)",
+      "formula": "\\sum_{v \\in V} \\deg(v) = 2|E|",
+      "stepsAr": [
+        "افترض بالتناقض أن البيان $G$ منتظم من الدرجة $k$ (أي $\\deg(v) = k$ لكل $v \\in V$)، حيث $k \\in \\mathbb{Z}_{\\ge 0}$.",
+        "بتطبيق مبرهنة المصافحة: $|V| \\cdot k = 2|E|$.",
+        "بالتعويض عن $|V| = 3n$ و $|E| = n$ نحصل على: $3nk = 2n$.",
+        "بما أن $n > 0$، نقسم الطرفين على $n$ فنحصل على $3k = 2 \\implies k = \\frac{2}{3}$.",
+        "هذا تناقض لأن درجة الرأس $k$ يجب أن تكون عددًا صحيحًا غير سالب. إذن لا يمكن أن يكون البيان منتظمًا."
+      ],
+      "rubricAr": [
+        "افتراض الانتظام من الدرجة $k$ وكتابة معادلة مبرهنة المصافحة $3nk = 2n$ (1).",
+        "القسمة على $n > 0$ للوصول إلى $k = \\frac{2}{3} \\notin \\mathbb{Z}$ والاستنتاج بالتناقض (1)."
+      ],
+      "finalAr": "لا يمكن أن يكون البيان منتظمًا لأن ذلك يؤدي إلى $k = \\frac{2}{3}$ وهو ليس عددًا صحيحًا.",
+      "trapAr": "تأكد من ذكر شرط $n > 0$ قبل القسمة على $n$؛ ففي حالة $n = 0$ لا توجد رؤوس أصلًا."
+    }
+  },
+  {
+    "examId": "mid2_46-2",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1446-2",
+    "examTitleEn": "Midterm 2 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q2 (b)",
+    "qOrder": 5,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.2",
+    "stem": "Find the number of vertices of a complete graph $K = (V, E)$ with $|E| = 4|V|$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "استخدم صيغة عدد حواف البيان الكامل $|E(K_n)| = \\frac{n(n-1)}{2}$ مع $|V| = n$.",
+      "methodLabel": "Complete Graph Edge Formula",
+      "formula": "|E(K_n)| = \\frac{n(n-1)}{2}",
+      "stepsAr": [
+        "ليكن $n = |V|$ عدد رؤوس البيان الكامل $K_n$ (حيث $n \\ge 1$).",
+        "نعلم أن عدد حواف البيان الكامل هو $|E| = \\frac{n(n-1)}{2}$.",
+        "من المعطى $|E| = 4|V| = 4n$، إذن: $\\frac{n(n-1)}{2} = 4n$.",
+        "بضرب الطرفين في $2$ نحصل على $n(n-1) = 8n$. وبما أن $n > 0$ نقسم على $n$ فنجد $n - 1 = 8 \\implies n = 9$.",
+        "للتحقق: $|V| = 9$ و $|E(K_9)| = \\frac{9 \\cdot 8}{2} = 36 = 4(9)$."
+      ],
+      "rubricAr": [
+        "كتابة المعادلة $\\frac{n(n-1)}{2} = 4n$ (1).",
+        "حل المعادلة وإيجاد $n = 9$ مع استبعاد $n = 0$ (1)."
+      ],
+      "finalAr": "عدد رؤوس البيان الكامل هو $n = 9$.",
+      "trapAr": "لا تنسَ أن البيان الكامل غير فارغ ($n \\ge 1$)، لذلك نرفض الحل الصفري $n = 0$ ونبقي $n = 9$ فقط."
+    }
+  },
+  {
+    "examId": "mid2_46-2",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1446-2",
+    "examTitleEn": "Midterm 2 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q2 (c)",
+    "qOrder": 6,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.2",
+    "stem": "Find all possible values for the number of edges of a complete bipartite graph $K_{m,n}$, which has 6 vertices.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "في $K_{m,n}$ لدينا $|V| = m + n = 6$ و $|E| = mn$، حيث $m, n$ عددان صحيحان موجبان.",
+      "methodLabel": "Complete Bipartite Graph",
+      "formula": "|V(K_{m,n})| = m + n, \\qquad |E(K_{m,n})| = m \\cdot n",
+      "stepsAr": [
+        "من المعطى: $m + n = 6$ مع $m, n \\in \\mathbb{Z}^+$ (أعداد صحيحة موجبة).",
+        "نسرد جميع الأزواج غير المرتبة الممكنة (حيث $m \\le n$): $(1, 5)$، و $(2, 4)$، و $(3, 3)$.",
+        "نحسب عدد الحواف $|E| = m \\cdot n$ لكل حالة: لـ $K_{1,5}$ لدينا $|E| = 1 \\times 5 = 5$؛ لـ $K_{2,4}$ لدينا $|E| = 2 \\times 4 = 8$؛ لـ $K_{3,3}$ لدينا $|E| = 3 \\times 3 = 9$."
+      ],
+      "rubricAr": [
+        "إيجاد الحالات الثلاث $(1,5), (2,4), (3,3)$ من الشرط $m+n=6$ (1).",
+        "حساب القيم الممكنة لعدد الحواف: $5, 8, 9$ (1)."
+      ],
+      "finalAr": "القيم الممكنة لعدد الحواف هي: $5, 8, 9$.",
+      "trapAr": "في تعريف البيان ثنائي التجزئة الكامل $K_{m,n}$ يكون كلا الجزأين غير خاليين ($m, n \\ge 1$)، فلا نعدّ الحالة $(0, 6)$ التي تعطي $0$ حافة."
+    }
+  },
+  {
+    "examId": "mid2_46-2",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1446-2",
+    "examTitleEn": "Midterm 2 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q2 (d)",
+    "qOrder": 7,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.2",
+    "stem": "Determine if the graph $G$ below is bipartite. If so, find a bipartite representation.",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "mid2_46-2_packet",
+        "page": 15,
+        "bbox": [
+          340,
+          520,
+          650,
+          610
+        ],
+        "target": "stem",
+        "caption": "Graph G"
+      }
+    ],
+    "solution": {
+      "hintAr": "استخدم التلوين بلونين ($+$ و $-$) انطلاقًا من الرأس $a$، ثم تحقق من عدم وجود أي حافة بين رأسين من نفس المجموعة.",
+      "methodLabel": "2-Coloring (Bipartiteness Test)",
+      "formula": "V(G) = V_1 \\cup V_2, \\quad V_1 \\cap V_2 = \\emptyset, \\quad \\forall \\{u,v\\} \\in E: \\text{color}(u) \\neq \\text{color}(v)",
+      "stepsAr": [
+        "نسرد حواف البيان $G$ (عددها $9$): $\\{a,b\\}, \\{b,c\\}, \\{c,d\\}, \\{b,g\\}, \\{b,e\\}, \\{c,f\\}, \\{d,e\\}, \\{g,f\\}, \\{f,e\\}$.",
+        "نلون الرؤوس: نضع $a \\in V_1 \\implies b \\in V_2$. جيران $b$ هم $a, c, e, g$ فنجعل $c, e, g \\in V_1$. جيران $c$ هم $b, d, f$ فنجعل $d, f \\in V_2$.",
+        "نتحقق من جميع الحواف التسع بين $V_1 = \\{a, c, e, g\\}$ و $V_2 = \\{b, d, f\\}$: جميعها تصل بين رأس في $V_1$ ورأس في $V_2$ دون أي حافة داخلية.",
+        "التمثيل ثنائي التجزئة: نضع رؤوس $V_1 = \\{a, c, e, g\\}$ في صف، ورؤوس $V_2 = \\{b, d, f\\}$ في صف مقابل، ونصل الحواف التسع: $a-b$، و $c-b, c-d, c-f$، و $e-b, e-d, e-f$، و $g-b, g-f$."
+      ],
+      "rubricAr": [
+        "إثبات أن $G$ ثنائي التجزئة بتحديد التجزئة الصحيحة $V_1 = \\{a,c,e,g\\}$ و $V_2 = \\{b,d,f\\}$ (1).",
+        "رسم التمثيل ثنائي التجزئة الصحيح بجميع الحواف التسع (1)."
+      ],
+      "finalAr": "نعم، $G$ بيان ثنائي التجزئة بالتجزئة $V_1 = \\{a, c, e, g\\}$ و $V_2 = \\{b, d, f\\}$.",
+      "trapAr": "انتبه للحافة القطرية $\\{b, e\\}$؛ تقاطعها مع $\\{c, f\\}$ في الرسم ليس رأسًا! فلا تخطئ بإضافة نقطة تقاطع أو اعتبار البيان يحتوي مثلثًا."
+    }
+  },
+  {
+    "examId": "mid2_46-2",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1446-2",
+    "examTitleEn": "Midterm 2 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q2 (e)",
+    "qOrder": 8,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.4",
+    "stem": "Determine whether the graphs $H$ and $I$ below are isomorphic.",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "mid2_46-2_packet",
+        "page": 15,
+        "bbox": [
+          335,
+          650,
+          665,
+          768
+        ],
+        "target": "stem",
+        "caption": "Graphs H and I"
+      }
+    ],
+    "solution": {
+      "hintAr": "ابدأ بالثوابت (عدد الرؤوس، عدد الحواف، متتالية الدرجات)، ثم استخدم الرأس الوحيد من الدرجة $1$ وجاره لتحديد التقابل $f$.",
+      "methodLabel": "Graph Isomorphism (Explicit Bijection)",
+      "formula": "\\{u,v\\} \\in E(H) \\iff \\{f(u), f(v)\\} \\in E(I)",
+      "stepsAr": [
+        "نفحص الثوابت: $|V(H)| = |V(I)| = 5$، و $|E(H)| = |E(I)| = 6$.",
+        "درجات رؤوس $H$: $\\deg(1)=3, \\deg(2)=3, \\deg(3)=1, \\deg(4)=2, \\deg(5)=3$. درجات رؤوس $I$: $\\deg(v)=3, \\deg(w)=3, \\deg(x)=2, \\deg(y)=3, \\deg(z)=1$. متتالية الدرجات متطابقة: $(3, 3, 3, 2, 1)$.",
+        "نبني التقابل $f: V(H) \\to V(I)$: الرأس الوحيد من الدرجة $1$ يقابل الآخر $f(3)=z$؛ جاره يقابل جاره $f(2)=v$؛ الرأس الوحيد من الدرجة $2$ يقابل الآخر $f(4)=x$؛ ونعين الرأسين الباقيين من الدرجة $3$: $f(1)=w$ و $f(5)=y$ (كما يصح التبديل $f(1)=y, f(5)=w$).",
+        "التحقق من حفظ جميع الحواف الست: $\\{1,2\\}\\mapsto\\{w,v\\}$، $\\{1,4\\}\\mapsto\\{w,x\\}$، $\\{1,5\\}\\mapsto\\{w,y\\}$، $\\{2,3\\}\\mapsto\\{v,z\\}$، $\\{2,5\\}\\mapsto\\{v,y\\}$، $\\{4,5\\}\\mapsto\\{x,y\\}$؛ وكلها تنتمي إلى $E(I)$."
+      ],
+      "rubricAr": [
+        "ذكر تساوي عدد الرؤوس والحواف ومتتالية الدرجات وإعطاء التقابل $f$ الصحيح (1).",
+        "التحقق من حفظ جميع الحواف الست (أو تطابق مصفوفتي المجاورة) (1)."
+      ],
+      "finalAr": "نعم، $H \\cong I$ باستخدام التقابل: $f(1)=w, \\; f(2)=v, \\; f(3)=z, \\; f(4)=x, \\; f(5)=y$.",
+      "trapAr": "لا تكتفِ بتساوي عدد الرؤوس والحواف والدرجات لإثبات التماثل؛ يجب كتابة دالة التقابل $f$ صراحةً والتحقق من حفظ جميع الحواف."
+    }
+  },
+  {
+    "examId": "mid2_46-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1446-1",
+    "examTitleEn": "Midterm 2 1446-1",
+    "term": "1446-1",
+    "qLabel": "Q1 (a)",
+    "qOrder": 1,
+    "points": 4,
+    "chapterId": "ch3",
+    "skillId": "S3.2",
+    "stem": "Let $R$ be the relation on $\\mathbb{R}$ defined by: $xRy \\iff x + y = 40$. Determine whether $R$ is reflexive, symmetric, antisymmetric or transitive.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "العلاقة $x+y=40$ إبدالية فهي تماثلية، لكن اختبر الانعكاسية والمضادة للتماثل والتعدي بأمثلة مضادة تحقق $x+y=40$.",
+      "methodLabel": "Properties of Relations",
+      "formula": "xRy \\iff x + y = 40 \\quad (x, y \\in \\mathbb{R})",
+      "stepsAr": [
+        "الانعكاسية: غير انعكاسية. خذ $x = -2 \\in \\mathbb{R}$ (أو أي $x \\neq 20$)؛ نجد $-2 + (-2) = -4 \\neq 40$، إذن $(-2, -2) \\notin R$.",
+        "التماثلية: تماثلية. لأي $x, y \\in \\mathbb{R}$، إذا كان $xRy$ فإن $x + y = 40$. لأن الجمع إبدالي فإن $y + x = 40$، إذن $yRx$.",
+        "التماثلية المضادة: غير مضادة للتماثل. خذ $x = 10, y = 30$؛ لدينا $10R30$ ($10+30=40$) و $30R10$ ($30+10=40$)، لكن $10 \\neq 30$.",
+        "التعدي: غير متعدية. خذ $x = 5, y = 35, z = 5$؛ لدينا $5R35$ ($5+35=40$) و $35R5$ ($35+5=40$)، لكن $5 + 5 = 10 \\neq 40$ إذن $5 \\not R 5$."
+      ],
+      "rubricAr": [
+        "عدم الانعكاسية بمثال مضاد (1).",
+        "إثبات التماثلية بشكل عام (1).",
+        "عدم التماثلية المضادة بمثال مضاد (1).",
+        "عدم التعدي بمثال مضاد (1)."
+      ],
+      "finalAr": "العلاقة $R$ تماثلية فقط (ليست انعكاسية، ولا مضادة للتماثل، ولا متعدية).",
+      "trapAr": "الحل المكتوب بخط اليد في الصفحة (p18) صحيح بالكامل؛ وتذكر أن $20R20$ صحيح لا يثبت الانعكاسية لأن الانعكاسية يجب أن تتحقق لكل $x \\in \\mathbb{R}$."
+    }
+  },
+  {
+    "examId": "mid2_46-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1446-1",
+    "examTitleEn": "Midterm 2 1446-1",
+    "term": "1446-1",
+    "qLabel": "Q1 (b)",
+    "qOrder": 2,
+    "points": 5,
+    "chapterId": "ch3",
+    "skillId": "S3.3",
+    "stem": "Let $E$ be the relation on the set $A$ of **even** integers defined by: $$mEn \\iff 6 \\mid (2m + n).$$",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Show that $E$ is an equivalence relation.",
+        "points": 3
+      },
+      {
+        "label": "(ii)",
+        "text": "Find $[0]$, and show that $2 \\notin [-2]$.",
+        "points": 2
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "استفد بقوة من أن عناصر $A$ أعداد زوجية ($m = 2x$)، فهذا يجعل $3m = 6x$ مضاعفًا للعدد $6$ دائمًا!",
+      "methodLabel": "Equivalence Relation on Even Integers",
+      "formula": "A = \\{2x : x \\in \\mathbb{Z}\\}, \\qquad mEn \\iff 2m + n = 6k \\;(k \\in \\mathbb{Z})",
+      "stepsAr": [
+        "(i) الانعكاسية: ليكن $m \\in A$، إذن $m = 2x$ لبعض $x \\in \\mathbb{Z}$. نحسب $2m + m = 3m = 3(2x) = 6x$. إذن $6 \\mid (2m + m)$، وبالتالي $mEm$.",
+        "(i) التماثلية: ليكن $m, n \\in A$ بحيث $mEn$، إذن $2m + n = 6k$ لبعض $k \\in \\mathbb{Z}$، ومنها $n = 6k - 2m$. نريد إثبات $6 \\mid (2n+m)$: نحسب $2n + m = 2(6k - 2m) + m = 12k - 3m$. بما أن $m = 2x$ زوجي فإن $2n + m = 12k - 6x = 6(2k - x)$ حيث $2k - x \\in \\mathbb{Z}$. إذن $nEm$.",
+        "(i) التعدي: ليكن $m, n, p \\in A$ بحيث $mEn$ و $nEp$، إذن $2m + n = 6k_1$ و $2n + p = 6k_2$. بجمع المعادلتين نجد $2m + 3n + p = 6(k_1 + k_2)$. بما أن $n = 2x$ زوجي فإن $3n = 6x$، لذا $2m + p = 6(k_1 + k_2 - x)$ حيث $k_1 + k_2 - x \\in \\mathbb{Z}$. إذن $mEp$. ومنه $E$ علاقة تكافؤ على $A$.",
+        "(ii) إيجاد $[0]$: $[0] = \\{t \\in A : 0Et\\} = \\{t \\in A : 6 \\mid (2(0) + t)\\} = \\{t \\in A : 6 \\mid t\\}$. وبما أن كل مضاعف للعدد $6$ هو عدد زوجي تلقائيًّا فإن $[0] = \\{6k : k \\in \\mathbb{Z}\\} = \\{\\dots, -18, -12, -6, 0, 6, 12, 18, \\dots\\}$.",
+        "(ii) إثبات $2 \\notin [-2]$: نحسب $2(2) + (-2) = 4 - 2 = 2$. بما أن $6 \\nmid 2$ فإن $2 \\not E (-2)$، وبالتالي $2 \\notin [-2]$."
+      ],
+      "rubricAr": [
+        "(i) إثبات الانعكاسية (1)، التماثلية باستخدام زوجية $m$ (1)، التعدي باستخدام زوجية $n$ (1).",
+        "(ii) إيجاد صف التكافؤ $[0] = \\{6k : k \\in \\mathbb{Z}\\}$ (1).",
+        "(ii) إثبات $6 \\nmid (2(2)+(-2))$ واستنتاج $2 \\notin [-2]$ (1)."
+      ],
+      "finalAr": "(i) $E$ علاقة تكافؤ على مجموعة الأعداد الزوجية $A$. (ii) $[0] = \\{6k : k \\in \\mathbb{Z}\\} = \\{\\dots,-12,-6,0,6,12,\\dots\\}$، و $2 \\notin [-2]$ لأن $6 \\nmid 2$.",
+      "trapAr": "الحل المكتوب بخط اليد في الصفحات (p19 وp20) صحيح تمامًا؛ وانتبه لماذا فُرض أن المجال هو الأعداد الزوجية $A$ وليس $\\mathbb{Z}$: فبدون كون $m,n$ زوجيين لا تكون العلاقة تماثلية ولا متعدية!"
+    }
+  },
+  {
+    "examId": "mid2_46-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1446-1",
+    "examTitleEn": "Midterm 2 1446-1",
+    "term": "1446-1",
+    "qLabel": "Q1 (c)",
+    "qOrder": 3,
+    "points": 7,
+    "chapterId": "ch3",
+    "skillId": "S3.4",
+    "stem": "Let $P = \\{(a,a), (a,c), (b,a), (b,b), (b,c), (c,c), (d,a), (d,c), (d,d)\\}$ be a relation on $B = \\{a,b,c,d\\}$.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Represent $P$ with a digraph.",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "Show that $P$ is a partial order.",
+        "points": 3
+      },
+      {
+        "label": "(iii)",
+        "text": "Is $P$ a total order? (Justify your answer.)",
+        "points": 1
+      },
+      {
+        "label": "(iv)",
+        "text": "Represent $P$ with a Hasse diagram.",
+        "points": 2
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "لاحظ أن العنصر $a$ يتوسط بين $\\{b, d\\}$ في الأسفل و $c$ في الأعلى، لذلك السهمان $b \\to c$ و $d \\to c$ ناتجان عن التعدي ويُحذفان في مخطط هاس.",
+      "methodLabel": "Partial Order, Digraph & Hasse Diagram",
+      "formula": "b, d \\prec a \\prec c",
+      "stepsAr": [
+        "(i) المخطط الموجه (Digraph): يحتوي الرؤوس $a, b, c, d$ مع عروة ذاتية عند كل رأس، و$5$ أسهم موجهة: $a \\to c$، $b \\to a$، $b \\to c$، $d \\to a$، $d \\to c$.",
+        "(ii) الانعكاسية: جميع الأزواج القطرية $(a,a), (b,b), (c,c), (d,d)$ موجودة في $P$، إذن $P$ انعكاسية.",
+        "(ii) التماثلية المضادة: الأزواج غير القطرية في $P$ هي $(a,c), (b,a), (b,c), (d,a), (d,c)$، ولا يوجد عكس أيٍّ منها في $P$ ($(c,a), (a,b), (c,b), (a,d), (c,d) \\notin P$)، إذن $P$ مضادة للتماثل.",
+        "(ii) التعدي: السلسلتان الوحيدتان من أزواج غير قطرية هما: $(b,a) \\in P \\land (a,c) \\in P$ ونجد $(b,c) \\in P$؛ وكذلك $(d,a) \\in P \\land (a,c) \\in P$ ونجد $(d,c) \\in P$. إذن $P$ متعدية. وبالتالي $P$ ترتيب جزئي.",
+        "(iii) هل $P$ ترتيب كلي؟ لا؛ لأن العنصرين $b$ و $d$ غير قابلين للمقارنة: $(b,d) \\notin P$ و $(d,b) \\notin P$.",
+        "(iv) مخطط هاس: نضع $b$ و $d$ في المستوى الأدنى، ونصلهما خطًّا إلى $a$ في المستوى الأوسط، ثم نصل $a$ خطًّا إلى $c$ في المستوى الأعلى (شكل حرف Y مقلوب؛ نحذف الخطين $b-c$ و $d-c$ لأن كليهما يمر عبر $a$)."
+      ],
+      "rubricAr": [
+        "(i) رسم المخطط الموجه بجميع الرؤوس والعرى والأسهم الخمسة (1).",
+        "(ii) إثبات الانعكاسية (1)، التماثلية المضادة (1)، التعدي (1).",
+        "(iii) نفي الترتيب الكلي بذكر $b, d$ غير قابلين للمقارنة (1).",
+        "(iv) رسم مخطط هاس بحذف العرى والأسهم المتعدية ($b-c$ و $d-c$) والاحتفاظ بالخطوط الثلاثة $b-a, d-a, a-c$ (2)."
+      ],
+      "finalAr": "$P$ ترتيب جزئي وليس كليًّا (لأن $b, d$ غير قابلين للمقارنة). في مخطط هاس: $b$ و $d$ أسفل $a$، و $a$ أسفل $c$.",
+      "trapAr": "الحل المكتوب بخط اليد في الصفحات (p20 وp21) صحيح بالكامل. انتبه في (iv) إلى حذف السهمين $b \\to c$ و $d \\to c$ في مخطط هاس لأنهما يتبعان التعدي عبر $a$."
+    }
+  },
+  {
+    "examId": "mid2_46-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1446-1",
+    "examTitleEn": "Midterm 2 1446-1",
+    "term": "1446-1",
+    "qLabel": "Q2 (a)",
+    "qOrder": 4,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.1",
+    "stem": "If a graph $G$ has degree sequence $x, x, 2x, 2x, 2x, 3x, 3x$, then find the value(s) of $x$, knowing that $G$ has $14$ edges.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "طبّق مبرهنة المصافحة: مجموع الدرجات يساوي ضعف عدد الحواف.",
+      "methodLabel": "Handshaking Theorem",
+      "formula": "\\sum_{i=1}^{7} \\deg(v_i) = 2|E|",
+      "stepsAr": [
+        "نجمع حدود متتالية الدرجات: $x + x + 2x + 2x + 2x + 3x + 3x = 14x$.",
+        "من مبرهنة المصافحة: $14x = 2|E| = 2(14) = 28$.",
+        "نقسم على $14$ فنجد: $x = 2$.",
+        "التحقق: تصبح المتتالية $2, 2, 4, 4, 4, 6, 6$ على $7$ رؤوس، وهي متتالية بيانية صالحة لبيان بسيط (أقصى درجة $6 = 7-1$ ومجموعها $28 = 2 \\times 14$)."
+      ],
+      "rubricAr": [
+        "كتابة معادلة مبرهنة المصافحة $14x = 2(14)$ (1).",
+        "إيجاد القيمة $x = 2$ (1)."
+      ],
+      "finalAr": "$x = 2$.",
+      "trapAr": "الحل المكتوب بخط اليد في الصفحة (p21) صحيح ويعطي $x = 2$ (فقط انتبه لكتابة حد المجموع الأعلى $7$ وليس $n$ إذا كان عدد الرؤوس معروفًا)."
+    }
+  },
+  {
+    "examId": "mid2_46-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1446-1",
+    "examTitleEn": "Midterm 2 1446-1",
+    "term": "1446-1",
+    "qLabel": "Q2 (b)",
+    "qOrder": 5,
+    "points": 3,
+    "chapterId": "ch4",
+    "skillId": "S4.2",
+    "stem": "Find the number of edges of a complete bipartite graph $K_{n, n^2}$ that has $12$ vertices.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "ابدأ بحساب $n$ من معادلة عدد الرؤوس $n + n^2 = 12$، ثم عوض في صيغة عدد الحواف $n \\cdot n^2 = n^3$.",
+      "methodLabel": "Complete Bipartite Graph",
+      "formula": "|V(K_{n,n^2})| = n + n^2, \\qquad |E(K_{n,n^2})| = n \\cdot n^2 = n^3",
+      "stepsAr": [
+        "من المعطى عدد الرؤوس $12$: $n + n^2 = 12 \\implies n^2 + n - 12 = 0$.",
+        "بالتحليل: $(n + 4)(n - 3) = 0 \\implies n = -4$ أو $n = 3$.",
+        "بما أن حجم الجزء $n$ يجب أن يكون عددًا صحيحًا موجبًا، نرفض $n = -4$ ونقبل $n = 3$.",
+        "نحسب عدد الحواف للبيان $K_{3,9}$: $|E(K_{3,9})| = 3 \\times 9 = 27$ (أو $n^3 = 3^3 = 27$)."
+      ],
+      "rubricAr": [
+        "تكوين المعادلة التربيعية $n^2 + n - 12 = 0$ (1).",
+        "حلها واختيار $n = 3$ مع رفض $n = -4$ (1).",
+        "حساب $|E| = n^3 = 27$ (1)."
+      ],
+      "finalAr": "عدد الحواف هو $27$ (لأن $n = 3$ والبيان هو $K_{3,9}$).",
+      "trapAr": "الحل المكتوب بخط اليد في الصفحة (p22) صحيح بالكامل. لا تنسَ استبعاد الحل السالب $n = -4$، ولا تتوقف عند إيجاد $n = 3$ بل احسب عدد الحواف $n^3 = 27$."
+    }
+  },
+  {
+    "examId": "mid2_46-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1446-1",
+    "examTitleEn": "Midterm 2 1446-1",
+    "term": "1446-1",
+    "qLabel": "Q2 (c)",
+    "qOrder": 6,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.4",
+    "stem": "Determine whether the following graphs $H$ and $I$ are isomorphic.",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "mid2_46-2_packet",
+        "page": 17,
+        "bbox": [
+          265,
+          520,
+          745,
+          632
+        ],
+        "target": "stem",
+        "caption": "Graphs H and I"
+      }
+    ],
+    "solution": {
+      "hintAr": "طابق الرأسين من الدرجة $3$ في $H$ بالرأسين من الدرجة $3$ في $I$، ثم طابق الرؤوس الثلاثة من الدرجة $2$.",
+      "methodLabel": "Graph Isomorphism (Explicit Bijection)",
+      "formula": "\\{u,v\\} \\in E(H) \\iff \\{f(u), f(v)\\} \\in E(I)",
+      "stepsAr": [
+        "الثوابت: $|V(H)| = |V(I)| = 5$، و $|E(H)| = |E(I)| = 6$.",
+        "الدرجات في $H$: $\\deg(a)=\\deg(d)=3$ و $\\deg(b)=\\deg(c)=\\deg(e)=2$. الدرجات في $I$: $\\deg(2)=\\deg(5)=3$ و $\\deg(1)=\\deg(3)=\\deg(4)=2$.",
+        "نعرف التقابل $f: V(H) \\to V(I)$ كما يلي: $f(a)=2, \\; f(b)=1, \\; f(c)=4, \\; f(d)=5, \\; f(e)=3$ (كلا البيانين هو في الواقع $K_{2,3}$).",
+        "نتحقق من حفظ جميع الحواف الست: $\\{a,b\\}\\mapsto\\{2,1\\}$، $\\{a,c\\}\\mapsto\\{2,4\\}$، $\\{a,e\\}\\mapsto\\{2,3\\}$، $\\{b,d\\}\\mapsto\\{1,5\\}$، $\\{c,d\\}\\mapsto\\{4,5\\}$، $\\{d,e\\}\\mapsto\\{5,3\\}$؛ وجميعها موجودة في $E(I)$."
+      ],
+      "rubricAr": [
+        "ذكر تساوي الثوابت (عدد الرؤوس والحواف والدرجات) وكتابة التقابل $f$ الصحيح (1).",
+        "التحقق من حفظ جميع الحواف الست (1)."
+      ],
+      "finalAr": "نعم، $H \\cong I$ (وكلاهما متماثل مع $K_{2,3}$) بالتقابل $f(a)=2, f(b)=1, f(c)=4, f(d)=5, f(e)=3$.",
+      "trapAr": "في الحل المكتوب بخط اليد (p22) التقابل $f$ صحيح، لكن الطالب لم يكتب التحقق الصريح من حفظ الحواف الست. يُنصح دائمًا بكتابة التحقق من جميع الحواف لضمان الدرجة الكاملة."
+    }
+  },
+  {
+    "examId": "mid2_46-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1446-1",
+    "examTitleEn": "Midterm 2 1446-1",
+    "term": "1446-1",
+    "qLabel": "Q2 (d)",
+    "qOrder": 7,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.2",
+    "stem": "Determine whether the graph $H$ in (c) is bipartite. If so, then give a bipartite representation.",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "mid2_46-2_packet",
+        "page": 17,
+        "bbox": [
+          265,
+          520,
+          495,
+          632
+        ],
+        "target": "stem",
+        "caption": "Graph H"
+      }
+    ],
+    "solution": {
+      "hintAr": "لوّن الرأس $a$ باللون الأول، فستكون جميع جيرانه $b, c, e$ باللون الثاني، والطرف الآخر للحواف $d$ باللون الأول.",
+      "methodLabel": "2-Coloring (Bipartite Representation)",
+      "formula": "H \\cong K_{2,3}, \\qquad V_1 = \\{a, d\\}, \\quad V_2 = \\{b, c, e\\}",
+      "stepsAr": [
+        "نضع $a \\in V_1$؛ جيرانه هي $b, c, e$ فنضعهم جميعًا في $V_2 = \\{b, c, e\\}$.",
+        "الرأس المتبقي $d$ جيرانه هي $b, c, e \\subseteq V_2$، فنضع $d \\in V_1$.",
+        "نتحقق من جميع الحواف الست: $\\{a,b\\}, \\{a,c\\}, \\{a,e\\}, \\{d,b\\}, \\{d,c\\}, \\{d,e\\}$؛ كلها تصل بين $V_1 = \\{a, d\\}$ و $V_2 = \\{b, c, e\\}$.",
+        "التمثيل ثنائي التجزئة: نضع $a, d$ في صف، و $b, c, e$ في الصف المقابل، ونرسم جميع الحواف الست بين الصفين (وهو $K_{2,3}$)."
+      ],
+      "rubricAr": [
+        "تحديد المجموعتين $V_1 = \\{a, d\\}$ و $V_2 = \\{b, c, e\\}$ (1).",
+        "رسم التمثيل ثنائي التجزئة بجميع الحواف الست (1)."
+      ],
+      "finalAr": "نعم، $H$ بيان ثنائي التجزئة بالتجزئة $V_1 = \\{a, d\\}$ و $V_2 = \\{b, c, e\\}$ (وهو البيان $K_{2,3}$).",
+      "trapAr": "الحل المكتوب بخط اليد في الصفحة (p22) صحيح ومطابق تمامًا."
+    }
+  },
+  {
+    "examId": "mid2_45-2",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1445-2",
+    "examTitleEn": "Midterm 2 1445-2",
+    "term": "1445-2",
+    "qLabel": "Q1 (a)",
+    "qOrder": 1,
+    "points": 4,
+    "chapterId": "ch3",
+    "skillId": "S3.2",
+    "stem": "Let $R$ be the relation on $\\mathbb{Z}$ defined by: $xRy \\iff x + y < 10$. Determine whether $R$ is reflexive, symmetric, antisymmetric or transitive.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "المتباينة $x + y < 10$ متماثلة في $x, y$، لكن اختبر الانعكاسية بعدد كبير واختبر التعدي والمضادة للتماثل بأمثلة مضادة.",
+      "methodLabel": "Properties of Relations",
+      "formula": "xRy \\iff x + y < 10 \\quad (x, y \\in \\mathbb{Z})",
+      "stepsAr": [
+        "الانعكاسية: غير انعكاسية. خذ $x = 5 \\in \\mathbb{Z}$؛ لدينا $5 + 5 = 10 \\not< 10$، إذن $(5, 5) \\notin R$.",
+        "التماثلية: تماثلية. لأي $x, y \\in \\mathbb{Z}$، إذا كان $xRy$ فإن $x + y < 10$. وبما أن الجمع إبدالي فإن $y + x < 10$، إذن $yRx$.",
+        "التماثلية المضادة: غير مضادة للتماثل. خذ $x = 1, y = 2$؛ لدينا $1R2$ ($3 < 10$) و $2R1$ ($3 < 10$)، لكن $1 \\neq 2$.",
+        "التعدي: غير متعدية. خذ $x = 8, y = 1, z = 8$؛ لدينا $8R1$ ($9 < 10$) و $1R8$ ($9 < 10$)، لكن $8 + 8 = 16 \\not< 10$ إذن $8 \\not R 8$."
+      ],
+      "rubricAr": [
+        "عدم الانعكاسية بمثال مضاد (1).",
+        "إثبات التماثلية بشكل عام (1).",
+        "عدم التماثلية المضادة بمثال مضاد (1).",
+        "عدم التعدي بمثال مضاد (1)."
+      ],
+      "finalAr": "العلاقة $R$ تماثلية فقط (ليست انعكاسية، ولا مضادة للتماثل، ولا متعدية).",
+      "trapAr": "تذكر أن إثبات التعدي لا يكون بالأمثلة، لكن نقضه يكون بمثال مضاد صريح. انتبه أيضًا لاستخدام المتباينة الصارمة ($<$): $5+5=10$ ليس أقل من $10$."
+    }
+  },
+  {
+    "examId": "mid2_45-2",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1445-2",
+    "examTitleEn": "Midterm 2 1445-2",
+    "term": "1445-2",
+    "qLabel": "Q1 (b)",
+    "qOrder": 2,
+    "points": 7,
+    "chapterId": "ch3",
+    "skillId": "S3.3",
+    "stem": "Let $E$ be the relation on $A = \\{0, 1, 4, 5\\}$ defined by: $aEb \\iff 4 \\mid (3a + b)$.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "List all ordered pairs of $E$.",
+        "points": 2
+      },
+      {
+        "label": "(ii)",
+        "text": "Represent $E$ with a digraph.",
+        "points": 1
+      },
+      {
+        "label": "(iii)",
+        "text": "Show that $E$ is an equivalence relation.",
+        "points": 3
+      },
+      {
+        "label": "(iv)",
+        "text": "Find all distinct equivalence classes of $E$.",
+        "points": 1
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "لاحظ أن $3a + b = 4a + (b - a)$، لذا $4 \\mid (3a + b) \\iff 4 \\mid (b - a) \\iff a \\equiv b \\pmod{4}$.",
+      "methodLabel": "Finite Equivalence Relation",
+      "formula": "aEb \\iff 4 \\mid (3a + b) \\iff a \\equiv b \\pmod{4}",
+      "stepsAr": [
+        "(i) نفحص جميع الأزواج $(a,b) \\in A \\times A$: عندما $a=0$: $4 \\mid b \\implies b \\in \\{0, 4\\}$. عندما $a=1$: $4 \\mid (3+b) \\implies b \\in \\{1, 5\\}$. عندما $a=4$: $4 \\mid (12+b) \\implies b \\in \\{0, 4\\}$. عندما $a=5$: $4 \\mid (15+b) \\implies b \\in \\{1, 5\\}$. إذن: $$E = \\{(0,0), (0,4), (1,1), (1,5), (4,0), (4,4), (5,1), (5,5)\\}.$$",
+        "(ii) المخطط الموجه: أربعة رؤوس $\\{0, 1, 4, 5\\}$، عروة ذاتية عند كل رأس، وسهمان متعاكسان بين $0$ و $4$ ($0 \\leftrightarrow 4$)، وسهمان متعاكسان بين $1$ و $5$ ($1 \\leftrightarrow 5$).",
+        "(iii) الانعكاسية: $(0,0), (1,1), (4,4), (5,5) \\in E$، إذن $E$ انعكاسية.",
+        "(iii) التماثلية: $E^{-1} = E$ (لأن $(0,4),(4,0) \\in E$ و $(1,5),(5,1) \\in E$)، إذن $E$ تماثلية.",
+        "(iii) التعدي: بحساب التركيب $E^2 = E \\circ E = E \\subseteq E$، إذن $E$ متعدية. (أو جبريًّا: إذا كان $3a+b=4k_1$ و $3b+c=4k_2$ فبجمعهما $3a+4b+c=4(k_1+k_2) \\implies 3a+c=4(k_1+k_2-b)$). إذن $E$ علاقة تكافؤ على $A$.",
+        "(iv) صفوف التكافؤ المختلفة هي صفان فقط: $[0] = \\{0, 4\\}$ (وهو نفسه $[4]$)، و $[1] = \\{1, 5\\}$ (وهو نفسه $[5]$)."
+      ],
+      "rubricAr": [
+        "(i) سرد جميع الأزواج المرتبة الثمانية بشكل صحيح (2).",
+        "(ii) رسم المخطط الموجه بالعرى الذاتية والأسهم المتعاكسة (1).",
+        "(iii) إثبات الانعكاسية (1)، التماثلية (1)، التعدي (1).",
+        "(iv) كتابة الصفيْن المختلفين $[0]=\\{0,4\\}$ و $[1]=\\{1,5\\}$ (1)."
+      ],
+      "finalAr": "$E = \\{(0,0),(0,4),(1,1),(1,5),(4,0),(4,4),(5,1),(5,5)\\}$، وهي علاقة تكافؤ صفوفها المختلفة: $[0]=\\{0,4\\}$ و $[1]=\\{1,5\\}$.",
+      "trapAr": "الحل المكتوب بخط اليد في الصفحة (p14) صحيح بالكامل. لاحظ في (iv) كتابة الصفوف *المختلفة* فقط: فلا تكرر $[4]$ و$[5]$ كصفّين منفصلين."
+    }
+  },
+  {
+    "examId": "mid2_45-2",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1445-2",
+    "examTitleEn": "Midterm 2 1445-2",
+    "term": "1445-2",
+    "qLabel": "Q1 (c)",
+    "qOrder": 3,
+    "points": 6,
+    "chapterId": "ch3",
+    "skillId": "S3.4",
+    "stem": "Let $P$ be the relation on $\\mathbb{N} = \\{1, 2, 3, \\dots\\}$ defined by: $$mPn \\text{ if and only if there exists } k \\in \\mathbb{N} \\text{ such that } m = n^k.$$",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Show that $P$ is a partial order.",
+        "points": 3
+      },
+      {
+        "label": "(ii)",
+        "text": "Is $P$ a total order? (Justify your answer.)",
+        "points": 1
+      },
+      {
+        "label": "(iii)",
+        "text": "Represent $P$ with a Hasse diagram on the set $B = \\{1, 2, 3, 4, 27\\}$.",
+        "points": 2
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "في إثبات التماثلية المضادة انتبه لحالة $m = 1$ وحالة $m > 1$! وفي مخطط هاس انتبه أن $4P2$ يعني $4$ *أسفل* $2$.",
+      "methodLabel": "Partial Order via Exponentiation",
+      "formula": "mPn \\iff \\exists k \\in \\mathbb{N}: m = n^k",
+      "stepsAr": [
+        "(i) الانعكاسية: لأي $m \\in \\mathbb{N}$، نأخذ $k = 1 \\in \\mathbb{N}$ فنجد $m = m^1$، إذن $mPm$.",
+        "(i) التماثلية المضادة: نفرض $mPn$ و $nPm$، إذن يوجد $k_1, k_2 \\in \\mathbb{N}$ بحيث $m = n^{k_1}$ و $n = m^{k_2}$. بالتعويض: $m = (m^{k_2})^{k_1} = m^{k_1 k_2}$. إذا كان $m = 1$ فإن $n = 1^{k_2} = 1 = m$. وإذا كان $m > 1$ فإن $k_1 k_2 = 1$، وبما أن $k_1, k_2 \\in \\{1, 2, 3, \\dots\\}$ فلا بد أن يكون $k_1 = k_2 = 1$، ومنه $m = n^1 = n$. إذن $P$ مضادة للتماثل.",
+        "(i) التعدي: نفرض $mPn$ و $nPp$، إذن يوجد $k_1, k_2 \\in \\mathbb{N}$ بحيث $m = n^{k_1}$ و $n = p^{k_2}$. بالتعويض: $m = (p^{k_2})^{k_1} = p^{k_1 k_2}$. وبما أن $k_1 k_2 \\in \\mathbb{N}$ فإن $mPp$. إذن $P$ متعدية. وبالتالي $P$ ترتيب جزئي على $\\mathbb{N}$.",
+        "(ii) هل $P$ ترتيب كلي؟ لا؛ لأن $2$ و $3$ غير قابلين للمقارنة: لا يوجد $k \\in \\mathbb{N}$ بحيث $2 = 3^k$ (لأن $3^k \\ge 3$)، ولا يوجد $k \\in \\mathbb{N}$ بحيث $3 = 2^k$ (لأن $2^1 = 2 < 3 < 4 = 2^2$).",
+        "(iii) مخطط هاس على $B = \\{1, 2, 3, 4, 27\\}$: الأزواج غير القطرية في $P|_B$ هي فقط $(4, 2)$ لأن $4 = 2^2$، و $(27, 3)$ لأن $27 = 3^3$. إذن يتكون المخطط من ثلاثة مكوّنات منفصلة: نقطة منفردة $\\{1\\}$، وقطعة تصل $4$ في الأسفل بـ $2$ في الأعلى، وقطعة تصل $27$ في الأسفل بـ $3$ في الأعلى."
+      ],
+      "rubricAr": [
+        "(i) إثبات الانعكاسية (1)، التماثلية المضادة بما يشمل حالة $m=1$ (1)، التعدي (1).",
+        "(ii) نفي الترتيب الكلي مع ذكر عنصرين غير قابلين للمقارنة مثل $2$ و $3$ (1).",
+        "(iii) رسم مخطط هاس الصحيح: $\\{1\\}$ منفصل، $4$ أسفل $2$، و $27$ أسفل $3$ (2)."
+      ],
+      "finalAr": "(i) $P$ ترتيب جزئي على $\\mathbb{N}$. (ii) ليس ترتيبًا كليًّا (مثلاً $2, 3$ غير قابلين للمقارنة). (iii) مخطط هاس: $1$ رأس معزول، $4$ أسفل $2$، و $27$ أسفل $3$.",
+      "trapAr": "خطآن شائعان جدًّا في هذا السؤال: (1) نسيان معالجة حالة $m=1$ عند مساواة الأسس من $m = m^{k_1 k_2}$. (2) عكس اتجاه مخطط هاس؛ هنا $4 = 2^2$ تعني $4P2$ أي $4$ *أسفل* $2$ و $27$ *أسفل* $3$."
+    }
+  },
+  {
+    "examId": "mid2_45-2",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1445-2",
+    "examTitleEn": "Midterm 2 1445-2",
+    "term": "1445-2",
+    "qLabel": "Q2 (a)",
+    "qOrder": 4,
+    "points": 3,
+    "chapterId": "ch4",
+    "skillId": "S4.1",
+    "stem": "Let $G$ be a graph with $5$ edges and $6$ vertices with degrees $1, 1, 3, 3, a, b$. Find all possible values for $a$ and $b$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "طبّق مبرهنة المصافحة لإيجاد $a + b$، ثم اختبر كل زوج صحيح غير سالب $(a, b)$ للتحقق من إمكانية رسم بيان بسيط له.",
+      "methodLabel": "Handshaking Theorem & Graphicality",
+      "formula": "1 + 1 + 3 + 3 + a + b = 2|E| = 10",
+      "stepsAr": [
+        "من مبرهنة المصافحة: $1 + 1 + 3 + 3 + a + b = 2(5) = 10$.",
+        "نبسط المعادلة: $8 + a + b = 10 \\implies a + b = 2$.",
+        "بما أن درجات الرؤوس أعداد صحيحة غير سالبة ($a, b \\in \\mathbb{Z}_{\\ge 0}$)، فالأزواج الممكنة لـ $(a, b)$ هي: $(0, 2)$، و $(1, 1)$، و $(2, 0)$.",
+        "التحقق من قابلية الرسم كبيان بسيط (Havel-Hakimi): (1) المتتالية $(3,3,2,1,1,0) \\to (2,1,0,0,0) \\to (0,0,0)$ ممكنة! (2) المتتالية $(3,3,1,1,1,1) \\to (2,0,0,1,1) \\to (0,0,0)$ ممكنة!"
+      ],
+      "rubricAr": [
+        "كتابة معادلة المصافحة واستنتاج $a + b = 2$ (1).",
+        "ذكر جميع الحالات الصحيحة غير السالبة: $\\{a, b\\} = \\{0, 2\\}$ أو $\\{a, b\\} = \\{1, 1\\}$ (أي $(0,2), (2,0), (1,1)$) (2)."
+      ],
+      "finalAr": "القيم الممكنة لـ $(a, b)$ هي: $(0, 2)$ أو $(2, 0)$ أو $(1, 1)$.",
+      "trapAr": "درجة الرأس يمكن أن تكون صفرًا (رأس معزول)! لا تستبعد الحالة $a = 0, b = 2$ (أو العكس)، فالمتتالية $(3,3,2,1,1,0)$ متتالية بيانية صالحة تمامًا."
+    }
+  },
+  {
+    "examId": "mid2_45-2",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1445-2",
+    "examTitleEn": "Midterm 2 1445-2",
+    "term": "1445-2",
+    "qLabel": "Q2 (b)",
+    "qOrder": 5,
+    "points": 3,
+    "chapterId": "ch4",
+    "skillId": "S4.2",
+    "stem": "Find all possible numbers of vertices of a complete bipartite graph $K_{m,n}$ that has $24$ edges.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "أوجد جميع أزواج القواسم الموجبة للعدد $24$ (حيث $mn = 24$ و $m \\le n$)، ثم احسب المجموع $|V| = m + n$ لكل زوج.",
+      "methodLabel": "Factorization of Edge Count in Complete Bipartite Graph",
+      "formula": "|E(K_{m,n})| = mn = 24, \\qquad |V(K_{m,n})| = m + n",
+      "stepsAr": [
+        "في البيان ثنائي التجزئة الكامل $K_{m,n}$ لدينا $mn = 24$ مع $m, n \\in \\mathbb{Z}^+$.",
+        "نسرد جميع تحليلات العدد $24$ إلى حاصل ضرب عددين صحيحين موجبين ($m \\le n$): $(1, 24)$، و $(2, 12)$، و $(3, 8)$، و $(4, 6)$.",
+        "نحسب عدد الرؤوس $|V| = m + n$ لكل حالة: $1+24=25$، $2+12=14$، $3+8=11$، $4+6=10$."
+      ],
+      "rubricAr": [
+        "كتابة $mn = 24$ وحصر القواسم الأربعة $(1,24), (2,12), (3,8), (4,6)$ (2).",
+        "حساب القيم الممكنة لعدد الرؤوس: $10, 11, 14, 25$ (1)."
+      ],
+      "finalAr": "الأعداد الممكنة للرؤوس هي: $10, 11, 14, 25$.",
+      "trapAr": "تأكد من عدم نسيان الحالة التافهة $K_{1,24}$ التي تعطي $25$ رأسًا؛ فهي بيان ثنائي تجزئة كامل صحيح (نجمة بـ $24$ ورقة)."
+    }
+  },
+  {
+    "examId": "mid2_45-2",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1445-2",
+    "examTitleEn": "Midterm 2 1445-2",
+    "term": "1445-2",
+    "qLabel": "Q2 (c)",
+    "qOrder": 6,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.2",
+    "stem": "Determine if the graph $H$ below is bipartite. If so, find a bipartite representation.",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "mid2_46-2_packet",
+        "page": 13,
+        "bbox": [
+          370,
+          575,
+          638,
+          690
+        ],
+        "target": "stem",
+        "caption": "Graph H"
+      }
+    ],
+    "solution": {
+      "hintAr": "لاحظ أن البيان $H$ مرسوم كصفّين من $3$ رؤوس، ولوّنه بالتناوب: $a, c, e$ بلون و $b, d, f$ بلون آخر.",
+      "methodLabel": "2-Coloring & Recognition of K_{3,3}",
+      "formula": "H \\cong K_{3,3}, \\qquad V_1 = \\{a, c, e\\}, \\quad V_2 = \\{b, d, f\\}",
+      "stepsAr": [
+        "نسرد حواف البيان $H$ (عددها $9$): $\\{a,b\\}, \\{a,d\\}, \\{a,f\\}, \\{b,c\\}, \\{b,e\\}, \\{c,d\\}, \\{c,f\\}, \\{d,e\\}, \\{e,f\\}$.",
+        "نختار التجزئة $V_1 = \\{a, c, e\\}$ و $V_2 = \\{b, d, f\\}$.",
+        "نتحقق أن كل رأس في $V_1$ متصل بجميع الرؤوس الثلاثة في $V_2$، ولا توجد أي حافة داخل $V_1$ أو داخل $V_2$.",
+        "التمثيل ثنائي التجزئة: نضع $\\{a, c, e\\}$ في صف و $\\{b, d, f\\}$ في صف مقابل، ونصل كل رأس في الصف الأول بكل رأس في الصف الثاني (وهو البيان الكامل $K_{3,3}$)."
+      ],
+      "rubricAr": [
+        "تحديد المجموعتين $V_1 = \\{a, c, e\\}$ و $V_2 = \\{b, d, f\\}$ (1).",
+        "رسم التمثيل ثنائي التجزئة بجميع الحواف التسع ($K_{3,3}$) (1)."
+      ],
+      "finalAr": "نعم، $H$ بيان ثنائي التجزئة بالتجزئة $V_1 = \\{a, c, e\\}$ و $V_2 = \\{b, d, f\\}$ (وهو $K_{3,3}$).",
+      "trapAr": "نقطة تقاطع الحواف الوسطية $\\{a,d\\}, \\{b,e\\}, \\{c,f\\}$ ليست رأسًا! لاحظ أن الرسم يشبه شبكة مستطيلين لكنه في الحقيقة $K_{3,3}$."
+    }
+  },
+  {
+    "examId": "mid2_45-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1445-1",
+    "examTitleEn": "Midterm 2 1445-1",
+    "term": "1445-1",
+    "qLabel": "Q1 (a)",
+    "qOrder": 1,
+    "points": 4,
+    "chapterId": "ch3",
+    "skillId": "S3.2",
+    "stem": "Let $R$ be the relation on $\\mathbb{Z}$ defined by: $aRb \\iff a + b > 12$. Determine whether $R$ is reflexive, symmetric, antisymmetric or transitive.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "مثل علاقة $x+y<10$، هذه العلاقة تماثلية فقط لأن الجمع إبدالي، وتفشل في الخواص الثلاث الأخرى بأمثلة مضادة بسيطة.",
+      "methodLabel": "Properties of Relations",
+      "formula": "aRb \\iff a + b > 12 \\quad (a, b \\in \\mathbb{Z})",
+      "stepsAr": [
+        "الانعكاسية: غير انعكاسية. خذ $a = 0 \\in \\mathbb{Z}$ (أو $a = 6$)؛ لدينا $0 + 0 = 0 \\not> 12$، إذن $(0, 0) \\notin R$.",
+        "التماثلية: تماثلية. لأي $a, b \\in \\mathbb{Z}$، إذا كان $aRb$ فإن $a + b > 12$، وبإبدالية الجمع $b + a > 12$، إذن $bRa$.",
+        "التماثلية المضادة: غير مضادة للتماثل. خذ $a = 10, b = 5$؛ لدينا $10R5$ ($15 > 12$) و $5R10$ ($15 > 12$)، لكن $10 \\neq 5$.",
+        "التعدي: غير متعدية. خذ $a = 1, b = 12, c = 1$؛ لدينا $1R12$ ($13 > 12$) و $12R1$ ($13 > 12$)، لكن $1 + 1 = 2 \\not> 12$ إذن $1 \\not R 1$."
+      ],
+      "rubricAr": [
+        "عدم الانعكاسية بمثال مضاد (1).",
+        "إثبات التماثلية بشكل عام (1).",
+        "عدم التماثلية المضادة بمثال مضاد (1).",
+        "عدم التعدي بمثال مضاد (1)."
+      ],
+      "finalAr": "العلاقة $R$ تماثلية فقط (ليست انعكاسية، ولا مضادة للتماثل، ولا متعدية).",
+      "trapAr": "انتبه لعدم الخلط بين $6+6=12$ والمتباينة الصارمة $>12$: العدد $6$ لا يحقق $6R6$ لأنه ليس أكبر تمامًا من $12$."
+    }
+  },
+  {
+    "examId": "mid2_45-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1445-1",
+    "examTitleEn": "Midterm 2 1445-1",
+    "term": "1445-1",
+    "qLabel": "Q1 (b)",
+    "qOrder": 2,
+    "points": 4,
+    "chapterId": "ch3",
+    "skillId": "S3.3",
+    "stem": "Let $E$ be the relation on $\\mathbb{Z}$ defined by: $mEn \\iff 6 \\mid (2m - 2n)$.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Show that $E$ is an equivalence relation.",
+        "points": 3
+      },
+      {
+        "label": "(ii)",
+        "text": "Find $[0]$.",
+        "points": 1
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "استخدم تعريف قابلية القسمة $2m - 2n = 6k$، وانتبه في (ii) لتبسيط $2x = 6k$ إلى $x = 3k$ وليس $6k$!",
+      "methodLabel": "Equivalence Relation (Congruence Modulo 3)",
+      "formula": "6 \\mid (2m - 2n) \\iff 3 \\mid (m - n)",
+      "stepsAr": [
+        "(i) الانعكاسية: لأي $m \\in \\mathbb{Z}$، لدينا $2m - 2m = 0 = 6(0)$، إذن $6 \\mid (2m - 2m)$، ومنه $mEm$.",
+        "(i) التماثلية: لأي $m, n \\in \\mathbb{Z}$، نفرض $mEn$، إذن $2m - 2n = 6k$ لبعض $k \\in \\mathbb{Z}$. بالضرب في $-1$ نجد $2n - 2m = 6(-k)$ حيث $-k \\in \\mathbb{Z}$، إذن $nEm$.",
+        "(i) التعدي: لأي $m, n, p \\in \\mathbb{Z}$، نفرض $mEn$ و $nEp$، إذن $2m - 2n = 6k_1$ و $2n - 2p = 6k_2$. بجمع المعادلتين نجد $2m - 2p = 6(k_1 + k_2)$ حيث $k_1 + k_2 \\in \\mathbb{Z}$، إذن $mEp$. وبالتالي $E$ علاقة تكافؤ على $\\mathbb{Z}$.",
+        "(ii) إيجاد $[0]$: $$[0] = \\{x \\in \\mathbb{Z} : xE0\\} = \\{x \\in \\mathbb{Z} : 2x - 0 = 6k, \\; k \\in \\mathbb{Z}\\} = \\{x \\in \\mathbb{Z} : x = 3k, \\; k \\in \\mathbb{Z}\\} = 3\\mathbb{Z}.$$ أي $[0] = \\{\\dots, -9, -6, -3, 0, 3, 6, 9, \\dots\\}$."
+      ],
+      "rubricAr": [
+        "(i) إثبات الانعكاسية (1)، التماثلية (1)، التعدي (1).",
+        "(ii) التبسيط إلى $x = 3k$ وكتابة $[0] = 3\\mathbb{Z} = \\{\\dots,-6,-3,0,3,6,\\dots\\}$ (1)."
+      ],
+      "finalAr": "(i) $E$ علاقة تكافؤ على $\\mathbb{Z}$. (ii) $[0] = 3\\mathbb{Z} = \\{\\dots, -9, -6, -3, 0, 3, 6, 9, \\dots\\}$.",
+      "trapAr": "الحل المكتوب بخط اليد في الصفحة (p24) صحيح بالكامل. الفخ الأشهر هنا هو كتابة $[0] = 6\\mathbb{Z}$ بدلاً من $3\\mathbb{Z}$؛ تذكر أن $6 \\mid 2x \\iff 3 \\mid x$."
+    }
+  },
+  {
+    "examId": "mid2_45-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1445-1",
+    "examTitleEn": "Midterm 2 1445-1",
+    "term": "1445-1",
+    "qLabel": "Q1 (c)",
+    "qOrder": 3,
+    "points": 7,
+    "chapterId": "ch3",
+    "skillId": "S3.4",
+    "stem": "Let $P = \\{(1,1), (2,1), (2,2), (2,4), (3,1), (3,3), (3,4), (4,1), (4,4)\\}$ be a relation on $A = \\{1,2,3,4\\}$.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Represent $P$ with a digraph.",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "Show that $P$ is a partial order.",
+        "points": 3
+      },
+      {
+        "label": "(iii)",
+        "text": "Is $P$ a total order? (Justify your answer.)",
+        "points": 1
+      },
+      {
+        "label": "(iv)",
+        "text": "Represent $P$ with a Hasse diagram.",
+        "points": 2
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "لاحظ الترتيب $2, 3 \\prec 4 \\prec 1$، وهو مطابق تمامًا لبنية مخطط هاس في اختبار 1446-1 (شكل Y مقلوب) مع $1$ كأكبر عنصر.",
+      "methodLabel": "Partial Order, Digraph & Hasse Diagram",
+      "formula": "2, 3 \\prec 4 \\prec 1",
+      "stepsAr": [
+        "(i) المخطط الموجه: أربعة رؤوس $\\{1, 2, 3, 4\\}$ مع عروة ذاتية عند كل رأس، وخمسة أسهم موجهة: $2 \\to 4$، $3 \\to 4$، $4 \\to 1$، $2 \\to 1$، $3 \\to 1$.",
+        "(ii) الانعكاسية: جميع الأزواج القطرية $(1,1), (2,2), (3,3), (4,4)$ موجودة في $P$، إذن $P$ انعكاسية.",
+        "(ii) التماثلية المضادة: الأزواج غير القطرية هي $(2,1), (2,4), (3,1), (3,4), (4,1)$، ولا يوجد عكس أيٍّ منها في $P$ ($(1,2), (4,2), (1,3), (4,3), (1,4) \\notin P$)، إذن $P$ مضادة للتماثل.",
+        "(ii) التعدي: السلسلتان الوحيدتان من أزواج غير قطرية هما $(2,4), (4,1) \\in P$ ونجد $(2,1) \\in P$؛ وكذلك $(3,4), (4,1) \\in P$ ونجد $(3,1) \\in P$. إذن $P$ متعدية. وبالتالي $P$ ترتيب جزئي.",
+        "(iii) هل $P$ ترتيب كلي؟ لا؛ لأن العنصرين $2$ و $3$ غير قابلين للمقارنة: $(2,3) \\notin P$ و $(3,2) \\notin P$.",
+        "(iv) مخطط هاس: نضع $2$ و $3$ في المستوى الأدنى، متصلين بخطين إلى $4$ في المستوى الأوسط، ثم نصل $4$ بخط إلى $1$ في المستوى الأعلى (نحذف العرى الذاتية والخطين $2-1$ و $3-1$ لأنهما يتبعان التعدي عبر $4$)."
+      ],
+      "rubricAr": [
+        "(i) رسم المخطط الموجه بجميع الرؤوس والعرى والأسهم الخمسة (1).",
+        "(ii) إثبات الانعكاسية (1)، التماثلية المضادة (1)، التعدي (1).",
+        "(iii) نفي الترتيب الكلي بذكر $2, 3$ غير قابلين للمقارنة (1).",
+        "(iv) رسم مخطط هاس الصحيح بثلاث خطوط فقط: $2-4, 3-4, 4-1$ (2)."
+      ],
+      "finalAr": "$P$ ترتيب جزئي وليس كليًّا (لأن $2, 3$ غير قابلين للمقارنة). مخطط هاس: $2$ و $3$ في الأسفل متصلان بـ $4$، و $4$ متصل بـ $1$ في الأعلى.",
+      "trapAr": "لا تنخدع بقيم الأعداد! الترتيب هنا يعرّفه $P$ وليس الترتيب العددي المعتاد، لذلك الرقم $1$ هو العنصر الأعظم في مخطط هاس لأنه في نهاية جميع الأسهم."
+    }
+  },
+  {
+    "examId": "mid2_45-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1445-1",
+    "examTitleEn": "Midterm 2 1445-1",
+    "term": "1445-1",
+    "qLabel": "Q2 (a)",
+    "qOrder": 4,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.1",
+    "stem": "If a graph $G = (V, E)$ has $5$ edges and degree-sequence $1, 1, x, x, x^2$, then find the value of $x$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "كوّن معادلة تربيعية من مبرهنة المصافحة ثم ارفض الحل السالب لأن درجة الرأس غير سالبة.",
+      "methodLabel": "Handshaking Theorem",
+      "formula": "\\sum_{v \\in V} \\deg(v) = 2|E|",
+      "stepsAr": [
+        "من مبرهنة المصافحة: $1 + 1 + x + x + x^2 = 2(5) = 10$.",
+        "نبسط المعادلة: $x^2 + 2x + 2 = 10 \\implies x^2 + 2x - 8 = 0$.",
+        "بالتحليل: $(x + 4)(x - 2) = 0 \\implies x = -4$ أو $x = 2$.",
+        "نرفض $x = -4$ لأن الدرجة يجب أن تكون عددًا صحيحًا غير سالب، إذن $x = 2$.",
+        "التحقق: المتتالية تصبح $1, 1, 2, 2, 4$ على $5$ رؤوس (أقصى درجة $4$ ومجموعها $10$)، وهي متتالية بيانية صالحة (مثلاً: نجمة $K_{1,4}$؟ لا، يمكن رسمها كـ $4$ مثلث؟ تحديدًا: رأس من درجة $4$ متصل بكل الرؤوس الأربعة الأخرى، وحافة واحدة إضافية بين رأسين منهما)."
+      ],
+      "rubricAr": [
+        "كتابة المعادلة $x^2 + 2x - 8 = 0$ (1).",
+        "حلها واختيار $x = 2$ مع رفض $x = -4$ (1)."
+      ],
+      "finalAr": "$x = 2$.",
+      "trapAr": "لا تنسَ استبعاد الحل السالب $x = -4$ لأن درجة أي رأس تحقق $\\deg(v) \\ge 0$."
+    }
+  },
+  {
+    "examId": "mid2_45-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1445-1",
+    "examTitleEn": "Midterm 2 1445-1",
+    "term": "1445-1",
+    "qLabel": "Q2 (b)",
+    "qOrder": 5,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.2",
+    "stem": "Determine if the graph $H$ below is bipartite. If so, find a bipartite representation.",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "mid2_46-2_packet",
+        "page": 23,
+        "bbox": [
+          390,
+          430,
+          630,
+          575
+        ],
+        "target": "stem",
+        "caption": "Graph H"
+      }
+    ],
+    "solution": {
+      "hintAr": "ابدأ بتلوين الرأس $a$ ثم لوّن جيرانه $b, d, f$ باللون المقابل، وتحقق من الرأسين $c, e$.",
+      "methodLabel": "2-Coloring (Bipartite Representation)",
+      "formula": "V_1 = \\{a, c, e\\}, \\quad V_2 = \\{b, d, f\\}",
+      "stepsAr": [
+        "نسرد حواف البيان $H$ (عددها $8$): $\\{a,b\\}, \\{a,d\\}, \\{a,f\\}, \\{b,c\\}, \\{b,e\\}, \\{c,d\\}, \\{d,e\\}, \\{e,f\\}$.",
+        "نضع $a \\in V_1$؛ جيرانه $b, d, f$ يجب أن تكون في $V_2$.",
+        "نضع $c$ و $e$ في $V_1$؛ جيران $c$ هما $b, d \\in V_2$، وجيران $e$ هي $b, d, f \\in V_2$.",
+        "نتحقق من جميع الحواف الثماني: كلها تصل بين $V_1 = \\{a, c, e\\}$ و $V_2 = \\{b, d, f\\}$ (وهو البيان $K_{3,3}$ بعد حذف الحافة $\\{c, f\\}$)."
+      ],
+      "rubricAr": [
+        "تحديد المجموعتين $V_1 = \\{a, c, e\\}$ و $V_2 = \\{b, d, f\\}$ (1).",
+        "رسم التمثيل ثنائي التجزئة بجميع الحواف الثماني (1)."
+      ],
+      "finalAr": "نعم، $H$ بيان ثنائي التجزئة بالتجزئة $V_1 = \\{a, c, e\\}$ و $V_2 = \\{b, d, f\\}$.",
+      "trapAr": "انتبه لغياب الحافة $\\{c, f\\}$؛ فالرأسان $c$ و $f$ فقط درجتهما $2$ بينما بقية الرؤوس درجتها $3$."
+    }
+  },
+  {
+    "examId": "mid2_45-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1445-1",
+    "examTitleEn": "Midterm 2 1445-1",
+    "term": "1445-1",
+    "qLabel": "Q2 (c)",
+    "qOrder": 6,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.4",
+    "stem": "Determine whether the graph $H$ in (b) is isomorphic to the graph $L$ below.",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "mid2_46-2_packet",
+        "page": 23,
+        "bbox": [
+          390,
+          430,
+          630,
+          575
+        ],
+        "target": "stem",
+        "caption": "Graph H"
+      },
+      {
+        "docId": "mid2_46-2_packet",
+        "page": 23,
+        "bbox": [
+          385,
+          606,
+          640,
+          740
+        ],
+        "target": "stem",
+        "caption": "Graph L"
+      }
+    ],
+    "solution": {
+      "hintAr": "لاحظ أن كلا البيانين ثنائي التجزئة بـ $6$ رؤوس و $8$ حواف (أي $K_{3,3}$ منقوصًا حافة واحدة!)، فطابق الرأسين من الدرجة $2$ ببعضهما.",
+      "methodLabel": "Graph Isomorphism (Explicit Bijection)",
+      "formula": "H \\cong K_{3,3} - \\{c,f\\}, \\qquad L \\cong K_{3,3} - \\{1,4\\}",
+      "stepsAr": [
+        "الثوابت: $|V(H)| = |V(L)| = 6$، و $|E(H)| = |E(L)| = 8$، ومتتالية الدرجات لكليهما $(3, 3, 3, 3, 2, 2)$.",
+        "في $H$: التجزئة $V_1 = \\{a, c, e\\}$ و $V_2 = \\{b, d, f\\}$، والحافة المفقودة من $K_{3,3}$ هي $\\{c, f\\}$. في $L$: التجزئة $U_1 = \\{1, 3, 5\\}$ و $U_2 = \\{2, 4, 6\\}$، والحافة المفقودة من $K_{3,3}$ هي $\\{1, 4\\}$.",
+        "نعرف التقابل $f: V(H) \\to V(L)$ بحيث يرسل $V_1$ إلى $U_2$ و $V_2$ إلى $U_1$ مع $f(c)=4$ و $f(f)=1$: $$f(a)=2, \\quad f(b)=3, \\quad f(c)=4, \\quad f(d)=5, \\quad f(e)=6, \\quad f(f)=1.$$",
+        "نتحقق من جميع الحواف الثماني: $\\{a,b\\}\\mapsto\\{2,3\\}$، $\\{a,d\\}\\mapsto\\{2,5\\}$، $\\{a,f\\}\\mapsto\\{2,1\\}$، $\\{b,c\\}\\mapsto\\{3,4\\}$، $\\{b,e\\}\\mapsto\\{3,6\\}$، $\\{c,d\\}\\mapsto\\{4,5\\}$، $\\{d,e\\}\\mapsto\\{5,6\\}$، $\\{e,f\\}\\mapsto\\{6,1\\}$؛ وجميعها في $E(L)$."
+      ],
+      "rubricAr": [
+        "ذكر تساوي الثوابت وتعريف التقابل $f$ الصحيح (1).",
+        "التحقق من حفظ جميع الحواف الثماني (1)."
+      ],
+      "finalAr": "نعم، $H \\cong L$ بالتقابل $f(a)=2, f(b)=3, f(c)=4, f(d)=5, f(e)=6, f(f)=1$.",
+      "trapAr": "عند التحقق، تأكد أن الحافة المفقودة $\\{c, f\\}$ في $H$ تُرسل بالضبط إلى الحافة المفقودة $\\{4, 1\\}$ في $L$."
+    }
+  },
+  {
+    "examId": "mid2_45-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1445-1",
+    "examTitleEn": "Midterm 2 1445-1",
+    "term": "1445-1",
+    "qLabel": "Q2 (d)",
+    "qOrder": 7,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.4",
+    "stem": "Find the value (values) of $n$ for which $K_{2n}$ is isomorphic to $K_{n,n}$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "من شرط تساوي عدد الحواف في البيانين المتماثلين ساوي $|E(K_{2n})|$ مع $|E(K_{n,n})|$ ثم تحقق من صحة التماثل للقيمة الناتجة.",
+      "methodLabel": "Graph Isomorphism Invariant (Edge Count)",
+      "formula": "|E(K_{2n})| = \\frac{2n(2n-1)}{2} = n(2n-1), \\qquad |E(K_{n,n})| = n^2",
+      "stepsAr": [
+        "لكي يكون $K_{2n} \\cong K_{n,n}$ يجب أن يتساوى عدد الرؤوس (وهو متحقق لأن $2n = n + n$) وعدد الحواف.",
+        "نساوي عدد الحواف: $\\frac{2n(2n-1)}{2} = n^2 \\implies n(2n - 1) = n^2$.",
+        "نبسط: $2n^2 - n - n^2 = 0 \\implies n^2 - n = 0 \\implies n(n - 1) = 0$.",
+        "بما أن $n \\ge 1$ في $K_{n,n}$، فإن الحل الوحيد هو $n = 1$.",
+        "التحقق: عندما $n = 1$، لدينا $K_2$ و $K_{1,1}$، وكلاهما عبارة عن بيان برأسين وحافة واحدة بينهما، إذن $K_2 \\cong K_{1,1}$."
+      ],
+      "rubricAr": [
+        "مساواة عدد الحواف وحل المعادلة لإيجاد $n = 1$ (مع استبعاد $n = 0$) (1).",
+        "التحقق أن $K_2 \\cong K_{1,1}$ (1)."
+      ],
+      "finalAr": "القيمة الوحيدة هي $n = 1$ (حيث $K_2 \\cong K_{1,1}$).",
+      "trapAr": "ملاحظة مفيدة للتحقق السريع: $K_{2n}$ يحتوي مثلثًا لكل $n \\ge 2$، بينما $K_{n,n}$ ثنائي التجزئة لا يحتوي أي دورة فردية أبدًا؛ لذا يستحيل تماثلهما عند $n \\ge 2$."
+    }
+  },
+  {
+    "examId": "mid2_45-1",
+    "examType": "mid2",
+    "examTitleAr": "النصفي الثاني 1445-1",
+    "examTitleEn": "Midterm 2 1445-1",
+    "term": "1445-1",
+    "qLabel": "Q2 (e)",
+    "qOrder": 8,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.2",
+    "stem": "Find the number of edges of the complement of $K_{4,6}$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "استخدم القاعدة $|E(\\overline{G})| = |E(K_{|V|})| - |E(G)|$، أو لاحظ أن متممة $K_{4,6}$ هي اجتماع منفصل لـ $K_4$ و $K_6$.",
+      "methodLabel": "Complement of a Graph",
+      "formula": "|E(\\overline{G})| = \\binom{|V|}{2} - |E(G)|",
+      "stepsAr": [
+        "عدد رؤوس $K_{4,6}$ هو $|V| = 4 + 6 = 10$.",
+        "عدد حواف البيان الكامل $K_{10}$ هو $|E(K_{10})| = \\frac{10 \\times 9}{2} = 45$.",
+        "عدد حواف $K_{4,6}$ هو $|E(K_{4,6})| = 4 \\times 6 = 24$.",
+        "إذن عدد حواف المتممة هو: $|E(\\overline{K_{4,6}})| = 45 - 24 = 21$.",
+        "طريقة بديلة للتحقق: متممة $K_{4,6}$ هي $K_4 \\cup K_6$، وعدد حوافها $\\binom{4}{2} + \\binom{6}{2} = 6 + 15 = 21$."
+      ],
+      "rubricAr": [
+        "حساب $|E(K_{10})| = 45$ و $|E(K_{4,6})| = 24$ (1).",
+        "الطرح للحصول على $|E(\\overline{K_{4,6}})| = 21$ (1)."
+      ],
+      "finalAr": "عدد حواف متممة $K_{4,6}$ هو $21$.",
+      "trapAr": "انتبه لعدم استخدام عدد الرؤوس $6$ أو $4$ بدلاً من المجموع $4 + 6 = 10$ عند حساب حواف $K_{10}$."
+    }
+  }
+]

@@ -1,0 +1,1461 @@
+[
+  {
+    "examId": "final_43-1",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1443هـ (ف1)",
+    "examTitleEn": "Final Exam T1-1443H",
+    "term": "1443-1",
+    "qLabel": "Q1(b)",
+    "qOrder": 1,
+    "points": 2,
+    "chapterId": "ch2",
+    "skillId": "S2.1",
+    "stem": "Suppose $a$, $b$, and $c$ are integers. Prove that if $a$ divides $(b - 1)$ and $a$ divides $(c - 1)$, then $a$ divides $(bc - 1)$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "استخدم تعريف قابلية القسمة: $a \\mid x \\iff x = ka$ لعدد صحيح $k$، ثم احسب $bc - 1$ واستخرج $a$ عاملاً مشتركاً.",
+      "methodLabel": "Direct Proof (البرهان المباشر)",
+      "formula": "a \\mid m \\iff \\exists k \\in \\mathbb{Z}\\; (m = ka)",
+      "stepsAr": [
+        "نفرض أن $a, b, c \\in \\mathbb{Z}$ بحيث $a \\mid (b-1)$ و $a \\mid (c-1)$ (مع $a \\neq 0$ حسب التعريف الشائع لقابلية القسمة).",
+        "من تعريف القسمة يوجد عددان صحيحان $k, h \\in \\mathbb{Z}$ بحيث: $b - 1 = ka \\implies b = ka + 1$، و $c - 1 = ha \\implies c = ha + 1$.",
+        "نعوّض $b$ و $c$ في المقدار $bc - 1$:",
+        "$$bc - 1 = (ka + 1)(ha + 1) - 1 = kha^2 + ka + ha + 1 - 1 = kha^2 + ka + ha$$",
+        "نستخرج $a$ عاملاً مشتركاً: $bc - 1 = (kha + k + h)a$.",
+        "بما أن $k, h, a \\in \\mathbb{Z}$ فإن $M = kha + k + h \\in \\mathbb{Z}$، إذن $bc - 1 = Ma$ ومنه $a \\mid (bc - 1)$."
+      ],
+      "rubricAr": [
+        "كتابة الفرض بصيغة $b - 1 = ka$ و $c - 1 = ha$ مع ذكر $k, h \\in \\mathbb{Z}$ (0.5 درجة).",
+        "التعويض الصحيح في $bc - 1$ وفك الأقواس (0.5 درجة).",
+        "استخراج $a$ عاملاً مشتركاً وإثبات أن المعامل عدد صحيح $M \\in \\mathbb{Z}$ (1 درجة)."
+      ],
+      "finalAr": "تم إثبات أن $bc - 1 = (kha + k + h)a$ مع $(kha + k + h) \\in \\mathbb{Z}$، إذن $a \\mid (bc - 1)$.",
+      "trapAr": "استخدم متغيرين صحيحين مختلفين ($k$ و $h$) ولا تفترض أن لهما نفس القيمة!"
+    }
+  },
+  {
+    "examId": "final_44-2",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1444هـ (ف2)",
+    "examTitleEn": "Final Exam T2-1444H",
+    "term": "1444-2",
+    "qLabel": "Q1(c)",
+    "qOrder": 2,
+    "points": 3,
+    "chapterId": "ch2",
+    "skillId": "S2.2",
+    "stem": "Suppose $m$ and $n$ are integers. Use a proof by contraposition to show that: if $4 \\mid (m^2 + n^2)$, then $m$ or $n$ is even.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "عكس النقيض للعبارة $p \\to q$ هو $\\neg q \\to \\neg p$. تذكّر قانون دي مورغان عند نفي (or) يتحوّل إلى (and).",
+      "methodLabel": "Proof by Contraposition (البرهان بعكس النقيض)",
+      "formula": "(p \\to q) \\equiv (\\neg q \\to \\neg p)",
+      "stepsAr": [
+        "نحدّد العبارتين: $p$: $4 \\mid (m^2 + n^2)$، و $q$: $m$ زوجي أو $n$ زوجي.",
+        "نفي النتيجة $\\neg q$: كل من $m$ و $n$ عدد فردي (أي $m$ odd **and** $n$ odd).",
+        "بفرض $\\neg q$، يوجد $k, h \\in \\mathbb{Z}$ بحيث $m = 2k + 1$ و $n = 2h + 1$.",
+        "نحسب $m^2 + n^2$:",
+        "$$m^2 + n^2 = (2k+1)^2 + (2h+1)^2 = (4k^2 + 4k + 1) + (4h^2 + 4h + 1)$$",
+        "$$m^2 + n^2 = 4(k^2 + k + h^2 + h) + 2 = 4M + 2 \\quad (M = k^2+k+h^2+h \\in \\mathbb{Z})$$",
+        "بما أن باقي قسمة $m^2 + n^2$ على $4$ هو $2 \\neq 0$، فإن $4 \\nmid (m^2 + n^2)$، أي أن $\\neg p$ صحيحة.",
+        "إذن $\\neg q \\to \\neg p$ صحيحة، وبالتكافؤ المنطقي تكون العبارة الأصلية $p \\to q$ صحيحة."
+      ],
+      "rubricAr": [
+        "تحديد $\\neg q$ بشكل صحيح: كلا العددين فرديان (1 درجة).",
+        "فك التربيع والوصول إلى الصورة $4M + 2$ مع $M \\in \\mathbb{Z}$ (1.5 درجة).",
+        "استنتاج $4 \\nmid (m^2 + n^2)$ وختم البرهان بالتكافؤ (0.5 درجة)."
+      ],
+      "finalAr": "إذا كان $m$ و $n$ فرديين فإن $m^2 + n^2 = 4M + 2$ فلا يقبل القسمة على $4$، إذن بعكس النقيض العبارة صحيحة.",
+      "trapAr": "أشهر خطأ هو نفي «$m$ أو $n$ زوجي» إلى «$m$ أو $n$ فردي». الصحيح بقانون دي مورغان هو «$m$ فردي **و** $n$ فردي»."
+    }
+  },
+  {
+    "examId": "final_45-1",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1445هـ (ف1)",
+    "examTitleEn": "Final Exam S1-1445H",
+    "term": "1445-1",
+    "qLabel": "Q1(c)",
+    "qOrder": 3,
+    "points": 3,
+    "chapterId": "ch2",
+    "skillId": "S2.2",
+    "stem": "Suppose $a$ and $b$ are integers. Use contraposition to prove that if $a^2 - b^2 = 33$, then $a$ is even or $b$ is even.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "ابدأ بنفي النتيجة: افرض أن $a$ و $b$ كلاهما فرديان، ثم أثبت أن $a^2 - b^2$ سيكون زوجياً (أي لا يمكن أن يساوي $33$).",
+      "methodLabel": "Proof by Contraposition (البرهان بعكس النقيض)",
+      "formula": "(p \\to q) \\equiv (\\neg q \\to \\neg p)",
+      "stepsAr": [
+        "نحدّد: $p$: $a^2 - b^2 = 33$، و $q$: $a$ زوجي أو $b$ زوجي.",
+        "نفي النتيجة $\\neg q$: $a$ فردي **و** $b$ فردي (بقانون دي مورغان).",
+        "إذن يوجد عددان صحيحان $k, h \\in \\mathbb{Z}$ بحيث $a = 2k + 1$ و $b = 2h + 1$.",
+        "نعوّض في $a^2 - b^2$:",
+        "$$a^2 - b^2 = (2k+1)^2 - (2h+1)^2 = (4k^2 + 4k + 1) - (4h^2 + 4h + 1)$$",
+        "$$a^2 - b^2 = 4(k^2 + k - h^2 - h) = 2\\bigl(2(k^2 + k - h^2 - h)\\bigr)$$",
+        "بما أن $2(k^2 + k - h^2 - h) \\in \\mathbb{Z}$ فإن $a^2 - b^2$ عدد زوجي (وحتى مضاعف للعدد $4$).",
+        "وبما أن $33$ عدد فردي، فإن $a^2 - b^2 \\neq 33$، أي أن $\\neg p$ صحيحة. إذن $\\neg q \\to \\neg p$ ومنه $p \\to q$ صحيحة."
+      ],
+      "rubricAr": [
+        "كتابة $\\neg q$ الصحيحة (كلاهما فرديان) مع $k, h \\in \\mathbb{Z}$ (1 درجة).",
+        "حساب $a^2 - b^2 = 4(k^2 + k - h^2 - h)$ وإثبات أنه زوجي (1.5 درجة).",
+        "استنتاج $a^2 - b^2 \\neq 33$ لأن $33$ فردي وختم البرهان (0.5 درجة)."
+      ],
+      "finalAr": "عندما يكون $a, b$ فرديين فإن $a^2 - b^2$ يكون مضاعفاً للعدد $4$ (زوجياً) فلا يساوي $33$، إذن بعكس النقيض العبارة صحيحة.",
+      "trapAr": "لا تنسَ أن تبيّن صراحةً لماذا $4(k^2+k-h^2-h) \\neq 33$: لأن الطرف الأيسر زوجي (أو يقبل القسمة على $4$) بينما $33$ فردي."
+    }
+  },
+  {
+    "examId": "final_44-3",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1444هـ (ف3)",
+    "examTitleEn": "Final Exam T3-1444H",
+    "term": "1444-3",
+    "qLabel": "Q1(c)",
+    "qOrder": 4,
+    "points": 2,
+    "chapterId": "ch2",
+    "skillId": "S2.2",
+    "stem": "Suppose $m$, $n$, and $l$ are integers. Use contraposition to prove that if $l \\nmid (mn + l^2)$, then $l \\nmid n$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "نفي $l \\nmid n$ هو $l \\mid n$، وعندها اكتب $n = kl$ وعوّضها في $mn + l^2$.",
+      "methodLabel": "Proof by Contraposition (البرهان بعكس النقيض)",
+      "formula": "\\neg(l \\nmid n) \\equiv (l \\mid n)",
+      "stepsAr": [
+        "نحدّد: $p$: $l \\nmid (mn + l^2)$، و $q$: $l \\nmid n$.",
+        "نفرض $\\neg q$: أي $l \\mid n$. (مع $l \\neq 0$ حسب تعريف القسمة).",
+        "من تعريف قابلية القسمة يوجد $k \\in \\mathbb{Z}$ بحيث $n = kl$.",
+        "نعوّض في المقدار $mn + l^2$:",
+        "$$mn + l^2 = m(kl) + l^2 = (mk + l)l$$",
+        "بما أن $m, k, l \\in \\mathbb{Z}$ فإن $h = mk + l \\in \\mathbb{Z}$، إذن $mn + l^2 = hl$ ومنه $l \\mid (mn + l^2)$، أي $\\neg p$ صحيحة.",
+        "بما أن $\\neg q \\to \\neg p$ صحيحة، فإن العبارة الأصلية $p \\to q$ صحيحة."
+      ],
+      "rubricAr": [
+        "تحديد $\\neg q$: $l \\mid n \\implies n = kl$ مع $k \\in \\mathbb{Z}$ (0.5 درجة).",
+        "التعويض وإخراج $l$ عاملاً مشتركاً للحصول على $(mk+l)l$ (1 درجة).",
+        "استنتاج $l \\mid (mn+l^2)$ أي $\\neg p$ وختم البرهان (0.5 درجة)."
+      ],
+      "finalAr": "إذا كان $l \\mid n$ فإن $mn + l^2 = (mk + l)l$ أي $l \\mid (mn + l^2)$، وبعكس النقيض العبارة صحيحة.",
+      "trapAr": "انتبه لاختلاف الإشارات واتجاه الرمز: $\\mid$ تعني «يقسم»، أما $\\nmid$ فتعني «لا يقسم»."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1444هـ (ف1)",
+    "examTitleEn": "Final Exam T1-1444H",
+    "term": "1444-1",
+    "qLabel": "Q1(c)",
+    "qOrder": 5,
+    "points": 2,
+    "chapterId": "ch2",
+    "skillId": "S2.3",
+    "stem": "Prove by contradiction: For $m \\in \\mathbb{Z}$, if $m^2 - 3m + 5$ is even, then $m$ is even.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "في البرهان بالتناقض للعبارة $p \\to q$ نفرض أن $p$ و $\\neg q$ صحيحان معاً ثم نستنتج تناقضاً.",
+      "methodLabel": "Proof by Contradiction (البرهان بالتناقض)",
+      "formula": "\\neg(p \\to q) \\equiv (p \\land \\neg q)",
+      "stepsAr": [
+        "نفرض لأجل التناقض أن $p$ صحيحة و $\\neg q$ صحيحة معاً، أي:",
+        "$(*)$: $m^2 - 3m + 5$ عدد زوجي، **و** $m$ عدد فردي.",
+        "بما أن $m$ فردي، يوجد $k \\in \\mathbb{Z}$ بحيث $m = 2k + 1$.",
+        "نعوّض $m = 2k + 1$ في $m^2 - 3m + 5$:",
+        "$$m^2 - 3m + 5 = (2k+1)^2 - 3(2k+1) + 5 = (4k^2 + 4k + 1) - 6k - 3 + 5$$",
+        "$$= 4k^2 - 2k + 3 = 2(2k^2 - k + 1) + 1$$",
+        "بما أن $h = 2k^2 - k + 1 \\in \\mathbb{Z}$ فإن $m^2 - 3m + 5 = 2h + 1$ عدد فردي.",
+        "وهذا **تناقض** مع الفرض $(*)$ القائل إن $m^2 - 3m + 5$ عدد زوجي. إذن العبارة الأصلية صحيحة."
+      ],
+      "rubricAr": [
+        "كتابة فرض التناقض كاملاً: $p$ صحيحة و $m = 2k + 1$ فردي (0.5 درجة).",
+        "التعويض الصحيح والوصول إلى الصورة $2(2k^2 - k + 1) + 1$ (1 درجة).",
+        "التصريح بالتناقض مع كون $m^2 - 3m + 5$ زوجياً وختم البرهان (0.5 درجة)."
+      ],
+      "finalAr": "الوصول إلى أن $m^2 - 3m + 5 = 2h + 1$ (فردي) يناقض الفرض بأنه زوجي، إذن $m$ يجب أن يكون زوجياً.",
+      "trapAr": "لا تخلط بين البرهان بالتناقض وعكس النقيض: في التناقض تفترض كلاً من $p$ و $\\neg q$ معاً وتصل إلى تناقض صريح."
+    }
+  },
+  {
+    "examId": "final_43-1",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1443هـ (ف1)",
+    "examTitleEn": "Final Exam T1-1443H",
+    "term": "1443-1",
+    "qLabel": "Q1(c)",
+    "qOrder": 6,
+    "points": 4,
+    "chapterId": "ch2",
+    "skillId": "S2.5",
+    "stem": "Use induction to show that $1 + 5 + 9 + \\dots + (4n - 3) = n(2n - 1)$ for all $n \\ge 1$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "طبّق خطوتي الاستقراء الرياضي: (1) خطوة الأساس عند $n=1$، (2) خطوة الاستقراء بفرض صحة $P(k)$ وإضافة الحد $4(k+1)-3$ للطرفين.",
+      "methodLabel": "Mathematical Induction (الاستقراء الرياضي)",
+      "formula": "P(1) \\land \\forall k \\ge 1\\,(P(k) \\to P(k+1)) \\implies \\forall n \\ge 1\\,P(n)",
+      "stepsAr": [
+        "لتكن $P(n)$: $1 + 5 + 9 + \\dots + (4n - 3) = n(2n - 1)$.",
+        "**خطوة الأساس (Basis Step):** عند $n = 1$:",
+        "$\\text{LHS} = 4(1) - 3 = 1$، و $\\text{RHS} = 1(2(1) - 1) = 1$. إذن $\\text{LHS} = \\text{RHS}$ و $P(1)$ صحيحة.",
+        "**خطوة الاستقراء (Inductive Step):** نفرض أن $P(k)$ صحيحة لعدد صحيح $k \\ge 1$:",
+        "$$1 + 5 + 9 + \\dots + (4k - 3) = k(2k - 1) \\qquad (*)$$",
+        "نريد إثبات $P(k+1)$: $1 + 5 + 9 + \\dots + (4k - 3) + [4(k+1)-3] = (k+1)[2(k+1)-1] = (k+1)(2k+1)$.",
+        "نضيف الحد $4(k+1) - 3 = 4k + 1$ إلى طرفي $(*)$:",
+        "$$\\text{LHS} = k(2k - 1) + (4k + 1) = 2k^2 - k + 4k + 1 = 2k^2 + 3k + 1$$",
+        "نحلّل المقدار: $2k^2 + 3k + 1 = (k+1)(2k+1) = (k+1)[2(k+1)-1] = \\text{RHS}$.",
+        "إذن $P(k+1)$ صحيحة، وبالاستقراء الرياضي تكون $P(n)$ صحيحة لجميع $n \\ge 1$."
+      ],
+      "rubricAr": [
+        "إثبات خطوة الأساس $P(1)$ بالتعويض في الطرفين (1 درجة).",
+        "كتابة فرضية الاستقراء $P(k)$ والهدف $P(k+1)$ بوضوح (1 درجة).",
+        "إضافة الحد $(4k+1)$ للطرفين والتبسيط والتحليل إلى $(k+1)(2k+1)$ (2 درجة)."
+      ],
+      "finalAr": "بالاستقراء الرياضي: $1 + 5 + 9 + \\dots + (4n - 3) = n(2n - 1)$ لجميع الأعداد الصحيحة $n \\ge 1$.",
+      "trapAr": "اكتب صراحةً الهدف عند $k+1$ وهو $(k+1)(2k+1)$ حتى تتأكد من صحة التحليل الجبري."
+    }
+  },
+  {
+    "examId": "final_42-1",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1442هـ (ف1)",
+    "examTitleEn": "Final Exam T1-1442H",
+    "term": "1442-1",
+    "qLabel": "Q1(2)",
+    "qOrder": 7,
+    "points": 4,
+    "chapterId": "ch2",
+    "skillId": "S2.5",
+    "stem": "Show that: $$\\frac{1}{1(2)} + \\frac{1}{2(3)} + \\dots + \\frac{1}{n(n+1)} = \\frac{n}{n+1}$$ for all integers $n \\ge 1$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "في خطوة الاستقراء أضف الحد $\\frac{1}{(k+1)(k+2)}$ إلى الطرفين ووحّد المقامات.",
+      "methodLabel": "Mathematical Induction (الاستقراء الرياضي)",
+      "formula": "\\frac{k}{k+1} + \\frac{1}{(k+1)(k+2)} = \\frac{k(k+2)+1}{(k+1)(k+2)} = \\frac{(k+1)^2}{(k+1)(k+2)}",
+      "stepsAr": [
+        "لتكن $P(n)$: $\\frac{1}{1(2)} + \\frac{1}{2(3)} + \\dots + \\frac{1}{n(n+1)} = \\frac{n}{n+1}$.",
+        "**خطوة الأساس:** عند $n = 1$: $\\text{LHS} = \\frac{1}{1(2)} = \\frac{1}{2}$، و $\\text{RHS} = \\frac{1}{1+1} = \\frac{1}{2}$. إذن $P(1)$ صحيحة.",
+        "**خطوة الاستقراء:** ليكن $k \\in \\mathbb{Z}$ بحيث $k \\ge 1$، ونفرض أن **$P(k)$** صحيحة (ملاحظة: الحل اليدوي في الورقة كتب سهواً «assume $P(k+1)$» قبل كتابة معادلة $P(k)$ الصحيحة):",
+        "$$\\frac{1}{1(2)} + \\frac{1}{2(3)} + \\dots + \\frac{1}{k(k+1)} = \\frac{k}{k+1} \\qquad (*)$$",
+        "نريد إثبات $P(k+1)$: $\\frac{1}{1(2)} + \\dots + \\frac{1}{k(k+1)} + \\frac{1}{(k+1)(k+2)} = \\frac{k+1}{k+2}$.",
+        "بالتعويض من $(*)$ وتوحيد المقامات:",
+        "$$\\text{LHS} = \\frac{k}{k+1} + \\frac{1}{(k+1)(k+2)} = \\frac{k(k+2) + 1}{(k+1)(k+2)} = \\frac{k^2 + 2k + 1}{(k+1)(k+2)} = \\frac{(k+1)^2}{(k+1)(k+2)} = \\frac{k+1}{k+2}$$",
+        "إذن $P(k+1)$ صحيحة، وبمبدأ الاستقراء الرياضي تكون $P(n)$ صحيحة لجميع $n \\ge 1$."
+      ],
+      "rubricAr": [
+        "إثبات خطوة الأساس $P(1)$ (1 درجة).",
+        "كتابة فرضية الاستقراء $P(k)$ الصحيحة والهدف $P(k+1)$ (1 درجة).",
+        "توحيد المقامات واختصار $(k+1)$ للوصول إلى $\\frac{k+1}{k+2}$ (2 درجة)."
+      ],
+      "finalAr": "بالاستقراء الرياضي تتحقق المتطابقة $\\sum_{i=1}^{n} \\frac{1}{i(i+1)} = \\frac{n}{n+1}$ لجميع $n \\ge 1$.",
+      "trapAr": "تصحيح خطأ في الحل اليدوي: الصحيح هو افتراض صحة $P(k)$ وليس $P(k+1)$! وأثناء التبسيط نختصر $(k+1)$ بأمان لأن $k \\ge 1 \\implies k+1 \\neq 0$."
+    }
+  },
+  {
+    "examId": "final_44-2",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1444هـ (ف2)",
+    "examTitleEn": "Final Exam T2-1444H",
+    "term": "1444-2",
+    "qLabel": "Q1(b)",
+    "qOrder": 8,
+    "points": 4,
+    "chapterId": "ch2",
+    "skillId": "S2.5",
+    "stem": "Use induction to show that $4 + 12 + 20 + \\dots + (8n - 4) = (2n)^2$ for all $n \\ge 1$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "لاحظ أن الطرف الأيمن هو $(2n)^2 = 4n^2$، وفي خطوة الاستقراء أضف الحد $8(k+1)-4 = 8k+4$.",
+      "methodLabel": "Mathematical Induction (الاستقراء الرياضي)",
+      "formula": "4k^2 + 8k + 4 = 4(k+1)^2 = (2(k+1))^2",
+      "stepsAr": [
+        "لتكن $P(n)$: $4 + 12 + 20 + \\dots + (8n - 4) = (2n)^2$.",
+        "**خطوة الأساس:** عند $n = 1$: $\\text{LHS} = 8(1) - 4 = 4$، و $\\text{RHS} = (2 \\cdot 1)^2 = 4$. إذن $P(1)$ صحيحة.",
+        "**خطوة الاستقراء:** نفرض صحة $P(k)$ لعدد صحيح $k \\ge 1$:",
+        "$$4 + 12 + 20 + \\dots + (8k - 4) = (2k)^2 = 4k^2 \\qquad (*)$$",
+        "نريد إثبات $P(k+1)$: $4 + 12 + 20 + \\dots + (8k - 4) + [8(k+1) - 4] = [2(k+1)]^2$.",
+        "نضيف الحد الجديد $8(k+1) - 4 = 8k + 4$ إلى طرفي $(*)$:",
+        "$$\\text{LHS} = 4k^2 + 8k + 4 = 4(k^2 + 2k + 1) = 4(k+1)^2 = [2(k+1)]^2 = \\text{RHS}$$",
+        "إذن $P(k+1)$ صحيحة، وبالاستقراء الرياضي تكون $P(n)$ صحيحة لجميع $n \\ge 1$."
+      ],
+      "rubricAr": [
+        "التحقق من خطوة الأساس $P(1)$ (1 درجة).",
+        "كتابة فرضية الاستقراء $P(k)$ والهدف $P(k+1)$ (1 درجة).",
+        "إضافة $(8k+4)$ وتحليل $4k^2+8k+4 = [2(k+1)]^2$ (2 درجة)."
+      ],
+      "finalAr": "بالاستقراء الرياضي: $4 + 12 + 20 + \\dots + (8n - 4) = (2n)^2$ لجميع $n \\ge 1$.",
+      "trapAr": "انتبه إلى أن $(2n)^2 = 4n^2$ وليس $2n^2$!"
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1444هـ (ف1)",
+    "examTitleEn": "Final Exam T1-1444H",
+    "term": "1444-1",
+    "qLabel": "Q1(b)",
+    "qOrder": 9,
+    "points": 4,
+    "chapterId": "ch2",
+    "skillId": "S2.5",
+    "stem": "Use induction to show the following for every $n \\ge 1$: $$2 + 8 + 14 + \\dots + (6n - 4) = n(3n - 1).$$",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "الحد الجديد عند $n = k+1$ هو $6(k+1) - 4 = 6k + 2$.",
+      "methodLabel": "Mathematical Induction (الاستقراء الرياضي)",
+      "formula": "k(3k-1) + (6k+2) = 3k^2 + 5k + 2 = (k+1)(3k+2)",
+      "stepsAr": [
+        "لتكن $P(n)$: $2 + 8 + 14 + \\dots + (6n - 4) = n(3n - 1)$.",
+        "**خطوة الأساس:** عند $n = 1$: $\\text{LHS} = 6(1) - 4 = 2$، و $\\text{RHS} = 1(3(1) - 1) = 2$. إذن $P(1)$ صحيحة.",
+        "**خطوة الاستقراء:** نفرض صحة $P(k)$ لعدد صحيح $k \\ge 1$:",
+        "$$2 + 8 + 14 + \\dots + (6k - 4) = k(3k - 1) \\qquad (*)$$",
+        "نريد إثبات $P(k+1)$: $2 + 8 + 14 + \\dots + (6k - 4) + [6(k+1) - 4] = (k+1)[3(k+1) - 1] = (k+1)(3k + 2)$.",
+        "نضيف الحد الجديد $6(k+1) - 4 = 6k + 2$ إلى طرفي $(*)$:",
+        "$$\\text{LHS} = k(3k - 1) + (6k + 2) = 3k^2 - k + 6k + 2 = 3k^2 + 5k + 2$$",
+        "نحلّل: $3k^2 + 5k + 2 = (k+1)(3k+2) = (k+1)[3(k+1)-1] = \\text{RHS}$.",
+        "إذن $P(k+1)$ صحيحة، وبالاستقراء الرياضي تكون $P(n)$ صحيحة لجميع $n \\ge 1$."
+      ],
+      "rubricAr": [
+        "خطوة الأساس $P(1)$ صحيحة (1 درجة).",
+        "كتابة فرضية الاستقراء والهدف عند $k+1$ (1 درجة).",
+        "إضافة $(6k+2)$ والتبسيط والتحليل الصحيح إلى $(k+1)(3k+2)$ (2 درجة)."
+      ],
+      "finalAr": "بالاستقراء الرياضي: $2 + 8 + 14 + \\dots + (6n - 4) = n(3n - 1)$ لجميع $n \\ge 1$.",
+      "trapAr": "تحقق من الحد الجديد بعناية: $6(k+1)-4 = 6k+6-4 = 6k+2$ وليس $6k-3$."
+    }
+  },
+  {
+    "examId": "final_44-2",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1444هـ (ف2)",
+    "examTitleEn": "Final Exam T2-1444H",
+    "term": "1444-2",
+    "qLabel": "Q4(a)",
+    "qOrder": 10,
+    "points": 2,
+    "chapterId": "ch5",
+    "skillId": "S5.4",
+    "stem": "For the graph $I$ shown below, find a spanning tree with root $v$:",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "using depth-first search; (1 pt)",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "using breadth-first search. (1 pt)",
+        "points": 1
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "ex_ch2_proofs",
+        "page": 10,
+        "bbox": [
+          415,
+          145,
+          688,
+          272
+        ],
+        "target": "stem",
+        "caption": "Graph I with vertices u, v, w, x, y, z"
+      }
+    ],
+    "solution": {
+      "hintAr": "حواف الرسم $I$: $\\{uv, ux, uy, vw, vz, wx, wz, xy, yz\\}$. رتّب الجيران أبجدياً في كل من DFS و BFS للحصول على شجرة قياسية واضحة.",
+      "methodLabel": "Spanning Trees (DFS & BFS)",
+      "formula": "|E(T)| = |V| - 1 = 6 - 1 = 5",
+      "stepsAr": [
+        "قائمة المجاورة للرسم $I$ (مرتّبة أبجدياً): $N(u)=\\{v,x,y\\}$، $N(v)=\\{u,w,z\\}$، $N(w)=\\{v,x,z\\}$، $N(x)=\\{u,w,y\\}$، $N(y)=\\{u,x,z\\}$، $N(z)=\\{v,w,y\\}$.",
+        "**(i) بحث العمق أولاً (DFS) من الجذر $v$ (بالترتيب الأبجدي):**",
+        "نبدأ من $v \\to u \\to x \\to w \\to z \\to y$.",
+        "حواف شجرة DFS: $E(T_{\\text{DFS}}) = \\{\\{v,u\\}, \\{u,x\\}, \\{x,w\\}, \\{w,z\\}, \\{z,y\\}\\}$ (5 حواف، بدون دورات، تشمل جميع الرؤوس).",
+        "*(ملاحظة: المسار البديل $v \\to u \\to x \\to y \\to z \\to w$ المرسوم في الحل اليدوي يُعدّ أيضاً شجرة DFS صحيحة إذا اختير $y$ قبل $w$ عند $x$.)*",
+        "**(ii) بحث العرض أولاً (BFS) من الجذر $v$ (بالترتيب الأبجدي):**",
+        "المستوى 0: $v$. المستوى 1 (جيران $v$): $u, w, z$ عبر الحواف $\\{v,u\\}, \\{v,w\\}, \\{v,z\\}$.",
+        "المستوى 2 (من $u$ أولاً): الجاران غير المزارين $x, y$ عبر $\\{u,x\\}, \\{u,y\\}$.",
+        "حواف شجرة BFS: $E(T_{\\text{BFS}}) = \\{\\{v,u\\}, \\{v,w\\}, \\{v,z\\}, \\{u,x\\}, \\{u,y\\}\\}$.",
+        "*(ملاحظة على الحل اليدوي: الورقة كتبت الترقيم `(ii)` مرتين بالخطأ، وطبّقت BFS بترتيب أبجدي عكسي $v \\to w,z,u$ فحصلت على شجرة BFS بديلة صحيحة أيضاً.)*"
+      ],
+      "rubricAr": [
+        "إيجاد شجرة ممتدة صحيحة بطريقة DFS تتضمن 5 حواف وتبدأ من $v$ (1 درجة).",
+        "إيجاد شجرة ممتدة صحيحة بطريقة BFS (مستوى بمستوى) تتضمن 5 حواف وتبدأ من $v$ (1 درجة)."
+      ],
+      "finalAr": "DFS (أبجدياً): $\\{vu, ux, xw, wz, zy\\}$. BFS (أبجدياً): $\\{vu, vw, vz, ux, uy\\}$.",
+      "trapAr": "الشجرة الممتدة لأي رسم متصل من $n$ رأس يجب أن تحتوي على $n-1$ حافة بالضبط بدون أي دورة. الحل اليدوي كرّر الرقم `(ii)` للفرعين بدلاً من `(i)` و `(ii)`."
+    }
+  },
+  {
+    "examId": "final_42-1",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1442هـ (ف1)",
+    "examTitleEn": "Final Exam T1-1442H",
+    "term": "1442-1",
+    "qLabel": "Q3(2)",
+    "qOrder": 11,
+    "points": 2,
+    "chapterId": "ch5",
+    "skillId": "S5.4",
+    "stem": "For the graph $G$ below, find a spanning tree with root $a$:",
+    "subparts": [
+      {
+        "label": "(a)",
+        "text": "using depth-first search; (1 pt)",
+        "points": 1
+      },
+      {
+        "label": "(b)",
+        "text": "using breadth-first search. (1 pt)",
+        "points": 1
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "ex_ch2_proofs",
+        "page": 11,
+        "bbox": [
+          475,
+          182,
+          748,
+          268
+        ],
+        "target": "stem",
+        "caption": "Graph G with vertices a, b, c, d, e, f"
+      }
+    ],
+    "solution": {
+      "hintAr": "استخرج حواف الرسم $G$ بدقة: $a$ يتصل بـ $b, f$، و $d$ يتصل فقط بـ $e$. ثم طبّق DFS (غوصاً) و BFS (طابوراً).",
+      "methodLabel": "Spanning Trees (DFS & BFS)",
+      "formula": "|E(T)| = |V| - 1 = 6 - 1 = 5",
+      "stepsAr": [
+        "قائمة المجاورة للرسم $G$ (مرتّبة أبجدياً): $N(a)=\\{b,f\\}$، $N(b)=\\{a,c,e,f\\}$، $N(c)=\\{b,f\\}$، $N(d)=\\{e\\}$، $N(e)=\\{b,d,f\\}$، $N(f)=\\{a,b,c,e\\}$.",
+        "**(a) شجرة DFS من الجذر $a$ (بالترتيب الأبجدي):**",
+        "$a \\to b \\to c \\to f \\to e \\to d$.",
+        "الحواف: $E(T_{\\text{DFS}}) = \\{\\{a,b\\}, \\{b,c\\}, \\{c,f\\}, \\{f,e\\}, \\{e,d\\}\\}$.",
+        "**(b) شجرة BFS من الجذر $a$ (بالترتيب الأبجدي):**",
+        "المستوى 0: $a$.",
+        "المستوى 1 (جيران $a$): $b, f$ عبر $\\{a,b\\}, \\{a,f\\}$.",
+        "المستوى 2 (من $b$): الجاران غير المزارين $c, e$ عبر $\\{b,c\\}, \\{b,e\\}$. (لا يوجد جيران غير مزارين لـ $f$).",
+        "المستوى 3 (من $e$): الجار غير المزار $d$ عبر $\\{e,d\\}$.",
+        "الحواف: $E(T_{\\text{BFS}}) = \\{\\{a,b\\}, \\{a,f\\}, \\{b,c\\}, \\{b,e\\}, \\{e,d\\}\\}$."
+      ],
+      "rubricAr": [
+        "بناء شجرة DFS من الجذر $a$ بـ 5 حواف صحيحة (1 درجة).",
+        "بناء شجرة BFS من الجذر $a$ بـ 5 حواف صحيحة وفق المستويات (1 درجة)."
+      ],
+      "finalAr": "DFS: $\\{ab, bc, cf, fe, ed\\}$. BFS: $\\{ab, af, bc, be, ed\\}$.",
+      "trapAr": "لا تضع حافة وهمية بين $d$ و $c$ أو $a$؛ الرأس $d$ درجته 1 وموصول بـ $e$ فقط."
+    }
+  },
+  {
+    "examId": "final_43-1",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1443هـ (ف1)",
+    "examTitleEn": "Final Exam T1-1443H",
+    "term": "1443-1",
+    "qLabel": "Q4(a)",
+    "qOrder": 12,
+    "points": 2,
+    "chapterId": "ch5",
+    "skillId": "S5.4",
+    "stem": "For the graph $H$ below, find a spanning tree with root $r$:",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "using depth-first search; (1 pt)",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "using breadth-first search. (1 pt)",
+        "points": 1
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "ex_ch2_proofs",
+        "page": 12,
+        "bbox": [
+          465,
+          112,
+          636,
+          212
+        ],
+        "target": "stem",
+        "caption": "Graph H with vertices i, j, k, l, m, r"
+      }
+    ],
+    "solution": {
+      "hintAr": "الرأس $r$ في الأعلى يتصل بـ $m$ و $l$ فقط. تذكّر التراجع (backtracking) في DFS عندما تصل لطريق مسدود.",
+      "methodLabel": "Spanning Trees (DFS & BFS)",
+      "formula": "|E(T)| = |V| - 1 = 6 - 1 = 5",
+      "stepsAr": [
+        "قائمة المجاورة للرسم $H$ (مرتّبة أبجدياً): $N(i)=\\{j,m\\}$، $N(j)=\\{i,k,l,m\\}$، $N(k)=\\{j,l\\}$، $N(l)=\\{j,k,r\\}$، $N(m)=\\{i,j,r\\}$، $N(r)=\\{l,m\\}$.",
+        "**(i) شجرة DFS من الجذر $r$ (بالترتيب الأبجدي):**",
+        "$r \\to l \\to j \\to i \\to m$. عند $m$ كل جيرانه ($i, j, r$) زيروا، فنتراجع إلى $i$ ثم إلى $j$، ونزور $k$ عبر $\\{j,k\\}$.",
+        "الحواف: $E(T_{\\text{DFS}}) = \\{\\{r,l\\}, \\{l,j\\}, \\{j,i\\}, \\{i,m\\}, \\{j,k\\}\\}$.",
+        "**(ii) شجرة BFS من الجذر $r$ (بالترتيب الأبجدي):**",
+        "المستوى 0: $r$.",
+        "المستوى 1 (جيران $r$): $l, m$ عبر $\\{r,l\\}, \\{r,m\\}$.",
+        "المستوى 2 (من $l$): $j, k$ عبر $\\{l,j\\}, \\{l,k\\}$. (من $m$): $i$ عبر $\\{m,i\\}$.",
+        "الحواف: $E(T_{\\text{BFS}}) = \\{\\{r,l\\}, \\{r,m\\}, \\{l,j\\}, \\{l,k\\}, \\{m,i\\}\\}$."
+      ],
+      "rubricAr": [
+        "إيجاد شجرة DFS صحيحة تشمل جميع الرؤوس الـ 6 بـ 5 حواف مع تراجع سليم (1 درجة).",
+        "إيجاد شجرة BFS صحيحة مستوى بمستوى بـ 5 حواف (1 درجة)."
+      ],
+      "finalAr": "DFS: $\\{rl, lj, ji, im, jk\\}$. BFS: $\\{rl, rm, lj, lk, mi\\}$.",
+      "trapAr": "في DFS بعد زيارة $m$ لا يمكنك القفز من $m$ إلى $k$ مباشرةً لعدم وجود حافة بينهما؛ يجب التراجع إلى $j$."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1444هـ (ف1)",
+    "examTitleEn": "Final Exam T1-1444H",
+    "term": "1444-1",
+    "qLabel": "Q4(a)",
+    "qOrder": 13,
+    "points": 2,
+    "chapterId": "ch5",
+    "skillId": "S5.4",
+    "stem": "For the graph $L$ below, find a spanning tree with root $r$:",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "using depth-first search; (1 pt)",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "using breadth-first search. (1 pt)",
+        "points": 1
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "ex_ch2_proofs",
+        "page": 13,
+        "bbox": [
+          458,
+          174,
+          718,
+          278
+        ],
+        "target": "stem",
+        "caption": "Graph L with vertices q, r, s, t, u, v"
+      }
+    ],
+    "solution": {
+      "hintAr": "لاحظ أن الحافة $\\{q,r\\}$ جسر (bridge) يقود إلى الفرع $q - v$. ابدأ من $r$ وطبّق DFS ثم BFS.",
+      "methodLabel": "Spanning Trees (DFS & BFS)",
+      "formula": "|E(T)| = |V| - 1 = 6 - 1 = 5",
+      "stepsAr": [
+        "قائمة المجاورة للرسم $L$ (مرتّبة أبجدياً): $N(q)=\\{r,v\\}$، $N(r)=\\{q,s,t\\}$، $N(s)=\\{r,t,u\\}$، $N(t)=\\{r,s,u\\}$، $N(u)=\\{s,t\\}$، $N(v)=\\{q\\}$.",
+        "**(i) شجرة DFS من الجذر $r$ (بالترتيب الأبجدي):**",
+        "نذهب $r \\to q \\to v$ (طريق مسدود)، نتراجع إلى $q$ ثم $r$، ثم نذهب $r \\to s \\to t \\to u$.",
+        "الحواف: $E(T_{\\text{DFS}}) = \\{\\{r,q\\}, \\{q,v\\}, \\{r,s\\}, \\{s,t\\}, \\{t,u\\}\\}$.",
+        "**(ii) شجرة BFS من الجذر $r$ (بالترتيب الأبجدي):**",
+        "المستوى 0: $r$.",
+        "المستوى 1 (جيران $r$): $q, s, t$ عبر $\\{r,q\\}, \\{r,s\\}, \\{r,t\\}$.",
+        "المستوى 2 (من $q$): $v$ عبر $\\{q,v\\}$. (من $s$): $u$ عبر $\\{s,u\\}$.",
+        "الحواف: $E(T_{\\text{BFS}}) = \\{\\{r,q\\}, \\{r,s\\}, \\{r,t\\}, \\{q,v\\}, \\{s,u\\}\\}$."
+      ],
+      "rubricAr": [
+        "إيجاد شجرة DFS صحيحة بـ 5 حواف من الجذر $r$ (1 درجة).",
+        "إيجاد شجرة BFS صحيحة بـ 5 حواف من الجذر $r$ (1 درجة)."
+      ],
+      "finalAr": "DFS: $\\{rq, qv, rs, st, tu\\}$. BFS: $\\{rq, rs, rt, qv, su\\}$.",
+      "trapAr": "لا يوجد أي خط بين $v$ و $u$ في الرسم $L$! لذلك يجب التراجع إلى $r$ بعد الوصول إلى $v$."
+    }
+  },
+  {
+    "examId": "final_43-1",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1443هـ (ف1)",
+    "examTitleEn": "Final Exam T1-1443H",
+    "term": "1443-1",
+    "qLabel": "Q4(b)",
+    "qOrder": 14,
+    "points": 2,
+    "chapterId": "ch5",
+    "skillId": "S5.2",
+    "stem": "Form a binary search tree for the words *english, chinese, russian, german, arabic, spanish, french*. (using alphabetical order).",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "ex_ch5_trees",
+        "page": 1,
+        "bbox": [
+          115,
+          162,
+          880,
+          480
+        ],
+        "target": "solution",
+        "caption": "Binary Search Tree for language names"
+      }
+    ],
+    "solution": {
+      "hintAr": "أول كلمة تصبح الجذر. لكل كلمة تالية قارن الحرف الأول (غير حساس لحالة الأحرف): الأصغر أبجدياً لليسار والأكبر لليمين.",
+      "methodLabel": "Binary Search Tree Construction (BST)",
+      "formula": "\\text{left} < \\text{root} < \\text{right}",
+      "stepsAr": [
+        "الترتيب الأبجدي للأحرف الأولى: $\\text{a}(1) < \\text{c}(3) < \\text{e}(5) < \\text{f}(6) < \\text{g}(7) < \\text{r}(18) < \\text{s}(19)$.",
+        "1. **english**: الجذر (root).",
+        "2. **chinese** $< \\text{english}$: الابن الأيسر لـ `english`.",
+        "3. **russian** $> \\text{english}$: الابن الأيمن لـ `english`.",
+        "4. **german** $> \\text{english}$ و $< \\text{russian}$: الابن الأيسر لـ `russian`.",
+        "5. **arabic** $< \\text{english}$ و $< \\text{chinese}$: الابن الأيسر لـ `chinese`.",
+        "6. **spanish** $> \\text{english}$ و $> \\text{russian}$: الابن الأيمن لـ `russian`.",
+        "7. **french** $> \\text{english}$ و $< \\text{russian}$ و $< \\text{german}$: الابن الأيسر لـ `german`.",
+        "فحص خاصية الامتلاء: **ليست** شجرة ثنائية كاملة (not a full binary tree) لأن `chinese` (وكذلك `german`) له ابن واحد فقط."
+      ],
+      "rubricAr": [
+        "وضع الجذر `english` وتفريع كل كلمة يميناً/يساراً بترتيب أبجدي سليم (1.5 درجة).",
+        "رسم الحواف والمستويات بوضوح وعدم إغفال أي كلمة من الكلمات الـ 7 (0.5 درجة)."
+      ],
+      "finalAr": "الجذر `english` ← يسار: `chinese` (يسار: `arabic`)؛ يمين: `russian` (يسار: `german` ← يسار: `french`؛ يمين: `spanish`).",
+      "trapAr": "المقارنة الأبجدية لا تتأثر بالحروف الكبيرة والصغيرة (`E` = `e`)؛ كما أن القراءة بالترتيب الوسطي (inorder) يجب أن تعطي: arabic, chinese, english, french, german, russian, spanish."
+    }
+  },
+  {
+    "examId": "final_44-2",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1444هـ (ف2)",
+    "examTitleEn": "Final Exam T2-1444H",
+    "term": "1444-2",
+    "qLabel": "Q4(c)",
+    "qOrder": 15,
+    "points": 2,
+    "chapterId": "ch5",
+    "skillId": "S5.2",
+    "stem": "Using alphabetical order, form a binary search tree for the words: *January, February, March, April, May, June, July, August* (and handwritten extension: *September, October, November*).",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "ex_ch5_trees",
+        "page": 2,
+        "bbox": [
+          165,
+          155,
+          920,
+          600
+        ],
+        "target": "solution",
+        "caption": "Binary Search Tree for month names"
+      }
+    ],
+    "solution": {
+      "hintAr": "عند تساوي الحرف الأول نقارن الحرف الثاني (مثل `Ju` مقابل `Ja`، أو `Ma` مقابل `Ma` فنقارن الثالث: `r` مقابل `y`).",
+      "methodLabel": "Binary Search Tree Construction (BST)",
+      "formula": "\\text{April} < \\text{August} < \\text{February} < \\text{January} < \\text{July} < \\text{June} < \\text{March} < \\text{May} < \\text{November} < \\text{October} < \\text{September}",
+      "stepsAr": [
+        "1. **January**: الجذر.",
+        "2. **February** $< \\text{January}$: يسار `January`.",
+        "3. **March** $> \\text{January}$: يمين `January`.",
+        "4. **April** $< \\text{January}, < \\text{February}$: يسار `February`.",
+        "5. **May** $> \\text{January}, > \\text{March}$ (`May` > `March` لأن `y` > `r`): يمين `March`.",
+        "6. **June** $> \\text{January}$ (`Ju` > `Ja`), $< \\text{March}$: يسار `March`.",
+        "7. **July** $> \\text{January}, < \\text{March}, < \\text{June}$ (`Jul` < `Jun`): يسار `June`.",
+        "8. **August** $< \\text{January}, < \\text{February}, > \\text{April}$ (`Au` > `Ap`): يمين `April`.",
+        "**التمديد المكتوب بخط اليد** (مع تصحيح إملاء *Nouvember* إلى *November*):",
+        "9. **September** $> \\text{January}, > \\text{March}, > \\text{May}$: يمين `May`.",
+        "10. **October** $> \\text{January}, > \\text{March}, > \\text{May}, < \\text{September}$: يسار `September`.",
+        "11. **November** $> \\text{January}, > \\text{March}, > \\text{May}, < \\text{September}, < \\text{October}$: يسار `October`.",
+        "ملاحظة: الشجرة ليست كاملة (not full) لأن العقد `February, April, June, May, September, October` لكل منها ابن واحد فقط."
+      ],
+      "rubricAr": [
+        "إدراج الكلمات الـ 8 المطبوعة في مواقعها الأبجدية الصحيحة (1.5 درجة).",
+        "المقارنة الدقيقة عند تشابه الحروف الأولى مثل `January/June/July` و `March/May` (0.5 درجة)."
+      ],
+      "finalAr": "الـ Inorder للشجرة يعيد الشهور مرتبة أبجدياً: April, August, February, January, July, June, March, May, (November, October, September).",
+      "trapAr": "لا ترتّب الشهور زمنياً! السؤال يطلب الترتيب **الأبجدي** (alphabetical order). أيضاً تصحيح إملائي: `November` وليس `Nouvember`."
+    }
+  },
+  {
+    "examId": "ex_ch5_trees",
+    "examType": "exercise",
+    "examTitleAr": "تمارين الأشجار",
+    "examTitleEn": "Ch. 5 Trees Exercises",
+    "term": "1448-1",
+    "qLabel": "Q1",
+    "qOrder": 1,
+    "points": 2,
+    "chapterId": "ch5",
+    "skillId": "S5.2",
+    "stem": "Form a binary search tree (using alphabetical order) for the Saudi cities: *Makkah, Madinah, Riyadh, Jeddah, Qassim, AL-Khobar, Dammam, Najran, Tabouk, Jazan, Neom*.",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "ex_ch5_trees",
+        "page": 4,
+        "bbox": [
+          80,
+          108,
+          910,
+          600
+        ],
+        "target": "solution",
+        "caption": "Binary Search Tree for Saudi cities"
+      }
+    ],
+    "solution": {
+      "hintAr": "ابدأ بـ `Makkah` جذراً، وقارن الحرف الأول فالثاني فالثالث لكل مدينة عند الإدراج المتتابع.",
+      "methodLabel": "Binary Search Tree Construction (BST)",
+      "formula": "\\text{AL-Khobar} < \\text{Dammam} < \\text{Jazan} < \\text{Jeddah} < \\text{Madinah} < \\text{Makkah} < \\text{Najran} < \\text{Neom} < \\text{Qassim} < \\text{Riyadh} < \\text{Tabouk}",
+      "stepsAr": [
+        "1. **Makkah**: الجذر.",
+        "2. **Madinah** $< \\text{Makkah}$ (`Mad` < `Mak`): يسار `Makkah`.",
+        "3. **Riyadh** $> \\text{Makkah}$: يمين `Makkah`.",
+        "4. **Jeddah** $< \\text{Makkah}, < \\text{Madinah}$: يسار `Madinah`.",
+        "5. **Qassim** $> \\text{Makkah}, < \\text{Riyadh}$: يسار `Riyadh`.",
+        "6. **AL-Khobar** $< \\text{Makkah}, < \\text{Madinah}, < \\text{Jeddah}$: يسار `Jeddah`.",
+        "7. **Dammam** $< \\dots < \\text{Jeddah}, > \\text{AL-Khobar}$: يمين `AL-Khobar`.",
+        "8. **Najran** $> \\text{Makkah}, < \\text{Riyadh}, < \\text{Qassim}$: يسار `Qassim`.",
+        "9. **Tabouk** $> \\text{Makkah}, > \\text{Riyadh}$: يمين `Riyadh`.",
+        "10. **Jazan** $< \\dots < \\text{Jeddah}$ (`Ja` < `Je`), $> \\text{AL-Khobar}, > \\text{Dammam}$: يمين `Dammam`.",
+        "11. **Neom** $> \\text{Makkah}, < \\text{Riyadh}, < \\text{Qassim}, > \\text{Najran}$ (`Ne` > `Na`): يمين `Najran`."
+      ],
+      "rubricAr": [
+        "وضع `Makkah` جذراً وبناء الفرع الأيسر (`Madinah → Jeddah → AL-Khobar → Dammam → Jazan`) (1 درجة).",
+        "بناء الفرع الأيمن (`Riyadh → Qassim → Najran → Neom` و `Tabouk`) بدقة (1 درجة)."
+      ],
+      "finalAr": "الشجرة الثنائية مطابقة للرسم المرفق، واجتيازها الوسطي (inorder) يعيد المدن الـ 11 مرتبة أبجدياً بالكامل.",
+      "trapAr": "انتبه لمدن تبدأ بنفس الحرف: `Madinah < Makkah`، و `Jazan < Jeddah`، و `Najran < Neom`!"
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1444هـ (ف1)",
+    "examTitleEn": "Final Exam T1-1444H",
+    "term": "1444-1",
+    "qLabel": "Q3(c)",
+    "qOrder": 17,
+    "points": 4,
+    "chapterId": "ch4",
+    "skillId": "S4.3",
+    "stem": "Let $N$ be the simple graph represented by the following adjacency matrix: $$A = \\begin{bmatrix} 0 & 1 & 0 & 1 & 0 \\\\ 1 & 0 & 1 & 0 & 1 \\\\ 0 & 1 & 0 & 1 & 0 \\\\ 1 & 0 & 1 & 0 & 0 \\\\ 0 & 1 & 0 & 0 & 0 \\end{bmatrix}$$ (vertices labeled $1,2,3,4,5$).",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Draw $N$. (1 pt)",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "Is $N$ connected? (Justify your answer.) (1 pt)",
+        "points": 1
+      },
+      {
+        "label": "(iii)",
+        "text": "Determine whether $N$ is bipartite. If so, give a bipartite representation. (2 pts)",
+        "points": 2
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "ex_ch5_trees",
+        "page": 5,
+        "bbox": [
+          140,
+          360,
+          895,
+          685
+        ],
+        "target": "solution",
+        "caption": "Drawing of graph N and its bipartite representation"
+      }
+    ],
+    "solution": {
+      "hintAr": "اقرأ المثلث العلوي من مصفوفة التجاور لاستخراج الحواف، ثم جرّب التلوين بلونين (+ و -) للتحقق من ثنائية التجزئة.",
+      "methodLabel": "Adjacency Matrix & Bipartite Graphs",
+      "formula": "a_{ij} = 1 \\iff \\{v_i, v_j\\} \\in E",
+      "stepsAr": [
+        "**(i) استخراج الحواف من المصفوفة المتماثلة:** $E(N) = \\{\\{1,2\\}, \\{1,4\\}, \\{2,3\\}, \\{2,5\\}, \\{3,4\\}\\}$ (5 رؤوس و 5 حواف).",
+        "**(ii) هل $N$ متصل (connected)؟** **نعم**، لأنه يوجد مسار بين كل زوج من الرؤوس (أي عدد المكوّنات المترابطة $|C(N)| = 1$). مثلاً المسار $5 - 2 - 1 - 4 - 3$ يمر بجميع الرؤوس.",
+        "**(iii) هل $N$ ثنائي التجزئة (bipartite)؟** **نعم**! نجزّئ مجموعة الرؤوس إلى مجموعتين مستقلتين:",
+        "$$V_1 = \\{1, 3, 5\\}, \\qquad V_2 = \\{2, 4\\}$$",
+        "التحقق من جميع الحواف: $\\{1,2\\}, \\{1,4\\}, \\{3,2\\}, \\{3,4\\}, \\{5,2\\}$ — كل حافة تربط رأساً من $V_1$ برأس من $V_2$، ولا توجد أي حافة داخل $V_1$ أو داخل $V_2$."
+      ],
+      "rubricAr": [
+        "رسم $N$ بجميع حوافه الـ 5 الصحيحة (1 درجة).",
+        "إثبات الترابط بوجود مسار بين كل رأسين أو $|C(N)|=1$ (1 درجة).",
+        "إثبات أن $N$ ثنائي التجزئة وتقديم التمثيل $V_1=\\{1,3,5\\}, V_2=\\{2,4\\}$ (2 درجة)."
+      ],
+      "finalAr": "$N$ متصل، وهو ثنائي التجزئة بالتجزئة $V_1 = \\{1,3,5\\}$ و $V_2 = \\{2,4\\}$.",
+      "trapAr": "بما أن الرسم غير موجه، تذكّر عدم مضاعفة عدّ الحواف (اقرأ المثلث العلوي فقط فوق القطر الرئيسي)."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1444هـ (ف1)",
+    "examTitleEn": "Final Exam T1-1444H",
+    "term": "1444-1",
+    "qLabel": "Q3(b)",
+    "qOrder": 18,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.1",
+    "stem": "Let $H$ be a graph with degree-sequence $b - 1, b, b + 1, b + 2$. Find the value of $b$ if $H$ has $9$ edges.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "طبّق مبرهنة المصافحة (Handshaking Theorem): مجموع درجات جميع الرؤوس يساوي ضعف عدد الحواف.",
+      "methodLabel": "Handshaking Theorem (مبرهنة المصافحة)",
+      "formula": "\\sum_{v \\in V} \\deg(v) = 2|E|",
+      "stepsAr": [
+        "بحسب مبرهنة المصافحة:",
+        "$$(b - 1) + b + (b + 1) + (b + 2) = 2|E| = 2(9) = 18$$",
+        "نجمع الحدود المتشابهة: $4b + 2 = 18$.",
+        "نطرح $2$ من الطرفين: $4b = 16$.",
+        "نقسم على $4$: $b = 4$."
+      ],
+      "rubricAr": [
+        "كتابة قانون مبرهنة المصافحة $\\sum \\deg(v_i) = 2|E|$ (0.5 درجة).",
+        "تكوين المعادلة $4b + 2 = 18$ وحلها لإيجاد $b = 4$ (1.5 درجة)."
+      ],
+      "finalAr": "$b = 4$.",
+      "trapAr": "تذكّر أن مجموع الدرجات $2|E|$ وليس $|E|$! وملاحظة نظرية: عند $b=4$ تصبح الدرجات $3, 4, 5, 6$ لذا فالرسم $H$ هنا رسم عام (يسمح بالحواف المتوازية أو العرى/loops) وليس بسيطاً."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1444هـ (ف1)",
+    "examTitleEn": "Final Exam T1-1444H",
+    "term": "1444-1",
+    "qLabel": "Q3(a)",
+    "qOrder": 19,
+    "points": 1,
+    "chapterId": "ch4",
+    "skillId": "S4.1",
+    "stem": "Let $G = (V, E)$ be an $r$-regular graph with $|V| = |E|$. Find the value of $r$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "في الرسم المنتظم من الدرجة $r$ ($r$-regular)، درجة كل رأس تساوي $r$. طبّق مبرهنة المصافحة.",
+      "methodLabel": "Handshaking Theorem (مبرهنة المصافحة)",
+      "formula": "r|V| = 2|E|",
+      "stepsAr": [
+        "بما أن $G$ منتظم من الدرجة $r$، فإن مجموع الدرجات هو $r|V|$.",
+        "من مبرهنة المصافحة: $r|V| = 2|E|$.",
+        "نعوّض $|V| = |E|$ (مع $|V| > 0$ لرسم غير فارغ):",
+        "$$r|E| = 2|E| \\implies r = 2$$"
+      ],
+      "rubricAr": [
+        "كتابة المعادلة $|E| = \\frac{r|V|}{2}$ أو $r|V| = 2|E|$ والتعويض عن $|V|=|E|$ (0.5 درجة).",
+        "إيجاد الناتج $r = 2$ (0.5 درجة)."
+      ],
+      "finalAr": "$r = 2$ (مثل الرسوم الدورية $C_n$).",
+      "trapAr": "القسمة على $|E|$ تفترض أن الرسم غير فارغ ($|V|=|E|>0$)."
+    }
+  },
+  {
+    "examId": "final_44-1",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1444هـ (ف1)",
+    "examTitleEn": "Final Exam T1-1444H",
+    "term": "1444-1",
+    "qLabel": "Q2(b)",
+    "qOrder": 20,
+    "points": 3,
+    "chapterId": "ch3",
+    "skillId": "S3.4",
+    "stem": "Let $P$ be the partial order on $A = \\{a, b, c, d, e, f\\}$ represented by the following Hasse diagram.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "List all ordered pairs of $P$. (2 pts)",
+        "points": 2
+      },
+      {
+        "label": "(ii)",
+        "text": "Is $P$ a total order? (Justify your answer.) (1 pt)",
+        "points": 1
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "ex_ch5_trees",
+        "page": 8,
+        "bbox": [
+          430,
+          170,
+          640,
+          302
+        ],
+        "target": "stem",
+        "caption": "Hasse diagram of partial order P on {a,b,c,d,e,f}"
+      }
+    ],
+    "solution": {
+      "hintAr": "لإيجاد أزواج $P$ من مخطط هاس: خذ (1) الأزواج الانعكاسية، (2) كل خط صاعد من أسفل لأعلى، (3) الإغلاق المتعدي (المسارات الصاعدة).",
+      "methodLabel": "Hasse Diagram & Total Order (مخطط هاس)",
+      "formula": "P = \\Delta_A \\cup E_{\\uparrow} \\cup E_{\\uparrow}^+",
+      "stepsAr": [
+        "**(i) الأزواج المرتبة للعلاقة $P$ (11 زوجاً):**",
+        "- الأزواج الانعكاسية (6): $(a,a), (b,b), (c,c), (d,d), (e,e), (f,f)$.",
+        "- أزواج التغطية الصاعدة (4): $(e,a), (e,b), (b,d), (f,c)$.",
+        "- الأزواج الناتجة عن التعدّي (1): بما أن $(e,b) \\in P$ و $(b,d) \\in P$ فإن $(e,d) \\in P$.",
+        "إذن: $$P = \\{(a,a),(b,b),(c,c),(d,d),(e,e),(f,f),(e,a),(e,b),(b,d),(e,d),(f,c)\\}$$",
+        "**(ii) هل $P$ ترتيب كلي (total order)؟**",
+        "**لا**، لأنه يوجد عناصر غير قابلة للمقارنة؛ مثلاً $(a,c) \\notin P$ و $(c,a) \\notin P$ (وكذلك $a$ مع $b$، و $f$ مع $e$)."
+      ],
+      "rubricAr": [
+        "إدراج الأزواج الانعكاسية الـ 6 وأزواج التغطية الـ 4 (1.5 درجة).",
+        "إضافة الزوج المتعدي $(e,d)$ دون نسيان (0.5 درجة).",
+        "الإجابة (لا) مع إعطاء زوج غير قابل للمقارنة مثل $a, c$ (1 درجة)."
+      ],
+      "finalAr": "يتكون $P$ من $11$ زوجاً مرتباً، وهو **ليس** ترتيباً كلياً لأن $a$ و $c$ غير قابلين للمقارنة.",
+      "trapAr": "أكثر خطأ شائع في مخطط هاس هو نسيان الأزواج الانعكاسية $(x,x)$ أو نسيان الزوج المتعدي $(e,d)$."
+    }
+  },
+  {
+    "examId": "final_43-1",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1443هـ (ف1)",
+    "examTitleEn": "Final Exam T1-1443H",
+    "term": "1443-1",
+    "qLabel": "Q3(c)",
+    "qOrder": 21,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.4",
+    "stem": "Determine whether the following graphs $M$ and $N$ are isomorphic. (Justify your answer.)",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "ex_ch5_trees",
+        "page": 9,
+        "bbox": [
+          288,
+          168,
+          690,
+          308
+        ],
+        "target": "stem",
+        "caption": "Graphs M and N for isomorphism check"
+      }
+    ],
+    "solution": {
+      "hintAr": "قارن الثوابت (عدد الرؤوس، عدد الحواف، متتالية الدرجات)، ثم قدّم دالة تقابل صريحة $f: V(M) \\to V(N)$ وتحقق من حفظ جميع الحواف.",
+      "methodLabel": "Graph Isomorphism (تشاكل الرسوم)",
+      "formula": "\\{u,v\\} \\in E(M) \\iff \\{f(u), f(v)\\} \\in E(N)",
+      "stepsAr": [
+        "لكل من $M$ و $N$: عدد الرؤوس $|V| = 5$، وعدد الحواف $|E| = 6$، ومتتالية الدرجات $(3,3,2,2,2)$.",
+        "حواف $M$: $\\{1,4\\}, \\{1,5\\}, \\{2,3\\}, \\{2,4\\}, \\{2,5\\}, \\{3,5\\}$ (الرأسان من الدرجة 3 هما $2, 5$؛ والرأس $3$ هو الرأس الوحيد من الدرجة 2 المرتبط بكليهما).",
+        "حواف $N$: $\\{v,w\\}, \\{v,z\\}, \\{w,x\\}, \\{w,z\\}, \\{x,y\\}, \\{y,z\\}$ (الرأسان من الدرجة 3 هما $w, z$؛ والرأس $v$ هو الوحيد من الدرجة 2 المرتبط بكليهما).",
+        "نعرّف دالة التقابل $f: V(M) \\to V(N)$ كالتالي: $f(1)=x,\\; f(2)=z,\\; f(3)=v,\\; f(4)=y,\\; f(5)=w$.",
+        "نتحقق من حفظ الحواف: $\\{1,4\\}\\mapsto\\{x,y\\}$, $\\{1,5\\}\\mapsto\\{x,w\\}$, $\\{2,3\\}\\mapsto\\{z,v\\}$, $\\{2,4\\}\\mapsto\\{z,y\\}$, $\\{2,5\\}\\mapsto\\{z,w\\}$, $\\{3,5\\}\\mapsto\\{v,w\\}$.",
+        "إذن جميع الحواف محفوظة وبالتالي **$M \\cong N$** (متشاكلان)."
+      ],
+      "rubricAr": [
+        "الإجابة (نعم متشاكلان) وذكر التقابل الصحيح $f$ (1 درجة).",
+        "التحقق من حفظ التجاور/الحواف أو تساوي مصفوفتي التجاور (1 درجة)."
+      ],
+      "finalAr": "نعم، $M \\cong N$ عبر التقابل $f(1)=x,\\; f(2)=z,\\; f(3)=v,\\; f(4)=y,\\; f(5)=w$.",
+      "trapAr": "لا يكفي إثبات تساوي عدد الرؤوس والحواف ومتتالية الدرجات؛ لإثبات التشاكل يجب إعطاء الدالة $f$ والتحقق من جميع الحواف الـ 6."
+    }
+  },
+  {
+    "examId": "final_43-1",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1443هـ (ف1)",
+    "examTitleEn": "Final Exam T1-1443H",
+    "term": "1443-1",
+    "qLabel": "Q3(b)",
+    "qOrder": 22,
+    "points": 4,
+    "chapterId": "ch4",
+    "skillId": "S4.2",
+    "stem": "Let $G$ be the graph below.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Determine whether $G$ is bipartite. (Justify your answer.) (2 pts)",
+        "points": 2
+      },
+      {
+        "label": "(ii)",
+        "text": "Find a simple path from $a$ to $h$ of length $4$. (1 pt)",
+        "points": 1
+      },
+      {
+        "label": "(iii)",
+        "text": "Find a cycle from $a$ to $a$ of length $6$. (1 pt)",
+        "points": 1
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "ex_ch5_trees",
+        "page": 10,
+        "bbox": [
+          390,
+          142,
+          575,
+          298
+        ],
+        "target": "stem",
+        "caption": "Graph G (isomorphic to the cube graph Q3)"
+      }
+    ],
+    "solution": {
+      "hintAr": "حاول تلوين الرؤوس بعلامتين (+) و (-). تذكّر: طول المسار هو عدد **الحواف** وليس عدد الرؤوس!",
+      "methodLabel": "Bipartite Graphs, Paths & Cycles",
+      "formula": "V = V_1 \\cup V_2,\\; V_1 \\cap V_2 = \\emptyset",
+      "stepsAr": [
+        "حواف الرسم $G$ الـ 12: $\\{ab, ac, ag, bd, bh, cd, cf, de, ef, eh, fg, gh\\}$ (وهو في الحقيقة الرسم المكعب $Q_3$!).",
+        "**(i) هل $G$ ثنائي التجزئة؟** **نعم**. نجزّئ الرؤوس إلى:",
+        "$$V_1 = \\{a, d, f, h\\}, \\qquad V_2 = \\{b, c, e, g\\}$$",
+        "التحقق: جيران كل رأس في $V_1$ هم في $V_2$ فقط ($N(a)=\\{b,c,g\\}, N(d)=\\{b,c,e\\}, N(f)=\\{c,e,g\\}, N(h)=\\{b,e,g\\}$)، ولا توجد أي حافة داخل نفس المجموعة.",
+        "**(ii) مسار بسيط (simple path) من $a$ إلى $h$ بطول 4 (أي 4 حواف و 5 رؤوس مختلفة):**",
+        "$a - b - d - e - h$.",
+        "**(iii) دورة (cycle) من $a$ إلى $a$ بطول 6 (أي 6 حواف):**",
+        "$a - b - d - e - f - c - a$ (تحقّق من كل حافة: $ab, bd, de, ef, fc, ca$ وجميع الرؤوس الوسطى متميزة)."
+      ],
+      "rubricAr": [
+        "إثبات أن $G$ ثنائي التجزئة مع إعطاء التجزئة $V_1=\\{a,d,f,h\\}, V_2=\\{b,c,e,g\\}$ (2 درجة).",
+        "كتابة مسار بسيط صحيح من $a$ إلى $h$ من 4 حواف (1 درجة).",
+        "كتابة دورة صحيحة من $a$ إلى $a$ من 6 حواف (1 درجة)."
+      ],
+      "finalAr": "(i) نعم، $V_1=\\{a,d,f,h\\}, V_2=\\{b,c,e,g\\}$. (ii) $a-b-d-e-h$. (iii) $a-b-d-e-f-c-a$.",
+      "trapAr": "الطول = عدد الحواف، فالمسار بطول 4 يحتوي 5 رؤوس متتالية، والدورة بطول 6 تبدأ وتنتهي بـ $a$ وبينها 5 رؤوس مختلفة."
+    }
+  },
+  {
+    "examId": "final_43-1",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1443هـ (ف1)",
+    "examTitleEn": "Final Exam T1-1443H",
+    "term": "1443-1",
+    "qLabel": "Q3(a)",
+    "qOrder": 23,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.2",
+    "stem": "Find the number of vertices $n$ of a complete graph $K_n$ which has $36$ edges.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "عدد حواف الرسم الكامل $K_n$ هو $\\frac{n(n-1)}{2}$.",
+      "methodLabel": "Complete Graph Edge Formula",
+      "formula": "|E(K_n)| = \\frac{n(n-1)}{2}",
+      "stepsAr": [
+        "من قانون عدد حواف الرسم الكامل: $\\frac{n(n-1)}{2} = 36$.",
+        "نضرب الطرفين في $2$: $n(n-1) = 72$.",
+        "نحلّ المعادلة: $n^2 - n - 72 = 0 \\implies (n - 9)(n + 8) = 0$.",
+        "بما أن عدد الرؤوس عدد صحيح موجب ($n > 0$)، نرفض $n = -8$ ونقبل $n = 9$."
+      ],
+      "rubricAr": [
+        "كتابة القانون $|E(K_n)| = \\frac{n(n-1)}{2} = 36$ (1 درجة).",
+        "حل المعادلة والوصول إلى $n = 9$ (1 درجة)."
+      ],
+      "finalAr": "$n = 9$.",
+      "trapAr": "لا تنسَ القسمة على $2$ في قانون حواف $K_n$، وتحقّق من الحل: $\\frac{9 \\times 8}{2} = 36$."
+    }
+  },
+  {
+    "examId": "final_42-1",
+    "examType": "final",
+    "examTitleAr": "الاختبار النهائي 1442هـ (ف1)",
+    "examTitleEn": "Final Exam T1-1442H",
+    "term": "1442-1",
+    "qLabel": "Q2(3)",
+    "qOrder": 24,
+    "points": 1,
+    "chapterId": "ch4",
+    "skillId": "S4.2",
+    "stem": "Determine whether the following graph is bipartite, and if so, give a bipartite representation.",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "ex_ch5_trees",
+        "page": 12,
+        "bbox": [
+          378,
+          138,
+          600,
+          232
+        ],
+        "target": "stem",
+        "caption": "Graph G with vertices a, b, c, d, e, f"
+      }
+    ],
+    "solution": {
+      "hintAr": "الرسم ثنائي التجزئة لا يحتوي على أي دورة ذات طول فردي (odd cycle). ابحث عن دورة من 5 حواف!",
+      "methodLabel": "Bipartite Graph Odd-Cycle Criterion",
+      "formula": "G \\text{ bipartite} \\iff G \\text{ has no odd cycle}",
+      "stepsAr": [
+        "حواف الرسم: $\\{ab, ad, bc, bf, ce, de, ef\\}$.",
+        "نلاحظ وجود الدورة $C_5$: $a - b - c - e - d - a$ (تحقق من الحواف: $ab, bc, ce, ed, da$).",
+        "طول هذه الدورة هو $5$ (عدد فردي).",
+        "وبما أن كل رسم ثنائي التجزئة يجب أن يخلو من الدورات الفردية، فإن هذا الرسم **ليس** ثنائي التجزئة."
+      ],
+      "rubricAr": [
+        "الإجابة (ليس ثنائي التجزئة) (0.5 درجة).",
+        "التبرير بذكر الدورة الفردية $C_5: a-b-c-e-d-a$ (0.5 درجة)."
+      ],
+      "finalAr": "ليس ثنائي التجزئة (Not bipartite) لأنه يحتوي على الدورة الفردية $C_5: a-b-c-e-d-a$.",
+      "trapAr": "بمجرد وجود دورة فردية واحدة في الرسم يمكنك الجزم مباشرةً بأنه غير ثنائي التجزئة."
+    }
+  },
+  {
+    "examId": "ex_ch6_boolean",
+    "examType": "exercise",
+    "examTitleAr": "تمارين الجبر البولي",
+    "examTitleEn": "Ch. 6 Boolean Algebra Exercises",
+    "term": "1448-1",
+    "qLabel": "Q1",
+    "qOrder": 1,
+    "points": 2,
+    "chapterId": "ch6",
+    "skillId": "S6.1",
+    "stem": "Let $E = \\overline{(xy)} + \\bar{x} + y = 1$. Find $E^d$ (the dual of $E$).",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "الثنائية (Duality) تبدّل $+$ مع $\\cdot$ و $0$ مع $1$ **دون** أن تنفي/تكمل المتغيرات أو الأقواس المنفية.",
+      "methodLabel": "Principle of Duality (مبدأ الثنائية)",
+      "formula": "(+) \\leftrightarrow (\\cdot), \\qquad 0 \\leftrightarrow 1 \\quad (\\text{literals unchanged})",
+      "stepsAr": [
+        "العبارة الأصلية: $E = \\overline{(xy)} + \\bar{x} + y = 1$.",
+        "نبدّل كل جمع $+$ بضرب $\\cdot$ وكل $1$ بصفر $0$ مع إبقاء المتغيرات وإشارات النفي (الشرطة العلوية) كما هي:",
+        "- $\\overline{(xy)} \\longmapsto \\overline{(x + y)}$",
+        "- $+ \\bar{x} + y \\longmapsto \\cdot \\bar{x} \\cdot y$",
+        "- $= 1 \\longmapsto = 0$",
+        "إذن الثنائية هي: $$E^d = \\overline{(x + y)} \\cdot \\bar{x} \\cdot y = 0$$",
+        "*(تحقق إضافي: بقانون دي مورغان $\\overline{x+y}\\cdot\\bar{x}\\cdot y = \\bar{x}\\bar{y}\\bar{x}y = \\bar{x}\\cdot 0 = 0$ ✓.)*"
+      ],
+      "rubricAr": [
+        "تبديل الجمع والضرب داخل وخارج القوس المنفي بشكل صحيح إلى $\\overline{(x+y)}\\cdot \\bar{x}\\cdot y$ (1.5 درجة).",
+        "تبديل الثابت $1$ إلى $0$ (0.5 درجة)."
+      ],
+      "finalAr": "$E^d = \\overline{(x + y)} \\cdot \\bar{x} \\cdot y = 0$.",
+      "trapAr": "تنبيه مهم: في نص الورقة كُتب `(E^d or \\bar{E} is the Duality of E)` — لا تخلط بين رمز الثنائية $E^d$ وبين متمم العبارة! الثنائية **لا** تقلب $\\bar{x}$ إلى $x$ أو $y$ إلى $\\bar{y}$."
+    }
+  },
+  {
+    "examId": "ex_ch6_boolean",
+    "examType": "exercise",
+    "examTitleAr": "تمارين الجبر البولي",
+    "examTitleEn": "Ch. 6 Boolean Algebra Exercises",
+    "term": "1448-1",
+    "qLabel": "Q2",
+    "qOrder": 2,
+    "points": 3,
+    "chapterId": "ch6",
+    "skillId": "S6.1",
+    "stem": "Let $B$ be a Boolean Algebra and $x, y \\in B$. Show that:",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "$x + y = xy + x\\bar{y} + \\bar{x}y$",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "$(x + y)(x + \\bar{y})(\\bar{x} + y) = xy$",
+        "points": 1
+      },
+      {
+        "label": "(iii)",
+        "text": "$x\\bar{y} = x \\iff xy = 0$",
+        "points": 1
+      }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "استخدم قوانين المحايد ($x\\cdot 1 = x$ و $x+0=x$) والمتمم ($a+\\bar{a}=1$ و $a\\bar{a}=0$) والتوزيع وتساوي القوى (Idempotent).",
+      "methodLabel": "Boolean Algebra Laws (إثبات المتطابقات البولية)",
+      "formula": "a + \\bar{a} = 1,\\quad a\\bar{a} = 0,\\quad a+a = a,\\quad a\\cdot a = a",
+      "stepsAr": [
+        "**(i) إثبات $x + y = xy + x\\bar{y} + \\bar{x}y$:**",
+        "$$x + y = x\\cdot 1 + 1\\cdot y = x(y + \\bar{y}) + (x + \\bar{x})y = xy + x\\bar{y} + xy + \\bar{x}y = xy + x\\bar{y} + \\bar{x}y$$",
+        "(باستخدام المحايد، المتمم، التوزيع، ثم $xy + xy = xy$).",
+        "**(ii) إثبات $(x+y)(x+\\bar{y})(\\bar{x}+y) = xy$:**",
+        "$$[(x+y)(x+\\bar{y})](\\bar{x}+y) = (x + y\\bar{y})(\\bar{x}+y) = (x + 0)(\\bar{x}+y) = x(\\bar{x}+y) = x\\bar{x} + xy = 0 + xy = xy$$",
+        "**(iii) إثبات $x\\bar{y} = x \\iff xy = 0$:**",
+        "- $(\\Rightarrow)$ نفرض $x\\bar{y} = x$. نضرب الطرفين في $y$: $x\\bar{y}y = xy \\implies x\\cdot 0 = xy \\implies xy = 0$.",
+        "- $(\\Leftarrow)$ نفرض $xy = 0$. إذن $x = x\\cdot 1 = x(y + \\bar{y}) = xy + x\\bar{y} = 0 + x\\bar{y} = x\\bar{y}$."
+      ],
+      "rubricAr": [
+        "إثبات الفرع (i) بالتوسيع واستخدام $xy+xy=xy$ (1 درجة).",
+        "إثبات الفرع (ii) بالتوزيع العكسي ثم $y\\bar{y}=0$ و $x\\bar{x}=0$ (1 درجة).",
+        "إثبات الاتجاهين في الفرع (iii) بشكل منفصل وواضح (1 درجة)."
+      ],
+      "finalAr": "تم إثبات المتطابقات الثلاث باستخدام بديهيات الجبر البولي فقط.",
+      "trapAr": "في العبارة الشرطية الثنائية $(\\iff)$ في الفرع (iii) يجب إثبات الاتجاهين $(\\Rightarrow)$ و $(\\Leftarrow)$ معاً للحصول على الدرجة الكاملة."
+    }
+  },
+  {
+    "examId": "ex_ch6_boolean",
+    "examType": "exercise",
+    "examTitleAr": "تمارين الجبر البولي",
+    "examTitleEn": "Ch. 6 Boolean Algebra Exercises",
+    "term": "1448-1",
+    "qLabel": "Q3",
+    "qOrder": 3,
+    "points": 3,
+    "chapterId": "ch6",
+    "skillId": "S6.2",
+    "stem": "Let $f(x, y, z) = x(y + \\bar{z}) + \\bar{y}$. Find $CSP(f)$ (sum-of-products expansion) and $CPS(f)$ (product-of-sums expansion).",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "ex_ch6_boolean",
+        "page": 2,
+        "bbox": [
+          215,
+          160,
+          775,
+          665
+        ],
+        "target": "solution",
+        "caption": "K-map used in handwritten solution for Q3"
+      }
+    ],
+    "solution": {
+      "hintAr": "يمكن استخراج الحدود الصغرى (minterms) والعظمى (maxterms) بسهولة من خريطة كارنو ذات 3 متغيرات، وتذكّر أن $CPS(f) = \\overline{CSP(\\bar{f})}$.",
+      "methodLabel": "Canonical Forms: CSP & CPS",
+      "formula": "CPS(f) = \\overline{CSP(\\bar{f})}",
+      "stepsAr": [
+        "نبسّط التعبير أولاً بالتوزيع: $f(x,y,z) = xy + x\\bar{z} + \\bar{y}$.",
+        "نبني خريطة كارنو (قيم $f$ في الصفوف $x, \\bar{x}$ والأعمدة $yz, y\\bar{z}, \\bar{y}\\bar{z}, \\bar{y}z$):",
+        "$$\\begin{array}{c|cccc} & yz & y\\bar{z} & \\bar{y}\\bar{z} & \\bar{y}z \\\\ \\hline x & 1 & 1 & 1 & 1 \\\\ \\bar{x} & 0 & 0 & 1 & 1 \\end{array}$$",
+        "**الصيغة القانونية لمجموع المضروبات $CSP(f)$** (مجموع الخلايا التي قيمتها $1$):",
+        "$$CSP(f) = xyz + xy\\bar{z} + x\\bar{y}\\bar{z} + x\\bar{y}z + \\bar{x}\\bar{y}\\bar{z} + \\bar{x}\\bar{y}z$$",
+        "**الصيغة القانونية لمضروب المجاميع $CPS(f)$** (من الخلايا التي قيمتها $0$):",
+        "أولاً $CSP(\\bar{f}) = \\bar{x}yz + \\bar{x}y\\bar{z}$.",
+        "ثم نأخذ المتمم باستخدام قانون دي مورغان (**ملاحظة:** الحل اليدوي أسقط علامة المتمم فوق $[CSP(\\bar{f})]$ سهواً!):",
+        "$$CPS(f) = \\overline{CSP(\\bar{f})} = \\overline{\\bar{x}yz + \\bar{x}y\\bar{z}} = (x + \\bar{y} + \\bar{z})(x + \\bar{y} + z)$$"
+      ],
+      "rubricAr": [
+        "إيجاد جميع الحدود الصغرى الـ 6 الصحيحة لـ $CSP(f)$ (1.5 درجة).",
+        "إيجاد $CSP(\\bar{f})$ ثم تطبيق المتمم بدي مورغان لإيجاد $CPS(f)$ (1.5 درجة)."
+      ],
+      "finalAr": "$CSP(f) = xyz + xy\\bar{z} + x\\bar{y}\\bar{z} + x\\bar{y}z + \\bar{x}\\bar{y}\\bar{z} + \\bar{x}\\bar{y}z$، و $CPS(f) = (x+\\bar{y}+\\bar{z})(x+\\bar{y}+z)$.",
+      "trapAr": "تصحيح خطأ تدوين في الحل اليدوي: يجب وضع شرطة المتمم العلوية: $CPS(f) = \\overline{CSP(\\bar{f})}$ وليس $[CSP(\\bar{f})]$!"
+    }
+  },
+  {
+    "examId": "ex_ch6_boolean",
+    "examType": "exercise",
+    "examTitleAr": "تمارين الجبر البولي",
+    "examTitleEn": "Ch. 6 Boolean Algebra Exercises",
+    "term": "1448-1",
+    "qLabel": "Q6",
+    "qOrder": 4,
+    "points": 3,
+    "chapterId": "ch6",
+    "skillId": "S6.2",
+    "stem": "Let $f(x, y, z) = 1$ when $x = y$ and $x \\neq z$. Find $CSP(f)$ (sum-of-products expansion) and $CPS(f)$ (product-of-sums expansion).",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "أنشئ جدول الصواب ذي 8 صفوف. تتحقق الدالة $f=1$ في صفين فقط: $(1,1,0)$ و $(0,0,1)$.",
+      "methodLabel": "Truth Table to CSP & CPS",
+      "formula": "f(x,y,z)=1 \\iff (x=y \\land x \\neq z)",
+      "stepsAr": [
+        "جدول الصواب الكامل للدالة $f(x,y,z)$:",
+        "$$\\begin{array}{ccc|c|c|c} x & y & z & f & \\text{Minterm} & \\text{Maxterm} \\\\ \\hline 1 & 1 & 1 & 0 & - & \\bar{x}+\\bar{y}+\\bar{z} \\\\ 1 & 1 & 0 & 1 & xy\\bar{z} & - \\\\ 1 & 0 & 1 & 0 & - & \\bar{x}+y+\\bar{z} \\\\ 1 & 0 & 0 & 0 & - & \\bar{x}+y+z \\\\ 0 & 1 & 1 & 0 & - & x+\\bar{y}+\\bar{z} \\\\ 0 & 1 & 0 & 0 & - & x+\\bar{y}+z \\\\ 0 & 0 & 1 & 1 & \\bar{x}\\bar{y}z & - \\\\ 0 & 0 & 0 & 0 & - & x+y+z \\end{array}$$",
+        "**$CSP(f)$** (مجموع الحدود الصغرى لصفوف $f=1$):",
+        "$$CSP(f) = xy\\bar{z} + \\bar{x}\\bar{y}z$$",
+        "**$CPS(f)$** (مضروب الحدود العظمى لصفوف $f=0$):",
+        "$$CPS(f) = (\\bar{x}+\\bar{y}+\\bar{z})(\\bar{x}+y+\\bar{z})(\\bar{x}+y+z)(x+\\bar{y}+\\bar{z})(x+\\bar{y}+z)(x+y+z)$$"
+      ],
+      "rubricAr": [
+        "بناء جدول الصواب وتحديد صفَّي $f=1$ وصفوف $f=0$ الستة بدقة (1 درجة).",
+        "كتابة $CSP(f)$ الصحيحة (1 درجة).",
+        "كتابة $CPS(f)$ الصحيحة بجميع العوامل الـ 6 (1 درجة)."
+      ],
+      "finalAr": "$CSP(f) = xy\\bar{z} + \\bar{x}\\bar{y}z$، و $CPS(f)$ هو مضروب الحدود العظمى الـ 6 الموضحة أعلاه.",
+      "trapAr": "تذكّر القاعدة العكسية بين الحدين: في الـ minterm قيمة $1 \\mapsto x$ و $0 \\mapsto \\bar{x}$، أما في الـ maxterm فقيمة $1 \\mapsto \\bar{x}$ و $0 \\mapsto x$!"
+    }
+  },
+  {
+    "examId": "ex_ch6_boolean",
+    "examType": "exercise",
+    "examTitleAr": "تمارين الجبر البولي",
+    "examTitleEn": "Ch. 6 Boolean Algebra Exercises",
+    "term": "1448-1",
+    "qLabel": "Q7",
+    "qOrder": 5,
+    "points": 4,
+    "chapterId": "ch6",
+    "skillId": "S6.3",
+    "stem": "Let $f(x, y, z) = (x + y)(\\bar{x} + y\\bar{z})$.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Find $CSP(f)$ and $CPS(f)$.",
+        "points": 2
+      },
+      {
+        "label": "(ii)",
+        "text": "Find $MSP(f)$ and $MPS(f)$.",
+        "points": 2
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "ex_ch6_boolean",
+        "page": 4,
+        "bbox": [
+          215,
+          135,
+          790,
+          395
+        ],
+        "target": "solution",
+        "caption": "K-map for MSP minimization in Q7"
+      }
+    ],
+    "solution": {
+      "hintAr": "انشر $f$ أولاً للتخلص من الأقواس، ثم ارسم خريطة كارنو لتحديد $CSP$, $CPS$, $MSP$, و $MPS$.",
+      "methodLabel": "Canonical & Minimal Forms via K-Map",
+      "formula": "f = (x+y)(\\bar{x}+y\\bar{z}) = xy\\bar{z} + \\bar{x}y + y\\bar{z}",
+      "stepsAr": [
+        "بالتوزيع: $f = x\\bar{x} + xy\\bar{z} + \\bar{x}y + yy\\bar{z} = xy\\bar{z} + \\bar{x}y + y\\bar{z}$.",
+        "خريطة كارنو للدالة $f(x,y,z)$:",
+        "$$\\begin{array}{c|cccc} & yz & y\\bar{z} & \\bar{y}\\bar{z} & \\bar{y}z \\\\ \\hline x & 0 & 1 & 0 & 0 \\\\ \\bar{x} & 1 & 1 & 0 & 0 \\end{array}$$",
+        "**(i) الصيغ القانونية:**",
+        "$$CSP(f) = xy\\bar{z} + \\bar{x}yz + \\bar{x}y\\bar{z}$$",
+        "$$CPS(f) = (\\bar{x}+\\bar{y}+\\bar{z})(\\bar{x}+y+z)(\\bar{x}+y+\\bar{z})(x+y+z)(x+y+\\bar{z})$$",
+        "**(ii) الصيغ المختصرة ($MSP$ و $MPS$):**",
+        "من تجميع الأصفار في خريطة كارنو أو بالاختصار المباشر:",
+        "- **مجموعتان للوحايد (1s):** $(xy\\bar{z}, \\bar{x}y\\bar{z}) \\to y\\bar{z}$ و $(\\bar{x}yz, \\bar{x}y\\bar{z}) \\to \\bar{x}y$. إذن: $$MSP(f) = \\bar{x}y + y\\bar{z}$$",
+        "- **إيجاد $MPS(f)$** (لاحظ أن $MPS$ كان مشطوباً في الورقة ولكن أوردناه كاملاً): بأخذ عامل مشترك $y$ أو تجميع الأصفار: $f = y(\\bar{x} + \\bar{z})$. إذن: $$MPS(f) = y(\\bar{x} + \\bar{z})$$"
+      ],
+      "rubricAr": [
+        "إيجاد $CSP(f)$ الصحيحة (3 حدود) (1 درجة).",
+        "إيجاد $CPS(f)$ الصحيحة (5 حدود) (1 درجة).",
+        "إيجاد $MSP(f) = \\bar{x}y + y\\bar{z}$ (1 درجة) و $MPS(f) = y(\\bar{x}+\\bar{z})$ (1 درجة)."
+      ],
+      "finalAr": "$CSP(f) = xy\\bar{z}+\\bar{x}yz+\\bar{x}y\\bar{z}$، $MSP(f) = \\bar{x}y + y\\bar{z}$، $MPS(f) = y(\\bar{x}+\\bar{z})$.",
+      "trapAr": "بإخراج العامل المشترك $y$ من $MSP(f) = y(\\bar{x}+\\bar{z})$ تحصل مباشرةً على $MPS(f)$ بـ 3 حروف فقط! (ملاحظة: الورقة طلبت الفرع `(i)` كواجب منزلي H.W وشطبت $MPS$، لكن أوردناها كاملة للفائدة)."
+    }
+  },
+  {
+    "examId": "ex_ch6_boolean",
+    "examType": "exercise",
+    "examTitleAr": "تمارين الجبر البولي",
+    "examTitleEn": "Ch. 6 Boolean Algebra Exercises",
+    "term": "1448-1",
+    "qLabel": "Q14",
+    "qOrder": 6,
+    "points": 4,
+    "chapterId": "ch6",
+    "skillId": "S6.3",
+    "stem": "Let the Karnaugh-map shown below be for $f(x, y, z, w)$. Find $MSP(f)$ and $MPS(f)$.",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "ex_ch6_boolean",
+        "page": 5,
+        "bbox": [
+          115,
+          115,
+          485,
+          355
+        ],
+        "target": "stem",
+        "caption": "4-variable Karnaugh map for Q14"
+      }
+    ],
+    "solution": {
+      "hintAr": "اجمع الوحايد في أكبر مستطيلات (بمضاعفات 2) للحصول على $MSP(f)$، واجمع الأصفار ثم خذ المتمم للحصول على $MPS(f)$.",
+      "methodLabel": "4-Variable K-Map (MSP & MPS)",
+      "formula": "MPS(f) = \\overline{MSP(\\bar{f})}",
+      "stepsAr": [
+        "تفريغ خريطة كارنو المرفقة في جدول نصي (الصفوف: $xy, x\\bar{y}, \\bar{x}\\bar{y}, \\bar{x}y$؛ الأعمدة: $zw, z\\bar{w}, \\bar{z}\\bar{w}, \\bar{z}w$):",
+        "$$\\begin{array}{c|cccc} & zw & z\\bar{w} & \\bar{z}\\bar{w} & \\bar{z}w \\\\ \\hline xy & 0 & 1 & 0 & 1 \\\\ x\\bar{y} & 1 & 1 & 1 & 1 \\\\ \\bar{x}\\bar{y} & 1 & 0 & 1 & 0 \\\\ \\bar{x}y & 0 & 0 & 0 & 0 \\end{array}$$",
+        "**إيجاد $MSP(f)$** (أربع مجموعات ثنائية ضرورية للوحايد):",
+        "- عمود $z\\bar{w}$ (صفّي $xy, x\\bar{y}$) $\\to xz\\bar{w}$.",
+        "- عمود $\\bar{z}w$ (صفّي $xy, x\\bar{y}$) $\\to x\\bar{z}w$.",
+        "- عمود $zw$ (صفّي $x\\bar{y}, \\bar{x}\\bar{y}$) $\\to \\bar{y}zw$.",
+        "- عمود $\\bar{z}\\bar{w}$ (صفّي $x\\bar{y}, \\bar{x}\\bar{y}$) $\\to \\bar{y}\\bar{z}\\bar{w}$.",
+        "إذن: $$MSP(f) = xz\\bar{w} + x\\bar{z}w + \\bar{y}zw + \\bar{y}\\bar{z}\\bar{w}$$",
+        "**إيجاد $MPS(f)$** (تجميع الأصفار — 4 أزواج فقط تكفي لتغطية كل الأصفار بما فيها صف $\\bar{x}y$!):",
+        "- عمود $zw$ (صفّي $xy, \\bar{x}y$ بالتفاف علوي-سفلي) $\\to yzw \\xrightarrow{\\text{De Morgan}} (\\bar{y}+\\bar{z}+\\bar{w})$.",
+        "- عمود $\\bar{z}\\bar{w}$ (صفّي $xy, \\bar{x}y$ بالتفاف) $\\to y\\bar{z}\\bar{w} \\to (\\bar{y}+z+w)$.",
+        "- عمود $z\\bar{w}$ (صفّي $\\bar{x}\\bar{y}, \\bar{x}y$) $\\to \\bar{x}z\\bar{w} \\to (x+\\bar{z}+w)$.",
+        "- عمود $\\bar{z}w$ (صفّي $\\bar{x}\\bar{y}, \\bar{x}y$) $\\to \\bar{x}\\bar{z}w \\to (x+z+\\bar{w})$.",
+        "إذن: $$MPS(f) = (\\bar{y}+z+w)(\\bar{y}+\\bar{z}+\\bar{w})(x+z+\\bar{w})(x+\\bar{z}+w)$$"
+      ],
+      "rubricAr": [
+        "إيجاد جميع المجموعات الـ 4 الصحيحة للوحايد وكتابة $MSP(f)$ (2 درجة).",
+        "تغطية الأصفار بالالتفاف الصحيح وإيجاد $MPS(f)$ بأربعة أقواس دون زوائد (2 درجة)."
+      ],
+      "finalAr": "$MSP(f) = xz\\bar{w}+x\\bar{z}w+\\bar{y}zw+\\bar{y}\\bar{z}\\bar{w}$، و $MPS(f) = (\\bar{y}+z+w)(\\bar{y}+\\bar{z}+\\bar{w})(x+z+\\bar{w})(x+\\bar{z}+w)$.",
+      "trapAr": "انتبه عند إيجاد $MPS(f)$: صف الأصفار الرباعي $(x+\\bar{y})$ **زائد (redundant)** لأن كل صفر فيه مُغطَّى مسبقاً بالأزواج العمودية الأربعة!"
+    }
+  },
+  {
+    "examId": "ex_ch6_boolean",
+    "examType": "exercise",
+    "examTitleAr": "تمارين الجبر البولي",
+    "examTitleEn": "Ch. 6 Boolean Algebra Exercises",
+    "term": "1448-1",
+    "qLabel": "Q15",
+    "qOrder": 7,
+    "points": 4,
+    "chapterId": "ch6",
+    "skillId": "S6.3",
+    "stem": "Let the Karnaugh-map shown below be for $f(x, y, z, w)$. Find $MSP(f)$ and $MPS(f)$.",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "ex_ch6_boolean",
+        "page": 6,
+        "bbox": [
+          120,
+          115,
+          490,
+          355
+        ],
+        "target": "stem",
+        "caption": "4-variable Karnaugh map for Q15"
+      }
+    ],
+    "solution": {
+      "hintAr": "ابحث أولاً عن أكبر مجموعة ممكنة (8 خلايا = متغير واحد)، ثم رباعية (متغيران)، ثم ثنائية (3 متغيرات).",
+      "methodLabel": "4-Variable K-Map (MSP & MPS)",
+      "formula": "MSP(f) = \\bar{w} + \\bar{x}y + x\\bar{y}z",
+      "stepsAr": [
+        "تفريغ خريطة كارنو المرفقة:",
+        "$$\\begin{array}{c|cccc} & zw & z\\bar{w} & \\bar{z}\\bar{w} & \\bar{z}w \\\\ \\hline xy & 0 & 1 & 1 & 0 \\\\ x\\bar{y} & 1 & 1 & 1 & 0 \\\\ \\bar{x}\\bar{y} & 0 & 1 & 1 & 0 \\\\ \\bar{x}y & 1 & 1 & 1 & 1 \\end{array}$$",
+        "**إيجاد $MSP(f)$ (3 مجموعات):**",
+        "- المجموعة الكبرى (8 خلايا): العمودان الأوسطان $z\\bar{w}$ و $\\bar{z}\\bar{w}$ لكل الصفوف $\\to \\bar{w}$.",
+        "- مجموعة رباعية (4 خلايا): كامل صف $\\bar{x}y$ $\\to \\bar{x}y$.",
+        "- مجموعة ثنائية (خليتان): صف $x\\bar{y}$ عمودي $zw, z\\bar{w}$ $\\to x\\bar{y}z$.",
+        "إذن: $$MSP(f) = \\bar{w} + \\bar{x}y + x\\bar{y}z$$",
+        "**إيجاد $MPS(f)$ (تغطية الأصفار الخمسة التي تقع جميعها في $w=1$):**",
+        "الأصفار هي: $(1,1,1,1), (1,1,0,1), (1,0,0,1), (0,0,1,1), (0,0,0,1)$.",
+        "نغطّيها بـ 3 أزواج (كل زوج يضيع فيه متغير واحد):",
+        "- $(xyzw, xy\\bar{z}w) \\to xyw \\implies (\\bar{x}+\\bar{y}+\\bar{w})$.",
+        "- $(x\\bar{y}\\bar{z}w, \\bar{x}\\bar{y}\\bar{z}w) \\to \\bar{y}\\bar{z}w \\implies (y+z+\\bar{w})$.",
+        "- $(\\bar{x}\\bar{y}zw, \\bar{x}\\bar{y}\\bar{z}w) \\to \\bar{x}\\bar{y}w \\implies (x+y+\\bar{w})$.",
+        "إذن: $$MPS(f) = (\\bar{x}+\\bar{y}+\\bar{w})(y+z+\\bar{w})(x+y+\\bar{w})$$"
+      ],
+      "rubricAr": [
+        "إيجاد $MSP(f) = \\bar{w} + \\bar{x}y + x\\bar{y}z$ بوضوح (2 درجة).",
+        "تغطية الأصفار الـ 5 باستخدام الالتفاف بين عمودي $zw$ و $\\bar{z}w$ لكتابة $MPS(f)$ (2 درجة)."
+      ],
+      "finalAr": "$MSP(f) = \\bar{w} + \\bar{x}y + x\\bar{y}z$، و $MPS(f) = (\\bar{x}+\\bar{y}+\\bar{w})(y+z+\\bar{w})(x+y+\\bar{w})$.",
+      "trapAr": "الورقة شطبت $MPS(f)$ ولكن أوردناها كاملة للتدريب. تذكّر أن العمود الأول $zw$ والعمود الأخير $\\bar{z}w$ **متجاوران** بالتفاف خريطة كارنو!"
+    }
+  }
+]
