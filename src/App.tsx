@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Footer } from './components/Footer';
 import { GoalSetupModal } from './components/GoalSetupModal';
 import { TopNav } from './components/TopNav';
 import { useProgress } from './store/useProgress';
@@ -149,7 +150,7 @@ export default function App() {
   };
 
   return (
-    <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen bg-[#FAFAF9] dark:bg-[#0B0F14] text-slate-900 dark:text-slate-100">
+    <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen flex flex-col bg-[#FAFAF9] dark:bg-[#0B0F14] text-slate-900 dark:text-slate-100">
       <TopNav
         activeTab={activeTab}
         onTabChange={navigateTab}
@@ -164,7 +165,7 @@ export default function App() {
         onResetProgress={resetProgress}
       />
 
-      <main className={`${activeTab === 'learn' ? 'max-w-6xl' : 'max-w-5xl'} mx-auto px-3 sm:px-5 py-5`}>
+      <main className={`${activeTab === 'learn' ? 'max-w-6xl' : 'max-w-5xl'} w-full flex-1 mx-auto px-3 sm:px-5 py-5`}>
         {loadErr ? (
           <div className="bg-white dark:bg-[#131920] border border-red-300 dark:border-red-800 rounded-md p-4 text-xs font-bold text-red-700 dark:text-red-400">
             {t.loadError(loadErr)}
@@ -253,6 +254,8 @@ export default function App() {
           />
         )}
       </main>
+
+      <Footer lang={lang} onStartPractice={() => navigateTab('practice')} />
 
       <GoalSetupModal
         lang={lang}
