@@ -1,0 +1,496 @@
+[
+  {
+    "examId": "final_46-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-2",
+    "examTitleEn": "Final Exam 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q1 (a)",
+    "qOrder": 1,
+    "points": 3,
+    "chapterId": "ch1",
+    "skillId": "S1.3",
+    "stem": "Without using truth tables, show that $A = [(p \\wedge \\neg q) \\vee \\neg p] \\rightarrow r$ is logically equivalent to $B = \\neg r \\rightarrow (p \\wedge q)$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "بسّط الفرض $[(p \\wedge \\neg q) \\vee \\neg p]$ أولاً باستخدام قانون التوزيع وقانون النفي والهوية، ثم طبّق عكس النقيض وقانون دي مورغان.",
+      "methodLabel": "Logical Equivalences",
+      "formula": "[(p \\wedge \\neg q) \\vee \\neg p] \\rightarrow r \\equiv \\neg r \\rightarrow (p \\wedge q)",
+      "stepsAr": [
+        "نبدأ بالعبارة $A = [(p \\wedge \\neg q) \\vee \\neg p] \\rightarrow r$.",
+        "بتطبيق **قانون التوزيع** على الفرض: $$[(p \\wedge \\neg q) \\vee \\neg p] \\rightarrow r \\equiv [(p \\vee \\neg p) \\wedge (\\neg q \\vee \\neg p)] \\rightarrow r.$$",
+        "بتطبيق **قانون النفي (المتمم)** $p \\vee \\neg p \\equiv \\mathbf{T}$: $$\\equiv [\\mathbf{T} \\wedge (\\neg q \\vee \\neg p)] \\rightarrow r.$$",
+        "بتطبيق **قانون الهوية** $\\mathbf{T} \\wedge x \\equiv x$: $$\\equiv (\\neg q \\vee \\neg p) \\rightarrow r.$$",
+        "بتطبيق **قانون عكس النقيض** ($x \\rightarrow y \\equiv \\neg y \\rightarrow \\neg x$): $$\\equiv \\neg r \\rightarrow \\neg(\\neg q \\vee \\neg p).$$",
+        "بتطبيق **قانون دي مورغان** ثم **النفي المزدوج** و**الإبدال**: $$\\equiv \\neg r \\rightarrow (\\neg\\neg q \\wedge \\neg\\neg p) \\equiv \\neg r \\rightarrow (p \\wedge q) = B.$$"
+      ],
+      "rubricAr": [
+        "تبسيط الفرض $[(p \\wedge \\neg q) \\vee \\neg p]$ إلى $(\\neg q \\vee \\neg p)$ بالتوزيع والنفي والهوية (1.5 درجة).",
+        "تطبيق عكس النقيض للوصول إلى $\\neg r \\rightarrow \\neg(\\neg q \\vee \\neg p)$ (0.75 درجة).",
+        "تطبيق دي مورغان والنفي المزدوج والإبدال للوصول إلى $\\neg r \\rightarrow (p \\wedge q)$ (0.75 درجة)."
+      ],
+      "finalAr": "تم الإثبات: $A \\equiv B$، أي أن $[(p \\wedge \\neg q) \\vee \\neg p] \\rightarrow r \\equiv \\neg r \\rightarrow (p \\wedge q)$ دون استخدام جداول الصدق.",
+      "trapAr": "استخدام جدول الصدق يُفقد الدرجة لأن السؤال ينص صراحةً على عدم استخدامه. كذلك احذر عند تطبيق دي مورغان: نفي $(\\neg q \\vee \\neg p)$ يغيّر الرابط $\\vee$ إلى $\\wedge$ فيعطي $(q \\wedge p) \\equiv (p \\wedge q)$ وليس $(p \\vee q)$."
+    }
+  },
+  {
+    "examId": "final_46-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-2",
+    "examTitleEn": "Final Exam 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q1 (b)",
+    "qOrder": 2,
+    "points": 4,
+    "chapterId": "ch2",
+    "skillId": "S2.5",
+    "stem": "Use induction to prove the following for every $n \\geq 1$:\n$$\\frac{3}{1^2 \\times 2^2} + \\frac{5}{2^2 \\times 3^2} + \\frac{7}{3^2 \\times 4^2} + \\cdots + \\frac{2n+1}{n^2(n+1)^2} = 1 - \\frac{1}{(n+1)^2}.$$",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "طبّق الاستقراء الرياضي بدءاً من $n = 1$، وفي خطوة الاستقراء أضف الحد $\\frac{2k+3}{(k+1)^2(k+2)^2}$ ثم وحّد المقامات مع الانتباه لإشارة الطرح.",
+      "methodLabel": "Mathematical Induction",
+      "formula": "P(n): \\sum_{i=1}^{n} \\frac{2i+1}{i^2(i+1)^2} = 1 - \\frac{1}{(n+1)^2}",
+      "stepsAr": [
+        "نعرّف العبارة $P(n): \\frac{3}{1^2 \\times 2^2} + \\frac{5}{2^2 \\times 3^2} + \\cdots + \\frac{2n+1}{n^2(n+1)^2} = 1 - \\frac{1}{(n+1)^2}$ لكل عدد صحيح $n \\geq 1$.",
+        "**خطوة الأساس ($n = 1$):** الطرف الأيسر $\\mathrm{LHS} = \\frac{3}{1^2 \\times 2^2} = \\frac{3}{4}$، والطرف الأيمن $\\mathrm{RHS} = 1 - \\frac{1}{(1+1)^2} = 1 - \\frac{1}{4} = \\frac{3}{4}$. بما أن $\\mathrm{LHS} = \\mathrm{RHS}$، فإن $P(1)$ صحيحة.",
+        "**فرضية الاستقراء:** ليكن $k \\geq 1$ عدداً صحيحاً، ونفترض صحة $P(k)$، أي أن: $$\\frac{3}{1^2 \\times 2^2} + \\cdots + \\frac{2k+1}{k^2(k+1)^2} = 1 - \\frac{1}{(k+1)^2}.$$",
+        "**خطوة الاستقراء:** نريد إثبات صحة $P(k+1)$، أي أن: $$\\frac{3}{1^2 \\times 2^2} + \\cdots + \\frac{2k+1}{k^2(k+1)^2} + \\frac{2k+3}{(k+1)^2(k+2)^2} = 1 - \\frac{1}{(k+2)^2}.$$",
+        "نعوّض فرضية الاستقراء في الطرف الأيسر لـ $P(k+1)$ ثم نوحّد المقامات: $$\\mathrm{LHS} = 1 - \\frac{1}{(k+1)^2} + \\frac{2k+3}{(k+1)^2(k+2)^2} = 1 - \\frac{(k+2)^2 - (2k+3)}{(k+1)^2(k+2)^2}.$$",
+        "نبسّط البسط: $$(k+2)^2 - (2k+3) = k^2 + 4k + 4 - 2k - 3 = k^2 + 2k + 1 = (k+1)^2.$$",
+        "بالتعويض والاختصار نحصل على: $$\\mathrm{LHS} = 1 - \\frac{(k+1)^2}{(k+1)^2(k+2)^2} = 1 - \\frac{1}{(k+2)^2} = \\mathrm{RHS}.$$ إذن $P(k+1)$ صحيحة، وبمبدأ الاستقراء الرياضي تكون $P(n)$ صحيحة لجميع $n \\geq 1$."
+      ],
+      "rubricAr": [
+        "صياغة $P(n)$ والتحقق الصحيح من خطوة الأساس $P(1)$ (1 درجة).",
+        "كتابة فرضية الاستقراء $P(k)$ والهدف $P(k+1)$ بدقة (1 درجة).",
+        "التعويض وتوحيد المقامات والتبسيط الجبري للوصول إلى $1 - \\frac{1}{(k+2)^2}$ (1.5 درجة).",
+        "جملة الختام بمبدأ الاستقراء الرياضي (0.5 درجة)."
+      ],
+      "finalAr": "تم الإثبات بالاستقراء الرياضي أن المساواة صحيحة لجميع الأعداد الصحيحة $n \\geq 1$.",
+      "trapAr": "عند إخراج إشارة السالب أمام الكسر يجب تغيير إشارة الحد الثاني ليصبح $-(2k+3)$ داخل البسط، لا $+(2k+3)$. **ملاحظة على نموذج الحل الرسمي:** ورد خطأ مطبعي بسيط في سطر خطوة الاستقراء في النموذج الرسمي حيث كُتب الحد الأول $\\frac{1}{1^2\\times 2^2}$ بدلاً من $\\frac{3}{1^2\\times 2^2}$ ومقام الحد رقم $k$ بصيغة $(k+1)^2(k+2)^2$ بدلاً من $k^2(k+1)^2$، مع أن التعويض الجبري والنتيجة النهائية في النموذج صحيحان تماماً."
+    }
+  },
+  {
+    "examId": "final_46-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-2",
+    "examTitleEn": "Final Exam 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q1 (c)",
+    "qOrder": 3,
+    "points": 2,
+    "chapterId": "ch2",
+    "skillId": "S2.2",
+    "stem": "Let $a, b$ and $c$ be real numbers. Use contraposition to show that if $2a - c > 7$, then $a - b > 1$ or $c - 2b < -5$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "اكتب عكس النقيض بنفي النتيجة باستخدام دي مورغان ($\\neg(Q \\vee R) \\equiv \\neg Q \\wedge \\neg R$) ثم اضرب المتباينة الأولى في $2$ والثانية في $-1$ واجمعهما.",
+      "methodLabel": "Proof by Contraposition",
+      "formula": "\\neg(a-b > 1 \\vee c-2b < -5) \\rightarrow \\neg(2a-c > 7)",
+      "stepsAr": [
+        "نستخدم **عكس النقيض**؛ فنريد إثبات أنه إذا كان $a - b \\leq 1$ **و** $c - 2b \\geq -5$، فإن $2a - c \\leq 7$.",
+        "نفرض أن $a - b \\leq 1$ و $c - 2b \\geq -5$.",
+        "نضرب المتباينة الأولى في $2$ (عدد موجب فلا يتغير الاتجاه): $$2a - 2b \\leq 2.$$",
+        "نضرب المتباينة الثانية في $-1$ (عدد سالب فينعكس الاتجاه): $$2b - c \\leq 5.$$",
+        "نجمع المتباينتين المتماثلتين في الاتجاه: $$(2a - 2b) + (2b - c) \\leq 2 + 5 \\implies 2a - c \\leq 7.$$",
+        "إذن تحقق عكس النقيض، وبالتالي فإن العبارة الأصلية صحيحة."
+      ],
+      "rubricAr": [
+        "صياغة عكس النقيض بشكل صحيح: فرض $a - b \\leq 1$ و $c - 2b \\geq -5$ لإثبات $2a - c \\leq 7$ (0.5 درجة).",
+        "تحويل المتباينتين إلى $2a - 2b \\leq 2$ و $2b - c \\leq 5$ (1 درجة).",
+        "جمع المتباينتين للوصول إلى $2a - c \\leq 7$ وإتمام البرهان (0.5 درجة)."
+      ],
+      "finalAr": "تم الإثبات بعكس النقيض: إذا كان $2a - c > 7$ فإن $a - b > 1$ أو $c - 2b < -5$.",
+      "trapAr": "انتبه لأمرين: (1) نفي الرابط «أو» (or) يتحول إلى «و» (and)، ونفي $>$ هو $\\leq$ وليس $<$. (2) عند ضرب المتباينة $c - 2b \\geq -5$ في $(-1)$ يجب عكس اتجاه المتباينة لتصبح $2b - c \\leq 5$ قبل الجمع."
+    }
+  },
+  {
+    "examId": "final_46-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-2",
+    "examTitleEn": "Final Exam 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q2 (a)",
+    "qOrder": 4,
+    "points": 4,
+    "chapterId": "ch3",
+    "skillId": "S3.2",
+    "stem": "Let $R$ be the relation on $\\mathbb{Z}^+ = \\{1, 2, 3, \\ldots\\}$ defined by:\n$$xRy \\Leftrightarrow x - y = 10.$$\nDetermine whether $R$ is reflexive, symmetric, antisymmetric or transitive.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "اختبر كل خاصية على حدة: استخدم مثالاً مضاداً لنفي الانعكاسية والتماثل والتعدّي، وبرهاناً عاماً لإثبات ضد التماثل (تتحقق بالتناقض/بشكل خالٍ لأن $xRy$ و $yRx$ لا يجتمعان أبداً).",
+      "methodLabel": "Relation Properties Testing",
+      "formula": "xRy \\Leftrightarrow x - y = 10 \\quad (x, y \\in \\mathbb{Z}^+)",
+      "stepsAr": [
+        "**الانعكاسية (Reflexive): لا (غير انعكاسية).** لكل $x \\in \\mathbb{Z}^+$ لدينا $x - x = 0 \\neq 10$، إذن $(x, x) \\notin R$ (مثلاً $1 - 1 = 0 \\neq 10$).",
+        "**التماثل (Symmetric): لا (غير متماثلة).** مثال مضاد: خذ $x = 11, y = 1 \\in \\mathbb{Z}^+$. لدينا $11 - 1 = 10$ إذن $11R1$، لكن $1 - 11 = -10 \\neq 10$ إذن $(1, 11) \\notin R$. (وبشكل عام إذا كان $xRy$ فإن $x - y = 10 \\implies y - x = -10 \\neq 10$، فلا يكون $yRx$.)",
+        "**ضد التماثل (Antisymmetric): نعم (ضد متماثلة).** لنفرض $xRy$ و $yRx$ لبعض $x, y \\in \\mathbb{Z}^+$. عندئذٍ $x - y = 10$ و $y - x = 10$. بجمع المعادلتين نحصل على $0 = 20$ وهو مستحيل! إذن المقدمة $(xRy \\wedge yRx)$ لا تتحقق أبداً، وبالتالي تكون العبارة الشرطية $(xRy \\wedge yRx) \\Rightarrow x = y$ صحيحة بشكل خالٍ (vacuously true). (وبالمثل: إذا كان $xRy$ و $x \\neq y$ فإن $y - x = -10 \\neq 10$ أي $(y, x) \\notin R$.)",
+        "**التعدّي (Transitive): لا (غير متعدّية).** مثال مضاد: خذ $30, 20, 10 \\in \\mathbb{Z}^+$. لدينا $30 - 20 = 10$ أي $30R20$، و $20 - 10 = 10$ أي $20R10$، ولكن $30 - 10 = 20 \\neq 10$ أي $(30, 10) \\notin R$."
+      ],
+      "rubricAr": [
+        "الانعكاسية: لا مع التبرير أو المثال المضاد (1 درجة).",
+        "التماثل: لا مع التبرير أو المثال المضاد (1 درجة).",
+        "ضد التماثل: نعم مع البرهان الصحيح (1 درجة).",
+        "التعدّي: لا مع مثال مضاد صحيح مثل $30, 20, 10$ (1 درجة)."
+      ],
+      "finalAr": "العلاقة $R$: **ليست انعكاسية**، **ليست متماثلة**، **ضد متماثلة**، **ليست متعدّية**.",
+      "trapAr": "أكثر خطأ شائع هو الاعتقاد بأن «غير متماثلة» تعني تلقائياً «ضد متماثلة»، أو نسيان أن ضد التماثل تتحقق بشكل خالٍ عندما يستحيل وجود $xRy$ و $yRx$ معاً. كما يجب الانتباه في المثال المضاد للتعدّي أن تكون الأعداد الثلاثة في $\\mathbb{Z}^+$ (موجبة تماماً، فمثلاً $20, 10, 0$ مرفوض لأن $0 \\notin \\mathbb{Z}^+$)."
+    }
+  },
+  {
+    "examId": "final_46-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-2",
+    "examTitleEn": "Final Exam 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q2 (b)",
+    "qOrder": 5,
+    "points": 5,
+    "chapterId": "ch3",
+    "skillId": "S3.3",
+    "stem": "Let $E$ be the relation on $\\mathbb{Z}$ defined by $mEn \\Leftrightarrow 4 \\mid (m^2 - n^2)$.",
+    "subparts": [
+      { "label": "(i)", "text": "Prove that $E$ is an equivalence relation.", "points": 3 },
+      { "label": "(ii)", "text": "Show that $[m] = [7m]$ for every $m \\in \\mathbb{Z}$.", "points": 1 },
+      { "label": "(iii)", "text": "Show that $m + 1 \\notin [m]$ for every $m \\in \\mathbb{Z}$.", "points": 1 }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "استخدم خصائص قابلية القسمة لإثبات علاقة التكافؤ، وتذكّر أنه في علاقة التكافؤ يكون $[a] = [b] \\Leftrightarrow aEb$، و $a \\in [b] \\Leftrightarrow aEb$.",
+      "methodLabel": "Equivalence Relation & Classes",
+      "formula": "mEn \\Leftrightarrow 4 \\mid (m^2 - n^2)",
+      "stepsAr": [
+        "**(i) إثبات أن $E$ علاقة تكافؤ على $\\mathbb{Z}$:**",
+        "- **الانعكاسية:** لكل $m \\in \\mathbb{Z}$، لدينا $m^2 - m^2 = 0 = 4 \\cdot 0$، إذن $4 \\mid (m^2 - m^2)$، ومنه $mEm$.",
+        "- **التماثل:** ليكن $m, n \\in \\mathbb{Z}$ بحيث $mEn$. إذن $4 \\mid (m^2 - n^2)$، وبضرب المقدار في $-1$ نحصل على $4 \\mid -(m^2 - n^2)$ أي $4 \\mid (n^2 - m^2)$، ومنه $nEm$.",
+        "- **التعدّي:** ليكن $m, n, p \\in \\mathbb{Z}$ بحيث $mEn$ و $nEp$. إذن $4 \\mid (m^2 - n^2)$ و $4 \\mid (n^2 - p^2)$. بجمع المقدارين نحصل على: $$4 \\mid [(m^2 - n^2) + (n^2 - p^2)] \\implies 4 \\mid (m^2 - p^2),$$ ومنه $mEp$. إذن $E$ علاقة تكافؤ على $\\mathbb{Z}$.",
+        "**(ii) إثبات أن $[m] = [7m]$ لكل $m \\in \\mathbb{Z}$:** نحسب الفرق بين مربعيهما: $$(7m)^2 - m^2 = 49m^2 - m^2 = 48m^2 = 4(12m^2).$$ بما أن $12m^2 \\in \\mathbb{Z}$، فإن $4 \\mid ((7m)^2 - m^2)$ أي أن $(7m)Em$. وبما أن $E$ علاقة تكافؤ فإن $[7m] = [m]$.",
+        "**(iii) إثبات أن $m + 1 \\notin [m]$ لكل $m \\in \\mathbb{Z}$:** نحسب: $$(m+1)^2 - m^2 = (m^2 + 2m + 1) - m^2 = 2m + 1.$$ العدد $2m + 1$ **فردي** لجميع $m \\in \\mathbb{Z}$، بينما كل مضاعف للعدد $4$ عدد زوجي؛ لذا فإن $4 \\nmid (2m + 1)$. ومنه $(m+1)$ لا يرتبط بـ $m$ بعلاقة $E$، أي أن $m + 1 \\notin [m]$."
+      ],
+      "rubricAr": [
+        "(i) إثبات الانعكاسية (1 درجة)، التماثل (1 درجة)، والتعدّي (1 درجة).",
+        "(ii) حساب $(7m)^2 - m^2 = 48m^2$ وإثبات قابلية القسمة على $4$ لاستنتاج $[m] = [7m]$ (1 درجة).",
+        "(iii) حساب $(m+1)^2 - m^2 = 2m + 1$ وبيان أن $4 \\nmid (2m + 1)$ لاستنتاج $m + 1 \\notin [m]$ (1 درجة)."
+      ],
+      "finalAr": "(i) $E$ علاقة تكافؤ على $\\mathbb{Z}$. (ii) $[m] = [7m]$ لكل $m \\in \\mathbb{Z}$. (iii) $m + 1 \\notin [m]$ لكل $m \\in \\mathbb{Z}$.",
+      "trapAr": "في (iii) احذر أن تكتفي بقول $4 \\nmid (2m+1)$ دون توضيح السبب (لأن $2m+1$ عدد فردي فلا يقبل القسمة على العدد الزوجي $4$). وفي (ii) تذكّر أن $[a] = [b]$ مكافئ لـ $aEb$ في علاقات التكافؤ، ولا حاجة لإثبات الاحتواء بالاتجاهين يدوياً."
+    }
+  },
+  {
+    "examId": "final_46-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-2",
+    "examTitleEn": "Final Exam 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q3 (a)",
+    "qOrder": 6,
+    "points": 3,
+    "chapterId": "ch4",
+    "skillId": "S4.1",
+    "stem": "Let $G$ be a simple graph with degree sequence $x, x, x, x, x, x, 2x, 4x$ and having $6$ edges.",
+    "subparts": [
+      { "label": "(i)", "text": "Find $x$.", "points": 1 },
+      { "label": "(ii)", "text": "Show that $G$ cannot be connected.", "points": 1 },
+      { "label": "(iii)", "text": "Find the number of edges of the complement $\\overline{G}$ of $G$.", "points": 1 }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "طبّق مبرهنة المصافحة لإيجاد $x$، ثم قارن عدد الحواف بالحد الأدنى لعدد حواف الرسم المترابط ($n - 1$)، ثم احسب $|E(\\overline{G})| = \\binom{n}{2} - |E(G)|$.",
+      "methodLabel": "Handshaking Theorem & Complement",
+      "formula": "\\sum_{v \\in V(G)} \\deg(v) = 2|E(G)|, \\quad |E(\\overline{G})| = \\frac{n(n-1)}{2} - |E(G)|",
+      "stepsAr": [
+        "**(i) إيجاد $x$:** بتطبيق **مبرهنة المصافحة** (Handshaking Theorem): $$x + x + x + x + x + x + 2x + 4x = 2|E(G)| = 2(6) = 12.$$ إذن $12x = 12 \\implies x = 1$. (وتصبح متتالية الدرجات $1, 1, 1, 1, 1, 1, 2, 4$.)",
+        "**(ii) إثبات أن $G$ لا يمكن أن يكون مترابطاً (connected):** عدد الرؤوس هو $n = 8$ (ثمانية حدود في متتالية الدرجات). أي رسم بسيط مترابط بـ $n$ رأساً يجب أن يحتوي على $n - 1$ حافة **على الأقل**. هنا: $$|E(G)| = 6 < 7 = n - 1.$$ إذن لا يمكن أن يكون $G$ مترابطاً.",
+        "**(iii) عدد حواف المتمم $\\overline{G}$:** عدد حواف الرسم الكامل $K_8$ هو $\\binom{8}{2} = \\frac{8 \\times 7}{2} = 28$. ومنه: $$|E(\\overline{G})| = |E(K_8)| - |E(G)| = 28 - 6 = 22.$$"
+      ],
+      "rubricAr": [
+        "(i) تطبيق مبرهنة المصافحة $12x = 12$ وإيجاد $x = 1$ (1 درجة).",
+        "(ii) تحديد $n = 8$ واستخدام الشرط $|E(G)| \\geq n - 1$ لبيان أن $6 < 7$ (1 درجة).",
+        "(iii) حساب $|E(\\overline{G})| = \\frac{8 \\times 7}{2} - 6 = 22$ (1 درجة)."
+      ],
+      "finalAr": "(i) $x = 1$. (ii) لا يمكن أن يكون $G$ مترابطاً لأن $|E(G)| = 6 < 7 = 8 - 1$. (iii) $|E(\\overline{G})| = 22$.",
+      "trapAr": "احذر الخطأ في عدّ حدود متتالية الدرجات (يوجد ست مرات $x$ ثم $2x$ ثم $4x$، فالمجموع $8$ رؤوس ومجموع الدرجات $12x$). كما تجنّب نسيان شرط المتمم بطرح $|E(G)|$ من $\\binom{8}{2} = 28$. **ملاحظة على نموذج الحل الرسمي:** كُتب سهواً $|E(G)| = \\frac{8\\times 7}{2} - 6 = 22$ دون الشرطة العلوية فوق $G$، والمقصود طبعاً $|E(\\overline{G})|$."
+    }
+  },
+  {
+    "examId": "final_46-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-2",
+    "examTitleEn": "Final Exam 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q3 (b)",
+    "qOrder": 7,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.4",
+    "stem": "Determine if the following graphs $H$ and $I$ are isomorphic.",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "final_46-2",
+        "page": 1,
+        "target": "stem",
+        "bbox": [260, 676, 732, 822]
+      }
+    ],
+    "solution": {
+      "hintAr": "كلا الرسمين له $6$ رؤوس و $9$ حواف وكل رأس من الدرجة $3$، لذلك ابحث عن **خاصية محفوظة** أخرى مثل الدورات البسيطة بطول $3$ (المثلثات).",
+      "methodLabel": "Graph Isomorphism Invariants",
+      "formula": "C_3 \\subseteq H, \\quad C_3 \\nsubseteq I \\implies H \\not\\cong I",
+      "stepsAr": [
+        "نلاحظ أولاً تساوي الثوابت الأساسية: لكل من $H$ و $I$ عدد الرؤوس $n = 6$، وعدد الحواف $m = 9$، وكلاهما منتظم من الدرجة $3$ (متتالية الدرجات $3, 3, 3, 3, 3, 3$).",
+        "نفحص خاصية الدورات البسيطة من **الطول $3$ (المثلثات $C_3$):**",
+        "- في الرسم **$H$**: توجد **دورتان بسيطتان من الطول $3$** هما $1 - 2 - 3 - 1$ و $4 - 5 - 6 - 4$.",
+        "- في الرسم **$I$**: **لا توجد أي دورة من الطول $3$** (فجيران $a$ هم $\\{b, d, e\\}$ ولا توجد حافة بين أي اثنين منهم، وبالمثل للرؤوس الأخرى؛ بل إن $I$ ثنائي التجزئة ومتطابق مع $K_{3,3}$ فلا يحوي أي دورة فردية أصلاً).",
+        "بما أن عدد الدورات البسيطة من الطول $3$ خاصية محفوظة تحت التشاكل، نستنتج أن **$H$ و $I$ غير متشاكلين** ($H \\not\\cong I$)."
+      ],
+      "rubricAr": [
+        "الإجابة: لا (غير متشاكلين) (0.5 درجة).",
+        "توضيح الخاصية الفارقة: $H$ يحتوي على دورتين من الطول $3$ (مثل $1-2-3-1$ و $4-5-6-4$) بينما $I$ لا يحتوي على أي دورة من الطول $3$ (1.5 درجة)."
+      ],
+      "finalAr": "**لا**، الرسمان $H$ و $I$ غير متشاكلين لأن $H$ يحتوي على دورتين بسيطتين من الطول $3$ بينما $I$ لا يحتوي على أي دورة من الطول $3$.",
+      "trapAr": "لا تسرع بالحكم بالتشاكل لمجرد تطابق عدد الرؤوس والحواف ومتتالية الدرجات؛ فهذه شروط **ضرورية وليست كافية**. كما لاحظ في الرسم $I$ أن تقاطع الحافتين $ce$ و $df$ في المنتصف ليس رأساً."
+    }
+  },
+  {
+    "examId": "final_46-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-2",
+    "examTitleEn": "Final Exam 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q3 (c)",
+    "qOrder": 8,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.2",
+    "stem": "Determine whether the graph $I$ in (b) is bipartite, and if so, then find a bipartite representation.",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "final_46-2",
+        "page": 1,
+        "target": "stem",
+        "bbox": [585, 676, 730, 822]
+      }
+    ],
+    "solution": {
+      "hintAr": "لوّن رؤوس الرسم $I$ بلونين ($+$ و $-$) بحيث لا يشترك رأسان متجاوران في نفس اللون، بدءاً بـ $a^+$ ووضع جميع جيرانه في المجموعة الثانية.",
+      "methodLabel": "Bipartite 2-Coloring",
+      "formula": "V(I) = V_1 \\cup V_2 = \\{a, c, f\\} \\cup \\{b, d, e\\}, \\quad I \\cong K_{3,3}",
+      "stepsAr": [
+        "نحاول تجزئة مجموعة الرؤوس $V(I) = \\{a, b, c, d, e, f\\}$ إلى مجموعتين منفصلتين $V_1$ و $V_2$ بالتلوين بلونين ($+$ و $-$):",
+        "نضع $a$ في $V_1$ ($a^+$). جيران $a$ هم $b, d, e$، لذا نضعهم جميعاً في $V_2$ ($b^-, d^-, e^-$).",
+        "الآن نتحقق من جيران المجموعة $V_2$: جيران $b^-$ هم $\\{a, c, f\\}$، وجيران $d^-$ هم $\\{a, c, f\\}$، وجيران $e^-$ هم $\\{a, c, f\\}$. إذن نضع $c$ و $f$ في $V_1$ ($c^+, f^+$).",
+        "نتحقق من عدم وجود أي حافة داخل $V_1 = \\{a, c, f\\}$ أو داخل $V_2 = \\{b, d, e\\}$: جميع الحواف التسع $ab, ad, ae, cb, cd, ce, fb, fd, fe$ تصل بين رأس في $V_1$ ورأس في $V_2$.",
+        "إذن الرسم $I$ **ثنائي التجزئة (bipartite)**، بل هو تحديداً الرسم الثنائي الكامل **$K_{3,3}$**. للتمثيل الثنائي: ارسم الصف العلوي $\\{a, c, f\\}$ والصف السفلي $\\{b, d, e\\}$ وصِل كل رأس في الأعلى بجميع الرؤوس الثلاثة في الأسفل."
+      ],
+      "rubricAr": [
+        "الإجابة: نعم، $I$ ثنائي التجزئة مع التجزئة الصحيحة $V_1 = \\{a, c, f\\}$ و $V_2 = \\{b, d, e\\}$ (1 درجة).",
+        "رسم التمثيل الثنائي بوضع المجموعتين في صفين أو عمودين متقابلين مع رسم جميع الحواف التسع بينهما دون حواف داخل المجموعة الواحدة (1 درجة)."
+      ],
+      "finalAr": "**نعم**، الرسم $I$ ثنائي التجزئة ($I \\cong K_{3,3}$) بالتجزئة $V_1 = \\{a, c, f\\}$ و $V_2 = \\{b, d, e\\}$، وكل رأس في $V_1$ متصل بجميع الرؤوس الثلاثة في $V_2$.",
+      "trapAr": "تأكد من عدّ الحواف التسع جميعها في التمثيل الثنائي (لا تنسَ الحافتين الداخليتين $ae, bf$ وقطريّ الداخل $ce, df$ أو الحافة $ef$). وتذكّر أن التقاطع الظاهر بين $ce$ و $df$ في الرسم الأصلي ليس رأساً."
+    }
+  },
+  {
+    "examId": "final_46-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-2",
+    "examTitleEn": "Final Exam 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q4 (a)",
+    "qOrder": 9,
+    "points": 4,
+    "chapterId": "ch5",
+    "skillId": "S5.1",
+    "stem": "Answer the following questions about trees:",
+    "subparts": [
+      { "label": "(i)", "text": "Give an example of a tree $T$, whose complement $\\overline{T}$ is a tree.", "points": 1 },
+      { "label": "(ii)", "text": "Give an example of a tree $T$, whose complement $\\overline{T}$ is not a tree.", "points": 1 },
+      { "label": "(iii)", "text": "Draw all (nonisomorphic) trees with $5$ vertices.", "points": 2 }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "في (i) حل المعادلة $(n-1)+(n-1) = \\frac{n(n-1)}{2}$ لإيجاد عدد الرؤوس المناسب. وفي (iii) صنّف الأشجار ذات $5$ رؤوس حسب متتالية الدرجات (أقصى درجة ممكنة: $4$، ثم $3$، ثم $2$).",
+      "methodLabel": "Tree Properties & Classification",
+      "formula": "(n-1) + (n-1) = \\frac{n(n-1)}{2} \\implies n = 1 \\text{ or } n = 4",
+      "stepsAr": [
+        "**(i) شجرة $T$ متممها $\\overline{T}$ شجرة:** حتى تكون كلٌّ من $T$ و $\\overline{T}$ شجرة على $n$ رأساً، يجب أن يكون $|E(T)| + |E(\\overline{T})| = |E(K_n)|$، أي: $$(n-1) + (n-1) = \\frac{n(n-1)}{2} \\implies 2(n-1) = \\frac{n}{2}(n-1) \\implies n = 4 \\text{ (أو } n = 1\\text{)}.$$ مثال واضح ($n = 4$): المسار **$T = P_4$** على الرؤوس $\\{a, b, c, d\\}$ بالحواف $\\{db, ba, ac\\}$ (المسار $d - b - a - c$). عندئذٍ متممه $\\overline{T}$ له الحواف $\\{ad, dc, cb\\}$ (المسار $a - d - c - b$)، وهو أيضاً $P_4$ أي شجرة! (كما أن الشجرة البديهية $K_1$ تحقق الشرط أيضاً.)",
+        "**(ii) شجرة $T$ متممها $\\overline{T}$ ليس شجرة:** خذ النجمة **$T = K_{1,3}$** على $4$ رؤوس (المركز $b$ متصل بالأوراق $a, c, d$). عندئذٍ متممها $\\overline{T}$ يتكوّن من المثلث $a - c - d - a$ بالإضافة إلى رأس معزول هو $b$، فهو غير مترابط ويحوي دورة، لذا **ليس شجرة**. (ويمكن أيضاً اختيار أي شجرة بـ $n \\geq 5$ رؤوس لأن عدد حواف متممها أكبر من $n - 1$.)",
+        "**(iii) جميع الأشجار غير المتشاكلة بـ $5$ رؤوس:** توجد بالضبط **ثلاث ($3$) أشجار غير متشاكلة** بـ $5$ رؤوس (مجموع الدرجات $2|E| = 8$، ومتتالية درجات كل شجرة تصنّفها تماماً):",
+        "- **الشجرة 1 — النجمة $K_{1,4}$** (أقصى درجة $4$، متتالية الدرجات $(4, 1, 1, 1, 1)$): مركز متصل بـ $4$ أوراق.\n```\n      o\n   / / \\ \\\n  o o   o o\n```",
+        "- **الشجرة 2 — الشجرة المتفرعة** (أقصى درجة $3$، متتالية الدرجات $(3, 2, 1, 1, 1)$): رأس من الدرجة $3$ متصل بورقتين وبرأس من الدرجة $2$ ينتهي بورقة.\n```\n     o\n   / | \\\n  o  o  o\n        |\n        o\n```",
+        "- **الشجرة 3 — المسار $P_5$** (أقصى درجة $2$، متتالية الدرجات $(2, 2, 2, 1, 1)$): سلسلة خطية من $5$ رؤوس.\n```\n  o - o - o - o - o\n```"
+      ],
+      "rubricAr": [
+        "(i) إعطاء شجرة صالحة مثل $P_4$ مع رسم/توضيح متممها $\\overline{T} \\cong P_4$ (1 درجة).",
+        "(ii) إعطاء شجرة صالحة مثل $K_{1,3}$ مع توضيح أن $\\overline{T}$ يحتوي على $K_3$ ورأس معزول فليس شجرة (1 درجة).",
+        "(iii) رسم جميع الأشجار الثلاث غير المتشاكلة بـ $5$ رؤوس: $K_{1,4}$، والشجرة ذات متتالية الدرجات $(3,2,1,1,1)$، والمسار $P_5$ (2 درجة)."
+      ],
+      "finalAr": "(i) $T = P_4$ (فمتممه $\\overline{T} \\cong P_4$ شجرة). (ii) $T = K_{1,3}$ (فمتممه $\\overline{T} = K_3 \\cup K_1$ ليس شجرة). (iii) توجد **3 أشجار غير متشاكلة فقط** بـ $5$ رؤوس: $K_{1,4}$، والشجرة $(3,2,1,1,1)$، و $P_5$.",
+      "trapAr": "**تنبيه مهم — خطأ في نموذج الحل الرسمي:** في الفقرة (iii) رسم نموذج الحل الرسمي **4 أشجار** بدلاً من **3**؛ حيث أن الرسمتين الوسطيين في النموذج (الأولى جذرها الرأس ذو الدرجة $3$، والثانية جذرها الرأس ذو الدرجة $2$) هما في الحقيقة **نفس الشجرة غير المجذّرة** (متشاكلتان، كلتاهما بمتتالية درجات $(3, 2, 1, 1, 1)$)! انتبه أن السؤال يطلب الأشجار غير المتشاكلة (trees) وليس الأشجار المجذّرة (rooted trees)، فعددها الدقيق هو **3** فقط."
+    }
+  },
+  {
+    "examId": "final_46-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-2",
+    "examTitleEn": "Final Exam 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q4 (b)",
+    "qOrder": 10,
+    "points": 2,
+    "chapterId": "ch5",
+    "skillId": "S5.4",
+    "stem": "For the graph $I$ in Q3(b), find a spanning tree with root $f$,",
+    "subparts": [
+      { "label": "(i)", "text": "using *depth-first* search;", "points": 1 },
+      { "label": "(ii)", "text": "using *breadth-first* search.", "points": 1 }
+    ],
+    "figureCrops": [
+      {
+        "docId": "final_46-2",
+        "page": 1,
+        "target": "stem",
+        "bbox": [585, 676, 730, 822]
+      }
+    ],
+    "solution": {
+      "hintAr": "قائمة جيران كل رأس في $I$ (مرتبة أبجدياً): $a:\\{b,d,e\\}$، $b:\\{a,c,f\\}$، $c:\\{b,d,e\\}$، $d:\\{a,c,f\\}$، $e:\\{a,c,f\\}$، $f:\\{b,d,e\\}$. في DFS تعمّق لأقصى حد ممكن قبل التراجع، وفي BFS زر جميع جيران الرأس الحالي على نفس المستوى قبل الانتقال للمستوى التالي.",
+      "methodLabel": "DFS & BFS Spanning Trees",
+      "formula": "V(I) = \\{a,b,c,d,e,f\\}, \\quad |E(T)| = 6 - 1 = 5",
+      "stepsAr": [
+        "**(i) البحث بالعمق أولاً (DFS) من الجذر $f$** (باتباع الترتيب الأبجدي عند تعدد الخيارات):",
+        "نبدأ من $f \\to$ أصغر جار أبجدياً هو $b \\to$ أصغر جار غير مُزار هو $a \\to$ أصغر جار غير مُزار هو $d \\to$ أصغر جار غير مُزار هو $c \\to$ أصغر جار غير مُزار هو $e$. وهكذا زُرنا جميع الرؤوس الستة دون تراجع!\n- **حواف الشجرة الممتدة:** $\\{fb, ba, ad, dc, ce\\}$ (مسار رأسي من الجذر $f$: $f - b - a - d - c - e$).",
+        "*(ملاحظة: شجرة DFS ليست وحيدة إن لم يُفرض ترتيب أبجدي؛ فمثلاً الشجرة الممتدة في نموذج الحل الرسمي تتبع المسار الصالح $f - b - c - e - a - d$ بحواف $\\{fb, bc, ce, ea, ad\\}$.)*",
+        "**(ii) البحث بالعرض أولاً (BFS) من الجذر $f$** (باتباع الترتيب الأبجدي):",
+        "- **المستوى $0$:** نضع الجذر $f$.\n- **المستوى $1$:** نضيف جميع جيران $f$ غير المُزارين: $b, d, e$ عبر الحواف $fb, fd, fe$.\n- **المستوى $2$:** نبدأ بالرأس $b$ فنضيف جاريه غير المُزارين $a, c$ عبر الحافتين $ba, bc$. (وهنا تمت زيارة جميع الرؤوس الستة.)",
+        "- **حواف الشجرة الممتدة:** $\\{fb, fd, fe, ba, bc\\}$ (الجذر $f$ له الأبناء $b, d, e$، وللابن $b$ الأبناء $a, c$). *(وهي تطابق تماماً الشجرة في نموذج الحل الرسمي!)*"
+      ],
+      "rubricAr": [
+        "(i) بناء شجرة DFS ممتدة صالحة بجذر $f$ تحتوي جميع الرؤوس الستة و $5$ حواف من $I$ مع إظهار خطوات/مسار البحث (1 درجة).",
+        "(ii) بناء شجرة BFS ممتدة صالحة بجذر $f$ (المستوى 1: $b, d, e$، المستوى 2: $a, c$) مع إظهار الخطوات (1 درجة)."
+      ],
+      "finalAr": "(i) DFS (ترتيب أبجدي): المسار $f - b - a - d - c - e$ (أو $f - b - c - e - a - d$ كما في النموذج الرسمي). (ii) BFS: الجذر $f$ بأبناء $b, d, e$، والرأس $b$ بأبناء $a, c$ (الحواف: $fb, fd, fe, ba, bc$).",
+      "trapAr": "تأكد أن كل حافة في الشجرة الممتدة موجودة فعلاً في الرسم الأصلي $I$ (مثلاً لا توجد حافة $f - a$ أو $f - c$!). كذلك في BFS احرص على إضافة **كل** جيران $f$ (أي $b, d, e$) في المستوى الأول قبل الانتقال لجيران $b$."
+    }
+  },
+  {
+    "examId": "final_46-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-2",
+    "examTitleEn": "Final Exam 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q4 (c)",
+    "qOrder": 11,
+    "points": 2,
+    "chapterId": "ch5",
+    "skillId": "S5.2",
+    "stem": "Using alphabetical order, form a binary search tree for the words:\n*Lily, Daisy, Rose, Violet, Orchid, Tulip, Lotus.*",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "اجعل الكلمة الأولى `Lily` جذراً، ثم أدخل كل كلمة بالترتيب: إذا كانت أصغر أبجدياً اتجه يساراً، وإذا كانت أكبر أبجدياً اتجه يميناً.",
+      "methodLabel": "Binary Search Tree (BST) Insertion",
+      "formula": "\\text{Left} < \\text{Root} < \\text{Right}",
+      "stepsAr": [
+        "نُدرج الكلمات الواحدة تلو الأخرى وفق الترتيب الأبجدي ($D < Li < Lo < O < R < T < V$):",
+        "1. **Lily**: تصبح **الجذر** (Root).",
+        "2. **Daisy**: `Daisy < Lily` $\\to$ ابن **أيسر** لـ `Lily`.",
+        "3. **Rose**: `Rose > Lily` $\\to$ ابن **أيمن** لـ `Lily`.",
+        "4. **Violet**: `Violet > Lily` ثم `Violet > Rose` $\\to$ ابن **أيمن** لـ `Rose`.",
+        "5. **Orchid**: `Orchid > Lily` ثم `Orchid < Rose` $\\to$ ابن **أيسر** لـ `Rose`.",
+        "6. **Tulip**: `Tulip > Lily` ثم `Tulip > Rose` ثم `Tulip < Violet` $\\to$ ابن **أيسر** لـ `Violet`.",
+        "7. **Lotus**: `Lotus > Lily` ثم `Lotus < Rose` ثم `Lotus < Orchid` $\\to$ ابن **أيسر** لـ `Orchid`.",
+        "الشجرة الناتجة:\n```\n          Lily\n         /    \\\n      Daisy   Rose\n             /    \\\n         Orchid  Violet\n          /       /\n       Lotus   Tulip\n```"
+      ],
+      "rubricAr": [
+        "وضع `Lily` جذراً، و`Daisy` يساراً و`Rose` يميناً (0.5 درجة).",
+        "وضع `Orchid` يسار `Rose` و`Violet` يمين `Rose` (0.5 درجة).",
+        "وضع `Lotus` يسار `Orchid` و`Tulip` يسار `Violet` بشكل صحيح (1 درجة)."
+      ],
+      "finalAr": "الجذر: `Lily`؛ الفرع الأيسر: `Daisy`؛ الفرع الأيمن: `Rose` (يساره `Orchid` ويسارها `Lotus`، ويمينه `Violet` ويسارها `Tulip`).",
+      "trapAr": "لا تنسَ المقارنة من الجذر حرفاً بحرف عند تشابه الحرف الأول: `Lily` أصغر من `Lotus` لأن الحرف الثاني `i` قبل `o`، لذا يجب أن تبدأ بمقارنة `Lotus` بـ `Lily` فتذهب يميناً نحو `Rose` ثم يساراً نحو `Orchid` ثم يساراً تحت `Orchid`."
+    }
+  },
+  {
+    "examId": "final_46-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-2",
+    "examTitleEn": "Final Exam 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q5 (a)",
+    "qOrder": 12,
+    "points": 4,
+    "chapterId": "ch6",
+    "skillId": "S6.2",
+    "stem": "For the Boolean function $f(x, y, z) = (x + y\\overline{z})(\\overline{x} + y)$, find",
+    "subparts": [
+      { "label": "(i)", "text": "the complete sum-of-products expansion (CSP);", "points": 2 },
+      { "label": "(ii)", "text": "the complete product-of-sums expansion (CPS).", "points": 2 }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "فكّ الأقواس أولاً واستخدم $x\\overline{x} = 0$ وقانون الامتصاص، ثم وسّع كل حد بالضرب في $(v + \\overline{v}) = 1$ (أو عبر خريطة كارنو) لإيجاد CSP. ولإيجاد CPS خذ متمم الحدود الصفرية وطبّق دي مورغان.",
+      "methodLabel": "Canonical Forms (CSP & CPS)",
+      "formula": "f(x,y,z) = (x+y\\overline{z})(\\overline{x}+y) = xy + y\\overline{z}",
+      "stepsAr": [
+        "**(i) الصيغة القانونية الكاملة CSP$(f)$:** نفكّ الأقواس أولاً بالتوزيع: $$f(x,y,z) = x\\overline{x} + xy + \\overline{x}y\\overline{z} + y\\overline{z} = 0 + xy + (\\overline{x}+1)y\\overline{z} = xy + y\\overline{z}.$$",
+        "نوسّع كل حد ليشمل المتغيرات الثلاثة $x, y, z$:\n- $xy = xy(z + \\overline{z}) = xyz + xy\\overline{z}$\n- $y\\overline{z} = (x + \\overline{x})y\\overline{z} = xy\\overline{z} + \\overline{x}y\\overline{z}$",
+        "بحذف التكرار ($xy\\overline{z} + xy\\overline{z} = xy\\overline{z}$) نحصل على **3 حدود صغرى (minterms)**: $$\\mathrm{CSP}(f) = xyz + xy\\overline{z} + \\overline{x}y\\overline{z}.$$",
+        "ويمكن التحقق بخريطة كارنو:\n| $x \\backslash yz$ | $yz$ | $y\\overline{z}$ | $\\overline{y}\\overline{z}$ | $\\overline{y}z$ |\n|---|---|---|---|---|\n| $x$ | **1** | **1** | 0 | 0 |\n| $\\overline{x}$ | 0 | **1** | 0 | 0 |",
+        "**(ii) الصيغة القانونية الكاملة CPS$(f)$:** نأخذ جميع الحدود الصغرى الخمسة المتبقية (الخلايا التي قيمتها $0$) لتكوين $\\mathrm{CSP}(\\overline{f})$: $$\\mathrm{CSP}(\\overline{f}) = x\\overline{y}\\overline{z} + x\\overline{y}z + \\overline{x}yz + \\overline{x}\\overline{y}\\overline{z} + \\overline{x}\\overline{y}z.$$",
+        "نأخذ المتمم للطرفين ونطبّق قانون دي مورغان ($\\overline{\\overline{f}} = f$): $$\\mathrm{CPS}(f) = (\\overline{x}+y+z)(\\overline{x}+y+\\overline{z})(x+\\overline{y}+\\overline{z})(x+y+z)(x+y+\\overline{z}).$$"
+      ],
+      "rubricAr": [
+        "(i) فك الأقواس والتبسيط إلى $xy + \\overline{x}y\\overline{z} + y\\overline{z}$ (أو $xy + y\\overline{z}$) (1 درجة).",
+        "(i) استخراج الصيغة الكاملة $\\mathrm{CSP}(f) = xyz + xy\\overline{z} + \\overline{x}y\\overline{z}$ (1 درجة).",
+        "(ii) كتابة الحدود الصغرى الخمسة لـ $\\mathrm{CSP}(\\overline{f})$ (1 درجة).",
+        "(ii) تطبيق دي مورغان وكتابة الحدود الكبرى الخمسة لـ $\\mathrm{CPS}(f)$ بدقة (1 درجة)."
+      ],
+      "finalAr": "(i) $\\mathrm{CSP}(f) = xyz + xy\\overline{z} + \\overline{x}y\\overline{z}$.\n(ii) $\\mathrm{CPS}(f) = (\\overline{x}+y+z)(\\overline{x}+y+\\overline{z})(x+\\overline{y}+\\overline{z})(x+y+z)(x+y+\\overline{z})$.",
+      "trapAr": "لا تنسَ عكس إشارة كل حرف (النفي) عند التحويل من $\\mathrm{CSP}(\\overline{f})$ إلى $\\mathrm{CPS}(f)$ بقانون دي مورغان، وتحقق دائماً أن عدد حدود CSP + عدد حدود CPS = $2^3 = 8$ (هنا $3 + 5 = 8$)."
+    }
+  },
+  {
+    "examId": "final_46-2",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-2",
+    "examTitleEn": "Final Exam 1446-2",
+    "term": "1446-2",
+    "qLabel": "Q5 (b)",
+    "qOrder": 13,
+    "points": 3,
+    "chapterId": "ch6",
+    "skillId": "S6.3",
+    "stem": "Let $g(x, y, z) = xyz + x\\overline{y}\\overline{z} + x\\overline{y}z + \\overline{x}y\\overline{z} + \\overline{x}\\overline{y}z$ be a Boolean function.",
+    "subparts": [
+      { "label": "(i)", "text": "Build the Karnaugh map of $g$.", "points": 1 },
+      { "label": "(ii)", "text": "Simplify $g$ (i.e., write it in MSP form).", "points": 2 }
+    ],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "رتّب أعمدة خريطة كارنو وفق كود غراي ($yz, y\\overline{z}, \\overline{y}\\overline{z}, \\overline{y}z$) ولا تنسَ الالتفاف الدائري بين العمود الأول والعمود الرابع!",
+      "methodLabel": "Karnaugh Map & MSP Minimization",
+      "formula": "\\mathrm{MSP}(g) = xz + x\\overline{y} + \\overline{y}z + \\overline{x}y\\overline{z}",
+      "stepsAr": [
+        "**(i) بناء خريطة كارنو للدالة $g(x, y, z)$:** نضع الرقم `1` في الخلايا الموافقة للحدود الصغرى الخمسة ($xyz, x\\overline{y}\\overline{z}, x\\overline{y}z, \\overline{x}y\\overline{z}, \\overline{x}\\overline{y}z$):\n\n| $x \\backslash yz$ | $yz$ | $y\\overline{z}$ | $\\overline{y}\\overline{z}$ | $\\overline{y}z$ |\n|---|---|---|---|---|\n| $x$ | **1** | | **1** | **1** |\n| $\\overline{x}$ | | **1** | | **1** |",
+        "**(ii) التجميع واستخراج الصيغة البسيطة MSP$(g)$:** نُكوّن أكبر مجموعات ممكنة بأحجام من قوى $2$ (مراعيةً الالتفاف الأفقي):",
+        "- **المجموعة 1 (التفاف أفقي في الصف $x$):** $\\{xyz, x\\overline{y}z\\} \\longrightarrow xz$ (ضرورية لأن $xyz$ لا يقع في أي مجموعة أخرى).",
+        "- **المجموعة 2 (تجاور أفقي في الصف $x$):** $\\{x\\overline{y}\\overline{z}, x\\overline{y}z\\} \\longrightarrow x\\overline{y}$ (ضرورية لأن $x\\overline{y}\\overline{z}$ لا يقع في أي مجموعة أخرى).",
+        "- **المجموعة 3 (تجاور رأسي في العمود $\\overline{y}z$):** $\\{x\\overline{y}z, \\overline{x}\\overline{y}z\\} \\longrightarrow \\overline{y}z$ (ضرورية لأن $\\overline{x}\\overline{y}z$ لا يقع في أي مجموعة أخرى).",
+        "- **المجموعة 4 (خلية منفردة):** $\\{\\overline{x}y\\overline{z}\\} \\longrightarrow \\overline{x}y\\overline{z}$ (ليس لها أي جار يحوي `1`، فهي ضرورية).",
+        "بما أن المجموعات الأربع جميعها **ضمنية أولية أساسية** (essential prime implicants)، فإن الصيغة البسيطة MSP وحيدة وهي: $$\\mathrm{MSP}(g) = xz + x\\overline{y} + \\overline{y}z + \\overline{x}y\\overline{z}.$$"
+      ],
+      "rubricAr": [
+        "(i) رسم خريطة كارنو بترتيب غراي الصحيح وتحديد المواضع الخمسة للرقم `1` بدقة (1 درجة).",
+        "(ii) تجميع المجموعات الأربع الصحيحة (بما فيها الالتفاف الدائري لـ $xz$ والخلية المنفردة $\\overline{x}y\\overline{z}$) وكتابة $\\mathrm{MSP}(g) = xz + x\\overline{y} + \\overline{y}z + \\overline{x}y\\overline{z}$ (2 درجة)."
+      ],
+      "finalAr": "$\\mathrm{MSP}(g) = xz + x\\overline{y} + \\overline{y}z + \\overline{x}y\\overline{z}$.",
+      "trapAr": "أكثر خطأ شائع هو إغفال الالتفاف بين العمود الأول ($yz$) والعمود الرابع ($\\overline{y}z$) مما يفوّت المجموعة $xz$، أو حذف أحد الحدود $xz, x\\overline{y}, \\overline{y}z$ ظنّاً أنه زائد بينما كل واحد منها يغطي وحده خلية لا يغطيها غيره."
+    }
+  }
+]

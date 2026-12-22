@@ -241,7 +241,7 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
               return (
                 <div
                   key={q.id}
-                  className={`bg-white dark:bg-[#131920] border rounded-md p-4 space-y-3 text-xs ${
+                  className={`bg-white dark:bg-[#131920] border rounded-md p-4 space-y-3 text-xs min-w-0 overflow-hidden ${
                     g === 'full'
                       ? 'border-emerald-300 dark:border-emerald-900'
                       : g === 'partial'
@@ -277,12 +277,12 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
                     </div>
                   </div>
 
-                  <div dir="ltr" className="text-sm text-slate-900 dark:text-slate-100">
+                  <div dir="ltr" className="text-sm text-slate-900 dark:text-slate-100 max-w-full overflow-x-auto">
                     <MathText text={q.stem} dir="ltr" />
                   </div>
                   <FigureLightbox lang={lang} paths={q.stemFigures} altPrefix={q.qLabel} />
 
-                  <div dir={dir} className="border-t border-slate-200 dark:border-slate-800 pt-2.5 space-y-2 bg-[#FAFAF9] dark:bg-[#0B0F14] rounded p-3">
+                  <div dir={dir} className="border-t border-slate-200 dark:border-slate-800 pt-2.5 space-y-2 bg-[#FAFAF9] dark:bg-[#0B0F14] rounded p-3 max-w-full overflow-x-auto">
                     {q.solution.formula && <LatexBlock tex={q.solution.formula} displayMode={true} className="text-xs" />}
                     {(isEn && q.solution.stepsEn?.length ? q.solution.stepsEn : q.solution.stepsAr).map((st, sIdx) => (
                       <div key={sIdx} className="text-slate-800 dark:text-slate-200 leading-6">
@@ -303,6 +303,9 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
                     <div className="font-bold text-emerald-800 dark:text-emerald-300">
                       <MathText dir={dir} text={pickBi(lang, q.solution.finalAr, q.solution.finalEn)} />
                     </div>
+                    {q.solutionFigures && q.solutionFigures.length > 0 && (
+                      <FigureLightbox lang={lang} paths={q.solutionFigures} altPrefix={`${q.qLabel} solution`} />
+                    )}
                   </div>
                 </div>
               );

@@ -354,12 +354,14 @@ def main():
     # Complete paper heuristic vs partial collection
     COMPLETE_EXAM_IDS = {
         "final_41-1", "final_42-1", "final_43-1", "final_44-1", "final_44-3", "final_45-1",
+        "final_46-1", "final_46-2", "final_47-1", "final_47-2",
         "mid2_48-1", "mid2_46-2", "mid2_46-1", "mid2_45-2", "mid2_45-1",
+        "mid1_47-2",
     }
     for ex in exams_list:
         ex["questionCount"] = len(ex["questionIds"])
         ex["totalPoints"] = int(ex["totalPoints"]) if ex["totalPoints"] == int(ex["totalPoints"]) else ex["totalPoints"]
-        if ex["id"] in COMPLETE_EXAM_IDS or (ex["examType"] == "mid2" and ex["totalPoints"] >= 24) or (ex["examType"] == "final" and ex["totalPoints"] >= 35):
+        if ex["id"] in COMPLETE_EXAM_IDS or (ex["examType"] in ("mid1", "mid2") and ex["totalPoints"] >= 24) or (ex["examType"] == "final" and ex["totalPoints"] >= 35):
             ex["isCompletePaper"] = True
         else:
             ex["isCompletePaper"] = False

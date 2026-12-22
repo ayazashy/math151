@@ -1,0 +1,655 @@
+{
+  "final_47_1_q1_a": {
+    "hintEn": "Rewrite $p \\to q$ as $\\neg p \\lor q$, factor out $q$ by the reverse distributive law, and then apply De Morgan's law.",
+    "methodLabelEn": "Logical Equivalences",
+    "stepsEn": [
+      "Start with the LHS and rewrite the conditional using $p \\to q \\equiv \\neg p \\lor q$: $$(p \\to q) \\land (q \\lor r) \\equiv (\\neg p \\lor q) \\land (q \\lor r).$$",
+      "Apply the commutative law for $\\lor$: $$\\equiv (q \\lor \\neg p) \\land (q \\lor r).$$",
+      "Apply the distributive law (in reverse): $$\\equiv q \\lor (\\neg p \\land r).$$",
+      "Apply the commutative law for $\\lor$: $$\\equiv (\\neg p \\land r) \\lor q.$$",
+      "Apply De Morgan's law and double negation to $\\neg p \\land r$: $$\\equiv \\neg(p \\lor \\neg r) \\lor q.$$",
+      "Rewrite back as a conditional ($\\neg A \\lor B \\equiv A \\to B$): $$\\equiv (p \\lor \\neg r) \\to q.$$"
+    ],
+    "rubricEn": [
+      "Convert $p \\to q$ to $\\neg p \\lor q$ (0.5 mark).",
+      "Apply commutativity and distributivity to reach $q \\lor (\\neg p \\land r)$ (1 mark).",
+      "Apply De Morgan's law and double negation to get $\\neg(p \\lor \\neg r) \\lor q$ (1 mark).",
+      "Convert back to the conditional $(p \\lor \\neg r) \\to q$ (0.5 mark)."
+    ],
+    "finalEn": "Proved without truth tables that $(p \\to q) \\land (q \\lor r) \\equiv (p \\lor \\neg r) \\to q$.",
+    "trapEn": "Using a truth table earns zero credit because the prompt explicitly forbids it. Also watch the sign when applying De Morgan's law to $\\neg p \\land r$: it equals $\\neg(p \\lor \\neg r)$, not $\\neg(p \\land \\neg r)$."
+  },
+  "final_47_1_q1_b": {
+    "hintEn": "Apply standard (first-principle) induction: check $n = 1$, then add the $(k+1)$-th term $6(k+1) - 3 = 6k + 3$ to both sides of the induction hypothesis.",
+    "methodLabelEn": "Mathematical Induction",
+    "stepsEn": [
+      "Let $P(n)$ be the statement $3 + 9 + 15 + \\cdots + (6n - 3) = 3n^2$ for every integer $n \\ge 1$.",
+      "**Base Step ($n = 1$):** $\\mathrm{LHS} = 6(1) - 3 = 3$ and $\\mathrm{RHS} = 3(1)^2 = 3$. Since $\\mathrm{LHS} = \\mathrm{RHS}$, $P(1)$ holds.",
+      "**Induction Hypothesis:** Assume $P(k)$ is true for some integer $k \\ge 1$, i.e., $$3 + 9 + 15 + \\cdots + (6k - 3) = 3k^2.$$",
+      "**Inductive Step:** We must prove $P(k+1)$, namely: $$3 + 9 + 15 + \\cdots + (6k - 3) + (6(k+1) - 3) = 3(k+1)^2.$$",
+      "Add the next term $6(k+1) - 3 = 6k + 3$ to both sides of the hypothesis and factor: $$\\mathrm{LHS} = 3k^2 + (6k + 3) = 3(k^2 + 2k + 1) = 3(k+1)^2 = \\mathrm{RHS}.$$",
+      "Hence $P(k+1)$ is true. By mathematical induction, $P(n)$ holds for all integers $n \\ge 1$."
+    ],
+    "rubricEn": [
+      "State $P(n)$ and verify the base case $P(1)$ (1 mark).",
+      "State the induction hypothesis $P(k)$ and the target $P(k+1)$ (1 mark).",
+      "Add $(6k + 3)$ and factor out $3$ to obtain $3(k+1)^2$ (1.5 marks).",
+      "Write the concluding statement by mathematical induction (0.5 mark)."
+    ],
+    "finalEn": "Proved by mathematical induction that $3 + 9 + 15 + \\cdots + (6n - 3) = 3n^2$ for all integers $n \\ge 1$.",
+    "trapEn": "Be careful: the $(k+1)$-th term after $(6k - 3)$ is $6(k+1) - 3 = 6k + 3$, not $6k - 2$ or $6k + 1$."
+  },
+  "final_47_1_q1_c": {
+    "hintEn": "Write $m + 3 = 2k$ for some $k \\in \\mathbb{Z}$, substitute $m = 2k - 3$ into $m^2 - 2m + 5$, and factor out $4$.",
+    "methodLabelEn": "Direct Proof",
+    "stepsEn": [
+      "Assume $m \\in \\mathbb{Z}$ such that $m + 3$ is even.",
+      "By the definition of even integers, there exists $k \\in \\mathbb{Z}$ with $m + 3 = 2k$, so $m = 2k - 3$ (equivalently, $m$ is odd).",
+      "Substitute $m = 2k - 3$ into $m^2 - 2m + 5$: $$m^2 - 2m + 5 = (2k - 3)^2 - 2(2k - 3) + 5.$$",
+      "Expand and combine like terms: $$= (4k^2 - 12k + 9) - (4k - 6) + 5 = 4k^2 - 16k + 20.$$",
+      "Factor out $4$: $$= 4(k^2 - 4k + 5).$$",
+      "Since $k \\in \\mathbb{Z}$, we have $k^2 - 4k + 5 \\in \\mathbb{Z}$, and therefore $4 \\mid (m^2 - 2m + 5)$."
+    ],
+    "rubricEn": [
+      "Write $m + 3 = 2k$ ($k \\in \\mathbb{Z}$) and deduce $m = 2k - 3$ (1 mark).",
+      "Substitute and expand accurately to obtain $4k^2 - 16k + 20$ (1 mark).",
+      "Factor out $4$, note $k^2 - 4k + 5 \\in \\mathbb{Z}$, and conclude $4 \\mid (m^2 - 2m + 5)$ (1 mark)."
+    ],
+    "finalEn": "Proved by direct proof that $m^2 - 2m + 5$ is divisible by $4$.",
+    "trapEn": "Always state explicitly that $k^2 - 4k + 5$ is an integer to complete the divisibility argument. (Equivalently, since $m + 3$ is even, $m$ is odd, so writing $m = 2t + 1$ gives $m^2 - 2m + 5 = 4(t^2 + 1)$.)"
+  },
+  "final_47_1_q2_a": {
+    "hintEn": "Test each property independently; a single explicit counterexample from $A$ or $R$ suffices to disprove each property.",
+    "methodLabelEn": "Relation Properties Testing",
+    "stepsEn": [
+      "- **Reflexive:** **No.** Counterexample: $3 \\in A$, but $(3, 3) \\notin R$.",
+      "- **Symmetric:** **No.** Counterexample: $(3, 1) \\in R$, but $(1, 3) \\notin R$.",
+      "- **Antisymmetric:** **No.** Counterexample: $(1, 4) \\in R$ and $(4, 1) \\in R$, yet $1 \\neq 4$.",
+      "- **Transitive:** **No.** Counterexample: $(3, 1) \\in R$ and $(1, 4) \\in R$, yet $(3, 4) \\notin R$."
+    ],
+    "rubricEn": [
+      "Reflexive: No with counterexample $(3,3) \\notin R$ (1 mark).",
+      "Symmetric: No with counterexample $(3,1) \\in R, (1,3) \\notin R$ (1 mark).",
+      "Antisymmetric: No with counterexample $(1,4), (4,1) \\in R$ with $1 \\neq 4$ (1 mark).",
+      "Transitive: No with counterexample $(3,1), (1,4) \\in R$ with $(3,4) \\notin R$ (1 mark)."
+    ],
+    "finalEn": "$R$ is **none** of the four: not reflexive, not symmetric, not antisymmetric, and not transitive.",
+    "trapEn": "Symmetric and antisymmetric are not opposites — a relation can fail both! Here $(1,4), (4,1) \\in R$ violates antisymmetry while $(3,1) \\in R, (1,3) \\notin R$ violates symmetry."
+  },
+  "final_47_1_q2_b": {
+    "hintEn": "Notice that $a^2 > 0$ for every $a \\in \\mathbb{Z} - \\{0\\}$, so $a^3 b > 0$ simply means $a$ and $b$ have the same sign ($ab > 0$).",
+    "methodLabelEn": "Equivalence Relation & Classes",
+    "stepsEn": [
+      "**(i) Prove $E$ is an equivalence relation on $A = \\mathbb{Z} - \\{0\\}$:**",
+      "- **Reflexive:** For every $a \\in A$, $a^3 \\cdot a = a^4 > 0$ since $a \\neq 0$. Thus $aEa$.",
+      "- **Symmetric:** If $aEb$, then $a^3 b > 0$. Since $a^2 > 0$ and $b^2 > 0$, we have $a^2(ab) > 0 \\implies ab > 0 \\implies b^2(ab) > 0 \\implies b^3 a > 0$. Thus $bEa$.",
+      "- **Transitive:** If $aEb$ and $bEc$, then $a^3 b > 0$ and $b^3 c > 0$. Multiplying both inequalities gives $a^3 b^4 c > 0$. Since $b \\neq 0$, we have $b^4 > 0$; dividing by $b^4$ preserves the inequality and yields $a^3 c > 0$, so $aEc$. Hence $E$ is an equivalence relation.",
+      "**(ii) Find $[1]$ and $[-1]$:**",
+      "- $[1] = \\{a \\in \\mathbb{Z} - \\{0\\} : aE1\\} = \\{a \\in \\mathbb{Z} - \\{0\\} : a^3 \\cdot 1 > 0\\} = \\{a \\in \\mathbb{Z} : a > 0\\} = \\mathbb{Z}^+$.",
+      "- $[-1] = \\{a \\in \\mathbb{Z} - \\{0\\} : aE(-1)\\} = \\{a \\in \\mathbb{Z} - \\{0\\} : -a^3 > 0\\} = \\{a \\in \\mathbb{Z} : a < 0\\} = \\mathbb{Z}^-$.",
+      "**(iii) Number of distinct equivalence classes:** There are **$2$** distinct equivalence classes, because $[1] = \\mathbb{Z}^+$ and $[-1] = \\mathbb{Z}^-$ are disjoint ($\\mathbb{Z}^+ \\cap \\mathbb{Z}^- = \\varnothing$) and their union is the entire domain $\\mathbb{Z}^+ \\cup \\mathbb{Z}^- = \\mathbb{Z} - \\{0\\}$."
+    ],
+    "rubricEn": [
+      "(i) Prove reflexivity ($a^4 > 0$) (1 mark), symmetry (1 mark), and transitivity justifying $b^4 > 0$ (1 mark).",
+      "(ii) Find $[1] = \\mathbb{Z}^+$ (1 mark) and $[-1] = \\mathbb{Z}^-$ (1 mark).",
+      "(iii) State there are $2$ distinct classes and justify that $\\mathbb{Z}^+$ and $\\mathbb{Z}^-$ partition $\\mathbb{Z} - \\{0\\}$ (1 mark)."
+    ],
+    "finalEn": "(i) $E$ is an equivalence relation. (ii) $[1] = \\mathbb{Z}^+$ and $[-1] = \\mathbb{Z}^-$. (iii) There are **$2$** distinct equivalence classes.",
+    "trapEn": "In transitivity, always justify dividing by $b^4$: since $b \\in \\mathbb{Z} - \\{0\\}$, $b^4$ is strictly positive, so dividing by it preserves the inequality sign."
+  },
+  "final_47_1_q3_a": {
+    "hintEn": "For any simple graph $G$ on $n$ vertices, $|E(\\overline{G})| = \\binom{n}{2} - |E(G)|$. Note also that $\\overline{K_{6,8}} \\cong K_6 \\cup K_8$.",
+    "methodLabelEn": "Graph Complement & Invariants",
+    "stepsEn": [
+      "**(i) Number of edges of $\\overline{K_{6,8}}$:** $K_{6,8}$ has $n = 6 + 8 = 14$ vertices and $|E(K_{6,8})| = 6 \\times 8 = 48$ edges.",
+      "Since $|E(K_{14})| = \\binom{14}{2} = \\frac{14 \\times 13}{2} = 91$, we get: $$|E(\\overline{K_{6,8}})| = 91 - 48 = 43.$$ (Alternatively, $\\overline{K_{6,8}} \\cong K_6 \\cup K_8$, giving $\\binom{6}{2} + \\binom{8}{2} = 15 + 28 = 43$.)",
+      "**(ii) Is $\\overline{K_{6,8}} \\cong K_{6,8}$?** **No.** They have different numbers of edges: $|E(\\overline{K_{6,8}})| = 43 \\neq 48 = |E(K_{6,8})|$. (Equivalently, $\\overline{K_{6,8}}$ is disconnected with two components $K_6$ and $K_8$, whereas $K_{6,8}$ is connected.)"
+    ],
+    "rubricEn": [
+      "(i) Compute $|E(\\overline{K_{6,8}})| = 43$ clearly (1 mark).",
+      "(ii) Answer No with a valid invariant difference such as $43 \\neq 48$ edges or connectivity (1 mark)."
+    ],
+    "finalEn": "(i) $|E(\\overline{K_{6,8}})| = 43$. (ii) No, they are not isomorphic because $43 \\neq 48$.",
+    "trapEn": "Do not confuse $|V(K_{6,8})| = 6 + 8 = 14$ with $|E(K_{6,8})| = 6 \\times 8 = 48$. To disprove isomorphism, citing a single differing invariant (like edge count) is sufficient."
+  },
+  "final_47_1_q3_b": {
+    "hintEn": "Compare vertex degrees first: each graph has one vertex of degree $4$, two of degree $3$, and two of degree $2$. Match by degree and verify all $7$ edges.",
+    "methodLabelEn": "Graph Isomorphism",
+    "stepsEn": [
+      "List the edges and degrees of each graph:",
+      "- **Graph $G$:** $V(G) = \\{1,2,3,4,5\\}$, $E(G) = \\{\\{1,2\\},\\{1,5\\},\\{2,3\\},\\{2,5\\},\\{3,4\\},\\{3,5\\},\\{4,5\\}\\}$ ($7$ edges). Degrees: $\\deg(1)=2, \\deg(2)=3, \\deg(3)=3, \\deg(4)=2, \\deg(5)=4$.",
+      "- **Graph $H$:** $V(H) = \\{a,b,c,d,e\\}$, $E(H) = \\{\\{a,b\\},\\{a,d\\},\\{b,c\\},\\{b,d\\},\\{c,d\\},\\{c,e\\},\\{d,e\\}\\}$ ($7$ edges). Degrees: $\\deg(a)=2, \\deg(b)=3, \\deg(c)=3, \\deg(d)=4, \\deg(e)=2$.",
+      "Both graphs have $5$ vertices, $7$ edges, and degree sequence $(4,3,3,2,2)$. Define the bijection $f: V(G) \\to V(H)$ by: $$f(1)=a, \\quad f(2)=b, \\quad f(3)=c, \\quad f(4)=e, \\quad f(5)=d.$$",
+      "Verify all $7$ edges are preserved: $\\{1,2\\} \\mapsto \\{a,b\\}$, $\\{1,5\\} \\mapsto \\{a,d\\}$, $\\{2,3\\} \\mapsto \\{b,c\\}$, $\\{2,5\\} \\mapsto \\{b,d\\}$, $\\{3,4\\} \\mapsto \\{c,e\\}$, $\\{3,5\\} \\mapsto \\{c,d\\}$, $\\{4,5\\} \\mapsto \\{e,d\\}$. Every image edge is in $E(H)$.",
+      "Therefore $f$ is an isomorphism and $G \\cong H$. (The only other isomorphism is $f(1)=e, f(2)=c, f(3)=b, f(4)=a, f(5)=d$.)"
+    ],
+    "rubricEn": [
+      "Find degrees and write a valid bijection $f : V(G) \\to V(H)$ (1 mark).",
+      "Verify all $7$ edges are preserved and conclude $G \\cong H$ (1 mark)."
+    ],
+    "finalEn": "**Yes, $G$ and $H$ are isomorphic ($G \\cong H$)** via $f(1)=a, f(2)=b, f(3)=c, f(4)=e, f(5)=d$.",
+    "trapEn": "Do not confuse vertex positions with labels: $4$ (degree $2$) maps to $e$ (degree $2$), not $c$ (degree $3$), and $5$ (degree $4$) maps to $d$. Also note that the visual crossing of edges $\\{b,c\\}$ and $\\{d,e\\}$ in $H$ is not a vertex!"
+  },
+  "final_47_1_q3_c": {
+    "hintEn": "For (i), test the simplest connected graph such as $K_2$ or $P_3$. For (ii), consider an edgeless graph partitioned into two nonempty sets.",
+    "methodLabelEn": "Graph Properties & Counterexamples",
+    "stepsEn": [
+      "**(i) Is the complement of every connected simple graph connected?** **No.** Counterexample: $K_2$ (two vertices joined by one edge) is connected, while $\\overline{K_2}$ consists of two isolated vertices with no edges, so it is **disconnected**. (More generally, any $K_n$ with $n \\ge 2$, or $P_3$, or $C_4$ works.)",
+      "**(ii) Is there a $0$-regular bipartite graph?** **Yes.** Example: the edgeless graph $\\overline{K_2}$ with vertices $\\{u, v\\}$ and $E = \\varnothing$. Every vertex has degree $0$, so it is $0$-regular, and it is bipartite with $V_1 = \\{u\\}$ and $V_2 = \\{v\\}$ since there are vacuously no edges within $V_1$ or within $V_2$. (Any $\\overline{K_n}$ with $n \\ge 2$ works.)"
+    ],
+    "rubricEn": [
+      "(i) Answer No with a valid counterexample such as $K_2$, $P_3$, or $C_4$ (1 mark).",
+      "(ii) Answer Yes with a valid example such as $\\overline{K_2}$ and its bipartition (1 mark)."
+    ],
+    "finalEn": "(i) **No** (counterexample: $K_2$ is connected, $\\overline{K_2}$ is disconnected). (ii) **Yes** (example: the edgeless graph $\\overline{K_2}$).",
+    "trapEn": "In (ii), remember that a bipartite graph does not need to have any edges! Any edgeless graph on at least $2$ vertices is both $0$-regular and bipartite."
+  },
+  "final_47_1_q4_a": {
+    "hintEn": "In any tree with $n$ vertices, there are $m = n - 1$ edges. Then apply the Handshaking Theorem $\\sum \\deg(v) = 2m$.",
+    "methodLabelEn": "Tree Properties & Handshaking",
+    "stepsEn": [
+      "**(i) Number of edges of $T$:** The total number of vertices is: $$n = 6 + 3 + 2 = 11.$$",
+      "Since $T$ is a tree, $|E(T)| = n - 1 = 11 - 1 = 10$.",
+      "**(ii) Value of $x$:** By the Handshaking Theorem ($\\sum_{v \\in V} \\deg(v) = 2|E(T)|$): $$6(1) + 3(2) + 2x = 2(10).$$",
+      "Simplify and solve: $$6 + 6 + 2x = 20 \\implies 12 + 2x = 20 \\implies 2x = 8 \\implies x = 4.$$"
+    ],
+    "rubricEn": [
+      "(i) Compute $n = 11$ and deduce $|E(T)| = n - 1 = 10$ (1 mark).",
+      "(ii) Set up the handshaking equation $6(1)+3(2)+2x = 2(10)$ (1 mark) and solve for $x = 4$ (1 mark)."
+    ],
+    "finalEn": "(i) $T$ has $10$ edges. (ii) $x = 4$.",
+    "trapEn": "Remember the factor of $2$ on the right-hand side of the Handshaking Theorem: $\\sum \\deg(v) = 2|E| = 20$, not $10$."
+  },
+  "final_47_1_q4_b": {
+    "hintEn": "Order neighbors in ascending numerical order ($1 < 2 < 3 < 4 < 5$): DFS goes as deep as possible before backtracking, while BFS visits all neighbors level by level.",
+    "methodLabelEn": "DFS & BFS Spanning Trees",
+    "stepsEn": [
+      "Adjacency lists for $G$ (ascending order): $N(1)=\\{2,5\\}$, $N(2)=\\{1,3,5\\}$, $N(3)=\\{2,4,5\\}$, $N(4)=\\{3,5\\}$, $N(5)=\\{1,2,3,4\\}$.",
+      "**(i) DFS spanning tree rooted at $1$:** Traverse $1 \\to 2 \\to 3 \\to 4 \\to 5$. All $5$ vertices are visited, yielding the path tree $$1 - 2 - 3 - 4 - 5$$ with $4$ edges: $\\{1,2\\}, \\{2,3\\}, \\{3,4\\}, \\{4,5\\}$.",
+      "**(ii) BFS spanning tree rooted at $1$:** Level $0$: $\\{1\\}$. Level $1$: neighbors of $1$ are $2, 5$ (add $\\{1,2\\}, \\{1,5\\}$). Level $2$: from $2$ visit unvisited neighbor $3$ (add $\\{2,3\\}$); from $5$ visit unvisited neighbor $4$ (add $\\{5,4\\}$). The $4$ tree edges are $\\{1,2\\}, \\{1,5\\}, \\{2,3\\}, \\{5,4\\}$.",
+      "Note: Both trees have $n - 1 = 4$ edges and no cycles. Different tie-breaking orders of neighbors may produce other valid DFS/BFS spanning trees."
+    ],
+    "rubricEn": [
+      "(i) Valid DFS spanning tree rooted at $1$ (1 mark).",
+      "(ii) Valid BFS spanning tree rooted at $1$ (1 mark)."
+    ],
+    "finalEn": "(i) **DFS:** edges $\\{1,2\\}, \\{2,3\\}, \\{3,4\\}, \\{4,5\\}$ (path $1-2-3-4-5$). (ii) **BFS:** root $1$; level $1$: $2, 5$; level $2$: $3$ (child of $2$), $4$ (child of $5$); edges $\\{1,2\\}, \\{1,5\\}, \\{2,3\\}, \\{5,4\\}$.",
+    "trapEn": "Always verify that each spanning tree has exactly $n - 1 = 4$ edges and no cycles. In BFS, processing the queue $[2, 5]$ visits $3$ from $2$ and $4$ from $5$ (since $2$ is not adjacent to $4$)."
+  },
+  "final_47_1_q4_c": {
+    "hintEn": "Insert the first word (Iron) as the root; for each subsequent word, go left if alphabetically smaller and right if larger.",
+    "methodLabelEn": "Binary Search Tree (BST)",
+    "stepsEn": [
+      "Alphabetical order: $\\text{Copper} < \\text{Gold} < \\text{Iron} < \\text{Lead} < \\text{Nickel} < \\text{Silver} < \\text{Tin}$.",
+      "Insert the words one by one starting with **Iron** as the root:",
+      "- **Copper** $<$ Iron $\\implies$ left child of **Iron**.\n- **Silver** $>$ Iron $\\implies$ right child of **Iron**.\n- **Gold** $<$ Iron, and Gold $>$ Copper $\\implies$ right child of **Copper**.",
+      "- **Nickel** $>$ Iron, and Nickel $<$ Silver $\\implies$ left child of **Silver**.\n- **Tin** $>$ Iron, and Tin $>$ Silver $\\implies$ right child of **Silver**.\n- **Lead** $>$ Iron, Lead $<$ Silver, and Lead $<$ Nickel $\\implies$ left child of **Nickel**.",
+      "Final BST structure:\n- Root: **Iron**\n  - L: **Copper** (R: **Gold**)\n  - R: **Silver** (L: **Nickel** (L: **Lead**), R: **Tin**)"
+    ],
+    "rubricEn": [
+      "Place root Iron with Copper (L), Silver (R), and Gold (R of Copper) (1 mark).",
+      "Place Nickel (L of Silver), Tin (R of Silver), and Lead (L of Nickel) accurately (1 mark)."
+    ],
+    "finalEn": "BST: Root **Iron**; L: **Copper** (R: **Gold**); R: **Silver** (L: **Nickel** (L: **Lead**), R: **Tin**).",
+    "trapEn": "Double-check alphabetical comparisons: `Lead < Nickel` (`L < N`) and `Copper < Gold` (`C < G`). As a quick check, an in-order traversal must list the words in exact alphabetical order."
+  },
+  "final_47_1_q5_a": {
+    "hintEn": "Build the $8$-row truth table (simplifying first makes it fast): rows with $f = 1$ give the minterms (CSP), and rows with $f = 0$ give the maxterms (CPS).",
+    "methodLabelEn": "Canonical Forms (CSP & CPS)",
+    "stepsEn": [
+      "Simplify first to make evaluation fast: since $x\\bar{y} + y = (x+y)(\\bar{y}+y) = x+y$, we have $$f(x,y,z) = (x\\bar{z} + y)(x + y) = x\\bar{z} + y.$$",
+      "Evaluate $f(x,y,z)$ on all $8$ triples:\n- $(1,1,1) \\to 1$, $(1,1,0) \\to 1$, $(1,0,1) \\to 0$, $(1,0,0) \\to 1$\n- $(0,1,1) \\to 1$, $(0,1,0) \\to 1$, $(0,0,1) \\to 0$, $(0,0,0) \\to 0$.",
+      "**(i) Complete Sum-of-Products (CSP) from the $5$ rows with $f = 1$:** $$f(x,y,z) = xyz + xy\\bar{z} + x\\bar{y}\\bar{z} + \\bar{x}yz + \\bar{x}y\\bar{z}.$$",
+      "**(ii) Complete Product-of-Sums (CPS) from the $3$ rows with $f = 0$:** complement each variable ($1 \\mapsto \\bar{v}$, $0 \\mapsto v$) inside each sum factor: $$f(x,y,z) = (x + y + z)(x + y + \\bar{z})(\\bar{x} + y + \\bar{z}).$$"
+    ],
+    "rubricEn": [
+      "(i) List all $5$ correct minterms in CSP form (2 marks).",
+      "(ii) List all $3$ correct maxterms in CPS form with properly complemented literals (2 marks)."
+    ],
+    "finalEn": "(i) $\\mathrm{CSP}(f) = xyz + xy\\bar{z} + x\\bar{y}\\bar{z} + \\bar{x}yz + \\bar{x}y\\bar{z}$.\n(ii) $\\mathrm{CPS}(f) = (x + y + z)(x + y + \\bar{z})(\\bar{x} + y + \\bar{z})$.",
+    "trapEn": "In CPS, each $1$ becomes a complemented literal and each $0$ becomes an uncomplemented literal (e.g., $(1,0,1) \\mapsto (\\bar{x} + y + \\bar{z})$). Always verify that $(\\text{\\# minterms}) + (\\text{\\# maxterms}) = 2^3 = 8$ (here $5 + 3 = 8$)."
+  },
+  "final_47_1_q5_b": {
+    "hintEn": "Draw a $2 \\times 4$ K-map using Gray code ($00, 01, 11, 10$) and remember wrap-around adjacency between columns $00$ and $10$. There are two equally minimal MSP answers.",
+    "methodLabelEn": "Karnaugh Map & MSP",
+    "stepsEn": [
+      "**(i) Karnaugh map of $g(x, y, z)$:** place $1$s in the $5$ cells $(1,1,1), (1,0,1), (0,1,0), (0,0,0), (0,0,1)$:\n\n| $x \\backslash yz$ | $00$ | $01$ | $11$ | $10$ |\n| :---: | :---: | :---: | :---: | :---: |\n| **$0$** | **1** | **1** | 0 | **1** |\n| **$1$** | 0 | **1** | **1** | 0 |",
+      "**(ii) Grouping & MSP simplification:** There is no group of $4$ ones, so we form pairs of size $2$:",
+      "- **Pair 1 (essential, covers $xyz$):** $\\{(1,0,1), (1,1,1)\\} \\implies xz$.\n- **Pair 2 (essential, wraps around columns $00$ and $10$ to cover $\\bar{x}y\\bar{z}$):** $\\{(0,0,0), (0,1,0)\\} \\implies \\bar{x}\\bar{z}$.",
+      "- The cell $(0,0,1)$ remains uncovered and can be paired in two equally minimal ways:\n  - either $\\{(0,0,0), (0,0,1)\\} \\implies \\bar{x}\\bar{y}$,\n  - or $\\{(0,0,1), (1,0,1)\\} \\implies \\bar{y}z$.",
+      "Hence there are two equally minimal MSP forms ($3$ terms, $6$ literals each): $$g(x,y,z) = xz + \\bar{x}\\bar{z} + \\bar{x}\\bar{y} \\quad \\text{or} \\quad g(x,y,z) = xz + \\bar{x}\\bar{z} + \\bar{y}z.$$"
+    ],
+    "rubricEn": [
+      "(i) Build a valid $2 \\times 4$ Gray-code K-map with all five $1$s placed correctly (1 mark).",
+      "(ii) Form valid pairs (including wrap-around) (1 mark) and write either minimal MSP expression (1 mark)."
+    ],
+    "finalEn": "$g(x,y,z) = xz + \\bar{x}\\bar{z} + \\bar{x}\\bar{y}$ (equivalently, $xz + \\bar{x}\\bar{z} + \\bar{y}z$).",
+    "trapEn": "Do not miss the horizontal wrap-around between $yz = 00$ and $yz = 10$ in row $x = 0$, which gives the essential prime implicant $\\bar{x}\\bar{z}$. Both minimal forms ($3$ terms, $6$ literals) are equally optimal."
+  },
+  "final_47_2_q1_a": {
+    "hintEn": "Combine the first two parentheses with the reverse distributive law to collapse them to $q$, then distribute $q$ across the third factor.",
+    "methodLabelEn": "Logical Equivalences",
+    "stepsEn": [
+      "Group the first two factors and apply commutativity and reverse distributivity: $$(p \\lor q) \\land (\\neg p \\lor q) \\equiv (q \\lor p) \\land (q \\lor \\neg p) \\equiv q \\lor (p \\land \\neg p).$$",
+      "By the negation law ($p \\land \\neg p \\equiv F$) and identity law ($q \\lor F \\equiv q$): $$\\equiv q \\lor F \\equiv q.$$",
+      "Substitute back into the original expression: $$q \\land (p \\lor \\neg q).$$",
+      "Apply distributivity, negation, and identity: $$\\equiv (q \\land p) \\lor (q \\land \\neg q) \\equiv (p \\land q) \\lor F \\equiv p \\land q.$$"
+    ],
+    "rubricEn": [
+      "Simplify $(p \\lor q) \\land (\\neg p \\lor q) \\equiv q$ using logical laws (1 mark).",
+      "Simplify $q \\land (p \\lor \\neg q) \\equiv p \\land q$ using logical laws (1 mark)."
+    ],
+    "finalEn": "Proved without truth tables that $(p \\lor q) \\land (\\neg p \\lor q) \\land (p \\lor \\neg q) \\equiv p \\land q$.",
+    "trapEn": "Truth tables are forbidden; name each equivalence law (commutativity, distributivity, negation, identity) explicitly at each step."
+  },
+  "final_47_2_q1_b": {
+    "hintEn": "Write $b + 2 = ak$ and $c - 3 = am$ for integers $k, m$, solve for $b$ and $c$, and substitute into $bc + 6$ (notice $-6 + 6$ cancels!).",
+    "methodLabelEn": "Direct Proof",
+    "stepsEn": [
+      "Assume $a, b, c \\in \\mathbb{Z}$ with $a \\mid (b + 2)$ and $a \\mid (c - 3)$.",
+      "By the definition of divisibility, there exist integers $k, m \\in \\mathbb{Z}$ such that $$b + 2 = ak \\quad \\text{and} \\quad c - 3 = am.$$",
+      "Thus $b = ak - 2$ and $c = am + 3$.",
+      "Substitute into $bc + 6$: $$bc + 6 = (ak - 2)(am + 3) + 6 = (a^2km + 3ak - 2am - 6) + 6 = a^2km + 3ak - 2am.$$",
+      "Factor out $a$: $$bc + 6 = a(akm + 3k - 2m).$$",
+      "Since $a, k, m \\in \\mathbb{Z}$, the quantity $akm + 3k - 2m$ is an integer, so $a \\mid (bc + 6)$."
+    ],
+    "rubricEn": [
+      "Write $b = ak - 2$ and $c = am + 3$ using distinct integers $k, m$ (1 mark).",
+      "Expand $(ak - 2)(am + 3) + 6$ and cancel $-6 + 6$ (1 mark).",
+      "Factor out $a$, note $akm + 3k - 2m \\in \\mathbb{Z}$, and conclude $a \\mid (bc + 6)$ (1 mark)."
+    ],
+    "finalEn": "Proved by direct proof that $a \\mid (bc + 6)$.",
+    "trapEn": "Use two **distinct** integer variables ($k$ and $m$), not the same letter $k$ for both hypotheses — the two quotients need not be equal."
+  },
+  "final_47_2_q1_c": {
+    "hintEn": "In the inductive step, add the $(k+1)$-th term $5(k+1) - 3 = 5k + 2$, put over a common denominator of $2$, and factor $5k^2 + 9k + 4$.",
+    "methodLabelEn": "Mathematical Induction",
+    "stepsEn": [
+      "Let $P(n)$ be $2 + 7 + 12 + \\cdots + (5n - 3) = \\frac{n(5n - 1)}{2}$ for all integers $n \\ge 1$.",
+      "**Base Step ($n = 1$):** $\\mathrm{LHS} = 5(1) - 3 = 2$ and $\\mathrm{RHS} = \\frac{1(5(1)-1)}{2} = \\frac{4}{2} = 2$. Thus $P(1)$ holds.",
+      "**Induction Hypothesis:** Assume $P(k)$ holds for some integer $k \\ge 1$: $$2 + 7 + \\cdots + (5k - 3) = \\frac{k(5k - 1)}{2}.$$",
+      "**Inductive Step:** We want to prove $P(k+1)$: $$2 + 7 + \\cdots + (5k - 3) + (5k + 2) = \\frac{(k+1)(5k + 4)}{2}.$$",
+      "Add $5(k+1) - 3 = 5k + 2$ to both sides of the hypothesis and simplify: $$\\mathrm{LHS} = \\frac{k(5k - 1)}{2} + (5k + 2) = \\frac{5k^2 - k + 10k + 4}{2} = \\frac{5k^2 + 9k + 4}{2} = \\frac{(k+1)(5k + 4)}{2} = \\frac{(k+1)(5(k+1)-1)}{2} = \\mathrm{RHS}.$$",
+      "Thus $P(k+1)$ holds, and by mathematical induction $P(n)$ is true for all positive integers $n \\ge 1$."
+    ],
+    "rubricEn": [
+      "State $P(n)$ and verify the base case $P(1)$ (1 mark).",
+      "State the hypothesis $P(k)$ and target $P(k+1)$ (1 mark).",
+      "Add $(5k+2)$, combine fractions, and factor into $\\frac{(k+1)(5k+4)}{2}$ (1.5 marks).",
+      "Conclude by mathematical induction (0.5 mark)."
+    ],
+    "finalEn": "Proved by mathematical induction that $2 + 7 + 12 + \\cdots + (5n - 3) = \\frac{n(5n - 1)}{2}$ for all integers $n \\ge 1$.",
+    "trapEn": "Check carefully that the RHS for $n = k + 1$ simplifies to $\\frac{(k+1)(5(k+1)-1)}{2} = \\frac{(k+1)(5k+4)}{2}$, not $\\frac{(k+1)(5k-1)}{2}$."
+  },
+  "final_47_2_q2_a": {
+    "hintEn": "Notice that $P$ is exactly the standard alphabetical order $x \\le y$ on $\\{a, b, c, d\\}$, so its Hasse diagram is a single vertical chain.",
+    "methodLabelEn": "Partial & Total Orders and Hasse Diagram",
+    "stepsEn": [
+      "**(i) Show that $P$ is a partial order:**",
+      "- **Reflexive:** All four diagonal pairs $(a,a), (b,b), (c,c), (d,d)$ belong to $P$.",
+      "- **Antisymmetric:** The off-diagonal pairs are $(a,b),(a,c),(a,d),(b,c),(b,d),(c,d)$, and none of their reverses belongs to $P$ (equivalently, $(x,y) \\in P \\iff x \\le y$ alphabetically, so $x \\le y \\land y \\le x \\implies x = y$).",
+      "- **Transitive:** All nontrivial chains $(x,y), (y,z)$ with $x \\neq y \\neq z$ are: $(a,b),(b,c) \\Rightarrow (a,c) \\in P$; $(a,b),(b,d) \\Rightarrow (a,d) \\in P$; $(a,c),(c,d) \\Rightarrow (a,d) \\in P$; $(b,c),(c,d) \\Rightarrow (b,d) \\in P$. Thus $P$ is transitive and therefore a partial order.",
+      "**(ii) Is $P$ a total order?** **Yes.** Every pair of elements in $A$ is comparable, since all $6$ pairs $(a,b),(a,c),(a,d),(b,c),(b,d),(c,d)$ are in $P$.",
+      "**(iii) Hasse diagram:** Omit all self-loops and all transitive shortcut edges $(a,c), (a,d), (b,d)$. The result is a single **vertical chain** with no arrows from bottom to top: $$a \\text{ (bottom)} - b - c - d \\text{ (top)}.$$"
+    ],
+    "rubricEn": [
+      "(i) Prove reflexivity (1 mark), antisymmetry (1 mark), and transitivity (1 mark).",
+      "(ii) Answer Yes and explain that every pair of elements in $A$ is comparable (1 mark).",
+      "(iii) Draw the vertical chain Hasse diagram $a - b - c - d$ without loops, arrows, or transitive edges (1 mark)."
+    ],
+    "finalEn": "(i) $P$ is a partial order. (ii) **Yes**, $P$ is a total order. (iii) Hasse diagram: single vertical chain $a < b < c < d$.",
+    "trapEn": "Remove all self-loops, arrowheads, and the transitive shortcut edges $(a,c), (a,d), (b,d)$ when drawing the Hasse diagram."
+  },
+  "final_47_2_q2_b": {
+    "hintEn": "Note the printed typo on the exam paper: the relation is introduced as $E$ and then written $xRy$ instead of $xEy$. For (ii), just verify $2E4$, i.e. $3 \\mid (2^2 - 4^2)$.",
+    "methodLabelEn": "Equivalence Relation & Classes",
+    "stepsEn": [
+      "**(i) Prove $E$ is an equivalence relation on $\\mathbb{Z}$:**",
+      "- **Reflexive:** For all $x \\in \\mathbb{Z}$, $x^2 - x^2 = 0 = 3 \\cdot 0$, so $3 \\mid (x^2 - x^2)$, i.e., $xEx$.",
+      "- **Symmetric:** If $xEy$, then $x^2 - y^2 = 3k$ for some $k \\in \\mathbb{Z}$. Thus $y^2 - x^2 = 3(-k)$ with $-k \\in \\mathbb{Z}$, so $3 \\mid (y^2 - x^2)$, i.e., $yEx$.",
+      "- **Transitive:** If $xEy$ and $yEz$, then $x^2 - y^2 = 3k$ and $y^2 - z^2 = 3m$ for some $k, m \\in \\mathbb{Z}$. Adding gives $$x^2 - z^2 = (x^2 - y^2) + (y^2 - z^2) = 3(k + m).$$ Since $k + m \\in \\mathbb{Z}$, $3 \\mid (x^2 - z^2)$, so $xEz$. Hence $E$ is an equivalence relation.",
+      "**(ii) Show that $[2] = [4]$:** Compute $2^2 - 4^2 = 4 - 16 = -12 = 3(-4)$. Hence $3 \\mid (2^2 - 4^2)$, which means $2E4$. Because $E$ is an equivalence relation, $2E4 \\implies [2] = [4]$."
+    ],
+    "rubricEn": [
+      "(i) Prove reflexivity (1 mark), symmetry (1 mark), and transitivity by adding the two equations (1 mark).",
+      "(ii) Show $3 \\mid (2^2 - 4^2) = -12$ and conclude $[2] = [4]$ (1 mark)."
+    ],
+    "finalEn": "(i) $E$ is an equivalence relation on $\\mathbb{Z}$. (ii) $[2] = [4]$ because $2^2 - 4^2 = -12 = 3(-4)$.",
+    "trapEn": "Printed typo on the exam paper: the relation is named $E$ at the start of Q2(b), then written as $xRy$ instead of $xEy$. Treat them as the same relation. Also in (ii), you do not need to list every element — simply prove $2E4$ and apply the equivalence-class theorem."
+  },
+  "final_47_2_q3_a": {
+    "hintEn": "Use the edge formula $|E(K_n)| = \\frac{n(n-1)}{2}$, solve the quadratic, and keep only the positive root.",
+    "methodLabelEn": "Complete Graph Edge Formula",
+    "stepsEn": [
+      "The complete graph $K_n$ has $\\frac{n(n-1)}{2}$ edges. Set this equal to $55$: $$\\frac{n(n - 1)}{2} = 55 \\implies n(n - 1) = 110.$$",
+      "Rearrange and factor the quadratic: $$n^2 - n - 110 = 0 \\implies (n - 11)(n + 10) = 0.$$",
+      "Thus $n = 11$ or $n = -10$. Since the number of vertices must be positive ($n \\ge 1$), we discard $-10$ and conclude $n = 11$."
+    ],
+    "rubricEn": [
+      "Set up the equation $\\frac{n(n-1)}{2} = 55$ (1 mark).",
+      "Solve the quadratic, reject $n = -10$, and conclude $n = 11$ (1 mark)."
+    ],
+    "finalEn": "$n = 11$ vertices (check: $\\frac{11 \\times 10}{2} = 55$).",
+    "trapEn": "Do not forget to divide by $2$ in $|E(K_n)| = \\frac{n(n-1)}{2}$, and explicitly reject the negative root $n = -10$."
+  },
+  "final_47_2_q3_b": {
+    "hintEn": "Order the vertices $(a, b, c, d)$; notice $G$ is $K_4$ with only the edge $\\{b, d\\}$ missing.",
+    "methodLabelEn": "Adjacency Matrix",
+    "stepsEn": [
+      "The edges of $G$ are $\\{a,b\\}, \\{a,c\\}, \\{a,d\\}, \\{b,c\\}, \\{c,d\\}$ (there is no edge between $b$ and $d$, and no self-loops).",
+      "With vertex ordering $(a, b, c, d)$, the symmetric $4 \\times 4$ adjacency matrix is: $$A_G = \\begin{pmatrix} 0 & 1 & 1 & 1 \\\\ 1 & 0 & 1 & 0 \\\\ 1 & 1 & 0 & 1 \\\\ 1 & 0 & 1 & 0 \\end{pmatrix}.$$"
+    ],
+    "rubricEn": [
+      "Write the exact symmetric $4 \\times 4$ matrix with clear vertex ordering (1 mark)."
+    ],
+    "finalEn": "$A_G = \\begin{pmatrix} 0 & 1 & 1 & 1 \\\\ 1 & 0 & 1 & 0 \\\\ 1 & 1 & 0 & 1 \\\\ 1 & 0 & 1 & 0 \\end{pmatrix}$ (vertex order $a, b, c, d$).",
+    "trapEn": "Always state the vertex ordering $(a, b, c, d)$, confirm the matrix is symmetric with zeros on the diagonal, and verify entries $(b,d)$ and $(d,b)$ are $0$."
+  },
+  "final_47_2_q3_c": {
+    "hintEn": "Try 2-coloring vertices alternately starting from $a$; if no edge connects two vertices of the same color, $H$ is bipartite. In (ii), a path of length $3$ has $3$ edges ($4$ vertices).",
+    "methodLabelEn": "Bipartite Graphs & Simple Paths",
+    "stepsEn": [
+      "The $7$ edges of $H$ are $\\{a,b\\}, \\{a,d\\}, \\{a,f\\}, \\{b,c\\}, \\{c,d\\}, \\{d,e\\}, \\{e,f\\}$.",
+      "**(i) Is $H$ bipartite?** **Yes.** Partition the vertices into two disjoint sets: $$V_1 = \\{a, c, e\\}, \\qquad V_2 = \\{b, d, f\\}.$$",
+      "Check that every edge connects a vertex in $V_1$ to a vertex in $V_2$: $\\{a,b\\}, \\{a,d\\}, \\{a,f\\}, \\{c,b\\}, \\{c,d\\}, \\{e,d\\}, \\{e,f\\}$. No edge lies within $V_1$ or within $V_2$.",
+      "**(ii) Simple path from $b$ to $e$ of length $3$:** $$b - a - d - e$$ (uses $3$ edges $\\{b,a\\}, \\{a,d\\}, \\{d,e\\}$ with no repeated vertices). (Other valid answers: $b - a - f - e$ or $b - c - d - e$.)"
+    ],
+    "rubricEn": [
+      "(i) Answer Yes, give the bipartition $V_1 = \\{a,c,e\\}$ and $V_2 = \\{b,d,f\\}$, and verify edges (2 marks).",
+      "(ii) Give any valid simple path from $b$ to $e$ of length $3$ (1 mark)."
+    ],
+    "finalEn": "(i) **Yes, $H$ is bipartite:** $V_1 = \\{a, c, e\\}$, $V_2 = \\{b, d, f\\}$. (ii) Simple path of length $3$: $b - a - d - e$ (or $b - a - f - e$, or $b - c - d - e$).",
+    "trapEn": "Path length counts **edges**, not vertices: a simple path of length $3$ has $3$ edges and $4$ distinct vertices. Remember to show the bipartition explicitly."
+  },
+  "final_47_2_q3_d": {
+    "hintEn": "Trace the cycle order in each graph: $G_1$ is the $4$-cycle $u_1 - u_2 - u_3 - u_4 - u_1$ and $G_2$ is the $4$-cycle $v_1 - v_3 - v_2 - v_4 - v_1$.",
+    "methodLabelEn": "Graph Isomorphism",
+    "stepsEn": [
+      "Both graphs are $4$-cycles $C_4$ ($4$ vertices, $4$ edges, every vertex of degree $2$):",
+      "- In $G_1$: the cycle is $u_1 - u_2 - u_3 - u_4 - u_1$.\n- In $G_2$: the cycle is $v_1 - v_3 - v_2 - v_4 - v_1$.",
+      "Define the bijection $f : V_1 \\to V_2$ matching the two cycles in order: $$f(u_1) = v_1, \\quad f(u_2) = v_3, \\quad f(u_3) = v_2, \\quad f(u_4) = v_4.$$",
+      "Verify all $4$ edges are preserved:\n- $\\{u_1, u_2\\} \\mapsto \\{f(u_1), f(u_2)\\} = \\{v_1, v_3\\} \\in E_2$.\n- $\\{u_2, u_3\\} \\mapsto \\{f(u_2), f(u_3)\\} = \\{v_3, v_2\\} \\in E_2$.\n- $\\{u_3, u_4\\} \\mapsto \\{f(u_3), f(u_4)\\} = \\{v_2, v_4\\} \\in E_2$.\n- $\\{u_4, u_1\\} \\mapsto \\{f(u_4), f(u_1)\\} = \\{v_4, v_1\\} \\in E_2$.",
+      "Since $f$ is a bijection preserving all adjacency, $G_1 \\cong G_2$."
+    ],
+    "rubricEn": [
+      "State Yes ($G_1 \\cong G_2$) and define a valid bijection $f : V_1 \\to V_2$ (1 mark).",
+      "Explicitly verify that all $4$ edges are preserved under $f$ (1 mark)."
+    ],
+    "finalEn": "**Yes, $G_1 \\cong G_2$** (both are $C_4$), via $f(u_1)=v_1, f(u_2)=v_3, f(u_3)=v_2, f(u_4)=v_4$.",
+    "trapEn": "Do not blindly try $f(u_i) = v_i$ — that fails because $\\{u_1, u_2\\} \\in E_1$ while $\\{v_1, v_2\\} \\notin E_2$! Always trace the cycle order to build the map."
+  },
+  "final_47_2_q4_a": {
+    "hintEn": "This is a full $3$-ary tree with $m = 3$ and $\\ell = 9$ leaves. Use $n = \\frac{m\\ell - 1}{m - 1}$ or derive it from $n = mi + 1 = i + \\ell$.",
+    "methodLabelEn": "Full m-ary Tree Formula",
+    "stepsEn": [
+      "Since every internal vertex has exactly $3$ children, $T$ is a full $3$-ary tree ($m = 3$) with $\\ell = 9$ leaves.",
+      "Let $i$ be the number of internal vertices and $n$ the total number of vertices. Using $n = mi + 1$ and $n = i + \\ell$: $$3i + 1 = i + 9 \\implies 2i = 8 \\implies i = 4.$$",
+      "Hence the total number of vertices is: $$n = i + \\ell = 4 + 9 = 13.$$ (Direct formula check: $n = \\frac{3(9) - 1}{3 - 1} = \\frac{26}{2} = 13$.)"
+    ],
+    "rubricEn": [
+      "Identify $m = 3$, $\\ell = 9$, and apply the full $m$-ary tree formula (1 mark).",
+      "Compute the total vertex count $n = 13$ accurately (1 mark)."
+    ],
+    "finalEn": "$T$ has $n = 13$ vertices ($4$ internal vertices and $9$ leaves).",
+    "trapEn": "Do not forget to count the root itself among the internal vertices: e.g., $1$ root + $3$ internal children + $9$ leaves $= 13$ vertices total."
+  },
+  "final_47_2_q4_b": {
+    "hintEn": "List adjacency lists alphabetically from the $7$ printed edges $\\{a,b\\},\\{a,d\\},\\{a,f\\},\\{b,d\\},\\{c,f\\},\\{d,e\\},\\{e,f\\}$ and start both searches at root $f$.",
+    "methodLabelEn": "DFS & BFS Spanning Trees",
+    "stepsEn": [
+      "Adjacency lists for $I$ (alphabetical order): $N(a)=\\{b,d,f\\}$, $N(b)=\\{a,d\\}$, $N(c)=\\{f\\}$, $N(d)=\\{a,b,e\\}$, $N(e)=\\{d,f\\}$, $N(f)=\\{a,c,e\\}$.",
+      "**(i) DFS spanning tree rooted at $f$:** Go $f \\to a \\to b \\to d \\to e$, backtrack along $e \\to d \\to b \\to a \\to f$, then visit $f \\to c$. The $5$ tree edges are $\\{f,a\\}, \\{a,b\\}, \\{b,d\\}, \\{d,e\\}, \\{f,c\\}$.",
+      "**(ii) BFS spanning tree rooted at $f$:** Level $0$: $\\{f\\}$. Level $1$: neighbors of $f$ are $a, c, e$ (edges $\\{f,a\\}, \\{f,c\\}, \\{f,e\\}$). Level $2$: from $a$, visit unvisited neighbors $b, d$ (edges $\\{a,b\\}, \\{a,d\\}$). All $6$ vertices are reached with $5$ edges: $\\{f,a\\}, \\{f,c\\}, \\{f,e\\}, \\{a,b\\}, \\{a,d\\}$."
+    ],
+    "rubricEn": [
+      "(i) Valid DFS spanning tree rooted at $f$ with $5$ edges and no cycles (1 mark).",
+      "(ii) Valid BFS spanning tree rooted at $f$ with $5$ edges and no cycles (1 mark)."
+    ],
+    "finalEn": "(i) **DFS:** edges $\\{f,a\\}, \\{a,b\\}, \\{b,d\\}, \\{d,e\\}, \\{f,c\\}$. (ii) **BFS:** root $f$; level $1$: $a, c, e$; level $2$: $b, d$ (children of $a$); edges $\\{f,a\\}, \\{f,c\\}, \\{f,e\\}, \\{a,b\\}, \\{a,d\\}$.",
+    "trapEn": "Be careful reading graph $I$: vertex $c$ has degree $1$ (connected only to $f$ — there is no edge $b-c$ or $c-d$). Each spanning tree must have exactly $n - 1 = 5$ edges and no cycles."
+  },
+  "final_47_2_q4_c": {
+    "hintEn": "Insert all $9$ words strictly in the given order starting with `banana` as the root; watch the right-skewed chain `date -> elderberry -> fig -> grape`.",
+    "methodLabelEn": "Binary Search Tree (BST)",
+    "stepsEn": [
+      "Alphabetical order: $\\text{apple} < \\text{banana} < \\text{cherry} < \\text{date} < \\text{elderberry} < \\text{fig} < \\text{grape} < \\text{orange} < \\text{strawberry}$.",
+      "Insert sequentially:\n1. **banana**: root.\n2. **apple**: L of **banana**.\n3. **cherry**: R of **banana**.\n4. **strawberry**: R of **cherry**.",
+      "5. **orange**: R of banana, R of cherry, L of **strawberry**.\n6. **date**: R of banana, R of cherry, L of strawberry, L of **orange**.\n7. **elderberry**: R of **date**.\n8. **fig**: R of **elderberry**.\n9. **grape**: R of **fig**.",
+      "Final BST:\n- Root: **banana**\n  - L: **apple**\n  - R: **cherry**\n    - R: **strawberry**\n      - L: **orange**\n        - L: **date**\n          - R: **elderberry**\n            - R: **fig**\n              - R: **grape**"
+    ],
+    "rubricEn": [
+      "Place banana, apple, cherry, strawberry, and orange correctly (1 mark).",
+      "Place the chain date $\\to$ R: elderberry $\\to$ R: fig $\\to$ R: grape accurately (1 mark)."
+    ],
+    "finalEn": "Root **banana**; L: **apple**; R: **cherry** $\\to$ R: **strawberry** $\\to$ L: **orange** $\\to$ L: **date** $\\to$ R: **elderberry** $\\to$ R: **fig** $\\to$ R: **grape**.",
+    "trapEn": "Do **not** balance the tree (no AVL rotations); insert words strictly in the order listed, and check that an in-order traversal gives alphabetical order."
+  },
+  "final_47_2_q5_a": {
+    "hintEn": "Combine the last two factors by distributivity: $(\\bar{x} + y)(\\bar{x} + \\bar{y}) = \\bar{x} + y\\bar{y} = \\bar{x}$, then distribute across $(x + \\bar{y})$.",
+    "methodLabelEn": "Boolean Algebra Identities",
+    "stepsEn": [
+      "Start with the LHS and apply distributivity to the last two factors: $$(\\bar{x} + y)(\\bar{x} + \\bar{y}) = \\bar{x} + (y\\bar{y}) = \\bar{x} + 0 = \\bar{x}.$$",
+      "Multiply by the first factor and apply distributivity, complement, and identity: $$(x + \\bar{y})\\bar{x} = x\\bar{x} + \\bar{y}\\bar{x} = 0 + \\bar{x}\\bar{y} = \\bar{x}\\bar{y}.$$"
+    ],
+    "rubricEn": [
+      "Simplify $(\\bar{x} + y)(\\bar{x} + \\bar{y}) = \\bar{x}$ using Boolean laws (1 mark).",
+      "Distribute $\\bar{x}$ across $(x + \\bar{y})$ to obtain $\\bar{x}\\bar{y}$ (1 mark)."
+    ],
+    "finalEn": "Proved: $(x + \\bar{y})(\\bar{x} + y)(\\bar{x} + \\bar{y}) = \\bar{x}\\bar{y}$.",
+    "trapEn": "Remember the Boolean distributive law $a + bc = (a+b)(a+c)$ applies in reverse here to collapse $(\\bar{x}+y)(\\bar{x}+\\bar{y})$ to $\\bar{x}$ in one step."
+  },
+  "final_47_2_q5_b": {
+    "hintEn": "Expand the product to get $x\\bar{y} + x\\bar{z} + y\\bar{z}$ and pad each missing variable with $(v + \\bar{v})$, or read the $1$-rows of the truth table.",
+    "methodLabelEn": "Canonical Form (CSP)",
+    "stepsEn": [
+      "Expand (using $y\\bar{y} = 0$): $$f(x,y,z) = x\\bar{y} + x\\bar{z} + y\\bar{y} + y\\bar{z} = x\\bar{y} + x\\bar{z} + y\\bar{z}.$$",
+      "Insert each missing variable using $v + \\bar{v} = 1$:\n- $x\\bar{y} = x\\bar{y}(z + \\bar{z}) = x\\bar{y}z + x\\bar{y}\\bar{z}$\n- $x\\bar{z} = x\\bar{z}(y + \\bar{y}) = xy\\bar{z} + x\\bar{y}\\bar{z}$\n- $y\\bar{z} = y\\bar{z}(x + \\bar{x}) = xy\\bar{z} + \\bar{x}y\\bar{z}$.",
+      "Combine and drop duplicates (by idempotence $a + a = a$): $$f(x,y,z) = xy\\bar{z} + x\\bar{y}z + x\\bar{y}\\bar{z} + \\bar{x}y\\bar{z}.$$ (Corresponding triples: $(1,1,0), (1,0,1), (1,0,0), (0,1,0)$.)"
+    ],
+    "rubricEn": [
+      "Expand and introduce the missing variable in every product term (1 mark).",
+      "Eliminate duplicates and write the $4$ exact minterms (1 mark)."
+    ],
+    "finalEn": "$\\mathrm{CSP}(f) = xy\\bar{z} + x\\bar{y}z + x\\bar{y}\\bar{z} + \\bar{x}y\\bar{z}$.",
+    "trapEn": "Drop duplicate minterms ($x\\bar{y}\\bar{z}$ and $xy\\bar{z}$ appear twice) so the canonical CSP has exactly $4$ distinct minterms."
+  },
+  "final_47_2_q5_c": {
+    "hintEn": "Evaluate $g$ on all $8$ triples, keep the $4$ rows where $g = 0$, and form a maxterm for each by complementing every $1$ bit.",
+    "methodLabelEn": "Canonical Form (CPS)",
+    "stepsEn": [
+      "Evaluate $g(x,y,z) = \\bar{x}z + y\\bar{z}$ on all $8$ triples:",
+      "- $(1,1,1) \\to 0$, $(1,1,0) \\to 1$, $(1,0,1) \\to 0$, $(1,0,0) \\to 0$\n- $(0,1,1) \\to 1$, $(0,1,0) \\to 1$, $(0,0,1) \\to 1$, $(0,0,0) \\to 0$.",
+      "The $4$ rows where $g = 0$ are $(0,0,0)$, $(1,0,0)$, $(1,0,1)$, and $(1,1,1)$.",
+      "Convert each $0$-row into a maxterm ($1 \\mapsto \\bar{v}$, $0 \\mapsto v$): $$g(x,y,z) = (x + y + z)(\\bar{x} + y + z)(\\bar{x} + y + \\bar{z})(\\bar{x} + \\bar{y} + \\bar{z}).$$"
+    ],
+    "rubricEn": [
+      "Identify all $4$ triples where $g(x,y,z) = 0$ (1 mark).",
+      "Write the $4$ correct maxterms with properly complemented literals (1 mark)."
+    ],
+    "finalEn": "$\\mathrm{CPS}(g) = (x + y + z)(\\bar{x} + y + z)(\\bar{x} + y + \\bar{z})(\\bar{x} + \\bar{y} + \\bar{z})$.",
+    "trapEn": "The most common CPS mistake is forgetting to invert bits ($1 \\mapsto \\bar{v}$, $0 \\mapsto v$). Quick sanity check: plugging $(1,0,1)$ into $(\\bar{x}+y+\\bar{z})$ gives $0$, matching $g(1,0,1)=0$."
+  },
+  "final_47_2_q5_d": {
+    "hintEn": "Draw a $2 \\times 4$ Gray-code K-map and use horizontal wrap-around between columns $00$ and $10$. Two equally minimal MSP forms exist ($3$ terms, $6$ literals).",
+    "methodLabelEn": "Karnaugh Map & MSP",
+    "stepsEn": [
+      "Place $1$s in the $5$ cells $(0,0,0), (0,1,0), (1,0,1), (1,1,0), (1,1,1)$:\n\n| $x \\backslash yz$ | $00$ | $01$ | $11$ | $10$ |\n| :---: | :---: | :---: | :---: | :---: |\n| **$0$** | **1** | 0 | 0 | **1** |\n| **$1$** | 0 | **1** | **1** | **1** |",
+      "There is no group of $4$ ones, so we group pairs of size $2$:",
+      "- **Pair 1 (essential, wraps around columns $00$ and $10$ to cover $\\bar{x}\\bar{y}\\bar{z}$):** $\\{(0,0,0), (0,1,0)\\} \\implies \\bar{x}\\bar{z}$.\n- **Pair 2 (essential, covers $x\\bar{y}z$):** $\\{(1,0,1), (1,1,1)\\} \\implies xz$.",
+      "- The cell $(1,1,0)$ remains uncovered and can be paired in two equally minimal ways:\n  - either $\\{(1,1,1), (1,1,0)\\} \\implies xy$,\n  - or $\\{(0,1,0), (1,1,0)\\} \\implies y\\bar{z}$.",
+      "Thus there are two equally minimal MSP forms ($3$ terms, $6$ literals each): $$\\bar{x}\\bar{z} + xz + xy \\quad \\text{or} \\quad \\bar{x}\\bar{z} + xz + y\\bar{z}.$$"
+    ],
+    "rubricEn": [
+      "Build a valid $2 \\times 4$ Gray-code K-map with all five $1$s placed correctly (1 mark).",
+      "Form valid pairs (including wrap-around) and write either minimal MSP expression (1 mark)."
+    ],
+    "finalEn": "$\\bar{x}\\bar{z} + xz + xy$ (equivalently, $\\bar{x}\\bar{z} + xz + y\\bar{z}$).",
+    "trapEn": "Do not miss the horizontal wrap-around between columns $00$ and $10$ in row $x = 0$, giving the essential prime implicant $\\bar{x}\\bar{z}$. Both minimal forms ($3$ terms, $6$ literals) are equally optimal."
+  },
+  "mid1_47_2_q1_1": {
+    "hintEn": "Build an $8$-row truth table for all combinations of $(p, q, r)$. The final column is always $F$ (a contradiction) because three Boolean values cannot all differ pairwise!",
+    "methodLabelEn": "Truth Table Construction",
+    "stepsEn": [
+      "Create columns for $\\neg p, \\neg q, \\neg r$, then $A = (p \\leftrightarrow \\neg q)$, $B = (q \\leftrightarrow \\neg r)$, $C = (r \\leftrightarrow \\neg p)$, then $A \\land B$, and finally $(A \\land B) \\land C$.",
+      "| $p$ | $q$ | $r$ | $\\neg p$ | $\\neg q$ | $\\neg r$ | $p \\leftrightarrow \\neg q$ | $q \\leftrightarrow \\neg r$ | $A \\land B$ | $r \\leftrightarrow \\neg p$ | $(A \\land B) \\land C$ |\n| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |\n| T | T | T | F | F | F | F | F | F | F | **F** |\n| T | T | F | F | F | T | F | T | F | T | **F** |\n| T | F | T | F | T | F | T | T | T | F | **F** |\n| T | F | F | F | T | T | T | F | F | T | **F** |\n| F | T | T | T | F | F | T | F | F | T | **F** |\n| F | T | F | T | F | T | T | T | T | F | **F** |\n| F | F | T | T | T | F | F | T | F | T | **F** |\n| F | F | F | T | T | T | F | F | F | F | **F** |",
+      "Every row of the final column is **F**, so the proposition is a **contradiction** (it requires $p \\neq q$, $q \\neq r$, and $r \\neq p$ simultaneously, which is impossible with only two truth values)."
+    ],
+    "rubricEn": [
+      "List all $8$ rows of $(p,q,r)$ and the negation columns accurately (1 mark).",
+      "Evaluate the three biconditionals and the first conjunction accurately (1 mark).",
+      "Compute the final column (all F) accurately (1 mark)."
+    ],
+    "finalEn": "All $8$ rows evaluate to **F** (the proposition is a **contradiction**).",
+    "trapEn": "Printed header discrepancy on the exam paper: Question 1's header prints `9 marks`, while the printed subpart marks actually sum to $3 + 3 + 2 + 2 = 10$ marks (making the full exam sum $26$ marks rather than $25$)."
+  },
+  "mid1_47_2_q1_2": {
+    "hintEn": "Distribute $p \\lor (\\neg p \\land q)$ to simplify it to $p \\lor q$, rewrite the conditional as $\\neg q \\lor (p \\lor q)$, and apply negation and domination.",
+    "methodLabelEn": "Logical Equivalences",
+    "stepsEn": [
+      "Simplify the bracketed expression using distributivity, negation, and identity: $$p \\lor (\\neg p \\land q) \\equiv (p \\lor \\neg p) \\land (p \\lor q) \\equiv T \\land (p \\lor q) \\equiv p \\lor q.$$",
+      "Substitute back and convert the conditional ($A \\to B \\equiv \\neg A \\lor B$): $$q \\to (p \\lor q) \\equiv \\neg q \\lor (p \\lor q).$$",
+      "Apply commutativity and associativity: $$\\equiv p \\lor (\\neg q \\lor q).$$",
+      "Apply negation ($\\neg q \\lor q \\equiv T$) and domination ($p \\lor T \\equiv T$): $$\\equiv p \\lor T \\equiv T.$$ Hence the statement is a **tautology**."
+    ],
+    "rubricEn": [
+      "Simplify $p \\lor (\\neg p \\land q) \\equiv p \\lor q$ (1 mark).",
+      "Convert the conditional to $\\neg q \\lor (p \\lor q)$ (1 mark).",
+      "Apply commutativity, negation, and domination to obtain $T$ (1 mark)."
+    ],
+    "finalEn": "Proved without truth tables that $q \\to [p \\lor (\\neg p \\land q)] \\equiv T$ (**tautology**).",
+    "trapEn": "Do not use a truth table since the question forbids it. You may also convert the outer conditional first — both orders simplify cleanly to $T$."
+  },
+  "mid1_47_2_q1_3": {
+    "hintEn": "State the contrapositive: \"if $n$ is odd, then $4$ does not divide $n^2$.\" Write $n = 2k + 1$ and show $n^2$ leaves remainder $1$ upon division by $4$.",
+    "methodLabelEn": "Proof by Contraposition",
+    "stepsEn": [
+      "State the contrapositive: **if $n$ is odd, then $4 \\nmid n^2$.**",
+      "Assume $n \\in \\mathbb{Z}$ is odd, so there exists $k \\in \\mathbb{Z}$ such that $n = 2k + 1$.",
+      "Square both sides: $$n^2 = (2k + 1)^2 = 4k^2 + 4k + 1 = 4(k^2 + k) + 1.$$",
+      "Since $k^2 + k \\in \\mathbb{Z}$, $n^2$ leaves remainder $1$ when divided by $4$ (indeed, $n^2$ is even-free / odd), so $4 \\nmid n^2$.",
+      "Because the contrapositive is true, the original implication holds: if $4 \\mid n^2$, then $n$ is even."
+    ],
+    "rubricEn": [
+      "State the contrapositive correctly and write $n = 2k + 1$ (1 mark).",
+      "Expand to $n^2 = 4(k^2 + k) + 1$, explain $4 \\nmid n^2$, and conclude (1 mark)."
+    ],
+    "finalEn": "Proved by contraposition: if $4 \\mid n^2$, then $n$ is even.",
+    "trapEn": "Make sure to use **contraposition** (not direct proof or contradiction), as requested, and state clearly why $4 \\nmid (4(k^2+k)+1)$ (remainder $1 \\neq 0$, or odd so not divisible by $4$)."
+  },
+  "mid1_47_2_q1_4": {
+    "hintEn": "Write $n = 2k + 1$ ($k \\in \\mathbb{Z}$), expand $(2k+1)^3$ carefully, substitute into $n^3 - 2n + 1$, and factor out $2$.",
+    "methodLabelEn": "Direct Proof",
+    "stepsEn": [
+      "Assume $n \\in \\mathbb{Z}$ is odd, so $n = 2k + 1$ for some $k \\in \\mathbb{Z}$.",
+      "Expand the cube: $n^3 = (2k + 1)^3 = 8k^3 + 12k^2 + 6k + 1$.",
+      "Substitute into $n^3 - 2n + 1$: $$n^3 - 2n + 1 = (8k^3 + 12k^2 + 6k + 1) - 2(2k + 1) + 1 = 8k^3 + 12k^2 + 6k + 1 - 4k - 2 + 1 = 8k^3 + 12k^2 + 2k.$$",
+      "Factor out $2$: $$n^3 - 2n + 1 = 2(4k^3 + 6k^2 + k).$$ Since $4k^3 + 6k^2 + k \\in \\mathbb{Z}$, $n^3 - 2n + 1$ is even."
+    ],
+    "rubricEn": [
+      "Write $n = 2k + 1$ and expand correctly to $8k^3 + 12k^2 + 2k$ (1 mark).",
+      "Factor out $2$, note $4k^3 + 6k^2 + k \\in \\mathbb{Z}$, and conclude it is even (1 mark)."
+    ],
+    "finalEn": "Proved by direct proof that $n^3 - 2n + 1$ is even.",
+    "trapEn": "Do not mis-expand $(2k+1)^3$ as $8k^3 + 1$ — include both middle terms $12k^2 + 6k$. (Sanity check: $k = 0, n = 1 \\implies 1 - 2 + 1 = 0$, which is even.)"
+  },
+  "mid1_47_2_q2_1": {
+    "hintEn": "In the inductive step, write $4^k = 3m + 1$ from the hypothesis and substitute into $4^{k+1} - 1 = 4 \\cdot 4^k - 1$.",
+    "methodLabelEn": "Mathematical Induction (Divisibility)",
+    "stepsEn": [
+      "Let $P(n)$ be the statement $3 \\mid (4^n - 1)$ for every integer $n \\ge 1$.",
+      "**Base Step ($n = 1$):** $4^1 - 1 = 3 = 3 \\cdot 1$, so $3 \\mid (4^1 - 1)$ and $P(1)$ holds.",
+      "**Induction Hypothesis:** Assume $P(k)$ holds for some integer $k \\ge 1$, i.e., $3 \\mid (4^k - 1)$. Thus there exists $m \\in \\mathbb{Z}$ such that $$4^k - 1 = 3m \\iff 4^k = 3m + 1.$$",
+      "**Inductive Step:** We must prove $P(k+1)$, i.e., $3 \\mid (4^{k+1} - 1)$. Compute: $$4^{k+1} - 1 = 4 \\cdot 4^k - 1 = 4(3m + 1) - 1 = 12m + 4 - 1 = 12m + 3 = 3(4m + 1).$$",
+      "Since $4m + 1 \\in \\mathbb{Z}$, we have $3 \\mid (4^{k+1} - 1)$, so $P(k+1)$ holds.",
+      "By mathematical induction, $3 \\mid (4^n - 1)$ for all positive integers $n \\ge 1$."
+    ],
+    "rubricEn": [
+      "State $P(n)$ and verify the base case $P(1)$ (1 mark).",
+      "State the induction hypothesis $4^k - 1 = 3m$ ($m \\in \\mathbb{Z}$) (1 mark).",
+      "Derive $4^{k+1} - 1 = 3(4m + 1)$ and note $4m + 1 \\in \\mathbb{Z}$ (1.5 marks).",
+      "Write the concluding statement by mathematical induction (0.5 mark)."
+    ],
+    "finalEn": "Proved by mathematical induction that $3 \\mid (4^n - 1)$ for all integers $n \\ge 1$.",
+    "trapEn": "Be sure to state explicitly that $m \\in \\mathbb{Z}$ and $4m + 1 \\in \\mathbb{Z}$ to justify divisibility by $3$."
+  },
+  "mid1_47_2_q2_2": {
+    "hintEn": "Use **Strong Induction** because the recurrence depends on two previous terms ($u_n$ and $u_{n-1}$). Verify **two** base cases: $n = 0$ and $n = 1$!",
+    "methodLabelEn": "Strong Induction (2nd Principle)",
+    "stepsEn": [
+      "Let $P(n)$ be $u_n = 2^n$ for all integers $n \\ge 0$. Because the recurrence depends on two preceding terms, we use **Strong Induction**.",
+      "**Base Cases ($n = 0$ and $n = 1$):**\n- For $n = 0$: $u_0 = 1 = 2^0$, so $P(0)$ holds.\n- For $n = 1$: $u_1 = 2 = 2^1$, so $P(1)$ holds.",
+      "**Strong Induction Hypothesis:** Fix an integer $k \\ge 1$ and assume $P(j)$ holds for all integers $0 \\le j \\le k$, i.e., $u_j = 2^j$ for all $0 \\le j \\le k$. (In particular, since $k - 1 \\ge 0$, both $u_k = 2^k$ and $u_{k-1} = 2^{k-1}$ hold.)",
+      "**Inductive Step:** We must prove $P(k+1)$, i.e., $u_{k+1} = 2^{k+1}$. Using the recurrence (valid for $k \\ge 1$): $$u_{k+1} = 5u_k - 6u_{k-1} = 5(2^k) - 6(2^{k-1}).$$",
+      "Factor out $2^{k-1}$ (using $2^k = 2 \\cdot 2^{k-1}$): $$= 10 \\cdot 2^{k-1} - 6 \\cdot 2^{k-1} = 4 \\cdot 2^{k-1} = 2^2 \\cdot 2^{k-1} = 2^{k+1}.$$",
+      "Hence $P(k+1)$ holds. By strong induction, $u_n = 2^n$ for all integers $n \\ge 0$."
+    ],
+    "rubricEn": [
+      "Verify both base cases $P(0)$ and $P(1)$ (1 mark).",
+      "State the strong induction hypothesis for all $0 \\le j \\le k$ with $k \\ge 1$ (1 mark).",
+      "Substitute and simplify $5(2^k) - 6(2^{k-1}) = 2^{k+1}$ (1.5 marks).",
+      "Conclude by strong induction (0.5 mark)."
+    ],
+    "finalEn": "Proved by strong induction that $u_n = 2^n$ for all integers $n \\ge 0$.",
+    "trapEn": "Checking only $n = 0$ is a classic mistake! The recurrence starts at $n = 1$ (giving $u_2$), so you must prove both $P(0)$ and $P(1)$ and require $k \\ge 1$ so that $k - 1 \\ge 0$ lies inside the hypothesis."
+  },
+  "mid1_47_2_q3_1": {
+    "hintEn": "Rewrite the condition as $a \\le b^2 - 1$ and test the three values $b = 1, 2, 3$ against $A = \\{0, 1, 2, 3\\}$.",
+    "methodLabelEn": "Listing Relation Pairs",
+    "stepsEn": [
+      "Rewrite $b^2 - a \\ge 1$ as $a \\le b^2 - 1$ for $a \\in A = \\{0,1,2,3\\}$ and $b \\in B = \\{1,2,3\\}$:",
+      "- For **$b = 1$:** $b^2 - 1 = 0$, giving $a \\in \\{0\\} \\implies (0, 1)$.\n- For **$b = 2$:** $b^2 - 1 = 3$, giving all $a \\in A \\implies (0,2), (1,2), (2,2), (3,2)$.\n- For **$b = 3$:** $b^2 - 1 = 8$, giving all $a \\in A \\implies (0,3), (1,3), (2,3), (3,3)$.",
+      "Collecting all $1 + 4 + 4 = 9$ pairs: $$R = \\{(0,1), (0,2), (0,3), (1,2), (1,3), (2,2), (2,3), (3,2), (3,3)\\}.$$"
+    ],
+    "rubricEn": [
+      "Test the condition $b^2 - a \\ge 1$ systematically on $A \\times B$ (1 mark).",
+      "List all $9$ ordered pairs in $R$ with no omissions or extras (1 mark)."
+    ],
+    "finalEn": "$R = \\{(0,1), (0,2), (0,3), (1,2), (1,3), (2,2), (2,3), (3,2), (3,3)\\}$ ($9$ pairs).",
+    "trapEn": "Watch the order of coordinates: $R \\subseteq A \\times B$, so the first coordinate $a$ comes from $A = \\{0,1,2,3\\}$ and the second $b$ from $B = \\{1,2,3\\}$."
+  },
+  "mid1_47_2_q3_2": {
+    "hintEn": "The matrix $M_R$ has dimensions $|A| \\times |B| = 4 \\times 3$, with rows indexed by $A = (0, 1, 2, 3)$ and columns by $B = (1, 2, 3)$.",
+    "methodLabelEn": "Zero-One Matrix of a Relation",
+    "stepsEn": [
+      "From Q3(1), $R = \\{(0,1),(0,2),(0,3),(1,2),(1,3),(2,2),(2,3),(3,2),(3,3)\\}$.",
+      "Place $1$ at entry $(a,b)$ if $(a,b) \\in R$ and $0$ otherwise. With rows $0,1,2,3$ and columns $1,2,3$: $$M_R = \\begin{pmatrix} 1 & 1 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 1 & 1 \\end{pmatrix}.$$"
+    ],
+    "rubricEn": [
+      "Write the exact $4 \\times 3$ matrix with row/column labels indicated (1 mark)."
+    ],
+    "finalEn": "$M_R = \\begin{pmatrix} 1 & 1 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 1 & 1 \\end{pmatrix}$ (rows: $0,1,2,3$; columns: $1,2,3$).",
+    "trapEn": "Ensure the dimensions are $4 \\times 3$ (not $3 \\times 4$), since $R$ goes from $A$ ($4$ elements) to $B$ ($3$ elements)."
+  },
+  "mid1_47_2_q3_3": {
+    "hintEn": "The complement $\\overline{R} = (A \\times B) \\setminus R$ consists of the exact entries where $M_R$ has a $0$.",
+    "methodLabelEn": "Complement of a Relation",
+    "stepsEn": [
+      "Since $|A \\times B| = 4 \\times 3 = 12$ and $|R| = 9$, the complement $\\overline{R} = (A \\times B) \\setminus R$ has exactly $12 - 9 = 3$ pairs (the three $0$s in column $b = 1$ of $M_R$):",
+      "$$\\overline{R} = \\{(1, 1), (2, 1), (3, 1)\\}.$$ (Check: $b^2 - a < 1$ holds only when $b = 1$ and $a \\in \\{1,2,3\\}$.)"
+    ],
+    "rubricEn": [
+      "List all $3$ exact pairs in $\\overline{R} = \\{(1,1), (2,1), (3,1)\\}$ (1 mark)."
+    ],
+    "finalEn": "$\\overline{R} = \\{(1, 1), (2, 1), (3, 1)\\}$.",
+    "trapEn": "Take the complement inside $A \\times B$ ($12$ pairs), not inside $A \\times A$ ($16$ pairs)."
+  },
+  "mid1_47_2_q3_4": {
+    "hintEn": "Note the printed typo in (a): `Find S \\circ R and .` (missing expression after `and` — we solve $S \\circ R$ in full and also include $R \\circ S$ as a bonus check). Follow Rosen's convention: apply $R$ first, then $S$.",
+    "methodLabelEn": "Composition, Inverse, Difference & Digraph",
+    "stepsEn": [
+      "**(a) Compute $S \\circ R$ (on $A = \\{0,1,2,3\\}$, Rosen's convention):** $(a,c) \\in S \\circ R \\iff \\exists b \\in B$ with $(a,b) \\in R$ and $(b,c) \\in S$.",
+      "- For **$a = 0$:** $0$ maps to $1,2,3$ via $R$, and under $S$ we have $1 \\to 0$, $2 \\to 1,2$, $3 \\to 3$, giving $(0,0),(0,1),(0,2),(0,3)$.\n- For **$a \\in \\{1,2,3\\}$:** each maps to $2,3$ via $R$, and under $S$ we have $2 \\to 1,2$, $3 \\to 3$, giving $(a,1),(a,2),(a,3)$.",
+      "Hence ($13$ pairs): $$S \\circ R = \\{(0,0),(0,1),(0,2),(0,3),(1,1),(1,2),(1,3),(2,1),(2,2),(2,3),(3,1),(3,2),(3,3)\\}.$$",
+      "*Bonus check (for the missing term after `and` in print):* **$R \\circ S$** (a relation on $B = \\{1,2,3\\}$) is found via $1 \\xrightarrow{S} 0 \\xrightarrow{R} 1,2,3$; $2 \\xrightarrow{S} 1,2 \\xrightarrow{R} 2,3$; $3 \\xrightarrow{S} 3 \\xrightarrow{R} 2,3$: $$R \\circ S = \\{(1,1),(1,2),(1,3),(2,2),(2,3),(3,2),(3,3)\\}.$$",
+      "**(b) Compute $S^{-1} \\setminus R$:** Reversing $S$ gives $S^{-1} \\subseteq A \\times B$: $$S^{-1} = \\{(0,1), (1,2), (2,2), (3,3)\\}.$$ Comparing with $R = \\{(0,1),(0,2),(0,3),(1,2),(1,3),(2,2),(2,3),(3,2),(3,3)\\}$, every pair of $S^{-1}$ is already in $R$ ($S^{-1} \\subseteq R$), so $$S^{-1} \\setminus R = \\varnothing.$$",
+      "**(c) Digraph of $S \\circ R$ on $A = \\{0, 1, 2, 3\\}$:**\n- **Self-loops ($4$):** at every vertex $0, 1, 2, 3$.\n- **Directed edges between distinct vertices ($9$):**\n  - Outgoing from $0$: $0 \\to 1$, $0 \\to 2$, $0 \\to 3$ (no non-loop edges enter $0$).\n  - Between $\\{1, 2, 3\\}$: all bidirectional pairs ($1 \\leftrightarrow 2$, $1 \\leftrightarrow 3$, $2 \\leftrightarrow 3$)."
+    ],
+    "rubricEn": [
+      "(a) Compute all $13$ exact ordered pairs in $S \\circ R$ (2 marks).",
+      "(b) Find $S^{-1} = \\{(0,1),(1,2),(2,2),(3,3)\\}$ and conclude $S^{-1} \\setminus R = \\varnothing$ (1 mark).",
+      "(c) Draw the digraph with all $4$ self-loops and all $9$ directed edges (1 mark)."
+    ],
+    "finalEn": "(a) $S \\circ R = \\{(0,0),(0,1),(0,2),(0,3),(1,1),(1,2),(1,3),(2,1),(2,2),(2,3),(3,1),(3,2),(3,3)\\}$ ($13$ pairs).\n(b) $S^{-1} \\setminus R = \\varnothing$.\n(c) Digraph on $\\{0,1,2,3\\}$: $4$ self-loops, arrows $0 \\to 1,2,3$, and all bidirectional edges among $\\{1,2,3\\}$.",
+    "trapEn": "Printed typo on the exam paper: part (a) reads `Find S \\circ R and .` with a missing term after `and` (likely intended to be $R \\circ S$, which is included above as a bonus check). Also follow Rosen's composition order: $S \\circ R$ applies $R$ first, then $S$."
+  }
+}

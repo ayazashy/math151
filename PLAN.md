@@ -1,6 +1,6 @@
 # MATH 151 (ريض 151 — Discrete Mathematics) Study Platform — Living Plan
 
-> **Status:** `COMPLETE — SYLLABUS-461 LEARNING-FIRST EDITION BUILT, VALIDATED & VISUALLY VERIFIED`
+> **Status:** `COMPLETE — SYLLABUS-461 BILINGUAL EDITION + 16 COMPLETE EXAMS + GTM & FOOTER`
 > **Workspace Root:** `c:\Users\f\Documents\cmds\New folder\!inprog\math151`
 > **Source Materials:** `C:\Users\f\OneDrive - King Saud University\academic\448\ريض151`
 > **Privacy Exclusion:** `Adobe Scan 17 Nov 2026.pdf` is strictly excluded (0 references verified in export & assets).
@@ -31,8 +31,8 @@
 | Phase | Milestone | Status |
 |---|---|---|
 | **1** | Scaffolding, config, `PLAN.md`, `check_katex.mjs`, `npm install` | **Done** |
-| **2** | Render 8 exam/exercise PDFs (`126p`) + 4 standalone images & extract 22 lecture/syllabus PDFs (`773p`) | **Done** |
-| **3** | Complete visual transcription & independent verification across **8 batches** (`213` raw records, incl. `batch_h_syllabus_461.json` + bonus Finals + `23` KSU 1448H lecture gap-fillers) + **`64` unique WebP diagram crops** | **Done** |
-| **4** | `26` rich textbook lessons (`pipeline/lessons/ch*.py`, **`100` fully-explained worked examples**), Syllabus-461 flags, repeat linking, KaTeX gate (**`11,098` checked, `0` errors**), privacy check (**`0` leaks**), export (`170` verified Qs, `21` sources [`11` complete papers, `10` partial/exercise sets], `public/data/math151.json`) | **Done** |
-| **5** | React 18 + TS + Tailwind + KaTeX web app (`src/`, **6 views** centered on **`LearnView` (`التعلم`)** with example-first expanded lessons, Syllabus-461 toggle, progressive reveal, rubric self-grading, and recursive `MathText` inline `**bold**`/`` `code` ``/`$math$` tokenizer) | **Done** |
-| **6** | `tsc --noEmit` (`0` errors), `vite build` (`dist/` verified, `64` WebPs), live Playwright QA v2 (`1280×800` & `390×844`, light & dark mode, **all-26-lesson sweep**: `0` console errors, `0` HTTP `>=400`, `0px` overflow, `0` `.math-inline` scrollbars, `0` raw LaTeX/markdown leaks, `0` broken images, lesson mark-read+next PASS) | **Done** |
+| **2** | Render **11** exam/exercise PDFs (`142p`) + **8** standalone images & extract 22 lecture/syllabus PDFs (`773p`) | **Done** |
+| **3** | Complete visual transcription & independent verification across **11 batches** (`278` raw records, incl. `batch_h_syllabus_461.json`, `batch_i_final_461.json`, `batch_j_final_462.json`, `batch_k_471_472_mid1.json` + bonus Finals + `23` KSU 1448H lecture gap-fillers) + **`83` unique WebP diagram crops** | **Done** |
+| **4** | `26` rich textbook lessons (`pipeline/lessons/ch*.py`, **`100` fully-explained worked examples**), Syllabus-461 flags, full **EN overlay parity** (`pipeline/en_overlay/*.json`), repeat linking (`34` repeats), KaTeX gate (**`25,206` checked, `0` errors**), privacy check (**`0` leaks**), export (`234` verified Qs, `26` sources [`16` complete papers: 10 Finals (`41-1`–`47-2`), 5 Mid2 (`45-1`–`48-1`), 1 Mid1 (`47-2`); `10` partial/exercise sets], `public/data/math151.json`) | **Done** |
+| **5** | React 18 + TS + Tailwind + KaTeX web app (`src/`, **6 views** centered on **`LearnView`**, full bilingual **AR/EN** toggle with RTL/LTR mirroring, **GTM `GTM-MJSQSJ38` + bilingual Footer**, `ExamsView` `solutionFigures` lightbox in submitted rubric view, and `MathText` fenced code-block + recursive `**bold**`/`` `code` ``/`$math$` tokenizer) | **Done** |
+| **6** | `tsc --noEmit` (`0` errors), `vite build` (`dist/` verified, `83` WebPs), live Playwright QA v3 (`1280×800` & `390×844`, AR/EN, light & dark mode, all 26 lessons + all 5 new exams: **`0` Arabic leaks in EN mode**, `0` console errors, `0` HTTP `>=400`, `0px` overflow, `0` `.math-inline` scrollbars, `0` raw LaTeX/MD/tick leaks, **`19/19` new WebPs loaded / `0` broken images**) | **Done** |

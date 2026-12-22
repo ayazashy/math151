@@ -1,0 +1,246 @@
+{
+  "final_46_2_q1_a": {
+    "hintEn": "Simplify the hypothesis $[(p \\wedge \\neg q) \\vee \\neg p]$ first using the distributive, negation, and identity laws; then apply contraposition and De Morgan's law.",
+    "methodLabelEn": "Logical Equivalences",
+    "stepsEn": [
+      "Start with the statement $A = [(p \\wedge \\neg q) \\vee \\neg p] \\rightarrow r$.",
+      "Apply the **distributive law** to the hypothesis: $$[(p \\wedge \\neg q) \\vee \\neg p] \\rightarrow r \\equiv [(p \\vee \\neg p) \\wedge (\\neg q \\vee \\neg p)] \\rightarrow r.$$",
+      "Apply the **negation (complement) law** $p \\vee \\neg p \\equiv \\mathbf{T}$: $$\\equiv [\\mathbf{T} \\wedge (\\neg q \\vee \\neg p)] \\rightarrow r.$$",
+      "Apply the **identity law** $\\mathbf{T} \\wedge x \\equiv x$: $$\\equiv (\\neg q \\vee \\neg p) \\rightarrow r.$$",
+      "Apply **contraposition** ($x \\rightarrow y \\equiv \\neg y \\rightarrow \\neg x$): $$\\equiv \\neg r \\rightarrow \\neg(\\neg q \\vee \\neg p).$$",
+      "Apply **De Morgan's law**, **double negation**, and **commutativity**: $$\\equiv \\neg r \\rightarrow (\\neg\\neg q \\wedge \\neg\\neg p) \\equiv \\neg r \\rightarrow (p \\wedge q) = B.$$"
+    ],
+    "rubricEn": [
+      "Simplify the hypothesis $[(p \\wedge \\neg q) \\vee \\neg p]$ to $(\\neg q \\vee \\neg p)$ using distributivity, negation, and identity (1.5 marks).",
+      "Apply contraposition to reach $\\neg r \\rightarrow \\neg(\\neg q \\vee \\neg p)$ (0.75 marks).",
+      "Apply De Morgan's law, double negation, and commutativity to reach $\\neg r \\rightarrow (p \\wedge q)$ (0.75 marks)."
+    ],
+    "finalEn": "Proved: $A \\equiv B$, i.e., $[(p \\wedge \\neg q) \\vee \\neg p] \\rightarrow r \\equiv \\neg r \\rightarrow (p \\wedge q)$, without using truth tables.",
+    "trapEn": "Using a truth table earns zero credit because the problem explicitly forbids it. Also be careful with De Morgan's law: negating $(\\neg q \\vee \\neg p)$ flips $\\vee$ to $\\wedge$, giving $(q \\wedge p) \\equiv (p \\wedge q)$, not $(p \\vee q)$."
+  },
+  "final_46_2_q1_b": {
+    "hintEn": "Use mathematical induction starting at $n = 1$. In the inductive step, add $\\frac{2k+3}{(k+1)^2(k+2)^2}$ and combine fractions carefully, watching the minus sign.",
+    "methodLabelEn": "Mathematical Induction",
+    "stepsEn": [
+      "Define $P(n): \\frac{3}{1^2 \\times 2^2} + \\frac{5}{2^2 \\times 3^2} + \\cdots + \\frac{2n+1}{n^2(n+1)^2} = 1 - \\frac{1}{(n+1)^2}$ for every integer $n \\geq 1$.",
+      "**Basis step ($n = 1$):** $\\mathrm{LHS} = \\frac{3}{1^2 \\times 2^2} = \\frac{3}{4}$, and $\\mathrm{RHS} = 1 - \\frac{1}{(1+1)^2} = 1 - \\frac{1}{4} = \\frac{3}{4}$. Since $\\mathrm{LHS} = \\mathrm{RHS}$, $P(1)$ is true.",
+      "**Inductive hypothesis:** Let $k \\geq 1$ be an integer, and assume $P(k)$ is true, i.e., $$\\frac{3}{1^2 \\times 2^2} + \\cdots + \\frac{2k+1}{k^2(k+1)^2} = 1 - \\frac{1}{(k+1)^2}.$$",
+      "**Inductive step:** We want to prove $P(k+1)$, i.e., $$\\frac{3}{1^2 \\times 2^2} + \\cdots + \\frac{2k+1}{k^2(k+1)^2} + \\frac{2k+3}{(k+1)^2(k+2)^2} = 1 - \\frac{1}{(k+2)^2}.$$",
+      "Substitute the inductive hypothesis into the left-hand side of $P(k+1)$ and put over a common denominator: $$\\mathrm{LHS} = 1 - \\frac{1}{(k+1)^2} + \\frac{2k+3}{(k+1)^2(k+2)^2} = 1 - \\frac{(k+2)^2 - (2k+3)}{(k+1)^2(k+2)^2}.$$",
+      "Simplify the numerator: $$(k+2)^2 - (2k+3) = k^2 + 4k + 4 - 2k - 3 = k^2 + 2k + 1 = (k+1)^2.$$",
+      "Substituting and canceling gives: $$\\mathrm{LHS} = 1 - \\frac{(k+1)^2}{(k+1)^2(k+2)^2} = 1 - \\frac{1}{(k+2)^2} = \\mathrm{RHS}.$$ Thus $P(k+1)$ is true, and by mathematical induction, $P(n)$ holds for all integers $n \\geq 1$."
+    ],
+    "rubricEn": [
+      "State $P(n)$ and verify the basis step $P(1)$ correctly (1 mark).",
+      "Write the inductive hypothesis $P(k)$ and the target $P(k+1)$ clearly (1 mark).",
+      "Substitute, find a common denominator, and simplify algebraically to $1 - \\frac{1}{(k+2)^2}$ (1.5 marks).",
+      "State the conclusion by mathematical induction (0.5 marks)."
+    ],
+    "finalEn": "Proved by mathematical induction that the identity holds for every integer $n \\geq 1$.",
+    "trapEn": "When factoring a minus sign out in front of the combined fraction, the second term inside the numerator becomes $-(2k+3)$, not $+(2k+3)$. **Official key errata note:** In the handwritten inductive step line of the official key, the first term is miscopied as $\\frac{1}{1^2 \\times 2^2}$ instead of $\\frac{3}{1^2 \\times 2^2}$, and the $k$-th term's denominator is miscopied as $(k+1)^2(k+2)^2$ instead of $k^2(k+1)^2$; the subsequent substitution and final algebra in the key are correct."
+  },
+  "final_46_2_q1_c": {
+    "hintEn": "Form the contrapositive by negating the conclusion with De Morgan's law ($\\neg(Q \\vee R) \\equiv \\neg Q \\wedge \\neg R$), then multiply the first inequality by $2$ and the second by $-1$ and add them.",
+    "methodLabelEn": "Proof by Contraposition",
+    "stepsEn": [
+      "Using **contraposition**, we prove: if $a - b \\leq 1$ **and** $c - 2b \\geq -5$, then $2a - c \\leq 7$.",
+      "Assume that $a - b \\leq 1$ and $c - 2b \\geq -5$.",
+      "Multiply the first inequality by $2$ (positive, so the direction is preserved): $$2a - 2b \\leq 2.$$",
+      "Multiply the second inequality by $-1$ (negative, so the direction reverses): $$2b - c \\leq 5.$$",
+      "Add the two inequalities pointing in the same direction: $$(2a - 2b) + (2b - c) \\leq 2 + 5 \\implies 2a - c \\leq 7.$$",
+      "Therefore the contrapositive holds, so the original implication is true."
+    ],
+    "rubricEn": [
+      "State the contrapositive correctly: assume $a - b \\leq 1$ and $c - 2b \\geq -5$, prove $2a - c \\leq 7$ (0.5 marks).",
+      "Transform the two inequalities into $2a - 2b \\leq 2$ and $2b - c \\leq 5$ (1 mark).",
+      "Add the inequalities to conclude $2a - c \\leq 7$ and finish the proof (0.5 marks)."
+    ],
+    "finalEn": "Proved by contraposition: if $2a - c > 7$, then $a - b > 1$ or $c - 2b < -5$.",
+    "trapEn": "Watch two things: (1) negating \"or\" turns it into \"and\", and the negation of $>$ is $\\leq$, not $<$. (2) When multiplying $c - 2b \\geq -5$ by $-1$, you must flip the inequality sign to get $2b - c \\leq 5$ before adding."
+  },
+  "final_46_2_q2_a": {
+    "hintEn": "Test each property separately: give a counterexample to disprove reflexivity, symmetry, and transitivity, and give a general proof for antisymmetry (it holds vacuously because $xRy$ and $yRx$ can never both happen).",
+    "methodLabelEn": "Relation Properties Testing",
+    "stepsEn": [
+      "**Reflexive: No.** For every $x \\in \\mathbb{Z}^+$, we have $x - x = 0 \\neq 10$, so $(x, x) \\notin R$ (e.g., $1 - 1 = 0 \\neq 10$).",
+      "**Symmetric: No.** Counterexample: take $x = 11, y = 1 \\in \\mathbb{Z}^+$. Then $11 - 1 = 10$ so $11R1$, but $1 - 11 = -10 \\neq 10$ so $(1, 11) \\notin R$. (In general, $xRy \\implies x - y = 10 \\implies y - x = -10 \\neq 10$, so $y$ is not related to $x$.)",
+      "**Antisymmetric: Yes.** Suppose $xRy$ and $yRx$ for some $x, y \\in \\mathbb{Z}^+$. Then $x - y = 10$ and $y - x = 10$. Adding the two equations gives $0 = 20$, a contradiction! Thus the premise $(xRy \\wedge yRx)$ can never hold, so $(xRy \\wedge yRx) \\Rightarrow x = y$ is vacuously true. (Equivalently, if $xRy$ and $x \\neq y$, then $y - x = -10 \\neq 10$, so $(y, x) \\notin R$.)",
+      "**Transitive: No.** Counterexample: take $30, 20, 10 \\in \\mathbb{Z}^+$. We have $30 - 20 = 10$ ($30R20$) and $20 - 10 = 10$ ($20R10$), but $30 - 10 = 20 \\neq 10$, so $(30, 10) \\notin R$."
+    ],
+    "rubricEn": [
+      "Reflexive: No with justification or counterexample (1 mark).",
+      "Symmetric: No with justification or counterexample (1 mark).",
+      "Antisymmetric: Yes with valid proof (1 mark).",
+      "Transitive: No with a valid counterexample such as $30, 20, 10$ (1 mark)."
+    ],
+    "finalEn": "$R$ is **not reflexive**, **not symmetric**, **antisymmetric**, and **not transitive**.",
+    "trapEn": "Do not confuse \"not symmetric\" with \"antisymmetric\"; remember antisymmetry holds vacuously whenever $xRy$ and $yRx$ can never both hold. Also make sure your counterexample for transitivity uses strictly positive integers in $\\mathbb{Z}^+$ (so $(20, 10, 0)$ is invalid since $0 \\notin \\mathbb{Z}^+$)."
+  },
+  "final_46_2_q2_b": {
+    "hintEn": "Use divisibility properties to prove equivalence, and remember that for an equivalence relation, $[a] = [b] \\Leftrightarrow aEb$ and $a \\in [b] \\Leftrightarrow aEb$.",
+    "methodLabelEn": "Equivalence Relation & Classes",
+    "stepsEn": [
+      "**(i) Prove that $E$ is an equivalence relation on $\\mathbb{Z}$:**",
+      "- **Reflexive:** For all $m \\in \\mathbb{Z}$, $m^2 - m^2 = 0 = 4 \\cdot 0$, so $4 \\mid (m^2 - m^2)$, hence $mEm$.",
+      "- **Symmetric:** Let $m, n \\in \\mathbb{Z}$ with $mEn$. Then $4 \\mid (m^2 - n^2)$, and negating gives $4 \\mid -(m^2 - n^2)$, i.e., $4 \\mid (n^2 - m^2)$, hence $nEm$.",
+      "- **Transitive:** Let $m, n, p \\in \\mathbb{Z}$ with $mEn$ and $nEp$. Then $4 \\mid (m^2 - n^2)$ and $4 \\mid (n^2 - p^2)$. Adding gives: $$4 \\mid [(m^2 - n^2) + (n^2 - p^2)] \\implies 4 \\mid (m^2 - p^2),$$ hence $mEp$. Therefore $E$ is an equivalence relation on $\\mathbb{Z}$.",
+      "**(ii) Show that $[m] = [7m]$ for every $m \\in \\mathbb{Z}$:** Compute the difference of squares: $$(7m)^2 - m^2 = 49m^2 - m^2 = 48m^2 = 4(12m^2).$$ Since $12m^2 \\in \\mathbb{Z}$, we have $4 \\mid ((7m)^2 - m^2)$, so $(7m)Em$. Because $E$ is an equivalence relation, $[7m] = [m]$.",
+      "**(iii) Show that $m + 1 \\notin [m]$ for every $m \\in \\mathbb{Z}$:** Compute: $$(m+1)^2 - m^2 = (m^2 + 2m + 1) - m^2 = 2m + 1.$$ For every $m \\in \\mathbb{Z}$, $2m + 1$ is **odd**, whereas every multiple of $4$ is even; hence $4 \\nmid (2m + 1)$. Thus $m + 1$ is not related to $m$ under $E$, i.e., $m + 1 \\notin [m]$."
+    ],
+    "rubricEn": [
+      "(i) Prove reflexivity (1 mark), symmetry (1 mark), and transitivity (1 mark).",
+      "(ii) Compute $(7m)^2 - m^2 = 48m^2$, show divisibility by $4$, and conclude $[m] = [7m]$ (1 mark).",
+      "(iii) Compute $(m+1)^2 - m^2 = 2m + 1$, explain why $4 \\nmid (2m + 1)$, and conclude $m + 1 \\notin [m]$ (1 mark)."
+    ],
+    "finalEn": "(i) $E$ is an equivalence relation on $\\mathbb{Z}$. (ii) $[m] = [7m]$ for every $m \\in \\mathbb{Z}$. (iii) $m + 1 \\notin [m]$ for every $m \\in \\mathbb{Z}$.",
+    "trapEn": "In (iii), do not just write $4 \\nmid (2m+1)$ without briefly justifying why (it is odd, so it cannot be divisible by the even number $4$). In (ii), use the equivalence-class property $[a] = [b] \\Leftrightarrow aEb$ rather than proving double inclusion manually."
+  },
+  "final_46_2_q3_a": {
+    "hintEn": "Apply the Handshaking Theorem to solve for $x$, compare $|E(G)|$ with the minimum number of edges of a connected graph ($n - 1$), and use $|E(\\overline{G})| = \\binom{n}{2} - |E(G)|$.",
+    "methodLabelEn": "Handshaking Theorem & Complement",
+    "stepsEn": [
+      "**(i) Find $x$:** By the **Handshaking Theorem**: $$x + x + x + x + x + x + 2x + 4x = 2|E(G)| = 2(6) = 12.$$ Thus $12x = 12 \\implies x = 1$. (The degree sequence is $1, 1, 1, 1, 1, 1, 2, 4$.)",
+      "**(ii) Show that $G$ cannot be connected:** The number of vertices is $n = 8$ (eight entries in the degree sequence). Any connected simple graph on $n$ vertices has **at least** $n - 1$ edges. Here: $$|E(G)| = 6 < 7 = n - 1.$$ Therefore $G$ cannot be connected.",
+      "**(iii) Number of edges of $\\overline{G}$:** The complete graph $K_8$ has $\\binom{8}{2} = \\frac{8 \\times 7}{2} = 28$ edges. Thus: $$|E(\\overline{G})| = |E(K_8)| - |E(G)| = 28 - 6 = 22.$$"
+    ],
+    "rubricEn": [
+      "(i) Apply the Handshaking Theorem $12x = 12$ and find $x = 1$ (1 mark).",
+      "(ii) Identify $n = 8$ and use $|E(G)| \\geq n - 1$ to show $6 < 7$ (1 mark).",
+      "(iii) Compute $|E(\\overline{G})| = \\frac{8 \\times 7}{2} - 6 = 22$ (1 mark)."
+    ],
+    "finalEn": "(i) $x = 1$. (ii) $G$ cannot be connected since $|E(G)| = 6 < 7 = 8 - 1$. (iii) $|E(\\overline{G})| = 22$.",
+    "trapEn": "Count the degree-sequence terms carefully (six $x$'s, plus $2x$, plus $4x$: $n = 8$ vertices and degree sum $12x$). In (iii), remember to subtract $|E(G)|$ from $\\binom{8}{2} = 28$. **Official key note:** The handwritten key writes $|E(G)| = \\frac{8\\times 7}{2} - 6 = 22$, omitting the overbar on $G$; it clearly means $|E(\\overline{G})|$."
+  },
+  "final_46_2_q3_b": {
+    "hintEn": "Both graphs have $6$ vertices, $9$ edges, and every vertex of degree $3$, so check a finer **graph invariant** such as simple circuits of length $3$ (triangles).",
+    "methodLabelEn": "Graph Isomorphism Invariants",
+    "stepsEn": [
+      "First check basic invariants: both $H$ and $I$ have $n = 6$ vertices, $m = 9$ edges, and are $3$-regular (degree sequence $3, 3, 3, 3, 3, 3$).",
+      "Now check the number of simple circuits of **length $3$ (triangles $C_3$):**",
+      "- In **$H$**: there are **two simple circuits of length $3$**, namely $1 - 2 - 3 - 1$ and $4 - 5 - 6 - 4$.",
+      "- In **$I$**: there are **no circuits of length $3$** (for example, the neighbors of $a$ are $\\{b, d, e\\}$ with no edges among them, and similarly for all vertices; in fact $I \\cong K_{3,3}$ is bipartite, so it has no odd cycles at all).",
+      "Since the number of simple circuits of length $3$ is an isomorphism invariant, **$H$ and $I$ are not isomorphic** ($H \\not\\cong I$)."
+    ],
+    "rubricEn": [
+      "Answer: No, not isomorphic (0.5 marks).",
+      "Justify with a valid invariant: $H$ has $2$ simple circuits of length $3$ ($1-2-3-1$ and $4-5-6-4$), whereas $I$ has none (1.5 marks)."
+    ],
+    "finalEn": "**No**, $H$ and $I$ are not isomorphic because $H$ contains two simple circuits of length $3$ while $I$ contains none.",
+    "trapEn": "Do not assume two graphs are isomorphic just because they share the same vertex count, edge count, and degree sequence; those are **necessary, not sufficient** conditions. Also note that in graph $I$, the crossing of edges $ce$ and $df$ in the center is not a vertex."
+  },
+  "final_46_2_q3_c": {
+    "hintEn": "2-color the vertices of $I$ with $+$ and $-$ so no two adjacent vertices share a color, starting with $a^+$ and putting all of its neighbors in the opposite set.",
+    "methodLabelEn": "Bipartite 2-Coloring",
+    "stepsEn": [
+      "Attempt to partition $V(I) = \\{a, b, c, d, e, f\\}$ into two disjoint sets $V_1$ and $V_2$ using two colors ($+$ and $-$):",
+      "Place $a$ in $V_1$ ($a^+$). The neighbors of $a$ are $b, d, e$, so place all three in $V_2$ ($b^-, d^-, e^-$).",
+      "Now check the neighbors of $V_2$: $b^-, d^-, e^-$ are each adjacent to $\\{a, c, f\\}$. So place $c$ and $f$ in $V_1$ ($c^+, f^+$).",
+      "Verify that there are no edges within $V_1 = \\{a, c, f\\}$ or within $V_2 = \\{b, d, e\\}$: all $9$ edges ($ab, ad, ae, cb, cd, ce, fb, fd, fe$) connect a vertex in $V_1$ to a vertex in $V_2$.",
+      "Hence $I$ is **bipartite** — in fact, it is the complete bipartite graph **$K_{3,3}$**. For a bipartite representation, draw $\\{a, c, f\\}$ along one row and $\\{b, d, e\\}$ along the opposite row, connecting each vertex on one row to all three vertices on the other."
+    ],
+    "rubricEn": [
+      "Answer: Yes, $I$ is bipartite with bipartition $V_1 = \\{a, c, f\\}$ and $V_2 = \\{b, d, e\\}$ (1 mark).",
+      "Draw the bipartite representation with the two parts separated and all $9$ edges drawn between them, with no internal edges (1 mark)."
+    ],
+    "finalEn": "**Yes**, $I$ is bipartite ($I \\cong K_{3,3}$) with bipartition $V_1 = \\{a, c, f\\}$ and $V_2 = \\{b, d, e\\}$; every vertex in $V_1$ is joined to all three vertices in $V_2$.",
+    "trapEn": "Be sure to include all $9$ edges in your bipartite drawing (don't miss $ae, bf, ce, df$, or $ef$). Remember that the visual crossing of $ce$ and $df$ in the original drawing is not a vertex."
+  },
+  "final_46_2_q4_a": {
+    "hintEn": "In (i), solve $(n-1)+(n-1) = \\frac{n(n-1)}{2}$ to find the number of vertices $n$. In (iii), classify 5-vertex trees by maximum degree (and degree sequence): max degree $4$, then $3$, then $2$.",
+    "methodLabelEn": "Tree Properties & Classification",
+    "stepsEn": [
+      "**(i) A tree $T$ whose complement $\\overline{T}$ is a tree:** If both $T$ and $\\overline{T}$ are trees on $n$ vertices, then $|E(T)| + |E(\\overline{T})| = |E(K_n)|$: $$(n-1) + (n-1) = \\frac{n(n-1)}{2} \\implies 2(n-1) = \\frac{n}{2}(n-1) \\implies n = 4 \\text{ (or } n = 1\\text{)}.$$ Example ($n = 4$): let **$T = P_4$** on $\\{a, b, c, d\\}$ with edges $\\{db, ba, ac\\}$ (path $d - b - a - c$). Its complement $\\overline{T}$ has edges $\\{ad, dc, cb\\}$ (path $a - d - c - b$), which is also $P_4$ and hence a tree! (The trivial tree $K_1$ also works.)",
+      "**(ii) A tree $T$ whose complement $\\overline{T}$ is not a tree:** Take the star **$T = K_{1,3}$** on $4$ vertices (center $b$ joined to leaves $a, c, d$). Its complement $\\overline{T}$ consists of the triangle $a - c - d - a$ together with the isolated vertex $b$, so it is disconnected and contains a cycle — definitely **not a tree**. (In fact, any tree with $n \\geq 5$ vertices works since $|E(\\overline{T})| > n - 1$.)",
+      "**(iii) All nonisomorphic trees with $5$ vertices:** There are exactly **$3$ nonisomorphic trees** on $5$ vertices (degree sum $2|E| = 8$, completely distinguished by their degree sequences):",
+      "- **Tree 1 — Star $K_{1,4}$** (max degree $4$, degree sequence $(4, 1, 1, 1, 1)$): one center adjacent to $4$ leaves.\n```\n      o\n   / / \\ \\\n  o o   o o\n```",
+      "- **Tree 2 — Branched tree** (max degree $3$, degree sequence $(3, 2, 1, 1, 1)$): a degree-$3$ vertex adjacent to two leaves and to a degree-$2$ vertex ending in a leaf.\n```\n     o\n   / | \\\n  o  o  o\n        |\n        o\n```",
+      "- **Tree 3 — Path $P_5$** (max degree $2$, degree sequence $(2, 2, 2, 1, 1)$): a linear chain of $5$ vertices.\n```\n  o - o - o - o - o\n```"
+    ],
+    "rubricEn": [
+      "(i) Give a valid example such as $P_4$ and show its complement $\\overline{T} \\cong P_4$ is a tree (1 mark).",
+      "(ii) Give a valid example such as $K_{1,3}$ and show its complement contains $K_3$ plus an isolated vertex (1 mark).",
+      "(iii) Draw all $3$ nonisomorphic trees on $5$ vertices: $K_{1,4}$, the $(3,2,1,1,1)$ tree, and $P_5$ (2 marks)."
+    ],
+    "finalEn": "(i) $T = P_4$ ($\\overline{T} \\cong P_4$ is a tree). (ii) $T = K_{1,3}$ ($\\overline{T} = K_3 \\cup K_1$ is not a tree). (iii) There are strictly **$3$ nonisomorphic trees** on $5$ vertices: $K_{1,4}$, the $(3,2,1,1,1)$ tree, and $P_5$.",
+    "trapEn": "**Official key erratum:** In part (iii), the official answer key mistakenly drew **$4$ trees** instead of **$3$**! The two middle trees in the official key (one drawn with the degree-$3$ vertex on top, the other with the degree-$2$ vertex on top) are **isomorphic** unrooted trees — both have degree sequence $(3, 2, 1, 1, 1)$. The question asks for nonisomorphic (unrooted) trees, of which there are strictly **$3$**."
+  },
+  "final_46_2_q4_b": {
+    "hintEn": "Adjacency lists of $I$ (alphabetical): $a:\\{b,d,e\\}$, $b:\\{a,c,f\\}$, $c:\\{b,d,e\\}$, $d:\\{a,c,f\\}$, $e:\\{a,c,f\\}$, $f:\\{b,d,e\\}$. In DFS go as deep as possible before backtracking; in BFS visit all neighbors at the current level before moving deeper.",
+    "methodLabelEn": "DFS & BFS Spanning Trees",
+    "stepsEn": [
+      "**(i) Depth-First Search (DFS) from root $f$** (alphabetical tie-breaking):",
+      "Start at $f \\to$ first unvisited neighbor $b \\to$ first unvisited neighbor $a \\to$ first unvisited neighbor $d \\to$ first unvisited neighbor $c \\to$ first unvisited neighbor $e$. All $6$ vertices are visited with no backtracking needed!\n- **Spanning tree edges:** $\\{fb, ba, ad, dc, ce\\}$ (a vertical path from root $f$: $f - b - a - d - c - e$).",
+      "*(Note: Without a prescribed vertex ordering, a DFS spanning tree is not unique; the official key draws the equally valid DFS path $f - b - c - e - a - d$ with edges $\\{fb, bc, ce, ea, ad\\}$.)*",
+      "**(ii) Breadth-First Search (BFS) from root $f$** (alphabetical tie-breaking):",
+      "- **Level $0$:** root $f$.\n- **Level $1$:** add all unvisited neighbors of $f$: $b, d, e$ via edges $fb, fd, fe$.\n- **Level $2$:** process $b$ and add its unvisited neighbors $a, c$ via edges $ba, bc$. (All $6$ vertices are now visited.)",
+      "- **Spanning tree edges:** $\\{fb, fd, fe, ba, bc\\}$ (root $f$ has children $b, d, e$; vertex $b$ has children $a, c$). *(This matches the official key exactly!)*"
+    ],
+    "rubricEn": [
+      "(i) Construct a valid DFS spanning tree rooted at $f$ containing all $6$ vertices and $5$ edges of $I$ with step-by-step path (1 mark).",
+      "(ii) Construct a valid BFS spanning tree rooted at $f$ (Level 1: $b, d, e$; Level 2: $a, c$) with steps shown (1 mark)."
+    ],
+    "finalEn": "(i) DFS (alphabetical): path $f - b - a - d - c - e$ (or $f - b - c - e - a - d$ as in the official key). (ii) BFS: root $f$ with children $b, d, e$, and $b$ with children $a, c$ (edges: $fb, fd, fe, ba, bc$).",
+    "trapEn": "Verify that every edge you include actually exists in graph $I$ (for example, $f - a$ and $f - c$ are not edges!). In BFS, make sure to add **all** neighbors of $f$ ($b, d, e$) to Level $1$ before exploring neighbors of $b$."
+  },
+  "final_46_2_q4_c": {
+    "hintEn": "Make the first word `Lily` the root, then insert each remaining word in order: go left if alphabetically smaller, right if alphabetically larger.",
+    "methodLabelEn": "Binary Search Tree (BST) Insertion",
+    "stepsEn": [
+      "Insert each word in order using alphabetical comparison ($D < Li < Lo < O < R < T < V$):",
+      "1. **Lily**: becomes the **root**.",
+      "2. **Daisy**: `Daisy < Lily` $\\to$ **left** child of `Lily`.",
+      "3. **Rose**: `Rose > Lily` $\\to$ **right** child of `Lily`.",
+      "4. **Violet**: `Violet > Lily`, `Violet > Rose` $\\to$ **right** child of `Rose`.",
+      "5. **Orchid**: `Orchid > Lily`, `Orchid < Rose` $\\to$ **left** child of `Rose`.",
+      "6. **Tulip**: `Tulip > Lily`, `Tulip > Rose`, `Tulip < Violet` $\\to$ **left** child of `Violet`.",
+      "7. **Lotus**: `Lotus > Lily`, `Lotus < Rose`, `Lotus < Orchid` $\\to$ **left** child of `Orchid`.",
+      "Resulting BST:\n```\n          Lily\n         /    \\\n      Daisy   Rose\n             /    \\\n         Orchid  Violet\n          /       /\n       Lotus   Tulip\n```"
+    ],
+    "rubricEn": [
+      "Place `Lily` as root, `Daisy` on the left, and `Rose` on the right (0.5 marks).",
+      "Place `Orchid` left of `Rose` and `Violet` right of `Rose` (0.5 marks).",
+      "Place `Lotus` left of `Orchid` and `Tulip` left of `Violet` correctly (1 mark)."
+    ],
+    "finalEn": "Root: `Lily`; left child: `Daisy`; right child: `Rose` (left child `Orchid` with left child `Lotus`; right child `Violet` with left child `Tulip`).",
+    "trapEn": "Compare letter by letter when words share a starting letter: `Lily < Lotus` because `i < o`. So start at the root `Lily`, move right to `Rose`, left to `Orchid`, and finally left of `Orchid` for `Lotus`."
+  },
+  "final_46_2_q5_a": {
+    "hintEn": "Expand the product first using $x\\overline{x} = 0$ and absorption, then pad missing literals with $(v + \\overline{v}) = 1$ (or read from a K-map) for CSP. For CPS, take the zero minterms and apply De Morgan's law.",
+    "methodLabelEn": "Canonical Forms (CSP & CPS)",
+    "stepsEn": [
+      "**(i) Complete Sum-of-Products CSP$(f)$:** Distribute first: $$f(x,y,z) = x\\overline{x} + xy + \\overline{x}y\\overline{z} + y\\overline{z} = 0 + xy + (\\overline{x}+1)y\\overline{z} = xy + y\\overline{z}.$$",
+      "Expand each term to include all three variables $x, y, z$:\n- $xy = xy(z + \\overline{z}) = xyz + xy\\overline{z}$\n- $y\\overline{z} = (x + \\overline{x})y\\overline{z} = xy\\overline{z} + \\overline{x}y\\overline{z}$",
+      "Removing the duplicate term ($xy\\overline{z} + xy\\overline{z} = xy\\overline{z}$) yields **$3$ minterms**: $$\\mathrm{CSP}(f) = xyz + xy\\overline{z} + \\overline{x}y\\overline{z}.$$",
+      "Cross-check via Karnaugh map:\n| $x \\backslash yz$ | $yz$ | $y\\overline{z}$ | $\\overline{y}\\overline{z}$ | $\\overline{y}z$ |\n|---|---|---|---|---|\n| $x$ | **1** | **1** | 0 | 0 |\n| $\\overline{x}$ | 0 | **1** | 0 | 0 |",
+      "**(ii) Complete Product-of-Sums CPS$(f)$:** Collect the remaining $5$ minterms (where $f = 0$) to form $\\mathrm{CSP}(\\overline{f})$: $$\\mathrm{CSP}(\\overline{f}) = x\\overline{y}\\overline{z} + x\\overline{y}z + \\overline{x}yz + \\overline{x}\\overline{y}\\overline{z} + \\overline{x}\\overline{y}z.$$",
+      "Complement both sides and apply De Morgan's law ($\\overline{\\overline{f}} = f$): $$\\mathrm{CPS}(f) = (\\overline{x}+y+z)(\\overline{x}+y+\\overline{z})(x+\\overline{y}+\\overline{z})(x+y+z)(x+y+\\overline{z}).$$"
+    ],
+    "rubricEn": [
+      "(i) Expand and simplify to $xy + \\overline{x}y\\overline{z} + y\\overline{z}$ (or $xy + y\\overline{z}$) (1 mark).",
+      "(i) Obtain the full expansion $\\mathrm{CSP}(f) = xyz + xy\\overline{z} + \\overline{x}y\\overline{z}$ (1 mark).",
+      "(ii) Write the five minterms of $\\mathrm{CSP}(\\overline{f})$ (1 mark).",
+      "(ii) Apply De Morgan's law to write all five maxterms of $\\mathrm{CPS}(f)$ accurately (1 mark)."
+    ],
+    "finalEn": "(i) $\\mathrm{CSP}(f) = xyz + xy\\overline{z} + \\overline{x}y\\overline{z}$.\n(ii) $\\mathrm{CPS}(f) = (\\overline{x}+y+z)(\\overline{x}+y+\\overline{z})(x+\\overline{y}+\\overline{z})(x+y+z)(x+y+\\overline{z})$.",
+    "trapEn": "Remember to complement every literal when converting from $\\mathrm{CSP}(\\overline{f})$ to $\\mathrm{CPS}(f)$ via De Morgan's law, and always check that $(\\#\\text{CSP terms}) + (\\#\\text{CPS terms}) = 2^3 = 8$ (here $3 + 5 = 8$)."
+  },
+  "final_46_2_q5_b": {
+    "hintEn": "Order the Karnaugh map columns in Gray code order ($yz, y\\overline{z}, \\overline{y}\\overline{z}, \\overline{y}z$) and do not forget wrap-around adjacency between the first and fourth columns!",
+    "methodLabelEn": "Karnaugh Map & MSP Minimization",
+    "stepsEn": [
+      "**(i) Karnaugh map of $g(x, y, z)$:** Place `1` in the five minterm cells ($xyz, x\\overline{y}\\overline{z}, x\\overline{y}z, \\overline{x}y\\overline{z}, \\overline{x}\\overline{y}z$):\n\n| $x \\backslash yz$ | $yz$ | $y\\overline{z}$ | $\\overline{y}\\overline{z}$ | $\\overline{y}z$ |\n|---|---|---|---|---|\n| $x$ | **1** | | **1** | **1** |\n| $\\overline{x}$ | | **1** | | **1** |",
+      "**(ii) Grouping and MSP$(g)$:** Form the largest power-of-$2$ blocks (including horizontal wrap-around):",
+      "- **Group 1 (horizontal wrap-around in row $x$):** $\\{xyz, x\\overline{y}z\\} \\longrightarrow xz$ (essential because $xyz$ belongs to no other block).",
+      "- **Group 2 (horizontal pair in row $x$):** $\\{x\\overline{y}\\overline{z}, x\\overline{y}z\\} \\longrightarrow x\\overline{y}$ (essential because $x\\overline{y}\\overline{z}$ belongs to no other block).",
+      "- **Group 3 (vertical pair in column $\\overline{y}z$):** $\\{x\\overline{y}z, \\overline{x}\\overline{y}z\\} \\longrightarrow \\overline{y}z$ (essential because $\\overline{x}\\overline{y}z$ belongs to no other block).",
+      "- **Group 4 (isolated cell):** $\\{\\overline{x}y\\overline{z}\\} \\longrightarrow \\overline{x}y\\overline{z}$ (no adjacent `1`s, so it is essential).",
+      "Since all four terms are **essential prime implicants**, the unique minimal sum-of-products is: $$\\mathrm{MSP}(g) = xz + x\\overline{y} + \\overline{y}z + \\overline{x}y\\overline{z}.$$"
+    ],
+    "rubricEn": [
+      "(i) Draw the Karnaugh map with valid Gray-code column ordering and place all five `1`s accurately (1 mark).",
+      "(ii) Identify all four prime-implicant blocks (including the wrap-around $xz$ and isolated $\\overline{x}y\\overline{z}$) and write $\\mathrm{MSP}(g) = xz + x\\overline{y} + \\overline{y}z + \\overline{x}y\\overline{z}$ (2 marks)."
+    ],
+    "finalEn": "$\\mathrm{MSP}(g) = xz + x\\overline{y} + \\overline{y}z + \\overline{x}y\\overline{z}$.",
+    "trapEn": "The most common mistake is missing the wrap-around pair between column 1 ($yz$) and column 4 ($\\overline{y}z$), which loses the term $xz$, or mistakenly dropping one of $xz, x\\overline{y}, \\overline{y}z$ thinking it is redundant — each of the four covers a unique `1`."
+  }
+}

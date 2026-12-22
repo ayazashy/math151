@@ -77,6 +77,55 @@
       "digitalText": null
     },
     {
+      "docId": "final_46-1",
+      "sourceRel": "answer-Final-Math151-461.pdf",
+      "fileName": "answer-Final-Math151-461.pdf",
+      "pages": 8,
+      "sizeBytes": 1865543,
+      "sha256": "4db82618f2fd4ed58ffc14c5450121966926e39fd9370f526096e7c819642e1b",
+      "pageFiles": [
+        "pipeline/pages/final_46-1/p01.jpg",
+        "pipeline/pages/final_46-1/p02.jpg",
+        "pipeline/pages/final_46-1/p03.jpg",
+        "pipeline/pages/final_46-1/p04.jpg",
+        "pipeline/pages/final_46-1/p05.jpg",
+        "pipeline/pages/final_46-1/p06.jpg",
+        "pipeline/pages/final_46-1/p07.jpg",
+        "pipeline/pages/final_46-1/p08.jpg"
+      ],
+      "digitalText": null
+    },
+    {
+      "docId": "final_46-2",
+      "sourceRel": "Answer-final-Math151-462.pdf",
+      "fileName": "Answer-final-Math151-462.pdf",
+      "pages": 7,
+      "sizeBytes": 1625426,
+      "sha256": "f65eefc85033e68a80ed232c4df270cc5a6b64aa1e529ed8bf094770c7006769",
+      "pageFiles": [
+        "pipeline/pages/final_46-2/p01.jpg",
+        "pipeline/pages/final_46-2/p02.jpg",
+        "pipeline/pages/final_46-2/p03.jpg",
+        "pipeline/pages/final_46-2/p04.jpg",
+        "pipeline/pages/final_46-2/p05.jpg",
+        "pipeline/pages/final_46-2/p06.jpg",
+        "pipeline/pages/final_46-2/p07.jpg"
+      ],
+      "digitalText": null
+    },
+    {
+      "docId": "mid1_47-2",
+      "sourceRel": "472 mid 1.pdf",
+      "fileName": "472 mid 1.pdf",
+      "pages": 1,
+      "sizeBytes": 401501,
+      "sha256": "5ce361e74d29dee5084b4fdf05abaae59edcf04c55cc6d0f074467f4399cd9b6",
+      "pageFiles": [
+        "pipeline/pages/mid1_47-2/p01.jpg"
+      ],
+      "digitalText": null
+    },
+    {
       "docId": "mid2_46-2_packet",
       "sourceRel": "462 mid2.pdf",
       "fileName": "462 mid2.pdf",
@@ -227,6 +276,38 @@
       "width": 1920,
       "height": 2560,
       "sha256": "9520178cf554853cdbaac2ac8e4ae5b5e78bb6545d995e0449a0ed60520b7eea"
+    },
+    {
+      "docId": "final_47-1_p1",
+      "sourceRel": "471 final p1.jpg",
+      "file": "pipeline/pages/standalone/final_47-1_p1.jpg",
+      "width": 896,
+      "height": 1280,
+      "sha256": "4b4f5afa4118eb6f088b6964476292a08a240c0077684dc9f72bc917d3082db6"
+    },
+    {
+      "docId": "final_47-1_p2",
+      "sourceRel": "471 final p2.jpg",
+      "file": "pipeline/pages/standalone/final_47-1_p2.jpg",
+      "width": 885,
+      "height": 1280,
+      "sha256": "b67631c3947af003f45fc41b08d0328e4f874afbe7bb35e57afe5c7cb90f27af"
+    },
+    {
+      "docId": "final_47-2_p1",
+      "sourceRel": "472 final p1.jpg",
+      "file": "pipeline/pages/standalone/final_47-2_p1.jpg",
+      "width": 960,
+      "height": 1280,
+      "sha256": "c468e8179b6df49b6b238675e4553de9c42b3a23ddf0efa88ba8c029a219648d"
+    },
+    {
+      "docId": "final_47-2_p2",
+      "sourceRel": "472 final p2.jpg",
+      "file": "pipeline/pages/standalone/final_47-2_p2.jpg",
+      "width": 960,
+      "height": 1280,
+      "sha256": "8331f1c8179f888c44f9be69b674f331e38036bd1ac0dde922fcfda9465ba68f"
     },
     {
       "docId": "hw_ex3",
@@ -388,9 +469,9 @@
     }
   ],
   "totals": {
-    "examPdfs": 8,
-    "examPages": 126,
-    "standaloneImages": 4,
+    "examPdfs": 11,
+    "examPages": 142,
+    "standaloneImages": 8,
     "lecturePdfs": 22,
     "lecturePages": 773
   }

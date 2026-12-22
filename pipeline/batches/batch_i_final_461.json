@@ -1,0 +1,593 @@
+[
+  {
+    "examId": "final_46-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-1",
+    "examTitleEn": "Final Exam 1446-1",
+    "term": "1446-1",
+    "qLabel": "Q1 (a)",
+    "qOrder": 1,
+    "points": 3,
+    "chapterId": "ch1",
+    "skillId": "S1.3",
+    "stem": "Without using truth tables, show that $[(p \\to \\neg q) \\land p] \\to \\neg q$ is a tautology.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "حوّل جميع الأسهم $\\to$ إلى $\\lor$ باستخدام قانون الاستلزام، ثم طبّق قانون دي مورغان، وستظهر لك عبارة ونفيها مفصولتين بالرابط $\\lor$.",
+      "methodLabel": "Logical Equivalences",
+      "formula": "p \\to q \\equiv \\neg p \\lor q",
+      "stepsAr": [
+        "نطبّق قانون الاستلزام على $(p \\to \\neg q)$: $$[(p \\to \\neg q) \\land p] \\to \\neg q \\equiv [(\\neg p \\lor \\neg q) \\land p] \\to \\neg q.$$",
+        "نطبّق قانون الاستلزام مرة أخرى على السهم الخارجي: $$\\equiv \\neg[(\\neg p \\lor \\neg q) \\land p] \\lor \\neg q.$$",
+        "نطبّق قانون دي مورغان على النفي الخارجي: $$\\equiv [\\neg(\\neg p \\lor \\neg q) \\lor \\neg p] \\lor \\neg q.$$",
+        "نطبّق قانوني التجميع والإبدال لتجميع $(\\neg p \\lor \\neg q)$ مع نفيها: $$\\equiv \\neg(\\neg p \\lor \\neg q) \\lor (\\neg p \\lor \\neg q).$$",
+        "بقانون النفي ($\\neg r \\lor r \\equiv \\mathbf{T}$ حيث $r = \\neg p \\lor \\neg q$): $$\\equiv \\mathbf{T}.$$ إذن العبارة المركّبة **تحصيل حاصل (tautology)**."
+      ],
+      "rubricAr": [
+        "تطبيق قانون الاستلزام على السهمين الداخلي والخارجي بشكل صحيح (1 درجة).",
+        "تطبيق قانون دي مورغان بشكل صحيح (1 درجة).",
+        "استخدام التجميع والنفي للوصول إلى $\\mathbf{T}$ والاستنتاج أنها تحصيل حاصل (1 درجة)."
+      ],
+      "finalAr": "$[(p \\to \\neg q) \\land p] \\to \\neg q \\equiv \\mathbf{T}$، لذا فهي تحصيل حاصل (tautology).",
+      "trapAr": "استخدام جدول الصدق يُفقد الدرجة كاملةً لأن السؤال يمنعه صراحةً. كما احذر من القفز من $\\neg(\\neg p \\lor \\neg q) \\lor \\neg p \\lor \\neg q$ مباشرةً إلى $\\mathbf{T}$ دون إظهار قانوني التجميع والنفي كما اختصرت نسخة الإجابة النموذجية. (لاحظ أيضاً أنك تستطيع استخدام التوزيع على $[(\\neg p \\lor \\neg q) \\land p]$ كمسار بديل صحيح.)"
+    }
+  },
+  {
+    "examId": "final_46-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-1",
+    "examTitleEn": "Final Exam 1446-1",
+    "term": "1446-1",
+    "qLabel": "Q1 (b)",
+    "qOrder": 2,
+    "points": 4,
+    "chapterId": "ch2",
+    "skillId": "S2.5",
+    "stem": "Use induction to prove that $3 \\mid (16^n + 2)$ for all $n \\ge 0$.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "ابدأ بخطوة الأساس عند $n = 0$ (وليس $n = 1$)، وفي خطوة الاستقراء عوض عن $16^k = 3q - 2$ داخل $16^{k+1} + 2 = 16(16^k) + 2$.",
+      "methodLabel": "Mathematical Induction",
+      "formula": "P(n): 3 \\mid (16^n + 2), \\quad n \\ge 0",
+      "stepsAr": [
+        "نعرّف العبارة $P(n): 3 \\mid (16^n + 2)$ لجميع الأعداد الصحيحة $n \\ge 0$.",
+        "**خطوة الأساس ($n = 0$):** $$16^0 + 2 = 1 + 2 = 3.$$ بما أن $3 \\mid 3$، فإن $3 \\mid (16^0 + 2)$، وبالتالي $P(0)$ صحيحة.",
+        "**فرضية الاستقراء:** ليكن $k \\ge 0$ عدداً صحيحاً، ونفترض صحة $P(k)$، أي $3 \\mid (16^k + 2)$. بتعريف قابلية القسمة يوجد عدد صحيح $q \\in \\mathbb{Z}$ بحيث: $$16^k + 2 = 3q \\implies 16^k = 3q - 2.$$",
+        "**خطوة الاستقراء:** نريد إثبات $P(k+1)$، أي أن $3 \\mid (16^{k+1} + 2)$. بالتعويض عن $16^k = 3q - 2$: $$16^{k+1} + 2 = 16(16^k) + 2 = 16(3q - 2) + 2 = 48q - 32 + 2 = 48q - 30 = 3(16q - 10).$$",
+        "بما أن $q \\in \\mathbb{Z}$ فإن $16q - 10 \\in \\mathbb{Z}$، لذا $3 \\mid (16^{k+1} + 2)$ وتكون $P(k+1)$ صحيحة. وبمبدأ الاستقراء الرياضي، $P(n)$ صحيحة لكل عدد صحيح $n \\ge 0$."
+      ],
+      "rubricAr": [
+        "صياغة $P(n)$ والتحقق من خطوة الأساس عند $n = 0$ (1 درجة).",
+        "كتابة فرضية الاستقراء $16^k + 2 = 3q$ مع تحديد $q \\in \\mathbb{Z}$ والهدف $P(k+1)$ (1 درجة).",
+        "التعويض الصحيح في $16^{k+1} + 2$ والتبسيط إلى $3(16q - 10)$ مع ذكر $16q - 10 \\in \\mathbb{Z}$ (1.5 درجة).",
+        "عبارة الختام بمبدأ الاستقراء الرياضي لكل $n \\ge 0$ (0.5 درجة)."
+      ],
+      "finalAr": "تم الإثبات بالاستقراء الرياضي أن $3 \\mid (16^n + 2)$ لجميع الأعداد الصحيحة $n \\ge 0$.",
+      "trapAr": "من الأخطاء الشائعة البدء بالأساس $n = 1$ بدلاً من $n = 0$ رغم أن نص السؤال يقول $n \\ge 0$. كما يجب النص صراحةً على أن $q \\in \\mathbb{Z}$ وأن العامل الناتج $(16q - 10) \\in \\mathbb{Z}$ لتكتمل حجة قابلية القسمة."
+    }
+  },
+  {
+    "examId": "final_46-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-1",
+    "examTitleEn": "Final Exam 1446-1",
+    "term": "1446-1",
+    "qLabel": "Q1 (c)",
+    "qOrder": 3,
+    "points": 2,
+    "chapterId": "ch2",
+    "skillId": "S2.3",
+    "stem": "Let $a$ and $b$ be integers such that $4 \\mid (a^2 + 5b^2)$. Use a proof by contradiction to show that $a$ is even or $b$ is even.",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "انفِ النتيجة \"$a$ زوجي أو $b$ زوجي\" بقانون دي مورغان لتحصل على فرض التناقض: \"$a$ فردي **و** $b$ فردي\"، ثم احسب $a^2 + 5b^2$ بدلالة باقي القسمة على $4$.",
+      "methodLabel": "Proof by Contradiction",
+      "formula": "\\neg(a\\text{ even} \\lor b\\text{ even}) \\equiv (a\\text{ odd} \\land b\\text{ odd})",
+      "stepsAr": [
+        "نفرض المعطى: $a, b \\in \\mathbb{Z}$ و $4 \\mid (a^2 + 5b^2)$.",
+        "**فرض التناقض:** نفترض نفي النتيجة، أي أن $a$ فردي **و** $b$ فردي معاً.",
+        "إذن يوجد عددان صحيحان $k, t \\in \\mathbb{Z}$ بحيث $a = 2k + 1$ و $b = 2t + 1$.",
+        "نحسب $a^2$ و $5b^2$: $$a^2 = 4k^2 + 4k + 1, \\qquad b^2 = 4t^2 + 4t + 1 \\implies 5b^2 = 20t^2 + 20t + 5.$$",
+        "نجمع العبارتين: $$a^2 + 5b^2 = 4k^2 + 4k + 20t^2 + 20t + 6 = 4(k^2 + k + 5t^2 + 5t + 1) + 2.$$",
+        "بما أن $k^2 + k + 5t^2 + 5t + 1 \\in \\mathbb{Z}$، فإن باقي قسمة $a^2 + 5b^2$ على $4$ هو $2 \\neq 0$، أي أن $4 \\nmid (a^2 + 5b^2)$. وهذا يناقض المعطى $4 \\mid (a^2 + 5b^2)$. إذن $a$ زوجي أو $b$ زوجي."
+      ],
+      "rubricAr": [
+        "صياغة فرض التناقض الصحيح ($a$ فردي و $b$ فردي) وكتابتهما $2k+1$ و $2t+1$ بمتغيرين مختلفين (0.5 درجة).",
+        "فك $a^2 + 5b^2$ وإخراجه على الصورة $4m + 2$ (1 درجة).",
+        "بيان التناقض مع $4 \\mid (a^2 + 5b^2)$ واستنتاج المطلوب (0.5 درجة)."
+      ],
+      "finalAr": "بالتناقض، إذا كان $4 \\mid (a^2 + 5b^2)$ فلا يمكن أن يكون $a$ و $b$ فرديين معاً؛ لذا فإن $a$ زوجي أو $b$ زوجي.",
+      "trapAr": "احذر من استخدام المتغير نفسه للعددين ($a = 2k+1$ و $b = 2k+1$)؛ هذا يفترض خطأً أن $a = b$! يجب استخدام متغيرين مستقلين مثل $k$ و $t$."
+    }
+  },
+  {
+    "examId": "final_46-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-1",
+    "examTitleEn": "Final Exam 1446-1",
+    "term": "1446-1",
+    "qLabel": "Q2 (a)",
+    "qOrder": 4,
+    "points": 5,
+    "chapterId": "ch3",
+    "skillId": "S3.3",
+    "stem": "Let $E = \\{(1, 1), (1, 3), (1, 5), (2, 2), (2, 4), (3, 1), (3, 3), (3, 5), (4, 2), (4, 4), (5, 1), (5, 3), (5, 5)\\}$ be a relation on $A = \\{1, 2, 3, 4, 5\\}$.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Represent $E$ with a digraph.",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "Show that $E$ is an equivalence relation.",
+        "points": 3
+      },
+      {
+        "label": "(iii)",
+        "text": "Find all distinct equivalence classes of $E$.",
+        "points": 1
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "final_46-1",
+        "page": 4,
+        "target": "solution",
+        "bbox": [210, 82, 588, 224],
+        "caption": "Digraph of equivalence relation E on A = {1, 2, 3, 4, 5}"
+      }
+    ],
+    "solution": {
+      "hintAr": "لاحظ أن العلاقة $E$ تربط كل عددين لهما نفس الزوجية (فرديان معاً أو زوجيان معاً)! فالمكوّنان المنفصلان في الرسم الموجه هما مثلث كامل $\\{1,3,5\\}$ وثنائي متبادل $\\{2,4\\}$ مع حلقات ذاتية عند جميع الرؤوس.",
+      "methodLabel": "Equivalence Relation & Digraph",
+      "formula": "E = \\{(x,y) \\in A \\times A : x \\equiv y \\pmod 2\\}",
+      "stepsAr": [
+        "**(i) الرسم الموجه (Digraph):** نرسم خمسة رؤوس $1, 2, 3, 4, 5$ مقسّمة إلى مكوّنين منفصلين (انظر الشكل الرسمي أدناه):",
+        "- **الحلقات الذاتية (5):** حلقة ذاتية عند كل رأس $1, 2, 3, 4, 5$.\n- **الأسهم الموجّهة بين رؤوس مختلفة (8):** بين $1, 3, 5$ نرسم أسهماً بالاتجاهين $1 \\leftrightarrow 3$ و $1 \\leftrightarrow 5$ و $3 \\leftrightarrow 5$ (6 أسهم)، وبين $2, 4$ نرسم سهمين بالاتجاهين $2 \\leftrightarrow 4$ (سهمان).",
+        "**(ii) إثبات أن $E$ علاقة تكافؤ:** نتحقق من الخصائص الثلاث:\n- **انعكاسية (Reflexive):** جميع الأزواج القطرية $(1,1), (2,2), (3,3), (4,4), (5,5)$ تنتمي إلى $E$. إذن $E$ انعكاسية.\n- **متماثلة (Symmetric):** لكل زوج غير قطري في $E$ يوجد معكوسه في $E$: $(1,3),(3,1) \\in E$؛ $(1,5),(5,1) \\in E$؛ $(3,5),(5,3) \\in E$؛ $(2,4),(4,2) \\in E$. إذن $E$ متماثلة.\n- **متعدّية (Transitive):** نتحقق من جميع السلاسل غير التافهة $(x,y),(y,z) \\in E$ حيث $x \\neq y$ و $y \\neq z$:\n  - انطلاقاً من $1$: $(1,3),(3,5) \\Rightarrow (1,5) \\in E$؛ $(1,5),(5,3) \\Rightarrow (1,3) \\in E$؛ $(1,3),(3,1) \\Rightarrow (1,1) \\in E$؛ $(1,5),(5,1) \\Rightarrow (1,1) \\in E$.\n  - انطلاقاً من $3$: $(3,1),(1,5) \\Rightarrow (3,5) \\in E$؛ $(3,5),(5,1) \\Rightarrow (3,1) \\in E$؛ $(3,1),(1,3) \\Rightarrow (3,3) \\in E$؛ $(3,5),(5,3) \\Rightarrow (3,3) \\in E$.\n  - انطلاقاً من $5$: $(5,1),(1,3) \\Rightarrow (5,3) \\in E$؛ $(5,3),(3,1) \\Rightarrow (5,1) \\in E$؛ $(5,1),(1,5) \\Rightarrow (5,5) \\in E$؛ $(5,3),(3,5) \\Rightarrow (5,5) \\in E$.\n  - انطلاقاً من $2$ و $4$: $(2,4),(4,2) \\Rightarrow (2,2) \\in E$؛ $(4,2),(2,4) \\Rightarrow (4,4) \\in E$.\n  (الحالات التي يكون فيها $x=y$ أو $y=z$ متحققة تلقائياً.) إذن $E$ متعدّية.\nبالتالي $E$ **علاقة تكافؤ** على $A$.",
+        "**(iii) صفوف التكافؤ المختلفة:**\n- $[1] = [3] = [5] = \\{1, 3, 5\\}$.\n- $[2] = [4] = \\{2, 4\\}$."
+      ],
+      "rubricAr": [
+        "(i) رسم الرؤوس الخمسة مع 5 حلقات ذاتية و 8 أسهم موجّهة صحيحة (1 درجة).",
+        "(ii) إثبات الانعكاسية (1 درجة)، والتماثل (1 درجة)، والتعدّي بفحص السلاسل (1 درجة).",
+        "(iii) كتابة الصفين المختلفين $\\{1, 3, 5\\}$ و $\\{2, 4\\}$ دون تكرار (1 درجة)."
+      ],
+      "finalAr": "(i) رسم موجّه من مكوّنين: مثلث ثنائي الاتجاه $\\{1,3,5\\}$ وثنائي اتجاه $\\{2,4\\}$ مع 5 حلقات ذاتية. (ii) $E$ علاقة تكافؤ. (iii) الصفان المختلفان هما $\\{1, 3, 5\\}$ و $\\{2, 4\\}$.",
+      "trapAr": "في سؤال الرسم الموجّه، ينسى كثير من الطلاب **الحلقات الذاتية** أو يرسمون خطوطاً بلا أسهم. وفي سؤال \"صفوف التكافؤ المختلفة (distinct)\"، يجب كتابة مجموعتين فقط $\\{1, 3, 5\\}$ و $\\{2, 4\\}$ وليس تكرار الصف نفسه خمس مرات. كما لا تنسَ في فحص التعدّي الحالات التي يعود فيها المسار لنقطة البداية مثل $(2,4),(4,2) \\Rightarrow (2,2)$."
+    }
+  },
+  {
+    "examId": "final_46-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-1",
+    "examTitleEn": "Final Exam 1446-1",
+    "term": "1446-1",
+    "qLabel": "Q2 (b)",
+    "qOrder": 5,
+    "points": 6,
+    "chapterId": "ch3",
+    "skillId": "S3.4",
+    "stem": "Let $P$ be the relation on the set $\\mathbb{Z}^+$ of positive integers defined by $aPb$ if and only if there exists an integer $n \\ge 0$ such that $a = 2^n b$.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Show that $P$ is a partial ordering.",
+        "points": 3
+      },
+      {
+        "label": "(ii)",
+        "text": "Is $P$ a total ordering? (Justify your answer.)",
+        "points": 1
+      },
+      {
+        "label": "(iii)",
+        "text": "Draw the Hasse diagram of $P$ on the subset $\\{1, 2, 3, 4, 5, 6, 7, 8\\}$ of $\\mathbb{Z}^+$.",
+        "points": 2
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "final_46-1",
+        "page": 5,
+        "target": "solution",
+        "bbox": [198, 678, 560, 845],
+        "caption": "Hasse diagram of P on {1, 2, 3, 4, 5, 6, 7, 8} (8 below 4 below 2 below 1; 6 below 3; 5 and 7 isolated)"
+      }
+    ],
+    "solution": {
+      "hintAr": "انتبه لاتجاه العلاقة! لأن $aPb$ تعني $a = 2^n b$ (أي $a \\ge b$)، فمثلاً $8 P 4$، لذلك يوضع $8$ **أسفل** $4$ في مخطط هاس، ويوضع $1$ في الأعلى!",
+      "methodLabel": "Partial Order & Hasse Diagram",
+      "formula": "aPb \\iff \\exists n \\in \\mathbb{Z}_{\\ge 0},\\; a = 2^n b",
+      "stepsAr": [
+        "**(i) إثبات أن $P$ علاقة ترتيب جزئي (Partial Ordering):**\n- **انعكاسية (Reflexive):** لكل $a \\in \\mathbb{Z}^+$، لدينا $a = 2^0 \\cdot a$. وبما أن $n = 0 \\ge 0$ عدد صحيح، فإن $aPa$.\n- **ضد متماثلة (Antisymmetric):** ليكن $a, b \\in \\mathbb{Z}^+$ بحيث $aPb$ و $bPa$. إذن يوجد عددان صحيحان $n, m \\ge 0$ بحيث $a = 2^n b$ و $b = 2^m a$. بالتعويض نحصل على: $$a = 2^n(2^m a) = 2^{n+m} a.$$ بما أن $a \\in \\mathbb{Z}^+$ فإن $a \\neq 0$، فبقسمة الطرفين على $a$ نجد $2^{n+m} = 1 \\implies n + m = 0$. ولأن $n, m \\ge 0$ فإن $n = m = 0$، ومنه $a = 2^0 b = b$.\n- **متعدّية (Transitive):** ليكن $a, b, c \\in \\mathbb{Z}^+$ بحيث $aPb$ و $bPc$. إذن يوجد عددان صحيحان $n, m \\ge 0$ بحيث $a = 2^n b$ و $b = 2^m c$. بالتعويض: $$a = 2^n(2^m c) = 2^{n+m} c.$$ وبما أن $n + m \\ge 0$ عدد صحيح، فإن $aPc$.\nإذن $P$ **علاقة ترتيب جزئي** على $\\mathbb{Z}^+$.",
+        "**(ii) هل $P$ ترتيب كلي (Total Ordering)؟** **لا**، لأن العنصرين $2$ و $3$ غير قابلين للمقارنة: فلا يوجد عدد صحيح $n \\ge 0$ بحيث $2 = 2^n \\cdot 3$ (إذن $(2,3) \\notin P$)، ولا يوجد $n \\ge 0$ بحيث $3 = 2^n \\cdot 2$ (إذن $(3,2) \\notin P$).",
+        "**(iii) مخطط هاس على $\\{1, 2, 3, 4, 5, 6, 7, 8\\}$:** نحدّد علاقات التغطية (حيث $xPy$ يضع $x$ **أسفل** $y$):\n- السلسلة الأولى: $8 P 4$ ($8=2^1\\cdot 4$)، $4 P 2$ ($4=2^1\\cdot 2$)، $2 P 1$ ($2=2^1\\cdot 1$). نرسم $8$ في الأسفل، يعلوه $4$، يعلوه $2$، يعلوه $1$ في الأعلى.\n- السلسلة الثانية: $6 P 3$ ($6=2^1\\cdot 3$). نرسم $6$ في الأسفل متصلاً بـ $3$ أعلاه.\n- العنصران المعزولان: $5$ و $7$ يُرسمان كنقطتين معزولتين (لا يرتبطان بغيرهما في هذه المجموعة).\n(انظر مخطط هاس الرسمي أدناه.)"
+      ],
+      "rubricAr": [
+        "(i) إثبات الانعكاسية (1 درجة)، وضد التماثل مع تبرير القسمة على $a > 0$ و $n+m=0$ (1 درجة)، والتعدّي (1 درجة).",
+        "(ii) الإجابة \"لا\" مع مثال مضاد لعنصرين غير قابلين للمقارنة مثل $2$ و $3$ (1 درجة).",
+        "(iii) رسم السلسلتين بالاتجاه الصحيح ($8$ أسفل $4$ أسفل $2$ أسفل $1$، و $6$ أسفل $3$) وإظهار $5, 7$ معزولين دون أسهم أو حلقات (2 درجة)."
+      ],
+      "finalAr": "(i) $P$ ترتيب جزئي على $\\mathbb{Z}^+$. (ii) ليست ترتيباً كلياً لأن $2$ و $3$ غير قابلين للمقارنة. (iii) مخطط هاس: سلسلة رأسية $8 - 4 - 2 - 1$ (الأصغر $8$ في الأسفل و $1$ في الأعلى)، وقطعة $6 - 3$ ($6$ أسفل $3$)، ونقطتان معزولتان $5$ و $7$.",
+      "trapAr": "أكبر فخ في هذا السؤال هو **قلب اتجاه مخطط هاس**! تذكّر القاعدة الذهبية: إذا كان $aPb$ فإن $a$ يُرسم **تحت** $b$. وبما أن $8 = 2^1 \\cdot 4$ فإن $8 P 4$، لذلك يوضع $8$ **أسفل** $4$ و $1$ في **الأعلى** (عكس ترتيب القسمة المعتاد $1 \\mid 2 \\mid 4 \\mid 8$). كما يجب تبرير القسمة على $a$ في إثبات ضد التماثل بقول إن $a \\in \\mathbb{Z}^+ \\implies a \\neq 0$، وعدم نسيان النقطتين المعزولتين $5$ و $7$!"
+    }
+  },
+  {
+    "examId": "final_46-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-1",
+    "examTitleEn": "Final Exam 1446-1",
+    "term": "1446-1",
+    "qLabel": "Q3 (a)",
+    "qOrder": 6,
+    "points": 1,
+    "chapterId": "ch4",
+    "skillId": "S4.2",
+    "stem": "Does a bipartite graph have to always be connected? (Justify your answer.)",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "final_46-1",
+        "page": 6,
+        "target": "solution",
+        "bbox": [255, 82, 535, 198],
+        "caption": "Counterexample: disconnected bipartite graph with V1 = {a, b, c}, V2 = {d, e, f}"
+      }
+    ],
+    "solution": {
+      "hintAr": "تعريف الرسم ثنائي التجزئة يشترط فقط تقسيم الرؤوس إلى مجموعتين $V_1, V_2$ بحيث كل حافة تربط رأساً من $V_1$ برأس من $V_2$، ولا يشترط الترابط!",
+      "methodLabel": "Bipartite Graph Counterexample",
+      "formula": "V = V_1 \\sqcup V_2,\\quad E \\subseteq V_1 \\times V_2",
+      "stepsAr": [
+        "**لا**، لا يجب أن يكون الرسم ثنائي التجزئة مترابطاً دائماً.",
+        "**مثال مضاد (كما في الإجابة النموذجية):** ليكن $G = (V, E)$ حيث $V_1 = \\{a, b, c\\}$ و $V_2 = \\{d, e, f\\}$ ومجموعة الحواف $E = \\{\\{a, d\\}, \\{b, d\\}, \\{c, e\\}, \\{c, f\\}\\}$.",
+        "الرسم **ثنائي التجزئة** لأن كل حافة تربط رأساً من $V_1$ برأس من $V_2$، لكنه **غير مترابط** لأنه يتكوّن من مكوّنين منفصلين هما $\\{a, b, d\\}$ و $\\{c, e, f\\}$ (لا يوجد مسار بين $a$ و $c$). (يمكن أيضاً أخذ رسم بسيط برأسين معزولين بلا حواف.)"
+      ],
+      "rubricAr": [
+        "الإجابة \"لا\" مع تقديم مثال مضاد صحيح لرسْم ثنائي التجزئة غير مترابط وتوضيح السبب (1 درجة)."
+      ],
+      "finalAr": "**لا**؛ مثال مضاد: $V_1 = \\{a, b, c\\}$, $V_2 = \\{d, e, f\\}$, $E = \\{\\{a, d\\}, \\{b, d\\}, \\{c, e\\}, \\{c, f\\}\\}$ رسم ثنائي التجزئة لكنه غير مترابط.",
+      "trapAr": "لا تخلط بين الرسم ثنائي التجزئة **التام** $K_{m,n}$ (المترابط دائماً عند $m, n \\ge 1$) وبين الرسم ثنائي التجزئة العام الذي يمكن أن يكون غير مترابط أو حتى يحتوي على رؤوس معزولة."
+    }
+  },
+  {
+    "examId": "final_46-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-1",
+    "examTitleEn": "Final Exam 1446-1",
+    "term": "1446-1",
+    "qLabel": "Q3 (b)",
+    "qOrder": 7,
+    "points": 2,
+    "chapterId": "ch4",
+    "skillId": "S4.2",
+    "stem": "Let $G$ be a simple graph with $15$ edges such that its complement $\\overline{G}$ has $13$ edges. Find the number of vertices of $G$. (Justify your answer.)",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "مجموع حواف أي رسم بسيط $G$ وحواف متمّمه $\\overline{G}$ يساوي عدد حواف الرسم الكامل $K_n$.",
+      "methodLabel": "Graph Complement Edge Count",
+      "formula": "|E(G)| + |E(\\overline{G})| = |E(K_n)| = \\frac{n(n-1)}{2}",
+      "stepsAr": [
+        "ليكن $n = |V(G)|$ هو عدد رؤوس الرسم البسيط $G$.",
+        "نعلم أن كل زوج من الرؤوس المختلفة يكون متصلاً إما بحافة في $G$ أو بحافة في $\\overline{G}$ (وليس كليهما)، لذا: $$|E(G)| + |E(\\overline{G})| = \\frac{n(n-1)}{2}.$$",
+        "بالتعويض بـ $|E(G)| = 15$ و $|E(\\overline{G})| = 13$: $$\\frac{n(n-1)}{2} = 15 + 13 = 28 \\implies n(n-1) = 56.$$",
+        "نحل المعادلة: $$n^2 - n - 56 = 0 \\implies (n - 8)(n + 7) = 0.$$ وبما أن $n > 0$، نستنتج أن $n = 8$."
+      ],
+      "rubricAr": [
+        "كتابة العلاقة $|E(G)| + |E(\\overline{G})| = \\frac{n(n-1)}{2}$ والتعويض الصحيح للوصول إلى $n(n-1) = 56$ (1 درجة).",
+        "حل المعادلة واختيار الحل الموجب $n = 8$ (1 درجة)."
+      ],
+      "finalAr": "عدد رؤوس الرسم $G$ هو $|V(G)| = n = 8$.",
+      "trapAr": "لا تنسَ القسمة على $2$ في قانون $\\frac{n(n-1)}{2}$، كما لا تنسَ استبعاد الحل السالب $n = -7$ مع ذكر السبب ($n > 0$)."
+    }
+  },
+  {
+    "examId": "final_46-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-1",
+    "examTitleEn": "Final Exam 1446-1",
+    "term": "1446-1",
+    "qLabel": "Q3 (c)",
+    "qOrder": 8,
+    "points": 4,
+    "chapterId": "ch4",
+    "skillId": "S4.4",
+    "stem": "Let $J$ be the (undirected) graph represented with the following adjacency matrix (with rows and columns indexed by vertices $1, 2, 3, 4, 5$): $$M = \\begin{bmatrix} 0 & 1 & 0 & 0 & 1 \\\\ 1 & 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 & 1 \\\\ 0 & 1 & 1 & 0 & 0 \\\\ 1 & 0 & 1 & 0 & 0 \\end{bmatrix}$$",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Determine whether $J$ is bipartite. (Justify your answer.)",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "Draw the complement $\\overline{J}$ of $J$.",
+        "points": 1
+      },
+      {
+        "label": "(iii)",
+        "text": "Determine if $J$ is isomorphic to $\\overline{J}$. (Justify your answer.)",
+        "points": 2
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "final_46-1",
+        "page": 6,
+        "target": "solution",
+        "bbox": [155, 415, 520, 574],
+        "caption": "Graph J reconstructed from adjacency matrix M (a 5-cycle 1-2-4-3-5-1)"
+      },
+      {
+        "docId": "final_46-1",
+        "page": 6,
+        "target": "solution",
+        "bbox": [228, 618, 565, 814],
+        "caption": "Complement graph J-bar (also a 5-cycle 1-3-2-5-4-1)"
+      }
+    ],
+    "solution": {
+      "hintAr": "استخرج حواف $J$ من المصفوفة $M$ ولاحظ أنها تكوّن دورة خماسية $C_5$! ومتمّم $C_5$ هو أيضاً دورة خماسية $C_5$ (ذاتي التكميل / self-complementary).",
+      "methodLabel": "Adjacency Matrix, Complement & Isomorphism",
+      "formula": "J \\cong C_5,\\quad \\overline{J} \\cong C_5 \\implies J \\cong \\overline{J}",
+      "stepsAr": [
+        "نقرأ الحواف من المثلث العلوي للمصفوفة المتماثلة $M$:\n- الصف 1: $\\{1, 2\\}, \\{1, 5\\}$.\n- الصف 2: $\\{2, 4\\}$.\n- الصف 3: $\\{3, 4\\}, \\{3, 5\\}$.\nإذن حواف $J$ هي $\\{\\{1,2\\}, \\{2,4\\}, \\{4,3\\}, \\{3,5\\}, \\{5,1\\}\\}$، وهي الدورة الخماسية $1 - 2 - 4 - 3 - 5 - 1$، أي $J \\cong C_5$.",
+        "**(i) هل $J$ ثنائي التجزئة؟** **لا**، لأن $J = C_5$ دورة فردية (طولها $5$)، ولا يمكن أن يكون أي رسم يحتوي على دورة فردية ثنائي التجزئة.",
+        "**(ii) رسم المتمّم $\\overline{J}$:** نأخذ جميع الأصفار خارج القطر الرئيسي في $M$ فنجد حواف $\\overline{J}$:\n$$E(\\overline{J}) = \\{\\{1, 3\\}, \\{3, 2\\}, \\{2, 5\\}, \\{5, 4\\}, \\{4, 1\\}\\}.$$\nنرسم الرؤوس $1, 2, 3, 4, 5$ في نفس مواقعها ونوصل بين هذه الأزواج الخمسة (على شكل نجمة/دورة $1 - 3 - 2 - 5 - 4 - 1$؛ انظر الشكل الرسمي أدناه).",
+        "**(iii) هل $J \\cong \\overline{J}$؟** **نعم**، لأن كلاً منهما دورة خماسية $C_5$. نعرّف التقابل $f: V(J) \\to V(\\overline{J})$ بتطابق ترتيب الدورتين ($1-2-4-3-5-1$ مع $1-3-5-2-4-1$ أو كما في الإجابة النموذجية):\n$$f(1) = 1,\\quad f(2) = 3,\\quad f(3) = 5,\\quad f(4) = 2,\\quad f(5) = 4.$$",
+        "**التحقق من حفظ التجاور تحت $f$:**\n- $\\{1, 2\\} \\mapsto \\{1, 3\\} \\in E(\\overline{J})$\n- $\\{2, 4\\} \\mapsto \\{3, 2\\} \\in E(\\overline{J})$\n- $\\{4, 3\\} \\mapsto \\{2, 5\\} \\in E(\\overline{J})$\n- $\\{3, 5\\} \\mapsto \\{5, 4\\} \\in E(\\overline{J})$\n- $\\{5, 1\\} \\mapsto \\{4, 1\\} \\in E(\\overline{J})$\nوبما أن $f$ دالة تقابل وتحافظ على جميع الحواف (وعددها $5$ في كلا الرسمين)، فإن $J \\cong \\overline{J}$."
+      ],
+      "rubricAr": [
+        "(i) الإجابة \"لا\" وتبريرها بأن $J = C_5$ دورة فردية (1 درجة).",
+        "(ii) استخراج ورسم الحواف الخمس الصحيحة للمتمّم $\\overline{J}$ (1 درجة).",
+        "(iii) الإجابة \"نعم\" مع كتابة دالة تقابل صريحة $f$ والتحقق من حفظ جميع الحواف الخمس (2 درجة)."
+      ],
+      "finalAr": "(i) **لا**، لأن $J \\cong C_5$ (دورة فردية). (ii) حواف $\\overline{J}$: $\\{1,3\\}, \\{2,3\\}, \\{2,5\\}, \\{4,5\\}, \\{1,4\\}$. (iii) **نعم**، $J \\cong \\overline{J}$ عبر التقابل $f(1)=1, f(2)=3, f(3)=5, f(4)=2, f(5)=4$.",
+      "trapAr": "لا تكتفِ بقول \"لأن لهما نفس عدد الرؤوس والحواف والدرجات\" لإثبات التشاكل! هذه شروط ضرورية وليست كافية؛ لإثبات التشاكل لا بد من إعطاء **دالة تقابل صريحة $f$** والتحقق من أن كل حافة في $J$ تقابل حافة في $\\overline{J}$."
+    }
+  },
+  {
+    "examId": "final_46-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-1",
+    "examTitleEn": "Final Exam 1446-1",
+    "term": "1446-1",
+    "qLabel": "Q4 (a)",
+    "qOrder": 9,
+    "points": 2,
+    "chapterId": "ch5",
+    "skillId": "S5.1",
+    "stem": "Let $T$ be a tree with degree-sequence $3, 2, 2, 2, 2, x, y, z$. Find all possible solutions for the triple $(x, y, z)$. (Justify your solutions.)",
+    "subparts": [],
+    "figureCrops": [],
+    "solution": {
+      "hintAr": "في أي شجرة فيها $n$ رأساً يكون عدد الحواف $|E| = n - 1$، ومجموع الدرجات يساوي $2|E|$ بمبرهنة المصافحة، ولا يمكن أن توجد درجة صفر في شجرة برأسين أو أكثر.",
+      "methodLabel": "Tree Edges & Handshaking Lemma",
+      "formula": "\\sum_{v \\in V(T)} \\deg(v) = 2|E(T)| = 2(n - 1)",
+      "stepsAr": [
+        "نعدّ عناصر متتالية الدرجات فنجد أن عدد الرؤوس هو $n = 8$.",
+        "بما أن $T$ شجرة، فإن عدد حوافها $|E(T)| = n - 1 = 8 - 1 = 7$.",
+        "بمبرهنة المصافحة (Handshaking Lemma): $$3 + 2 + 2 + 2 + 2 + x + y + z = 2|E(T)| = 2 \\times 7 = 14.$$",
+        "بالتبسيط: $$11 + x + y + z = 14 \\implies x + y + z = 3.$$",
+        "بما أن الشجرة مترابطة وعدد رؤوسها $n = 8 \\ge 2$، فلا يوجد أي رأس معزول، لذا يجب أن يكون $x \\ge 1$ و $y \\ge 1$ و $z \\ge 1$ (أعداد صحيحة موجبة).",
+        "إذن الحل الوحيد الممكن هو $(x, y, z) = (1, 1, 1)$. (وهي متتالية قابلة للتحقق فعلياً: مثلاً رأس من الدرجة $3$ تتفرّع منه ثلاثة مسارات بأطوال $2$ و $2$ و $3$ حواف، أي $4$ رؤوس داخلية من الدرجة $2$ و $3$ أوراق من الدرجة $1$.)"
+      ],
+      "rubricAr": [
+        "تحديد $n = 8$ و $|E| = 7$ وتطبيق مبرهنة المصافحة للوصول إلى $x + y + z = 3$ (1 درجة).",
+        "ذكر شرط الترابط ($x, y, z \\ge 1$) واستنتاج الحل الوحيد $(x, y, z) = (1, 1, 1)$ (1 درجة)."
+      ],
+      "finalAr": "الحل الوحيد هو $(x, y, z) = (1, 1, 1)$.",
+      "trapAr": "أكثر خطأ شيوعاً هو السماح بقيمة $0$ (مثل $(3, 0, 0)$ أو $(2, 1, 0)$)؛ هذا مستحيل لأن الشجرة ذات $n \\ge 2$ مترابطة دائماً فلا تحتوي على رؤوس بدرجة $0$! وتذكّر التحقق أيضاً من أن عدد العناصر في المتتالية $8$ وليس $7$."
+    }
+  },
+  {
+    "examId": "final_46-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-1",
+    "examTitleEn": "Final Exam 1446-1",
+    "term": "1446-1",
+    "qLabel": "Q4 (b)",
+    "qOrder": 10,
+    "points": 2,
+    "chapterId": "ch5",
+    "skillId": "S5.4",
+    "stem": "For the graph $H$ below, find a spanning tree with root $r$,",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "using *depth-first search*;",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "using *breadth-first search*.",
+        "points": 1
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "final_46-1",
+        "page": 2,
+        "target": "stem",
+        "bbox": [445, 256, 695, 348],
+        "caption": "Graph H with vertices w, r, s (top) and v, u, t (bottom)"
+      },
+      {
+        "docId": "final_46-1",
+        "page": 7,
+        "target": "solution",
+        "bbox": [155, 256, 950, 416],
+        "caption": "Official DFS spanning tree steps (H0 to H5)"
+      },
+      {
+        "docId": "final_46-1",
+        "page": 7,
+        "target": "solution",
+        "bbox": [155, 428, 938, 558],
+        "caption": "Official BFS spanning tree steps (H0 to H5)"
+      }
+    ],
+    "solution": {
+      "hintAr": "في البحث بالعمق (DFS) واصل التقدّم أعمق ما يمكن قبل التراجع (backtrack)، وفي البحث بالعرض (BFS) أضف جميع جيران الجذر أولاً قبل الانتقال للمستوى التالي. لاحظ عدم وجود حافة بين $s$ و $t$!",
+      "methodLabel": "DFS & BFS Spanning Trees",
+      "formula": "|E(T)| = |V(H)| - 1 = 6 - 1 = 5",
+      "stepsAr": [
+        "رؤوس الرسم $H$ ستة: $\\{r, s, t, u, v, w\\}$، وحوافه ست: $\\{rs, ru, rw, wv, vu, ut\\}$. (لاحظ أن $s$ و $t$ غير متصلين مباشرةً!) لذا يجب أن تحتوي كل شجرة ممتدة على $6 - 1 = 5$ حواف.",
+        "**(i) البحث بالعمق (DFS) من الجذر $r$ (حل الإجابة النموذجية):**\n- $H_0$: نبدأ بـ $r$.\n- $H_1$: ننتقل من $r$ إلى $s$ (نضيف الحافة $rs$). ليس لـ $s$ جيران جدد، فنتراجع إلى $r$.\n- $H_2$: ننتقل من $r$ إلى $w$ (نضيف الحافة $rw$).\n- $H_3$: ننتقل من $w$ إلى $v$ (نضيف الحافة $wv$).\n- $H_4$: ننتقل من $v$ إلى $u$ (نضيف الحافة $vu$).\n- $H_5$: ننتقل من $u$ إلى $t$ (نضيف الحافة $ut$).\nتنتهي العملية بجميع الرؤوس الستة وحوافها الخمس: $\\{rs, rw, wv, vu, ut\\}$. (الحافة المستبعدة: $ru$.)",
+        "**(ii) البحث بالعرض (BFS) من الجذر $r$ (بالترتيب الأبجدي):**\n- $H_0$: نبدأ بـ $r$ (المستوى 0).\n- $H_1, H_2, H_3$: نضيف جميع جيران $r$ بالترتيب الأبجدي ($s, u, w$) مع الحواف $rs, ru, rw$ (المستوى 1).\n- نبدأ بفحص المستوى 1 بالترتيب: ليس لـ $s$ جيران غير مزارين؛ أما $u$ فله جاران غير مزارين $t$ و $v$.\n- $H_4$: نضيف $t$ بالحافة $ut$.\n- $H_5$: نضيف $v$ بالحافة $uv$.\nتمت زيارة جميع الرؤوس الستة وحواف الشجرة الممتدة الخمس هي: $\\{rs, ru, rw, ut, uv\\}$. (الحافة المستبعدة: $wv$.)"
+      ],
+      "rubricAr": [
+        "(i) شجرة ممتدة صحيحة ناتجة عن DFS من الجذر $r$ بخمس حواف دون دورات (1 درجة).",
+        "(ii) شجرة ممتدة صحيحة ناتجة عن BFS من الجذر $r$ بخمس حواف دون دورات (1 درجة)."
+      ],
+      "finalAr": "(i) **DFS (الإجابة النموذجية):** جذرها $r$ وحوافها $\\{rs, rw, wv, vu, ut\\}$. (ii) **BFS:** جذرها $r$ وحوافها $\\{rs, ru, rw, ut, uv\\}$.",
+      "trapAr": "بما أن السؤال لم يفرض ترتيباً أبجدياً، فإن شجرة DFS **ليست وحيدة**! اختارت الإجابة النموذجية ترتيب الجيران $(s, w, u)$ فحصلت على الحواف $\\{rs, rw, wv, vu, ut\\}$؛ ولو التزمت بالترتيب الأبجدي الصارم $(s, u, w)$ لكانت شجرة DFS الصحيحة هي $\\{rs, ru, ut, uv, vw\\}$ (الذهاب إلى $u$ ثم $t$، التراجع إلى $u$، ثم $v$ ثم $w$). كلا الحلين صحيح تماماً! كما ينتبه بعض الطلاب خطأً فيظنون وجود حافة بين $s$ و $t$ رغم عدم وجودها في الرسم."
+    }
+  },
+  {
+    "examId": "final_46-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-1",
+    "examTitleEn": "Final Exam 1446-1",
+    "term": "1446-1",
+    "qLabel": "Q4 (c)",
+    "qOrder": 11,
+    "points": 2,
+    "chapterId": "ch5",
+    "skillId": "S5.2",
+    "stem": "Using alphabetical order, form a binary search tree for the words: *Car, Train, Boat, Aeroplane, Bus, Helicopter, Bicycle*.",
+    "subparts": [],
+    "figureCrops": [
+      {
+        "docId": "final_46-1",
+        "page": 7,
+        "target": "solution",
+        "bbox": [168, 578, 745, 875],
+        "caption": "Official BST diagram (note: Bicycle is the RIGHT child of Aeroplane since Aeroplane < Bicycle)"
+      }
+    ],
+    "solution": {
+      "hintAr": "أدرج الكلمات **بنفس الترتيب المعطى** في السؤال: الكلمة الأولى `Car` هي الجذر، وكل كلمة أصغر أبجدياً تذهب لليسار والأكبر تذهب لليمين. انتبه لحرفَي `Aeroplane` و `Bicycle`!",
+      "methodLabel": "Binary Search Tree (BST) Insertion",
+      "formula": "\\text{Left} < \\text{Node} < \\text{Right}",
+      "stepsAr": [
+        "نُدرج الكلمات تباعاً حسب الترتيب المعطى باستخدام المقارنة الأبجدية (`A < B < C < H < T`):",
+        "1. **`Car`**: تصبح **الجذر (root)**.\n2. **`Train`**: `Train > Car` $\\Rightarrow$ الابن **الأيمن** لـ `Car`.\n3. **`Boat`**: `Boat < Car` $\\Rightarrow$ الابن **الأيسر** لـ `Car`.\n4. **`Aeroplane`**: `Aeroplane < Car` ثم `Aeroplane < Boat` $\\Rightarrow$ الابن **الأيسر** لـ `Boat`.",
+        "5. **`Bus`**: `Bus < Car` ثم `Bus > Boat` (لأن `u > o`) $\\Rightarrow$ الابن **الأيمن** لـ `Boat`.\n6. **`Helicopter`**: `Helicopter > Car` ثم `Helicopter < Train` $\\Rightarrow$ الابن **الأيسر** لـ `Train`.\n7. **`Bicycle`**: `Bicycle < Car` ثم `Bicycle < Boat` (لأن `i < o`) ثم `Bicycle > Aeroplane` (لأن `B > A`) $\\Rightarrow$ الابن **الأيمن** لـ `Aeroplane`."
+      ],
+      "rubricAr": [
+        "وضع `Car` جذراً مع `Boat` يساراً و `Train` يميناً (0.5 درجة).",
+        "وضع `Aeroplane` يسار `Boat` و `Bus` يمين `Boat` و `Helicopter` يسار `Train` (1 درجة).",
+        "وضع `Bicycle` ابناً **أيمناً** واضحاً لـ `Aeroplane` (0.5 درجة)."
+      ],
+      "finalAr": "الشجرة: الجذر `Car`؛ يساره `Boat` (يسار `Boat`: `Aeroplane`، ويمين `Aeroplane`: `Bicycle`؛ يمين `Boat`: `Bus`)؛ ويمين `Car`: `Train` (يسار `Train`: `Helicopter`).",
+      "trapAr": "ملاحظة بصرية مهمة حول الإجابة النموذجية (ص 7): رُسمت الكلمة `Bicycle` تقريباً أسفل `Aeroplane` مباشرةً بانحراف طفيف جداً لليمين. يجب عند الرسم توضيح ميلان الفرع **إلى اليمين** بشكل صريح لأن `Bicycle` هو الابن **الأيمن** لـ `Aeroplane` (بما أن `B > A`). كما احذر من مقارنة `Boat` و `Bicycle` و `Bus`: الحرف الثاني يحدّد الترتيب (`Bi < Bo < Bu`)."
+    }
+  },
+  {
+    "examId": "final_46-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-1",
+    "examTitleEn": "Final Exam 1446-1",
+    "term": "1446-1",
+    "qLabel": "Q5 (a)",
+    "qOrder": 12,
+    "points": 4,
+    "chapterId": "ch6",
+    "skillId": "S6.2",
+    "stem": "For the Boolean function $f(x, y, z) = x + \\bar{y}z$, find",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "the complete sum-of-products expansion (CSP);",
+        "points": 2
+      },
+      {
+        "label": "(ii)",
+        "text": "the complete product-of-sums expansion (CPS).",
+        "points": 2
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "final_46-1",
+        "page": 8,
+        "target": "solution",
+        "bbox": [215, 84, 598, 178],
+        "caption": "Karnaugh map / table for f(x, y, z) = x + y'z showing the five 1-cells and three 0-cells"
+      }
+    ],
+    "solution": {
+      "hintAr": "يمكنك استخراج جميع الحدود الأصغرية (minterms) بجدول أو خريطة كارنو! ولإيجاد $\\mathrm{CPS}(f)$، خذ $\\mathrm{CSP}(\\bar{f})$ من الخانات الصفرية ثم طبّق قانون دي مورغان (أو الثنائية بعكس كل متغير واستبدال $+$ بضرب).",
+      "methodLabel": "Canonical Forms: CSP & CPS",
+      "formula": "\\mathrm{CPS}(f) = \\overline{\\mathrm{CSP}(\\bar{f})}",
+      "stepsAr": [
+        "نحدّد متى تكون $f(x, y, z) = x + \\bar{y}z = 1$ (انظر خريطة كارنو في الشكل أدناه):\n- عندما $x = 1$: تكون $f = 1$ لجميع قيم $(y, z)$ الأربع: $(1,1,1), (1,1,0), (1,0,0), (1,0,1)$.\n- عندما $x = 0$: نحتاج $\\bar{y}z = 1 \\iff y = 0, z = 1$، أي $(0,0,1)$ فقط.",
+        "**(i) الصيغة القانونية مجموع المضاريب ($\\mathrm{CSP}$):** نجمع الحدود الخمسة المقابلة للخانات ذات القيمة $1$:\n$$\\mathrm{CSP}(f) = xyz + xy\\bar{z} + x\\bar{y}\\bar{z} + x\\bar{y}z + \\bar{x}\\bar{y}z.$$",
+        "**(ii) الصيغة القانونية مضروب المجاميع ($\\mathrm{CPS}$):** الخانات الثلاث المتبقية (ذات القيمة $0$) هي $(0,1,1), (0,1,0), (0,0,0)$، لذا:\n$$\\mathrm{CSP}(\\bar{f}) = \\bar{x}yz + \\bar{x}y\\bar{z} + \\bar{x}\\bar{y}\\bar{z}.$$",
+        "بأخذ المتمّم وتطبيق قانون دي مورغان ($\\mathrm{CPS}(f) = \\overline{\\mathrm{CSP}(\\bar{f})}$):\n$$\\mathrm{CPS}(f) = (x + \\bar{y} + \\bar{z})(x + \\bar{y} + z)(x + y + z).$$"
+      ],
+      "rubricAr": [
+        "(i) إيجاد الحدود الأصغرية الخمسة الصحيحة في $\\mathrm{CSP}(f)$ (2 درجة).",
+        "(ii) كتابة $\\mathrm{CSP}(\\bar{f})$ من الخانات الصفرية الثلاث (1 درجة) وتحويلها بدي مورغان إلى $\\mathrm{CPS}(f)$ الصحيحة (1 درجة)."
+      ],
+      "finalAr": "(i) $\\mathrm{CSP}(f) = xyz + xy\\bar{z} + x\\bar{y}\\bar{z} + x\\bar{y}z + \\bar{x}\\bar{y}z$.\n(ii) $\\mathrm{CPS}(f) = (x + \\bar{y} + \\bar{z})(x + \\bar{y} + z)(x + y + z)$.",
+      "trapAr": "تحقق سريع من العدد: يجب أن يكون (عدد حدود $\\mathrm{CSP}$) $+$ (عدد حدود $\\mathrm{CPS}$) $= 2^3 = 8$، وهنا $5 + 3 = 8$. كما احذر عند كتابة حد المجموع (maxterm) في $\\mathrm{CPS}$: المتغير الذي قيمته $1$ يُكتب منفيّاً ($\\bar{y}$) والمتغير الذي قيمته $0$ يُكتب مثبتاً ($x$) — أي عكس قاعدة $\\mathrm{CSP}$!"
+    }
+  },
+  {
+    "examId": "final_46-1",
+    "examType": "final",
+    "examTitleAr": "النهائي 1446-1",
+    "examTitleEn": "Final Exam 1446-1",
+    "term": "1446-1",
+    "qLabel": "Q5 (b)",
+    "qOrder": 13,
+    "points": 3,
+    "chapterId": "ch6",
+    "skillId": "S6.3",
+    "stem": "Let $g(x, y, z) = xyz + x\\bar{y}\\bar{z} + \\bar{x}y\\bar{z} + \\bar{x}\\bar{y}\\bar{z} + \\bar{x}\\bar{y}z$ be a Boolean function.",
+    "subparts": [
+      {
+        "label": "(i)",
+        "text": "Build the Karnaugh map of $g$.",
+        "points": 1
+      },
+      {
+        "label": "(ii)",
+        "text": "Simplify $g$ (i.e., write it in MSP form).",
+        "points": 2
+      }
+    ],
+    "figureCrops": [
+      {
+        "docId": "final_46-1",
+        "page": 8,
+        "target": "solution",
+        "bbox": [265, 355, 650, 468],
+        "caption": "Official Karnaugh map of g(x, y, z) showing the four essential prime implicants"
+      }
+    ],
+    "solution": {
+      "hintAr": "رتّب أعمدة خريطة كارنو بترميز غراي ($yz, y\\bar{z}, \\bar{y}\\bar{z}, \\bar{y}z$)، ولاحظ أن الخانة $\\bar{x}\\bar{y}\\bar{z}$ تقع في المركز وتشترك في ثلاث مجموعات ثنائية أساسية لا غنى عن أيّ منها!",
+      "methodLabel": "Karnaugh Map & MSP Minimization",
+      "formula": "\\mathrm{MSP}(g) = xyz + \\bar{x}\\bar{z} + \\bar{x}\\bar{y} + \\bar{y}\\bar{z}",
+      "stepsAr": [
+        "**(i) خريطة كارنو للدالة $g$:** نضع `1` في الخانات الخمس المعطاة (انظر الشكل الرسمي أدناه):\n- الصف $x$: `1` عند $yz$ و `1` عند $\\bar{y}\\bar{z}$ (وباقي الخانتين فارغتان/`0`).\n- الصف $\\bar{x}$: `1` عند $y\\bar{z}$ و `1` عند $\\bar{y}\\bar{z}$ و `1` عند $\\bar{y}z$ (والخانة $yz$ فارغة/`0`).",
+        "**(ii) التجميع والتبسيط إلى $\\mathrm{MSP}$:** توجد أربع مجموعات أساسية (essential prime implicants) تغطي جميع الخانات الخمس ولا يمكن الاستغناء عن أيّ منها:\n- الخانة المفردة $\\{xyz\\}$ (معزولة لا جار لها) $\\Rightarrow xyz$.\n- الزوج العمودي $\\{x\\bar{y}\\bar{z}, \\bar{x}\\bar{y}\\bar{z}\\}$ (الوحيد الذي يغطي $x\\bar{y}\\bar{z}$) $\\Rightarrow \\bar{y}\\bar{z}$.\n- الزوج الأفقي $\\{\\bar{x}y\\bar{z}, \\bar{x}\\bar{y}\\bar{z}\\}$ (الوحيد الذي يغطي $\\bar{x}y\\bar{z}$) $\\Rightarrow \\bar{x}\\bar{z}$.\n- الزوج الأفقي $\\{\\bar{x}\\bar{y}\\bar{z}, \\bar{x}\\bar{y}z\\}$ (الوحيد الذي يغطي $\\bar{x}\\bar{y}z$) $\\Rightarrow \\bar{x}\\bar{y}$.",
+        "إذن الصيغة الأبسط (MSP) هي:\n$$\\mathrm{MSP}(g) = xyz + \\bar{x}\\bar{z} + \\bar{x}\\bar{y} + \\bar{y}\\bar{z}.$$"
+      ],
+      "rubricAr": [
+        "(i) بناء خريطة كارنو بترتيب غراي الصحيح للأعمدة ووضع القيم `1` الخمس في مواقعها الصحيحة (1 درجة).",
+        "(ii) تحديد المجموعات الأربع الأساسية (1 درجة) وكتابة التعبير المبسّط $\\mathrm{MSP}(g) = xyz + \\bar{x}\\bar{z} + \\bar{x}\\bar{y} + \\bar{y}\\bar{z}$ (1 درجة)."
+      ],
+      "finalAr": "$\\mathrm{MSP}(g) = xyz + \\bar{x}\\bar{z} + \\bar{x}\\bar{y} + \\bar{y}\\bar{z}$.",
+      "trapAr": "قد يظن الطالب أن إحدى المجموعات الثنائية الثلاث زائدة لأن الخانة $\\bar{x}\\bar{y}\\bar{z}$ تظهر داخل جميع الثلاث! ولكن لكل مجموعة خانة أخرى فريدة لا تغطيها أي مجموعة سواها ($x\\bar{y}\\bar{z}$ و $\\bar{x}y\\bar{z}$ و $\\bar{x}\\bar{y}z$)، لذا فالأربع كلها **ضرورية**! كما لاحظ **الخطأ المطبعي البسيط في الإجابة النموذجية (ص 8)**: كتبت $\\mathrm{MSP}(f)$ بدلاً من $\\mathrm{MSP}(g)$، بينما الحدود الأربعة صحيحة تماماً."
+    }
+  }
+]

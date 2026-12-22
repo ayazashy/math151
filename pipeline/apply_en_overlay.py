@@ -33,8 +33,8 @@ def apply_en_overlay(chapters_out: list, skills_out: list, all_questions: list, 
     for fname in ("lessons_ch1_ch2.json", "lessons_ch3_ch4.json", "lessons_ch5_ch6.json"):
         lessons_en.update(_load(fname))
     q_en = {}
-    for fname in ("questions_a.json", "questions_b.json", "questions_c.json"):
-        q_en.update(_load(fname))
+    for p in sorted(OVERLAY_DIR.glob("questions_*.json")):
+        q_en.update(_load(p.name))
 
     # Chapters
     for ch in chapters_out:

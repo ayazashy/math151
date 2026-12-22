@@ -1,5 +1,5 @@
 {
-  "total": 75,
+  "total": 94,
   "missing": [],
   "figures": [
     {
@@ -1275,6 +1275,329 @@
         135,
         700,
         268
+      ]
+    },
+    {
+      "batch": "batch_i_final_461.json",
+      "examId": "final_46-1",
+      "qLabel": "Q2 (a)",
+      "target": "solution",
+      "relPath": "figures/final_46_1/4_q2_a_sol_1.webp",
+      "width": 576,
+      "height": 324,
+      "sizeBytes": 19694,
+      "source": "p04.jpg",
+      "bbox": [
+        210,
+        82,
+        588,
+        224
+      ]
+    },
+    {
+      "batch": "batch_i_final_461.json",
+      "examId": "final_46-1",
+      "qLabel": "Q2 (b)",
+      "target": "solution",
+      "relPath": "figures/final_46_1/5_q2_b_sol_1.webp",
+      "width": 538,
+      "height": 348,
+      "sizeBytes": 7088,
+      "source": "p05.jpg",
+      "bbox": [
+        198,
+        678,
+        560,
+        845
+      ]
+    },
+    {
+      "batch": "batch_i_final_461.json",
+      "examId": "final_46-1",
+      "qLabel": "Q3 (a)",
+      "target": "solution",
+      "relPath": "figures/final_46_1/6_q3_a_sol_1.webp",
+      "width": 420,
+      "height": 263,
+      "sizeBytes": 13408,
+      "source": "p06.jpg",
+      "bbox": [
+        255,
+        82,
+        535,
+        198
+      ]
+    },
+    {
+      "batch": "batch_i_final_461.json",
+      "examId": "final_46-1",
+      "qLabel": "Q3 (c)",
+      "target": "solution",
+      "relPath": "figures/final_46_1/8_q3_c_sol_1.webp",
+      "width": 562,
+      "height": 360,
+      "sizeBytes": 10416,
+      "source": "p06.jpg",
+      "bbox": [
+        155,
+        415,
+        520,
+        574
+      ]
+    },
+    {
+      "batch": "batch_i_final_461.json",
+      "examId": "final_46-1",
+      "qLabel": "Q3 (c)",
+      "target": "solution",
+      "relPath": "figures/final_46_1/8_q3_c_sol_2.webp",
+      "width": 508,
+      "height": 438,
+      "sizeBytes": 10948,
+      "source": "p06.jpg",
+      "bbox": [
+        228,
+        618,
+        565,
+        814
+      ]
+    },
+    {
+      "batch": "batch_i_final_461.json",
+      "examId": "final_46-1",
+      "qLabel": "Q4 (b)",
+      "target": "stem",
+      "relPath": "figures/final_46_1/10_q4_b_stem_1.webp",
+      "width": 345,
+      "height": 208,
+      "sizeBytes": 4884,
+      "source": "p02.jpg",
+      "bbox": [
+        445,
+        256,
+        695,
+        348
+      ]
+    },
+    {
+      "batch": "batch_i_final_461.json",
+      "examId": "final_46-1",
+      "qLabel": "Q4 (b)",
+      "target": "solution",
+      "relPath": "figures/final_46_1/10_q4_b_sol_2.webp",
+      "width": 1174,
+      "height": 351,
+      "sizeBytes": 18560,
+      "source": "p07.jpg",
+      "bbox": [
+        155,
+        256,
+        950,
+        416
+      ]
+    },
+    {
+      "batch": "batch_i_final_461.json",
+      "examId": "final_46-1",
+      "qLabel": "Q4 (b)",
+      "target": "solution",
+      "relPath": "figures/final_46_1/10_q4_b_sol_3.webp",
+      "width": 1116,
+      "height": 286,
+      "sizeBytes": 18884,
+      "source": "p07.jpg",
+      "bbox": [
+        155,
+        428,
+        938,
+        558
+      ]
+    },
+    {
+      "batch": "batch_i_final_461.json",
+      "examId": "final_46-1",
+      "qLabel": "Q4 (c)",
+      "target": "solution",
+      "relPath": "figures/final_46_1/11_q4_c_sol_1.webp",
+      "width": 856,
+      "height": 622,
+      "sizeBytes": 34634,
+      "source": "p07.jpg",
+      "bbox": [
+        168,
+        578,
+        745,
+        875
+      ]
+    },
+    {
+      "batch": "batch_i_final_461.json",
+      "examId": "final_46-1",
+      "qLabel": "Q5 (a)",
+      "target": "solution",
+      "relPath": "figures/final_46_1/12_q5_a_sol_1.webp",
+      "width": 551,
+      "height": 223,
+      "sizeBytes": 14444,
+      "source": "p08.jpg",
+      "bbox": [
+        215,
+        84,
+        598,
+        178
+      ]
+    },
+    {
+      "batch": "batch_i_final_461.json",
+      "examId": "final_46-1",
+      "qLabel": "Q5 (b)",
+      "target": "solution",
+      "relPath": "figures/final_46_1/13_q5_b_sol_1.webp",
+      "width": 549,
+      "height": 254,
+      "sizeBytes": 19008,
+      "source": "p08.jpg",
+      "bbox": [
+        265,
+        355,
+        650,
+        468
+      ]
+    },
+    {
+      "batch": "batch_j_final_462.json",
+      "examId": "final_46-2",
+      "qLabel": "Q3 (b)",
+      "target": "stem",
+      "relPath": "figures/final_46_2/7_q3_b_stem_1.webp",
+      "width": 701,
+      "height": 281,
+      "sizeBytes": 11594,
+      "source": "p01.jpg",
+      "bbox": [
+        260,
+        676,
+        732,
+        822
+      ]
+    },
+    {
+      "batch": "batch_j_final_462.json",
+      "examId": "final_46-2",
+      "qLabel": "Q3 (c)",
+      "target": "stem",
+      "relPath": "figures/final_46_2/8_q3_c_stem_1.webp",
+      "width": 204,
+      "height": 275,
+      "sizeBytes": 5030,
+      "source": "p01.jpg",
+      "bbox": [
+        585,
+        676,
+        730,
+        822
+      ]
+    },
+    {
+      "batch": "batch_j_final_462.json",
+      "examId": "final_46-2",
+      "qLabel": "Q4 (b)",
+      "target": "stem",
+      "relPath": "figures/final_46_2/10_q4_b_stem_1.webp",
+      "width": 204,
+      "height": 275,
+      "sizeBytes": 5030,
+      "source": "p01.jpg",
+      "bbox": [
+        585,
+        676,
+        730,
+        822
+      ]
+    },
+    {
+      "batch": "batch_k_471_472_mid1.json",
+      "examId": "final_47-1",
+      "qLabel": "Q3 (b)",
+      "target": "stem",
+      "relPath": "figures/final_47_1/7_q3_b_stem_1.webp",
+      "width": 468,
+      "height": 134,
+      "sizeBytes": 7102,
+      "source": "final_47-1_p1.jpg",
+      "bbox": [
+        208,
+        515,
+        718,
+        608
+      ]
+    },
+    {
+      "batch": "batch_k_471_472_mid1.json",
+      "examId": "final_47-1",
+      "qLabel": "Q4 (b)",
+      "target": "stem",
+      "relPath": "figures/final_47_1/10_q4_b_stem_1.webp",
+      "width": 220,
+      "height": 134,
+      "sizeBytes": 3478,
+      "source": "final_47-1_p1.jpg",
+      "bbox": [
+        208,
+        515,
+        442,
+        608
+      ]
+    },
+    {
+      "batch": "batch_k_471_472_mid1.json",
+      "examId": "final_47-2",
+      "qLabel": "Q3 (b)",
+      "target": "stem",
+      "relPath": "figures/final_47_2/7_q3_b_stem_1.webp",
+      "width": 169,
+      "height": 130,
+      "sizeBytes": 1862,
+      "source": "final_47-2_p1.jpg",
+      "bbox": [
+        340,
+        848,
+        504,
+        938
+      ]
+    },
+    {
+      "batch": "batch_k_471_472_mid1.json",
+      "examId": "final_47-2",
+      "qLabel": "Q3 (c)",
+      "target": "stem",
+      "relPath": "figures/final_47_2/8_q3_c_stem_1.webp",
+      "width": 257,
+      "height": 122,
+      "sizeBytes": 3358,
+      "source": "final_47-2_p1.jpg",
+      "bbox": [
+        506,
+        846,
+        762,
+        929
+      ]
+    },
+    {
+      "batch": "batch_k_471_472_mid1.json",
+      "examId": "final_47-2",
+      "qLabel": "Q4 (b)",
+      "target": "stem",
+      "relPath": "figures/final_47_2/11_q4_b_stem_1.webp",
+      "width": 198,
+      "height": 110,
+      "sizeBytes": 2756,
+      "source": "final_47-2_p2.jpg",
+      "bbox": [
+        420,
+        390,
+        614,
+        464
       ]
     }
   ]

@@ -28,6 +28,9 @@ EXAM_PDFS = [
     ("final_41-1", "411 final exam.pdf", True),
     ("final_42-1", "421 final exam.pdf", False),
     ("final_44-1", "441 final exam.pdf", False),
+    ("final_46-1", "answer-Final-Math151-461.pdf", False),
+    ("final_46-2", "Answer-final-Math151-462.pdf", False),
+    ("mid1_47-2", "472 mid 1.pdf", False),
     ("mid2_46-2_packet", "462 mid2.pdf", False),
     ("mix_past_finals", "mix past finals.pdf", False),
     ("ex_ch2_proofs", r"ch2 proofs\proofs excercise from past finals.pdf", False),
@@ -37,6 +40,10 @@ EXAM_PDFS = [
 
 STANDALONE_IMAGES = [
     ("mid2_48-1", "481 mid2.jpg"),
+    ("final_47-1_p1", "471 final p1.jpg"),
+    ("final_47-1_p2", "471 final p2.jpg"),
+    ("final_47-2_p1", "472 final p1.jpg"),
+    ("final_47-2_p2", "472 final p2.jpg"),
     ("hw_ex3", "h.w ex _3.jpeg"),
     ("hw_ex4", "h.w ex _4.png"),
     ("hw_ex8", "h.w ex _ 8.png"),

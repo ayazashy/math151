@@ -167,13 +167,25 @@ function renderInlineTokens(input: string, keyPrefix: string): React.ReactNode[]
 export const MathText: React.FC<MathTextProps> = ({ text, className = '', dir = 'ltr' }) => {
   if (!text) return null;
 
-  // Split by display math $$...$$ first so block equations never break inline parsing
-  const tokens = text.split(/(\$\$[\s\S]*?\$\$)/g);
+  // Split by fenced code blocks ```...``` and display math $$...$$ first
+  const tokens = text.split(/(```[\s\S]*?```|\$\$[\s\S]*?\$\$)/g);
 
   return (
     <span dir={dir} className={`inline leading-relaxed break-words ${className}`}>
       {tokens.map((tok, idx) => {
         if (!tok) return null;
+        if (tok.startsWith('```') && tok.endsWith('```') && tok.length >= 6) {
+          const codeBody = tok.slice(3, -3).replace(/^[a-zA-Z0-9_-]*\r?\n/, '').replace(/\r?\n$/, '');
+          return (
+            <span
+              key={idx}
+              dir="ltr"
+              className="block my-2 max-w-full overflow-x-auto rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14] px-3 py-2 font-mono text-[11px] leading-snug text-slate-800 dark:text-slate-200 whitespace-pre"
+            >
+              {codeBody}
+            </span>
+          );
+        }
         if (tok.startsWith('$$') && tok.endsWith('$$') && tok.length > 4) {
           const expr = tok.slice(2, -2).trim();
           return (
