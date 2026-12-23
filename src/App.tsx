@@ -240,6 +240,7 @@ export default function App() {
         ) : activeTab === 'exams' ? (
           <ExamsView
             lang={lang}
+            theme={progress.theme}
             dataset={dataset}
             examHistory={progress.examHistory}
             onRecordAttempt={recordExamAttempt}

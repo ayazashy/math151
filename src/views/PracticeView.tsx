@@ -8,13 +8,16 @@ import {
   Eye,
   EyeOff,
   Lightbulb,
+  PenTool,
   RotateCcw,
   StickyNote,
 } from 'lucide-react';
 import { FigureLightbox } from '../components/FigureLightbox';
 import { FoundationPanel } from '../components/FoundationPanel';
 import { LatexBlock, MathText } from '../components/MathText';
+import { QuestionWhiteboard } from '../components/QuestionWhiteboard';
 import { fmtPoints, getText, pickBi } from '../i18n';
+import { useSavedWhiteboardIds } from '../utils/whiteboardStore';
 import type {
   ChapterInfo,
   Lang,
@@ -26,6 +29,7 @@ import type {
   ScopeFilter,
   SkillInfo,
   SkillStudyStatus,
+  ThemeMode,
 } from '../types';
 
 interface PracticeViewProps {
@@ -46,6 +50,7 @@ interface PracticeViewProps {
 
 interface WrittenCardProps {
   lang: Lang;
+  theme: ThemeMode;
   q: QuestionItem;
   orderNumber: number;
   totalInList: number;
@@ -54,8 +59,11 @@ interface WrittenCardProps {
   rating?: ProgressState['ratings'][string];
   questionNote: string;
   isBookmarked: boolean;
+  hasSavedBoard: boolean;
   isRecentExam: boolean;
   blindMode: boolean;
+  whiteboardOpen?: boolean;
+  onToggleWhiteboard?: () => void;
   onSetRating: (qId: string, status: QuestionSelfStatus, skillId?: string) => void;
   onClearRating: (qId: string) => void;
   onToggleBookmark: (qId: string) => void;
@@ -65,6 +73,7 @@ interface WrittenCardProps {
 
 const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
   lang,
+  theme,
   q,
   orderNumber,
   totalInList,
@@ -73,8 +82,11 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
   rating,
   questionNote,
   isBookmarked,
+  hasSavedBoard,
   isRecentExam,
   blindMode,
+  whiteboardOpen,
+  onToggleWhiteboard,
   onSetRating,
   onClearRating,
   onToggleBookmark,
@@ -83,6 +95,7 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
 }) => {
   const t = getText(lang);
   const pr = t.practice;
+  const wb = t.whiteboard;
   const isEn = lang === 'en';
   const dir: 'ltr' | 'rtl' = isEn ? 'ltr' : 'rtl';
   const sol = q.solution;
@@ -96,7 +109,10 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
   const [showHint, setShowHint] = useState(false);
   const [revealedCount, setRevealedCount] = useState(0);
   const [showNoteBox, setShowNoteBox] = useState(false);
+  const [localBoardOpen, setLocalBoardOpen] = useState(false);
   const [skillExposed, setSkillExposed] = useState(!blindMode);
+  const isBoardOpen = whiteboardOpen !== undefined ? whiteboardOpen : localBoardOpen;
+  const handleToggleBoard = onToggleWhiteboard ?? (() => setLocalBoardOpen((v) => !v));
 
   useEffect(() => {
     setSkillExposed(!blindMode);
@@ -196,6 +212,26 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
           )}
           <button
             type="button"
+            data-wb-toggle={q.id}
+            onClick={handleToggleBoard}
+            className={`inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-semibold border cursor-pointer ${
+              isBoardOpen
+                ? 'border-blue-700 bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300'
+                : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-700'
+            }`}
+          >
+            <PenTool className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">{wb.toggle}</span>
+            {hasSavedBoard && (
+              <span
+                data-wb-saved-dot={q.id}
+                title={wb.savedBadge}
+                className="w-1.5 h-1.5 rounded-full bg-emerald-500"
+              />
+            )}
+          </button>
+          <button
+            type="button"
             onClick={() => setShowNoteBox((v) => !v)}
             className={`inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-semibold border cursor-pointer ${
               questionNote.trim() || showNoteBox
@@ -245,6 +281,34 @@ const WrittenQuestionCard: React.FC<WrittenCardProps> = ({
           </div>
         )}
       </div>
+
+      {/* Per-Question Interactive Whiteboard */}
+      {isBoardOpen && (
+        <QuestionWhiteboard
+          questionId={q.id}
+          lang={lang}
+          theme={theme}
+          titleLabel={`${q.term} · ${q.qLabel}`}
+          promptPreview={
+            <div dir="ltr" className="space-y-1.5">
+              <MathText text={q.stem} dir="ltr" />
+              <FigureLightbox lang={lang} paths={q.stemFigures} altPrefix={q.qLabel} />
+              {q.subparts && q.subparts.length > 0 && (
+                <div className="space-y-1 pt-1 border-t border-slate-200 dark:border-slate-800">
+                  {q.subparts.map((sp, sIdx) => (
+                    <div key={sIdx} className="flex items-start gap-1.5 text-[11px]">
+                      <span className="font-mono font-bold text-blue-700 dark:text-blue-400 shrink-0">{sp.label}</span>
+                      <MathText text={sp.text} dir="ltr" />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          }
+          defaultHeight={360}
+          onClose={handleToggleBoard}
+        />
+      )}
 
       {/* Progressive Reveal Controls */}
       <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -459,6 +523,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   );
   const [visibleLimit, setVisibleLimit] = useState(20);
   const [revealSignal, setRevealSignal] = useState<{ action: 'hint' | 'next' | 'full'; seq: number } | undefined>(undefined);
+  const [singleBoardOpen, setSingleBoardOpen] = useState(false);
+  const savedBoardIds = useSavedWhiteboardIds();
 
   const chapterMap = useMemo(() => Object.fromEntries(dataset.chapters.map((c) => [c.id, c])), [dataset.chapters]);
   const skillMap = useMemo(() => Object.fromEntries(dataset.skills.map((s) => [s.id, s])), [dataset.skills]);
@@ -557,6 +623,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       const k = e.key.toUpperCase();
       if (k === 'H') {
         e.preventDefault();
@@ -567,6 +634,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       } else if (k === 'F') {
         e.preventDefault();
         setRevealSignal((s) => ({ action: 'full', seq: (s?.seq ?? 0) + 1 }));
+      } else if (k === 'W') {
+        e.preventDefault();
+        setSingleBoardOpen((v) => !v);
       } else if (k === 'N') {
         e.preventDefault();
         setIndex((i) => Math.min(filteredQuestions.length - 1, i + 1));
@@ -812,6 +882,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         <div className="space-y-3">
           <WrittenQuestionCard
             lang={lang}
+            theme={progress.theme}
             q={current}
             orderNumber={safeIndex + 1}
             totalInList={filteredQuestions.length}
@@ -820,8 +891,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             rating={progress.ratings[current.id]}
             questionNote={progress.questionNotes?.[current.id] ?? ''}
             isBookmarked={Boolean(progress.bookmarks[current.id])}
+            hasSavedBoard={savedBoardIds.has(current.id)}
             isRecentExam={current.isRecent}
             blindMode={filters.blindMode}
+            whiteboardOpen={singleBoardOpen}
+            onToggleWhiteboard={() => setSingleBoardOpen((v) => !v)}
             onSetRating={onSetRating}
             onClearRating={onClearRating}
             onToggleBookmark={onToggleBookmark}
@@ -859,6 +933,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             <WrittenQuestionCard
               key={q.id}
               lang={lang}
+              theme={progress.theme}
               q={q}
               orderNumber={idx + 1}
               totalInList={filteredQuestions.length}
@@ -867,6 +942,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               rating={progress.ratings[q.id]}
               questionNote={progress.questionNotes?.[q.id] ?? ''}
               isBookmarked={Boolean(progress.bookmarks[q.id])}
+              hasSavedBoard={savedBoardIds.has(q.id)}
               isRecentExam={q.isRecent}
               blindMode={filters.blindMode}
               onSetRating={onSetRating}

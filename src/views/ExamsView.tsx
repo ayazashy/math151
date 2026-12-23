@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Check } from 'lucide-react';
+import { Check, PenTool } from 'lucide-react';
 import { FigureLightbox } from '../components/FigureLightbox';
 import { LatexBlock, MathText } from '../components/MathText';
+import { QuestionWhiteboard } from '../components/QuestionWhiteboard';
 import { getText, pickBi } from '../i18n';
+import { useSavedWhiteboardIds } from '../utils/whiteboardStore';
 import type {
   ExamAttemptRecord,
   Lang,
@@ -11,10 +13,12 @@ import type {
   RubricGrade,
   ScopeFilter,
   ScopeId,
+  ThemeMode,
 } from '../types';
 
 interface ExamsViewProps {
   lang: Lang;
+  theme: ThemeMode;
   dataset: Math151Dataset;
   examHistory: ExamAttemptRecord[];
   onRecordAttempt: (attempt: ExamAttemptRecord) => void;
@@ -40,6 +44,7 @@ function gradeFactor(g: RubricGrade | undefined): number {
 
 export const ExamsView: React.FC<ExamsViewProps> = ({
   lang,
+  theme,
   dataset,
   examHistory,
   onRecordAttempt,
@@ -47,13 +52,17 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
 }) => {
   const t = getText(lang);
   const ev = t.exams;
+  const wb = t.whiteboard;
   const isEn = lang === 'en';
   const dir: 'ltr' | 'rtl' = isEn ? 'ltr' : 'rtl';
+  const savedBoardIds = useSavedWhiteboardIds();
   const [subTab, setSubTab] = useState<'past' | 'mock'>('past');
   const [pastTypeFilter, setPastTypeFilter] = useState<ScopeFilter>('all');
   const [session, setSession] = useState<ActiveSession | null>(null);
   const [curIdx, setCurIdx] = useState(0);
   const [elapsedSec, setElapsedSec] = useState(0);
+  const [activeBoardOpen, setActiveBoardOpen] = useState(true);
+  const [reviewBoardOpen, setReviewBoardOpen] = useState<Record<string, boolean>>({});
 
   const pastExamsAll = useMemo(
     () => dataset.exams.filter((ex) => ex.examType === 'final' || ex.examType === 'mid2' || ex.examType === 'mid1'),
@@ -282,6 +291,38 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
                   </div>
                   <FigureLightbox lang={lang} paths={q.stemFigures} altPrefix={q.qLabel} />
 
+                  {savedBoardIds.has(q.id) && (
+                    <div className="space-y-2">
+                      <button
+                        type="button"
+                        data-exam-my-work={q.id}
+                        onClick={() =>
+                          setReviewBoardOpen((prev) => ({ ...prev, [q.id]: !prev[q.id] }))
+                        }
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded border text-[11px] font-bold cursor-pointer ${
+                          reviewBoardOpen[q.id]
+                            ? 'border-blue-700 bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300'
+                            : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-600'
+                        }`}
+                      >
+                        <PenTool className="w-3.5 h-3.5" />
+                        <span>{reviewBoardOpen[q.id] ? wb.hideWork : wb.myWork}</span>
+                      </button>
+                      {reviewBoardOpen[q.id] && (
+                        <QuestionWhiteboard
+                          questionId={q.id}
+                          lang={lang}
+                          theme={theme}
+                          titleLabel={q.qLabel}
+                          defaultHeight={300}
+                          onClose={() =>
+                            setReviewBoardOpen((prev) => ({ ...prev, [q.id]: false }))
+                          }
+                        />
+                      )}
+                    </div>
+                  )}
+
                   <div dir={dir} className="border-t border-slate-200 dark:border-slate-800 pt-2.5 space-y-2 bg-[#FAFAF9] dark:bg-[#0B0F14] rounded p-3 max-w-full overflow-x-auto">
                     {q.solution.formula && <LatexBlock tex={q.solution.formula} displayMode={true} className="text-xs" />}
                     {(isEn && q.solution.stepsEn?.length ? q.solution.stepsEn : q.solution.stepsAr).map((st, sIdx) => (
@@ -363,9 +404,27 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
 
         {curQ && (
           <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-4 sm:p-6 space-y-4">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
               <span>{ev.questionHeader(curIdx + 1, session.questions.length, curQ.qLabel)}</span>
-              <span>{ev.pointsHeader(curQ.points)}</span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-wb-toggle={curQ.id}
+                  onClick={() => setActiveBoardOpen((v) => !v)}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded border text-[11px] font-bold cursor-pointer ${
+                    activeBoardOpen
+                      ? 'border-blue-700 bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300'
+                      : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-600'
+                  }`}
+                >
+                  <PenTool className="w-3.5 h-3.5" />
+                  <span>{activeBoardOpen ? wb.hideBoard : wb.showBoard}</span>
+                  {savedBoardIds.has(curQ.id) && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  )}
+                </button>
+                <span>{ev.pointsHeader(curQ.points)}</span>
+              </div>
             </div>
             <div dir="ltr" className="text-[15px] sm:text-base text-slate-900 dark:text-slate-100 leading-relaxed font-medium">
               <MathText text={curQ.stem} dir="ltr" />
@@ -383,6 +442,32 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
                   </div>
                 ))}
               </div>
+            )}
+            {activeBoardOpen && (
+              <QuestionWhiteboard
+                questionId={curQ.id}
+                lang={lang}
+                theme={theme}
+                titleLabel={`${curQ.term} · ${curQ.qLabel}`}
+                promptPreview={
+                  <div dir="ltr" className="space-y-1.5">
+                    <MathText text={curQ.stem} dir="ltr" />
+                    <FigureLightbox lang={lang} paths={curQ.stemFigures} altPrefix={curQ.qLabel} />
+                    {curQ.subparts && curQ.subparts.length > 0 && (
+                      <div className="space-y-1 pt-1 border-t border-slate-200 dark:border-slate-800">
+                        {curQ.subparts.map((sp, sIdx) => (
+                          <div key={sIdx} className="flex items-start gap-1.5 text-[11px]">
+                            <span className="font-mono font-bold text-blue-700 dark:text-blue-400 shrink-0">{sp.label}</span>
+                            <MathText text={sp.text} dir="ltr" />
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                }
+                defaultHeight={320}
+                onClose={() => setActiveBoardOpen(false)}
+              />
             )}
             <p className="text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
               {ev.paperHint}
